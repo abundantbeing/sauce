@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiln Log</title>
+<meta name="description" content="Kiln Log: firings, shelves and costs for a shared ceramics studio.">
+<meta name="theme-color" content="#eeefeb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23eeefeb'/%3E%3Cpath d='M6.3 2.2h2.6l2.9 11.6H3.6z' fill='%232a211b'/%3E%3C/svg%3E">
+<style>
+  @font-face {
+    font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque.woff2") format("woff2-variations");
+    font-weight: 200 800; font-stretch: 75% 100%; font-display: swap;
+  }
+  :root {
+    color-scheme: light;
+    --bg: #eeefeb; --bg-2: #f7f7f4; --bg-3: #e3e5df;
+    --ink: #2a211b; --ink-2: #5d544c; --ink-3: #6c645c;
+    --rule: rgba(42, 33, 27, .13); --rule-soft: rgba(42, 33, 27, .08);
+    --accent: #3d7768; --on-accent: #f7f7f4; --accent-ink: #336557; --focus: #3d7768;
+    --steel: #1f1b18; --steel-2: #29241f; --steel-ink: #efe6da; --steel-ink-2: #b6aa9c; --steel-ink-3: #948a7e;
+    --heat: #ff8a2a; --heat-hot: #ffc56a; --heat-deep: #d9531a;
+    --f-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    --f-text: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    --f-data: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    --display-weight: 600; --display-case: none; --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--ink); font: 400 15px/1.5 var(--f-text); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+  .shell { display: grid; grid-template-columns: 236px minmax(0, 1fr); min-height: 100vh; }
+
+  aside { background: var(--bg-3); padding: 20px 12px; display: flex; flex-direction: column; gap: 28px; }
+  .brand { display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 8px; font: 650 18px/1 var(--f-display); letter-spacing: -.01em; }
+  .brand svg { width: 18px; height: 18px; }
+  .group { display: flex; flex-direction: column; gap: 2px; }
+  .group h2 { font-size: 13px; font-weight: 500; color: var(--ink-3); padding: 0 8px 6px; }
+  .item { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 8px; border-radius: 7px; color: var(--ink-2); transition: background-color 140ms, color 140ms; }
+  .item:hover { background: rgba(42, 33, 27, .05); color: var(--ink); }
+  .item[aria-current] { background: var(--bg-2); color: var(--ink); font-weight: 500; }
+  .item svg { flex: none; width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .item .count { margin-left: auto; font-size: 13px; color: var(--ink-3); }
+  .kiln .state { margin-left: auto; font-size: 13px; color: var(--ink-3); }
+
+  .cone { flex: none; width: 16px; height: 16px; color: var(--ink-3); }
+  .hot > .cone, .cone.hot { color: var(--heat-deep); }
+  aside .menu { display: none; }
+
+  main { padding: 28px 36px 56px; display: grid; gap: 20px; align-content: start; max-width: 1400px; }
+
+  .head { display: flex; align-items: flex-end; gap: 16px; }
+  .head h1 { font: 600 30px/1.1 var(--f-display); letter-spacing: -.02em; }
+  .head p { color: var(--ink-3); margin-top: 4px; }
+  .tools { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  .search { display: flex; align-items: center; gap: 8px; height: 38px; width: 240px; padding: 0 8px 0 12px; border: 1px solid var(--rule); border-radius: 9px; color: var(--ink-3); background: var(--bg-2); }
+  .search svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.5; flex: none; }
+  .search input { flex: 1; min-width: 0; background: none; border: 0; color: var(--ink); font: inherit; outline: none; }
+  .search input::placeholder { color: var(--ink-3); }
+  kbd { font: 500 12px/1 var(--f-text); color: var(--ink-3); border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 5px; padding: 3px 5px; }
+  .btn { height: 38px; display: inline-flex; align-items: center; justify-content: center; padding: 0 16px; border-radius: 9px; font-weight: 500; border: 1px solid var(--rule); color: var(--ink-2); background: transparent; cursor: pointer; transition: background-color 140ms, color 140ms; }
+  .btn:hover { background: var(--bg-2); color: var(--ink); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .btn.primary:hover { background: var(--accent-ink); }
+  .btn:active { transform: scale(.98); }
+
+  .figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--rule); }
+  .fig { padding: 18px 20px 18px 0; }
+  .fig + .fig { padding-left: 20px; border-left: 1px solid var(--rule-soft); }
+  .fig dt { color: var(--ink-2); font-size: 14px; }
+  .fig dd { margin: 0; }
+  .fig .v { font: 560 34px/1.1 var(--f-display); letter-spacing: -.025em; margin: 6px 0 4px; }
+  .fig .vs { font-size: 13px; color: var(--ink-3); }
+  .fig .vs b { font-weight: 500; color: var(--ink-2); }
+  .fig .vs b.good { color: var(--accent-ink); }
+
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: stretch; }
+
+  .kiln-face { background: var(--steel); color: var(--steel-ink); border-radius: 18px; padding: 24px 24px 20px; display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 20px 28px; }
+  .port { grid-row: 1 / span 2; display: grid; justify-items: center; gap: 12px; align-content: start; padding-top: 4px; }
+  .spy { position: relative; width: 172px; height: 172px; border-radius: 50%; background: #2e2823; padding: 12px; }
+  .spy::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; border: 1px solid rgba(239, 230, 218, .12); }
+  .bore { position: relative; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 50% 42%, #fff3d2 0%, #ffd287 22%, #ff9c3b 52%, #e8601e 78%, #a8380f 100%); }
+  .bore::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 50% 50%, transparent 58%, rgba(60, 18, 4, .55) 100%); }
+  .bore svg { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .bore { animation: breathe 3.2s ease-in-out infinite alternate; }
+    @keyframes breathe { from { filter: brightness(.97) saturate(1); } to { filter: brightness(1.05) saturate(1.06); } }
+  }
+  .port p { font-size: 13px; color: var(--steel-ink-2); text-align: center; max-width: 20ch; line-height: 1.35; }
+
+  .readout { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; gap: 4px 24px; }
+  .readout h2 { font: 600 22px/1.15 var(--f-display); letter-spacing: -.015em; }
+  .readout .sub { color: var(--steel-ink-2); }
+  .readout .now { grid-row: 1 / span 2; grid-column: 2; display: flex; align-items: flex-end; gap: 8px; }
+  .segs { height: 54px; width: auto; display: block; }
+  .segs .on { fill: var(--heat); }
+  .segs .off { fill: #2e2721; }
+  .unit { font: 500 18px/1 var(--f-text); color: var(--steel-ink-2); padding-bottom: 4px; }
+  .ahead { grid-column: 1 / -1; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(239, 230, 218, .1); display: flex; gap: 28px; flex-wrap: wrap; color: var(--steel-ink-2); font-size: 14px; }
+  .ahead b { color: var(--steel-ink); font-weight: 500; }
+
+  .curve { grid-column: 2; }
+  .chart { display: block; width: 100%; height: 200px; overflow: visible; }
+  .chart text { font: 400 12px var(--f-text); fill: var(--steel-ink-2); font-variant-numeric: tabular-nums; }
+  .chart .grid { stroke: rgba(239, 230, 218, .08); }
+  .chart .plan { fill: none; stroke: var(--steel-ink-2); stroke-width: 1.5; stroke-dasharray: 3 5; }
+  .chart .fired { fill: none; stroke: var(--heat); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .chart .heatfill { fill: url(#heatfill); }
+  .chart .bend { stroke: rgba(239, 230, 218, .22); stroke-dasharray: 1 4; }
+  .chart .bend-label { fill: var(--steel-ink-2); }
+  .chart .nowline { stroke: rgba(239, 230, 218, .16); }
+  .legend { display: flex; gap: 20px; margin-top: 6px; font-size: 13px; color: var(--steel-ink-2); }
+  .legend i { display: inline-block; width: 16px; border-top: 2px solid var(--heat); vertical-align: middle; margin-right: 6px; }
+  .legend i.p { border-top: 2px dashed var(--steel-ink-2); }
+
+  .panel { background: var(--bg-2); border: 1px solid var(--rule-soft); border-radius: var(--radius); padding: 22px; min-width: 0; }
+  .panel h2 { font: 600 18px/1.2 var(--f-display); letter-spacing: -.01em; }
+  .panel .meta { color: var(--ink-3); font-size: 14px; }
+  .panel > header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+
+  .coach { display: flex; flex-direction: column; }
+  .coach p { color: var(--ink-2); line-height: 1.55; }
+  .ramp { margin: 18px 0 20px; display: grid; gap: 12px; }
+  .ramp div { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: 14px; color: var(--ink-2); }
+  .ramp b { font-weight: 500; color: var(--ink); }
+  .ramp i { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--bg-3); position: relative; overflow: hidden; }
+  .ramp i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: 3px; background: var(--ink-3); }
+  .ramp .new i::after { background: var(--accent); }
+  .coach .btn { margin-top: auto; align-self: flex-start; color: var(--accent-ink); border-color: rgba(61, 119, 104, .4); }
+  .coach > p + .ramp + p { margin-bottom: 20px; }
+
+  .week { display: grid; }
+  .week a { display: grid; grid-template-columns: 180px minmax(0, 1fr) auto; align-items: center; gap: 20px; min-height: 60px; border-top: 1px solid var(--rule-soft); transition: background-color 140ms; }
+  .week a:first-child { border-top: 0; }
+  .week a:hover { background: rgba(42, 33, 27, .025); }
+  .week .what { color: var(--ink-2); }
+  .week .val { font: 560 20px/1.2 var(--f-display); letter-spacing: -.01em; }
+  .week .val span { font: 400 14px var(--f-text); color: var(--ink-3); margin-left: 8px; letter-spacing: 0; }
+  .week .go { color: var(--accent-ink); font-weight: 500; font-size: 14px; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-weight: 500; font-size: 13px; color: var(--ink-3); padding: 0 12px 10px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+  td { height: 48px; padding: 0 12px; border-bottom: 1px solid var(--rule-soft); color: var(--ink-2); white-space: nowrap; }
+  :is(th, td):first-child { padding-left: 0; }
+  :is(th, td):last-child { padding-right: 0; }
+  tr:last-child td { border-bottom: 0; }
+  td.k { color: var(--ink); font-weight: 500; }
+  .n { text-align: right; }
+  .st { display: inline-flex; align-items: center; gap: 8px; }
+  .st.hot { color: #b6440f; }
+  .table { overflow-x: auto; }
+
+  @media (max-width: 1180px) {
+    .row { grid-template-columns: minmax(0, 1fr); }
+    .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fig:nth-child(3) { padding-left: 0; border-left: 0; }
+    .fig:nth-child(n+3) { border-top: 1px solid var(--rule-soft); }
+  }
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    .shell { grid-template-columns: minmax(0, 1fr); }
+    aside { flex-direction: row; align-items: center; padding: 12px 16px; position: sticky; top: 0; z-index: 2; }
+    aside .group { display: none; }
+    .brand, .btn, .search { height: 44px; }
+    aside .menu { display: inline-flex; margin-left: auto; }
+    main { padding: 20px 16px 40px; gap: 16px; }
+    .head { flex-wrap: wrap; }
+    .tools { margin-left: 0; width: 100%; flex-wrap: wrap; }
+    .search { flex: 1 1 100%; width: auto; }
+    .search { height: auto; }
+    .search input { font-size: 16px; height: 44px; }
+    .search kbd, .hide-s { display: none; }
+    .tools .primary { flex: 1; }
+    .fig .v { font-size: 28px; }
+    .kiln-face { grid-template-columns: minmax(0, 1fr); padding: 20px; border-radius: 16px; }
+    .port { grid-row: auto; grid-template-columns: 132px minmax(0, 1fr); justify-items: start; align-items: center; }
+    .curve { grid-column: 1; }
+    .spy { width: 132px; height: 132px; padding: 10px; }
+    .port p { text-align: left; font-size: 15px; }
+    .readout { grid-template-columns: minmax(0, 1fr); }
+    .readout .now { grid-row: auto; grid-column: 1; margin-top: 12px; }
+    .segs { height: 48px; }
+    .chart { height: 180px; }
+    .week a { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 10px 0; }
+    .week .what { grid-column: 1 / -1; }
+    .panel { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cone-stand" viewBox="0 0 16 16"><path fill="currentColor" d="M6.3 2.2h2.6l2.9 11.6H3.6z"/></symbol>
+  <symbol id="cone-slump" viewBox="0 0 16 16"><path fill="currentColor" d="M3.8 13.8h7.6l-.9-5.6c-.2-1.9.7-3.4 2.5-4.4l-.7-1.4C9.7 3.5 8.1 5.3 7.7 7.8L3.8 13.8z"/></symbol>
+  <symbol id="cone-bent" viewBox="0 0 16 16"><path fill="currentColor" d="M3.6 13.8h7.8l-.5-3c.2-1.2 1.1-1.9 2.6-1.9V7.3c-2.6 0-4.5 1.2-5.3 3.4l-4.6 3.1z"/></symbol>
+</svg>
+<div class="shell">
+  <aside>
+    <a class="brand" href="#"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#cone-stand"/></svg>Kiln Log</a>
+    <button class="btn menu" type="button">Menu</button>
+    <nav class="group" aria-label="Main">
+      <a class="item" href="#" aria-current="page"><svg viewBox="0 0 16 16"><path d="M2.5 7 8 2.5 13.5 7v6.5h-11z"/><path d="M6.5 13.5V10h3v3.5"/></svg>Overview</a>
+      <a class="item" href="#"><svg viewBox="0 0 16 16"><path d="M8 14c2.8 0 4.5-1.8 4.5-4.2 0-2.6-2.2-4-3-6.8C7.6 4.6 7.4 6 7.6 7.4 6.6 7 6 6 5.8 5 4.3 6.2 3.5 7.9 3.5 9.8 3.5 12.2 5.2 14 8 14z"/></svg>Firings<span class="count">3</span></a>
+      <a class="item" href="#"><svg viewBox="0 0 16 16"><path d="M2.5 5.5h11M2.5 10.5h11M2.5 2.5v11M13.5 2.5v11"/></svg>Shelf queue<span class="count">47</span></a>
+      <a class="item" href="#"><svg viewBox="0 0 16 16"><circle cx="6" cy="5.5" r="2.5"/><path d="M1.8 13.5c.6-2.4 2.2-3.7 4.2-3.7s3.6 1.3 4.2 3.7M10.5 3.2a2.4 2.4 0 0 1 0 4.6M12 9.9c1.3.5 2 1.6 2.3 3.6"/></svg>Members</a>
+      <a class="item" href="#"><svg viewBox="0 0 16 16"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="M2 6.5h12M4.5 10h2.5"/></svg>Billing</a>
+      <a class="item" href="#"><svg viewBox="0 0 16 16"><path d="M2.5 12.5c2.5-.2 3.6-2.4 4.4-5.2.6-2 1.5-3.8 3.8-4.3M10.7 3h2.8v2.8"/></svg>Firing coach</a>
+      <a class="item" href="#"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2"/><path d="M8 1.8v1.8M8 12.4v1.8M1.8 8h1.8M12.4 8h1.8M3.6 3.6l1.3 1.3M11.1 11.1l1.3 1.3M3.6 12.4l1.3-1.3M11.1 4.9l1.3-1.3"/></svg>Settings</a>
+    </nav>
+    <nav class="group" aria-label="Kilns">
+      <h2>Kilns</h2>
+      <a class="item kiln hot" href="#"><svg class="cone" aria-hidden="true"><use href="#cone-slump"/></svg>Big Bertha<span class="state">1,012°</span></a>
+      <a class="item kiln hot" href="#"><svg class="cone" aria-hidden="true"><use href="#cone-slump"/></svg>The Gas Kiln<span class="state">884°</span></a>
+      <a class="item kiln" href="#"><svg class="cone" aria-hidden="true"><use href="#cone-stand"/></svg>Test Kiln<span class="state">Idle</span></a>
+    </nav>
+  </aside>
+
+  <main>
+    <header class="head">
+      <div><h1>Overview</h1><p>October 2026</p></div>
+      <div class="tools">
+        <label class="search"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><input placeholder="Search" aria-label="Search"><kbd>⌘K</kbd></label>
+        <a class="btn hide-s" href="#">Export</a>
+        <a class="btn primary" href="#">Schedule a firing</a>
+      </div>
+    </header>
+
+    <dl class="figs" aria-label="This month">
+      <div class="fig"><dt>Firings this month</dt><dd class="v">24</dd><dd class="vs"><b>+12%</b> vs September</dd></div>
+      <div class="fig"><dt>Pieces on the shelf</dt><dd class="v">47</dd><dd class="vs"><b>+8</b> this week</dd></div>
+      <div class="fig"><dt>Energy cost</dt><dd class="v">$1,204</dd><dd class="vs"><b class="good">−3%</b> vs September</dd></div>
+      <div class="fig"><dt>Member fees</dt><dd class="v">$4,860</dd><dd class="vs"><b>+24%</b> vs September</dd></div>
+    </dl>
+
+    <section class="row">
+      <div class="kiln-face" aria-label="Big Bertha, firing now">
+        <div class="port">
+          <div class="spy" data-sauce-allow="colour-wash glow loop" data-live>
+            <div class="bore">
+              <svg viewBox="0 0 148 148" aria-hidden="true">
+                <g stroke="#a8380f" stroke-opacity=".22" stroke-width="1.4" fill="none">
+                  <path d="M0 30h148M0 54h148M0 78h148M0 102h148"/>
+                  <path d="M38 30v24M86 30v24M134 30v24M14 54v24M62 54v24M110 54v24M38 78v24M86 78v24M134 78v24"/>
+                </g>
+                <path d="M0 116h148v32H0z" fill="#c24c17"/>
+                <path d="M0 116h148" stroke="#ffcf8f" stroke-opacity=".45" stroke-width="1.5"/>
+                <path d="M40 117c2-5 66-5 68 0v4H40z" fill="#b44516"/>
+                <g fill="#b9471a">
+                  <path d="M47 117h13l-5.5-50z" transform="rotate(8 53 117)"/>
+                  <path d="M68 117h13l-5.5-54z" transform="rotate(8 74 117)"/>
+                  <path d="M89 117h13l-5.5-50z" transform="rotate(8 95 117)"/>
+                </g>
+                <g fill="#ffd9a0" fill-opacity=".5">
+                  <path d="M54.5 67 51 117h-2.5z" transform="rotate(8 53 117)"/>
+                  <path d="M75.5 63 72 117h-2.5z" transform="rotate(8 74 117)"/>
+                  <path d="M96.5 67 93 117h-2.5z" transform="rotate(8 95 117)"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <p>Through the spy hole: cones 5, 6 and 7, all standing</p>
+        </div>
+        <div class="readout">
+          <h2>Big Bertha</h2>
+          <div class="sub">Glaze firing to cone 6, 38 pieces</div>
+          <div class="now" data-live><svg class="segs" id="segs" role="img" aria-label="1,012 degrees Celsius"></svg><span class="unit">°C</span></div>
+          <div class="ahead"><span><b>37° ahead</b> of the schedule</span><span>Hour 7 of about 10</span></div>
+        </div>
+        <div class="curve">
+          <svg class="chart" id="curve" role="img" aria-label="Temperature against time: this firing so far against the planned schedule"></svg>
+          <div class="legend"><span><i></i>This firing</span><span><i class="p"></i>Planned schedule</span></div>
+        </div>
+      </div>
+
+      <section class="panel coach" aria-label="Firing coach">
+        <header><h2>Firing coach</h2></header>
+        <p>Big Bertha is running ahead between 900 and 1,000°. A slower last 100° usually means fewer pinholes in this glaze.</p>
+        <div class="ramp">
+          <div><span>Planned last ramp</span><b>108° an hour</b><i style="--w: 100%"></i></div>
+          <div class="new"><span>Suggested</span><b>60° an hour</b><i style="--w: 56%"></i></div>
+        </div>
+        <p>Adds about 40 minutes.</p>
+        <button class="btn" type="button">Use the slower ramp</button>
+      </section>
+    </section>
+
+    <section class="panel" aria-label="This week">
+      <header><h2>This week in the studio</h2></header>
+      <div class="week">
+        <a href="#"><span class="what">Book kiln time</span><span class="val">Thu, 09:00<span>next open slot, Test Kiln</span></span><span class="go">Book</span></a>
+        <a href="#"><span class="what">Glaze library</span><span class="val">512 recipes<span>14 tested this month</span></span><span class="go">Open</span></a>
+        <a href="#"><span class="what">Cost tracking</span><span class="val">6 members<span>still owe for October</span></span><span class="go">Send reminders</span></a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <header><h2>Upcoming firings</h2></header>
+      <div class="table"><table>
+        <thead><tr><th>Kiln</th><th>Firing</th><th class="n">Cone</th><th class="n">Pieces</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td class="k">Big Bertha</td><td>Glaze</td><td class="n">6</td><td class="n">38</td><td><span class="st hot"><svg class="cone hot" aria-hidden="true"><use href="#cone-slump"/></svg>Firing</span></td></tr>
+          <tr><td class="k">The Gas Kiln</td><td>Reduction</td><td class="n">10</td><td class="n">22</td><td><span class="st hot"><svg class="cone hot" aria-hidden="true"><use href="#cone-slump"/></svg>Firing</span></td></tr>
+          <tr><td class="k">Test Kiln</td><td>Bisque</td><td class="n">04</td><td class="n">9</td><td><span class="st"><svg class="cone" aria-hidden="true"><use href="#cone-stand"/></svg>Queued</span></td></tr>
+          <tr><td class="k">Big Bertha</td><td>Bisque</td><td class="n">04</td><td class="n">41</td><td><span class="st"><svg class="cone" aria-hidden="true"><use href="#cone-bent"/></svg>Done</span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+  </main>
+</div>
+<script>
+  (function () {
+    const NS = 'http://www.w3.org/2000/svg';
+    const make = (parent, n, a, t) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; parent.appendChild(e); return e; };
+
+    const SEG = { 0: 'abcdef', 1: 'bc', 2: 'abdeg', 3: 'abcdg', 4: 'bcfg', 5: 'acdfg', 6: 'acdefg', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg' };
+    function segments(svg, text) {
+      const w = 30, h = 54, t = 6, gap = 9, lean = 3;
+      svg.setAttribute('viewBox', `${-lean} 0 ${text.length * (w + gap) - gap + lean * 2} ${h}`);
+      const H = (x, y, L) => `M${x} ${y + t / 2}l${t / 2} ${-t / 2}h${L - t}l${t / 2} ${t / 2}l${-t / 2} ${t / 2}h${-(L - t)}z`;
+      const V = (x, y, L) => `M${x + t / 2} ${y}l${t / 2} ${t / 2}v${L - t}l${-t / 2} ${t / 2}l${-t / 2} ${-t / 2}v${-(L - t)}z`;
+      const hl = w - t - 2, vl = h / 2 - t / 2 - 2;
+      [...text].forEach((ch, i) => {
+        const g = make(svg, 'g', { transform: `translate(${i * (w + gap)} 0) skewX(-5)` });
+        const parts = {
+          a: H(t / 2 + 1, 0, hl), g: H(t / 2 + 1, h / 2 - t / 2, hl), d: H(t / 2 + 1, h - t, hl),
+          f: V(0, t / 2 + 1, vl), b: V(w - t, t / 2 + 1, vl), e: V(0, h / 2 + 1, vl), c: V(w - t, h / 2 + 1, vl)
+        };
+        const lit = SEG[ch] || '';
+        for (const k in parts) make(g, 'path', { d: parts[k], class: lit.includes(k) ? 'on' : 'off' });
+      });
+    }
+    segments(document.getElementById('segs'), '1012');
+
+    const svg = document.getElementById('curve');
+    function draw() {
+      svg.textContent = '';
+      const W = Math.round(svg.clientWidth) || 600, H = Math.round(svg.clientHeight) || 210, L = 40, R = 104, T = 12, B = 24, maxH = 10, minC = 0, maxC = 1300;
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      const x = h => L + (h / maxH) * (W - L - R), y = c => T + (1 - (c - minC) / (maxC - minC)) * (H - T - B);
+      const plan = [[0, 20], [1, 120], [4, 600], [8, 1100], [9.2, 1222], [10, 1222]];
+      const fired = [[0, 20], [1, 124], [2, 286], [3, 448], [4, 622], [5, 772], [6, 905], [7, 1012]];
+      const line = pts => pts.map(([h, c], i) => (i ? 'L' : 'M') + x(h).toFixed(1) + ' ' + y(c).toFixed(1)).join(' ');
+      make(svg, 'defs', {}).innerHTML = '<linearGradient id="heatfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a2a" stop-opacity=".28"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></linearGradient>';
+      for (let c = 0; c <= 1200; c += 400) { make(svg, 'line', { class: 'grid', x1: L, x2: W - R, y1: y(c), y2: y(c) }); make(svg, 'text', { x: L - 8, y: y(c) + 4, 'text-anchor': 'end' }, c.toLocaleString('en-US')); }
+      for (let h = 0; h <= maxH; h += 2) make(svg, 'text', { x: x(h), y: H - 4, 'text-anchor': 'middle' }, h + 'h');
+      make(svg, 'line', { class: 'bend', x1: L, x2: W - R + 6, y1: y(1222), y2: y(1222) });
+      make(svg, 'text', { class: 'bend-label', x: W - R + 12, y: y(1222) + 4 }, 'cone 6, 1,222°');
+      make(svg, 'path', { class: 'plan', d: line(plan) });
+      make(svg, 'path', { class: 'heatfill', d: line(fired) + ` L ${x(7)} ${y(minC)} L ${x(0)} ${y(minC)} Z` });
+      make(svg, 'line', { class: 'nowline', x1: x(7), x2: x(7), y1: T, y2: H - B });
+      make(svg, 'path', { class: 'fired', d: line(fired) });
+      make(svg, 'circle', { cx: x(7), cy: y(1012), r: 10, fill: '#ff8a2a', 'fill-opacity': .18 });
+      make(svg, 'circle', { cx: x(7), cy: y(1012), r: 4.5, fill: '#ffb562' });
+    }
+    draw();
+    let w = svg.clientWidth;
+    new ResizeObserver(() => { if (svg.clientWidth !== w) { w = svg.clientWidth; draw(); } }).observe(svg);
+  })();
+</script>
+</body>
+</html>

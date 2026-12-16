@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+node_modules/
+.sauce/
+_scratch/
+.DS_Store
+Thumbs.db
+_source/
+_out/
+_sheet.png
+_review.html
+_final/
+_flood.png
+_all_final.png
+_poster_sheet.png
+docs/style-board.png

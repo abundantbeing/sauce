@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skarv Arkitektur</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Skarv Arkitektur: three architects in Norheimsund drawing timber houses and cabins in local spruce for the Hardangerfjord.">
+<link rel="icon" href="./brand/favicon.ico" sizes="48x48">
+<link rel="icon" href="./brand/icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="./brand/apple-touch-icon.png">
+<link rel="manifest" href="./brand/site.webmanifest">
+<meta name="theme-color" content="#120807">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Skarv Arkitektur">
+<meta property="og:title" content="Skarv Arkitektur: Timber houses and cabins in local spruce, drawn in Norheimsund on the Hardangerfjord">
+<meta property="og:description" content="Timber houses and cabins in local spruce, drawn in Norheimsund on the Hardangerfjord.">
+<meta property="og:url" content="https://skarv.example.com/">
+<meta property="og:image" content="https://skarv.example.com/brand/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hytte Kvamskogen at dusk developing in a tray under the safelight, with the studio's name.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Skarv Arkitektur: Timber houses and cabins in local spruce, drawn in Norheimsund on the Hardangerfjord">
+<meta name="twitter:description" content="Timber houses and cabins in local spruce, drawn in Norheimsund on the Hardangerfjord.">
+<meta name="twitter:image" content="https://skarv.example.com/brand/og.png">
+<meta name="twitter:image:alt" content="Hytte Kvamskogen at dusk developing in a tray under the safelight, with the studio's name.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="kit/tokens.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="kit/base.css">
+<link rel="stylesheet" href="kit/nav.css">
+<link rel="stylesheet" href="kit/scrollbar.css">
+<link rel="stylesheet" href="kit/skins.css">
+<link rel="stylesheet" href="kit/sauce-motion.css">
+<link rel="stylesheet" href="skarv.css">
+<script>
+(function () {
+  var d = document.documentElement;
+  d.classList.add('js');
+  try { if (matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]reduce=1/.test(location.search)) d.dataset.reduceMotion = 'true'; } catch (e) {}
+  var now = new Date(), start = Date.UTC(now.getFullYear(), 0, 0), day = Math.floor((now - start) / 864e5);
+  var rad = Math.PI / 180, lat = 60.37 * rad;
+  var dec = 23.44 * rad * Math.sin(2 * Math.PI * (day - 81) / 365);
+  var c = (Math.sin(-0.833 * rad) - Math.sin(lat) * Math.sin(dec)) / (Math.cos(lat) * Math.cos(dec));
+  var hours = c <= -1 ? 24 : c >= 1 ? 0 : 2 * Math.acos(c) / rad / 15;
+  var h = Math.floor(hours), m = Math.round((hours - h) * 60);
+  if (m === 60) { h += 1; m = 0; }
+  window.__skarvDay = { text: h + ' h ' + m + ' min', drawing: hours < 12.2 };
+})();
+</script>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="wax" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+
+<a data-nav-skip href="#main">Skip to content</a>
+
+<header data-nav class="bar">
+  <a class="bar-name" href="#top">Skarv Arkitektur</a>
+  <div class="bar-end">
+    <a class="bar-act" href="#enquiries"><span class="act-long">Send your site</span><span class="act-short">Write to us</span></a>
+    <button class="bar-menu" type="button" data-nav-open aria-controls="menu" aria-expanded="false">
+      <span class="bar-menu-strip" aria-hidden="true"><i></i><i></i><i></i></span>Menu
+    </button>
+  </div>
+</header>
+
+<div id="menu" data-nav-sheet data-sheet="side" hidden>
+  <div data-nav-panel class="panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="panel-top">
+      <p class="panel-name">Skarv Arkitektur</p>
+      <button class="panel-close" type="button" data-nav-close>Close</button>
+    </div>
+    <div class="panel-strip" aria-label="Houses">
+      <a href="#work" data-pick="alvik"><canvas width="240" height="160" data-mini="alvik" aria-hidden="true"></canvas><span>Ålvik</span></a>
+      <a href="#work" data-pick="kvamskogen"><canvas width="240" height="160" data-mini="kvamskogen" aria-hidden="true"></canvas><span>Kvamskogen</span></a>
+      <a href="#work" data-pick="oystese"><canvas width="240" height="160" data-mini="oystese" aria-hidden="true"></canvas><span>Øystese</span></a>
+      <a href="#work" data-pick="fyksesund"><canvas width="240" height="160" data-mini="fyksesund" aria-hidden="true"></canvas><span>Fyksesund</span></a>
+      <a href="#work" data-pick="torvikbygd"><canvas width="240" height="160" data-mini="torvikbygd" aria-hidden="true"></canvas><span>Tørvikbygd</span></a>
+      <a href="#work" data-pick="utne"><canvas width="240" height="160" data-mini="utne" aria-hidden="true"></canvas><span>Utne</span></a>
+    </div>
+    <nav class="panel-nav" aria-label="Sections">
+      <ul>
+        <li><a href="#work">Six houses</a></li>
+        <li><a href="#cut">One cabin, cut open</a></li>
+        <li><a href="#method">Five steps</a></li>
+        <li><a href="#studio">The studio</a></li>
+        <li><a href="#enquiries">Send your site</a></li>
+      </ul>
+    </nav>
+    <div class="panel-foot">
+      <a class="panel-mail" href="mailto:skarv@example.com">skarv@example.com</a>
+      <p>Naustvegen 3, 5600 Norheimsund<br><a href="tel:+4755501234">+47 555 01 234</a></p>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+
+  <section class="hero g-dark" id="top" data-stage="dark" data-ground="dark" aria-labelledby="hero-title" data-rail-label="The print">
+    <div class="room" aria-hidden="true">
+      <div class="room-safe"></div>
+      <div class="room-lit"></div>
+      <div class="bench"></div>
+      <svg class="lamp" viewBox="0 0 140 230" width="140" height="230">
+        <path class="lamp-cord" d="M70 -600 V92" />
+        <path class="lamp-hood" d="M18 100 Q18 92 26 92 H114 Q122 92 122 100 V168 H18 Z" />
+        <rect class="lamp-face" x="28" y="106" width="84" height="52" rx="2" />
+        <path class="lamp-lip" d="M12 170 H128" />
+      </svg>
+    </div>
+
+    <div class="hero-copy">
+      <h1 id="hero-title" class="hero-title"><span class="ht-line">Skarv</span> <span class="ht-line">Arkitektur</span></h1>
+      <p class="ht-what">Timber houses and cabins for the Hardangerfjord</p>
+      <p class="hero-lede">Three architects in Norheimsund. We draw in local spruce and build with carpenters from the fjord.</p>
+      <div class="hero-act">
+        <span class="hero-act-label" id="act-label">Send us your site</span>
+        <a class="mail mail-hero" href="mailto:skarv@example.com" aria-describedby="act-label">skarv@example.com<svg class="pencil-line" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9 C60 5 120 11 180 7 C220 5 260 8 297 6" /></svg></a>
+      </div>
+      <p class="hero-day" data-day><span class="hero-day-label">Today in Norheimsund</span> <span data-day-text>About 6 hours of daylight in December, 19 in June.</span></p>
+    </div>
+
+    <figure class="bath" data-hero-subject>
+      <div class="bath-view">
+        <div class="tray">
+          <div class="tray-wall" aria-hidden="true"></div>
+          <div class="tray-floor" aria-hidden="true"></div>
+          <div class="sheet-in" role="img" aria-label="Hytte Kvamskogen in winter at dusk: the log cabin with its lit windows in the snow, a fence and footprints leading to the door, the mountains behind.">
+            <img class="sheet-img" src="brand/hero-print.jpg" width="1800" height="1200" alt="" decoding="async" fetchpriority="high">
+            <i class="q q0"></i><i class="q q1"></i><i class="q q2"></i><i class="q q3"></i>
+            <svg class="crop" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+              <path pathLength="1" d="M14 46 C14 32 14 22 15 13 C26 13 37 14 50 14" />
+              <path pathLength="1" d="M250 13 C262 14 274 13 286 15 C286 26 287 36 286 47" />
+              <path pathLength="1" d="M286 153 C287 164 286 176 285 187 C273 187 262 188 250 186" />
+              <path pathLength="1" d="M51 187 C39 186 27 187 15 186 C14 175 14 164 15 152" />
+            </svg>
+          </div>
+          <div class="bath-surface" aria-hidden="true"><span class="sheen-safe"></span><span class="sheen-room"></span></div>
+          <div class="tray-rim" aria-hidden="true"></div>
+          <svg class="tongs" viewBox="0 0 60 400" aria-hidden="true">
+            <path class="tong-a" d="M24 6 L20 300" /><path class="tong-b" d="M36 6 L42 300" />
+            <path class="tong-hinge" d="M22 8 Q30 -4 38 8" />
+            <path class="tong-tip" d="M20 300 L19 332" /><path class="tong-tip" d="M42 300 L43 332" />
+          </svg>
+        </div>
+      </div>
+      <figcaption class="bath-cap">
+        <dl class="facts">
+          <div><dt>Print</dt><dd>Hytte Kvamskogen, 2019</dd></div>
+          <div><dt>Floor</dt><dd><span class="num">68</span>&nbsp;m²</dd></div>
+          <div><dt>Spruce</dt><dd><span class="num">34</span>&nbsp;m³</dd></div>
+          <div><dt>Roof</dt><dd><span class="num">38</span>°</dd></div>
+        </dl>
+        <button class="expose" type="button" data-expose disabled>Print it again</button>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="work g-paper" id="work" data-ground="light" aria-labelledby="work-title" data-rail-label="Six houses">
+    <div class="sec-head">
+      <h2 id="work-title" data-reveal="up">Six houses</h2>
+      <p data-reveal="up">Built between 2017 and 2024, all within an hour of the studio by car or ferry. Each one on a contact sheet: the night view, the façade, the section and the plan.</p>
+    </div>
+    <div class="work-body">
+      <div class="sheet" data-sheet-root>
+        <div class="sheet-strip g-dark" data-strip="alvik">
+          <span class="strip-name" aria-hidden="true">ÅLVIK<br>2023</span>
+          <button class="frame" type="button" data-zoom="2.5" data-zoom-live data-house="alvik" data-scene="night" aria-pressed="true" aria-label="Hus Ålvik, night view"><canvas width="300" height="200" aria-hidden="true"></canvas><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 5 C80 3 97 20 96 50 C95 80 76 96 48 95 C20 94 4 78 5 49 C6 23 25 6 60 8" /></svg></button>
+          <button class="frame" type="button" data-zoom="2.5" data-zoom-live data-house="alvik" data-scene="elevation" aria-pressed="false" aria-label="Hus Ålvik, façade"><canvas width="300" height="200" aria-hidden="true"></canvas><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 5 C80 3 97 20 96 50 C95 80 76 96 48 95 C20 94 4 78 5 49 C6 23 25 6 60 8" /></svg></button>
+          <button class="frame" type="button" data-zoom="2.5" data-zoom-live data-house="alvik" data-scene="section" aria-pressed="false" aria-label="Hus Ålvik, section"><canvas width="300" height="200" aria-hidden="true"></canvas><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 5 C80 3 97 20 96 50 C95 80 76 96 48 95 C20 94 4 78 5 49 C6 23 25 6 60 8" /></svg></button>
+          <button class="frame" type="button" data-zoom="2.5" data-zoom-live data-house="alvik" data-scene="plan" aria-pressed="false" aria-label="Hus Ålvik, plan"><canvas width="300" height="200" aria-hidden="true"></canvas><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 5 C80 3 97 20 96 50 C95 80 76 96 48 95 C20 94 4 78 5 49 C6 23 25 6 60 8" /></svg></button>
+        </div>
+        <div class="sheet-strip g-dark" data-strip="kvamskogen">
+          <span class="strip-name" aria-hidden="true">KVAMSKOGEN<br>2019</span>
+          <button class="frame" type="button" data-zoom="2.5" data-zoom-live data-house="kvamskogen" data-scene="night" aria-pressed="false" aria-label="Hytte Kvamskogen, night view"><canvas width="300" height="200" aria-hidden="true"></canvas><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 5 C80 3 97 20 96 50 C95 80 76 96 48 95 C20 94 4 78 5 49 C6 23 25 6 60 8" /></svg></button>
+          <button class="frame" type="button" data-zoom="2.5" data-zoom-live data-house="kvamskogen" data-scene="elevation" aria-pressed="false" aria-label="Hytte Kvamskogen, façade"><canvas width="300" height="200" aria-hidden="true"></canvas><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 5 C80 3 97 20 96 50 C95 80 76 96 48 95 C20 94 4 78 5 49 C6 23 25 6 60 8" /></svg></button>
+          <button class="frame" type="button" data-zoom="2.5" data-zoom-live data-house="kvamskogen" data-scene="section" aria-pressed="false" aria-label="Hytte Kvamskogen, section"><canvas width="300" height="200" aria-hidden="true"></canvas><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 5 C80 3 97 20 96 50 C95 80 76 96 48 95 C20 94 4 78 5 49 C6 23 25 6 60 8" /></svg></button>
+          <button class="frame" type="button" data-zoom="2.5" data-zoom-live data-house="kvamskogen" data-scene="plan" aria-pressed="false" aria-label="Hytte Kvamskogen, plan"><canvas width="300" height="200" aria-hidden="true"></canvas><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 5 C80 3 97 20 96 50 C95 80 76 96 48 95 C20 94 4 78 5 49 C6 23 25 6 60 8" /></svg></button>
+        </div>
+        <div class="sheet-strip g-dark" data-strip="oystese">
+          <span class="strip-name" aria-hidden="true">ØYSTESE<br>2021</span>
+          <button class="frame" type="button" data-zoom="2.5" data-zoom-live data-house="oystese" data-scene="night" aria-pressed="false" aria-label="Hus Øystese, night view"><canvas width="300" height="200" aria-hidden="true"></canvas><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 5 C80 3 97 20 96 50 C95 80 76 96 48 95 C20 94 4 78 5 49 C6 23 25 6 60 8" /></svg></button>
+          <button class="frame" type="button" data-zoom="2.5" data-zoom-live data-house="oystese" data-scene="elevation" aria-pressed="false" aria-label="Hus Øystese, façade"><canvas width="300" height="200" aria-hidden="true"></canvas><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 5 C80 3 97 20 96 50 C95 80 76 96 48 95 C20 94 4 78 5 49 C6 23 25 6 60 8" /></svg></button>
+          <button class="frame" type="button" data-zoom="2.5" data-zoom-live data-house="oystese" data-scene="section" aria-pressed="false" aria-label="Hus Øystese, section"><canvas width="300" height="200" aria-hidden="true"></canvas><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 5 C80 3 97 20 96 50 C95 80 76 96 48 95 C20 94 4 78 5 49 C6 23 25 6 60 8" /></svg></button>
+          <button class="frame" type="button" data-zoom="2.5" data-zoom-live data-house="oystese" data-scene="plan" aria-pressed="false" aria-label="Hus Øystese, plan"><canvas width="300" height="200" aria-hidden="true"></canvas><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 5 C80 3 97 20 96 50 C95 80 76 96 48 95 C20 94 4 78 5 49 C6 23 25 6 60 8" /></svg></button>
+        </div>
+        <div class="sheet-strip g-dark" data-strip="fyksesund">
+          <span class="strip-name" aria-hidden="true">FYKSESUND<br>2017</span>
+          <button class="frame" type="button" data-zoom="2.5" data-zoom-live data-house="fyksesund" data-scene="night" aria-pressed="false" aria-label="Naust Fyksesund, night view"><canvas width="300" height="200" aria-hidden="true"></canvas><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 5 C80 3 97 20 96 50 C95 80 76 96 48 95 C20 94 4 78 5 49 C6 23 25 6 60 8" /></svg></button>
+          <button class="frame" type="button" data-zoom="2.5" data-zoom-live data-house="fyksesund" data-scene="elevation" aria-pressed="false" aria-label="Naust Fyksesund, façade"><canvas width="300" height="200" aria-hidden="true"></canvas><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 5 C80 3 97 20 96 50 C95 80 76 96 48 95 C20 94 4 78 5 49 C6 23 25 6 60 8" /></svg></button>
+          <button class="frame" type="button" data-zoom="2.5" data-zoom-live data-house="fyksesund" data-scene="section" aria-pressed="false" aria-label="Naust Fyksesund, section"><canvas width="300" height="200" aria-hidden="true"></canvas><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 5 C80 3 97 20 96 50 C95 80 76 96 48 95 C20 94 4 78 5 49 C6 23 25 6 60 8" /></svg></button>
+          <button class="frame" type="button" data-zoom="2.5" data-zoom-live data-house="fyksesund" data-scene="plan" aria-pressed="false" aria-label="Naust Fyksesund, plan"><canvas width="300" height="200" aria-hidden="true"></canvas><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 5 C80 3 97 20 96 50 C95 80 76 96 48 95 C20 94 4 78 5 49 C6 23 25 6 60 8" /></svg></button>
+        </div>
+        <div class="sheet-strip g-dark" data-strip="torvikbygd">
+          <span class="strip-name" aria-hidden="true">TØRVIKBYGD<br>2020</span>
+          <button class="frame" type="button" data-zoom="2.5" data-zoom-live data-house="torvikbygd" data-scene="night" aria-pressed="false" aria-label="Hytter Tørvikbygd, night view"><canvas width="300" height="200" aria-hidden="true"></canvas><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 5 C80 3 97 20 96 50 C95 80 76 96 48 95 C20 94 4 78 5 49 C6 23 25 6 60 8" /></svg></button>
+          <button class="frame" type="button" data-zoom="2.5" data-zoom-live data-house="torvikbygd" data-scene="elevation" aria-pressed="false" aria-label="Hytter Tørvikbygd, façade"><canvas width="300" height="200" aria-hidden="true"></canvas><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 5 C80 3 97 20 96 50 C95 80 76 96 48 95 C20 94 4 78 5 49 C6 23 25 6 60 8" /></svg></button>
+          <button class="frame" type="button" data-zoom="2.5" data-zoom-live data-house="torvikbygd" data-scene="section" aria-pressed="false" aria-label="Hytter Tørvikbygd, section"><canvas width="300" height="200" aria-hidden="true"></canvas><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 5 C80 3 97 20 96 50 C95 80 76 96 48 95 C20 94 4 78 5 49 C6 23 25 6 60 8" /></svg></button>
+          <button class="frame" type="button" data-zoom="2.5" data-zoom-live data-house="torvikbygd" data-scene="plan" aria-pressed="false" aria-label="Hytter Tørvikbygd, plan"><canvas width="300" height="200" aria-hidden="true"></canvas><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 5 C80 3 97 20 96 50 C95 80 76 96 48 95 C20 94 4 78 5 49 C6 23 25 6 60 8" /></svg></button>
+        </div>
+        <div class="sheet-strip g-dark" data-strip="utne">
+          <span class="strip-name" aria-hidden="true">UTNE<br>2024</span>
+          <button class="frame" type="button" data-zoom="2.5" data-zoom-live data-house="utne" data-scene="night" aria-pressed="false" aria-label="Hus Utne, night view"><canvas width="300" height="200" aria-hidden="true"></canvas><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 5 C80 3 97 20 96 50 C95 80 76 96 48 95 C20 94 4 78 5 49 C6 23 25 6 60 8" /></svg></button>
+          <button class="frame" type="button" data-zoom="2.5" data-zoom-live data-house="utne" data-scene="elevation" aria-pressed="false" aria-label="Hus Utne, façade"><canvas width="300" height="200" aria-hidden="true"></canvas><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 5 C80 3 97 20 96 50 C95 80 76 96 48 95 C20 94 4 78 5 49 C6 23 25 6 60 8" /></svg></button>
+          <button class="frame" type="button" data-zoom="2.5" data-zoom-live data-house="utne" data-scene="section" aria-pressed="false" aria-label="Hus Utne, section"><canvas width="300" height="200" aria-hidden="true"></canvas><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 5 C80 3 97 20 96 50 C95 80 76 96 48 95 C20 94 4 78 5 49 C6 23 25 6 60 8" /></svg></button>
+          <button class="frame" type="button" data-zoom="2.5" data-zoom-live data-house="utne" data-scene="plan" aria-pressed="false" aria-label="Hus Utne, plan"><canvas width="300" height="200" aria-hidden="true"></canvas><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 5 C80 3 97 20 96 50 C95 80 76 96 48 95 C20 94 4 78 5 49 C6 23 25 6 60 8" /></svg></button>
+        </div>
+        <div class="loupe" aria-hidden="true"><div class="loupe-lens"><canvas width="400" height="400"></canvas><span class="loupe-glint"></span></div></div>
+      </div>
+      <article class="wprint" aria-live="polite">
+        <div class="wprint-paper">
+          <canvas class="print-canvas" width="900" height="600" role="img" aria-label=""></canvas>
+        </div>
+        <div class="wprint-text">
+          <h3 class="wprint-name">Hus Ålvik</h3>
+          <dl class="facts facts-light">
+            <div><dt>Place</dt><dd data-f="place">Ålvik, 2023</dd></div>
+            <div><dt>Floor</dt><dd data-f="area">128&nbsp;m²</dd></div>
+            <div><dt>Spruce</dt><dd data-f="volume">58&nbsp;m³</dd></div>
+            <div><dt>Roof</dt><dd data-f="pitch">27°</dd></div>
+          </dl>
+          <p class="wprint-timber" data-f="timber">Cross-laminated spruce, spruce cladding</p>
+          <p class="wprint-about" data-f="text">A family house on a steep plot above the fjord. Two floors step down the rock, and the living room looks straight up the Hardangerfjord.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="cut g-dark" id="cut" data-ground="dark" aria-labelledby="cut-title" data-rail-label="Cut open">
+    <div class="cut-track">
+      <div class="cut-stage">
+        <div class="sec-head sec-head-cut">
+          <h2 id="cut-title">One cabin, cut open</h2>
+          <p>Hytte Kvamskogen, 2019. 68&nbsp;m² on the mountain plateau, 34&nbsp;m³ of round spruce logs, and a roof at 38° so the snow slides off by itself.</p>
+        </div>
+        <div class="cut-print">
+          <canvas class="cut-elev" width="1400" height="700" role="img" aria-label="Façade of Hytte Kvamskogen: a log cabin with a steep gable roof."></canvas>
+          <canvas class="cut-sect" width="1400" height="700" role="img" aria-label="Section through Hytte Kvamskogen: log walls, sleeping loft, roof at 38 degrees, footings on rock."></canvas>
+          <ol class="callouts">
+            <li data-at="wall">Round spruce logs, 22&nbsp;cm, each one scribed to the log below</li>
+            <li data-at="roof">Roof at 38°, so the snow slides off</li>
+            <li data-at="loft">Sleeping loft under the ridge</li>
+            <li data-at="floor">Floor on spruce joists, with air below</li>
+            <li data-at="footing">Footings set on the rock, no blasting</li>
+          </ol>
+          <div class="cut-line" role="slider" tabindex="0" aria-label="Where the section is cut" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Half section, half façade">
+            <span class="cut-grip" aria-hidden="true"></span>
+          </div>
+          <p class="cut-tags" aria-hidden="true"><span class="cut-tag-s">Snitt</span><span class="cut-tag-f">Fasade</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="method g-paper" id="method" data-ground="light" aria-labelledby="method-title" data-rail-label="Five steps">
+    <div class="m-track">
+      <div class="m-stage">
+        <div class="sec-head">
+          <h2 id="method-title">Five steps, about a year</h2>
+          <p>Hus Utne, 2024, as a test strip: the same house at each step, from the first visit to the day it was built.</p>
+        </div>
+        <div class="tstrip">
+          <div class="band" data-mode="site" style="--b:0"><canvas width="300" height="600" aria-hidden="true"></canvas><span class="band-mark">1 day</span></div>
+          <div class="band" data-mode="sketch" style="--b:1"><canvas width="300" height="600" aria-hidden="true"></canvas><span class="band-mark">2 weeks</span></div>
+          <div class="band" data-mode="model" style="--b:2"><canvas width="300" height="600" aria-hidden="true"></canvas><span class="band-mark">2 weeks</span></div>
+          <div class="band" data-mode="lines" style="--b:3"><canvas width="300" height="600" aria-hidden="true"></canvas><span class="band-mark">10 weeks</span></div>
+          <div class="band" data-mode="built" style="--b:4"><canvas width="300" height="600" aria-hidden="true"></canvas><span class="band-mark">7 months</span></div>
+        </div>
+        <ol class="steps">
+          <li><h3>Site visit</h3><p>We walk the plot at the hours you will live there and note rock, water, wind and sun.</p></li>
+          <li><h3>Sketch</h3><p>Plans and sections in pencil, drawn with you at the kitchen table.</p></li>
+          <li><h3>Model</h3><p>A spruce model at 1:50, so you can see where the light comes in.</p></li>
+          <li><h3>Drawings</h3><p>The permit set, then the drawings the carpenters build from.</p></li>
+          <li><h3>Build</h3><p>Local carpenters and spruce from the valley. We are on site every week.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="studio g-dark" id="studio" data-ground="dark" aria-labelledby="studio-title" data-rail-label="The studio">
+    <div class="studio-lead">
+      <div class="sec-head">
+        <h2 id="studio-title" data-reveal="up">The studio</h2>
+        <p data-reveal="up">An old boathouse on the shore in Norheimsund, rebuilt in log in 2016. Three architects at one long table, and a model shop under the loft.</p>
+      </div>
+      <figure class="studio-print">
+        <div class="paper-frame" data-ground="dark"><canvas class="print-canvas" width="900" height="600" data-print="dusk" data-house="studio" role="img" aria-label="The studio at dusk: a log boathouse with a lit glass front at the water's edge."></canvas></div>
+        <figcaption>The studio at dusk, from the jetty.</figcaption>
+      </figure>
+    </div>
+    <ul class="people">
+      <li>
+        <div class="paper-frame paper-small" data-ground="dark"><canvas class="print-canvas" width="600" height="400" data-print="contours" role="img" aria-label="Site sketch: contour lines, the sun at two o'clock and the view."></canvas></div>
+        <h3>Marte Haugland</h3>
+        <p class="role">Architect, founder</p>
+        <p>Walks every site before anything is drawn. Grew up on a fruit farm in Øystese.</p>
+      </li>
+      <li>
+        <div class="paper-frame paper-small" data-ground="dark"><canvas class="print-canvas" width="600" height="400" data-print="corner" role="img" aria-label="Drawing of a log corner joint at 1:10."></canvas></div>
+        <h3>Eirik Tveit</h3>
+        <p class="role">Architect, timber</p>
+        <p>Works out the logs, the panels and the joints, and talks to the carpenters every week.</p>
+      </li>
+      <li>
+        <div class="paper-frame paper-small" data-ground="dark"><canvas class="print-canvas" width="600" height="400" data-print="model" data-house="utne" role="img" aria-label="A pale spruce model of a house on a stepped contour base."></canvas></div>
+        <h3>Sunniva Bakke</h3>
+        <p class="role">Architect, models</p>
+        <p>Builds every model in spruce at 1:50 and keeps the drawing sets in order.</p>
+      </li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="door lit" id="enquiries" data-ground="light" aria-labelledby="ask-title" data-rail-label="Send your site" data-moment>
+  <div class="finale">
+    <figure class="final-print">
+      <div class="final-paper">
+        <canvas class="print-canvas" width="1200" height="800" role="img" aria-label="Hus Øystese in the June light: the house among apple trees in blossom, snow on the mountains across the fjord."></canvas>
+        <svg class="crop" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+          <path pathLength="1" d="M14 46 C14 32 14 22 15 13 C26 13 37 14 50 14" />
+          <path pathLength="1" d="M250 13 C262 14 274 13 286 15 C286 26 287 36 286 47" />
+          <path pathLength="1" d="M286 153 C287 164 286 176 285 187 C273 187 262 188 250 186" />
+          <path pathLength="1" d="M51 187 C39 186 27 187 15 186 C14 175 14 164 15 152" />
+        </svg>
+      </div>
+      <figcaption>Hus Øystese, 2021, in the June light. The final print.</figcaption>
+    </figure>
+    <div class="ask">
+      <h2 id="ask-title">Send us your site</h2>
+      <p>Where it is, roughly how big a house, and when you want to move in. We answer within a week.</p>
+      <a class="mail mail-xl" href="mailto:skarv@example.com">skarv@example.com<svg class="pencil-line" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9 C60 5 120 11 180 7 C220 5 260 8 297 6" /></svg></a>
+      <p class="ask-season">We draw four houses a year. The next free drawing season starts in October 2027.</p>
+    </div>
+  </div>
+  <p class="foot-name" aria-hidden="true"><span data-fit>Skarv Arkitektur</span></p>
+  <div class="essentials">
+    <div>
+      <h3>Studio</h3>
+      <p>Naustvegen 3<br>5600 Norheimsund</p>
+    </div>
+    <div>
+      <h3>Phone</h3>
+      <p><a href="tel:+4755501234">+47 555 01 234</a><br>Monday to Thursday, 8 to 16</p>
+    </div>
+    <div>
+      <h3>Where we build</h3>
+      <p>Kvam, Ullensvang and Kvinnherad. Further by arrangement.</p>
+    </div>
+    <div>
+      <h3>Email</h3>
+      <p><a href="mailto:skarv@example.com">skarv@example.com</a></p>
+    </div>
+  </div>
+  <p class="legal">© 2026 Skarv Arkitektur AS. Every print on this page is drawn in code from the studio's drawings.</p>
+</footer>
+
+<script type="module" src="skarv.js"></script>
+</body>
+</html>

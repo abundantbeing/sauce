@@ -1,0 +1,50 @@
+:root{
+  color-scheme:light;
+  --bg:#F3A53C; --bg-2:#F6B556; --bg-3:#F9C470;
+  --ink:#1A1206; --ink-2:#3B2A10; --ink-3:#57401A;
+  --rule:#1A1206; --rule-soft:#D48A25;
+  --accent:#1F2EAE; --on-accent:#FFF7EA; --accent-ink:#1F2EAE;
+  --focus:#1A1206;
+  --floor:#E8962E;
+  --mat-1:#F3A53C; --mat-2:#1F2EAE; --mat-3:#1A1206; --mat-4:#FFF7EA; --mat-5:#C9852C; --mat-6:#9AA0A8;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#20160A; --bg-2:#2B1E0F; --bg-3:#382814;
+  --ink:#FFF1DC; --ink-2:#E8D3B4; --ink-3:#BFA582;
+  --rule:#FFF1DC; --rule-soft:#4A3720;
+  --accent:#F3A53C; --on-accent:#20160A; --accent-ink:#F7B858;
+  --focus:#F3A53C;
+  --floor:#170F06;
+  --mat-1:#F3A53C; --mat-2:#7F8CFF; --mat-3:#FFF1DC; --mat-4:#382814; --mat-5:#C9852C; --mat-6:#9AA0A8;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#20160A; --bg-2:#2B1E0F; --bg-3:#382814;
+    --ink:#FFF1DC; --ink-2:#E8D3B4; --ink-3:#BFA582;
+    --rule:#FFF1DC; --rule-soft:#4A3720;
+    --accent:#F3A53C; --on-accent:#20160A; --accent-ink:#F7B858;
+    --focus:#F3A53C;
+    --floor:#170F06;
+    --mat-1:#F3A53C; --mat-2:#7F8CFF; --mat-3:#FFF1DC; --mat-4:#382814; --mat-5:#C9852C; --mat-6:#9AA0A8;
+  }
+}
+:root{
+  --f-display:"Darker Grotesque","Arial Narrow",sans-serif;
+  --f-text:"Schibsted Grotesk",system-ui,sans-serif;
+  --f-data:"Sometype Mono",ui-monospace,Menlo,Consolas,monospace;
+  --display-settings:normal; --display-weight:900; --display-case:none; --display-track:-.03em;
+  --t--1:.8125rem;
+  --t-0:clamp(1rem,.96rem + .2vw,1.125rem);
+  --t-1:clamp(1.25rem,1.1rem + .6vw,1.6rem);
+  --t-2:clamp(2rem,1.5rem + 2vw,3.2rem);
+  --t-3:clamp(3rem,2rem + 4.2vw,6rem);
+  --t-4:clamp(4.4rem,2.4rem + 9vw,11rem);
+  --lh-tight:.82; --lh-text:1.5;
+  --gutter:clamp(16px,2.4vw,32px); --max:1480px; --section:clamp(64px,10vw,160px);
+  --radius:0;
+  --rule-w:2px; --hair:1px;
+  --ease-out:cubic-bezier(.22,1,.36,1); --ease-in:cubic-bezier(.55,0,.75,.2); --ease-io:cubic-bezier(.65,0,.35,1);
+  --dur-1:.18s; --dur-2:.36s; --dur-3:.8s; --dur-4:1.3s;
+}

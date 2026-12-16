@@ -1,0 +1,82 @@
+:root {
+  --m-ease: var(--ease-out, cubic-bezier(.16, 1, .3, 1));
+  --m-ease-io: var(--ease-io, cubic-bezier(.65, 0, .35, 1));
+  --m-dur: var(--dur-3, .75s);
+  --m-rise: 24px;
+  --stagger: 70ms;
+}
+
+[data-reveal] { transition: opacity var(--m-dur) var(--m-ease), transform var(--m-dur) var(--m-ease), clip-path var(--m-dur) var(--m-ease-io);
+                transition-delay: calc(var(--i, 0) * var(--stagger)); }
+[data-reveal="up"].is-waiting { opacity: 0; transform: translate3d(0, var(--m-rise), 0); }
+[data-reveal="fade"].is-waiting { opacity: 0; }
+[data-reveal="scale"].is-waiting { opacity: 0; transform: scale(.96); }
+[data-reveal].is-waiting.is-near-end { transform: none; translate: none; scale: none; }
+[data-reveal="clip"].is-waiting { clip-path: inset(0 0 100% 0); }
+[data-reveal="clip"].is-in { clip-path: inset(0 0 0 0); }
+
+[data-reveal="mask"] .line { display: block; overflow: clip; padding: .06em 0 var(--mask-pad, .18em); margin-bottom: calc(var(--mask-pad, .18em) * -1); }
+[data-reveal="mask"] .line > span { display: inline-block; transition: transform calc(var(--m-dur) * 1.1) var(--m-ease); transition-delay: calc(var(--i, 0) * var(--stagger)); }
+[data-reveal="mask"].is-waiting .line > span { transform: translate3d(0, 105%, 0); }
+[data-reveal="mask"] { transition: none; }
+
+@property --dot { syntax: '<length>'; inherits: false; initial-value: 0px; }
+[data-reveal="print"] { -webkit-mask-image: radial-gradient(circle at center, #000 var(--dot), transparent calc(var(--dot) + .8px));
+  mask-image: radial-gradient(circle at center, #000 var(--dot), transparent calc(var(--dot) + .8px));
+  -webkit-mask-size: 9px 9px; mask-size: 9px 9px; --dot: 7px; transition: --dot 1.5s var(--m-ease-io); transition-delay: calc(var(--i, 0) * var(--stagger)); }
+[data-reveal="print"].is-waiting { --dot: 0px; }
+[data-reveal="print"].is-printed { -webkit-mask-image: none; mask-image: none; }
+
+[data-reveal="draw"] :is(path, line, polyline, circle, rect) { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset calc(var(--m-dur) * 1.4) var(--m-ease-io); transition-delay: calc(var(--i, 0) * var(--stagger)); }
+[data-reveal="draw"].is-waiting :is(path, line, polyline, circle, rect) { stroke-dashoffset: 1; }
+
+[data-scrub="rise"] { transform: translate3d(0, calc((1 - var(--p, 1)) * 60px), 0); opacity: calc(.2 + var(--p, 1) * .8); }
+[data-scrub="parallax"] { transform: translate3d(0, calc((var(--p, .5) - .5) * var(--depth, -80px)), 0); }
+[data-scrub="grow"] { transform: scaleX(var(--p, 1)); transform-origin: left center; }
+@supports (animation-timeline: view()) {
+  [data-scrub="rise"] { transform: none; opacity: 1; animation: m-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+  [data-scrub="parallax"] { transform: none; animation: m-parallax linear both; animation-timeline: view(); }
+  [data-scrub="grow"] { transform: none; animation: m-grow linear both; animation-timeline: view(); animation-range: entry 20% cover 50%; }
+  @keyframes m-rise { from { transform: translate3d(0, 60px, 0); opacity: .2; } to { transform: none; opacity: 1; } }
+  @keyframes m-parallax { from { transform: translate3d(0, calc(var(--depth, -80px) * -.5), 0); } to { transform: translate3d(0, calc(var(--depth, -80px) * .5), 0); } }
+  @keyframes m-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
+.progress { position: fixed; inset: 0 0 auto; height: 3px; background: var(--accent, currentColor); transform-origin: 0 50%; transform: scaleX(0); z-index: 70; }
+@supports (animation-timeline: scroll()) {
+  .progress { animation: m-grow linear both; animation-timeline: scroll(root); }
+}
+
+.press { transition: transform var(--dur-1, .15s) var(--m-ease); }
+.press:active { transform: translateY(1px) scale(.985); }
+@media (hover: hover) and (pointer: fine) {
+  .lift { transition: transform var(--dur-2, .3s) var(--m-ease); }
+  .lift:hover { transform: translate3d(0, -3px, 0); }
+}
+
+.marquee { overflow: clip; }
+.marquee-track { display: flex; width: max-content; animation: m-marquee var(--marquee-dur, 40s) linear infinite; }
+.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+[data-offscreen], [data-offscreen] * { animation-play-state: paused !important; }
+@keyframes m-marquee { to { transform: translate3d(-50%, 0, 0); } }
+
+.loader { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: var(--bg, #fff); color: var(--ink, #111);
+          visibility: hidden; opacity: 0; transition: opacity .5s var(--m-ease), visibility 0s .5s; }
+.loader[data-state="shown"] { visibility: visible; opacity: 1; transition: opacity .25s; }
+.loader[data-state="leaving"] { visibility: visible; opacity: 0; clip-path: inset(0 0 100% 0); transition: clip-path .7s var(--m-ease-io), opacity .2s .5s; }
+
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: m-vt-out .28s var(--ease-in, cubic-bezier(.4, 0, 1, 1)) both; }
+::view-transition-new(root) { animation: m-vt-in .6s var(--m-ease) both; }
+@keyframes m-vt-out { to { opacity: 0; transform: translate3d(0, -12px, 0); } }
+@keyframes m-vt-in { from { opacity: 0; transform: translate3d(0, 18px, 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal], [data-reveal] .line > span, [data-reveal] :is(path, line, polyline, circle, rect) { transition: opacity .2s linear !important; transform: none !important; clip-path: none !important; stroke-dashoffset: 0 !important; }
+  [data-reveal].is-waiting { opacity: 1; }
+  [data-reveal="print"] { -webkit-mask-image: none; mask-image: none; }
+  [data-scrub] { animation: none !important; transform: none !important; opacity: 1 !important; }
+  .marquee-track { animation: none; }
+  .progress { animation: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+:root[data-reduce-motion="true"] [data-reveal] { transition: none !important; transform: none !important; clip-path: none !important; opacity: 1 !important; }

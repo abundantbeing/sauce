@@ -1,0 +1,21 @@
+:root, .g-dark {
+  color-scheme: dark;
+  --bg: #120807; --bg-2: #1C0E0B; --bg-3: #29140F;
+  --ink: #F4E9E1; --ink-2: #D2BFB4; --ink-3: #AC958A;
+  --rule: #F4E9E1; --rule-soft: #3F2620;
+  --accent: #E5341D; --on-accent: #120807; --accent-ink: #FF6A55;
+  --focus: #F4E9E1;
+  --paper: #F1E9DC;
+  --safe: #E5341D;
+  --nav-on-dark: #F4E9E1; --nav-on-light: #1A100D;
+}
+.g-paper, .lit {
+  color-scheme: light;
+  --bg: #EEE6DA; --bg-2: #E5DBCD; --bg-3: #D9CDBC;
+  --ink: #1A100D; --ink-2: #3E2F29; --ink-3: #5E4C43;
+  --rule: #1A100D; --rule-soft: #CDBFAD;
+  --accent: #C42A18; --on-accent: #FFFFFF; --accent-ink: #A8200F;
+  --focus: #1A100D;
+  --paper: #F7F2EA;
+}
+.g-dark, .g-paper { color: var(--ink); }

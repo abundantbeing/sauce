@@ -1,0 +1,49 @@
+{
+ "style": "field-ready",
+ "fonts": "https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500..900&family=Public+Sans:ital,wght@0,400..700;1,400..700&family=Red+Hat+Mono:wght@400;500&display=swap",
+ "heroes": [
+  "plan",
+  "live",
+  "picture",
+  "type"
+ ],
+ "moods": [
+  "steel",
+  "brick",
+  "heat",
+  "graphite",
+  "ocean",
+  "forest",
+  "saffron",
+  "clay"
+ ],
+ "parts": {
+  "marks": [
+   "locate paint arrows",
+   "survey flags",
+   "offset stakes"
+  ],
+  "divider": [
+   "a dashed centreline",
+   "the trench cut",
+   "a stationing line"
+  ],
+  "list": [
+   "a locate ticket",
+   "a bore log",
+   "stations and depths"
+  ],
+  "action": [
+   "a request-a-locate ticket",
+   "a work order",
+   "a hard-hat tag"
+  ]
+ },
+ "cliche": "hazard stripes on everything, an excavator at sunset in the hero and stencil type",
+ "signals": [
+  "each utility colour means its service",
+  "the scroll is a bore passing under the road",
+  "stations and depths as real data",
+  "paint marks on the ground, not stickers on the screen"
+ ]
+}

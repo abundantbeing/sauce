@@ -1,0 +1,49 @@
+{
+ "style": "field-guide",
+ "fonts": "https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&family=Alegreya+Sans:wght@400;500;700&family=Alegreya+Sans+SC:wght@500;700&display=swap",
+ "heroes": [
+  "plan",
+  "picture",
+  "view",
+  "type",
+  "object"
+ ],
+ "moods": [
+  "forest",
+  "moss",
+  "desert",
+  "lagoon",
+  "ocean",
+  "orchard",
+  "clay"
+ ],
+ "parts": {
+  "figure": [
+   "a plate of species",
+   "a contour map",
+   "an elevation profile"
+  ],
+  "list": [
+   "the trail log",
+   "sightings by season",
+   "huts and water points"
+  ],
+  "action": [
+   "a permit stub",
+   "a hut booking card",
+   "a map to fold"
+  ],
+  "divider": [
+   "contour lines",
+   "a dashed trail",
+   "a ford across the page"
+  ]
+ },
+ "cliche": "a drone shot of mountains with 'Explore the wild' and outline adventure icons",
+ "signals": [
+  "plates with common and Latin names",
+  "contour lines and real heights",
+  "trail blazes",
+  "distances, climbs and seasons as data"
+ ]
+}

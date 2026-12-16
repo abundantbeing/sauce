@@ -1,0 +1,31 @@
+{
+ "style": "seamless",
+ "out": "art/_source",
+ "note": "The default art set for this style. Every subject starting with WRITE: is guidance; replace it with a real subject from the client's world before running (sauce_gen refuses WRITE: subjects). Packshots are cut out with their shadows kept as a separate layer.",
+ "jobs": [
+  {
+   "name": "hero-product",
+   "kind": "photo",
+   "aspect": "portrait",
+   "subject": "WRITE: the client's lead product standing straight on, its real pack and label described exactly"
+  },
+  {
+   "name": "product-three-quarter",
+   "kind": "photo",
+   "aspect": "portrait",
+   "subject": "WRITE: the same product turned to three-quarters"
+  },
+  {
+   "name": "close-up",
+   "kind": "photo",
+   "aspect": "landscape",
+   "subject": "WRITE: one detail of the product, very close: the texture, the cap, the stitch or the pour"
+  },
+  {
+   "name": "not-found",
+   "kind": "photo",
+   "aspect": "landscape",
+   "subject": "WRITE: an empty seamless sweep with only the product's soft shadow left on the floor"
+  }
+ ]
+}

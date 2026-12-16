@@ -1,0 +1,25 @@
+{
+ "style": "darkroom",
+ "out": "art/_source",
+ "note": "The default art set for this style. Every subject starting with WRITE: is guidance; replace it with a real subject from the client's world before running (sauce_gen refuses WRITE: subjects).",
+ "jobs": [
+  {
+   "name": "not-found",
+   "kind": "photo",
+   "aspect": "landscape",
+   "subject": "WRITE: an empty developer tray under red safelight, tongs resting on its edge"
+  },
+  {
+   "name": "footer",
+   "kind": "photo",
+   "aspect": "landscape",
+   "subject": "WRITE: the darkroom door ajar with a strip of daylight on the floor"
+  },
+  {
+   "name": "stand-in-one",
+   "kind": "photo",
+   "aspect": "landscape",
+   "subject": "WRITE: a stand-in photograph in the client's genre, only until their real work is supplied"
+  }
+ ]
+}

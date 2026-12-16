@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sauce style board</title>
+<meta name="description" content="All fifteen Sauce styles side by side, in light and dark, each with its own scrollbar rail.">
+<meta name="theme-color" content="#1d1d1f">
+<link rel="icon" href="../../docs/brand/sauce-mark.svg" type="image/svg+xml">
+<link rel="icon" href="../../docs/brand/icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../docs/brand/icon-180.png">
+<meta property="og:image" content="https://abundantbeing.github.io/sauce/docs/brand/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../sauce-scrollbar/kit/scrollbar.css">
+<link rel="stylesheet" href="../sauce-scrollbar/kit/skins.css">
+<style>
+  :root { --frame: #1d1d1f; --frame-ink: #e9e9e6; --bg: var(--frame); --ink: var(--frame-ink); --accent: var(--frame-ink); --bg-2: #3a3a3c; --sb-thumb: #9a9a96; }
+  html { overscroll-behavior-y: none; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--frame); color: var(--frame-ink); font: 15px/1.45 system-ui, sans-serif; }
+  .top { padding: 28px 32px 8px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; }
+  .top h1 { margin: 0; font: 700 22px/1 system-ui, sans-serif; letter-spacing: -.01em; }
+  .top p { margin: 0; opacity: .7; }
+  .board { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 640px), 1fr)); gap: 20px; padding: 16px 32px 40px; }
+  .tile { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border-radius: 4px; }
+  .p { container-type: inline-size; position: relative; padding: 22px 46px 22px 22px; background: var(--bg); color: var(--ink); font: 400 15px/1.5 var(--f-text); min-height: 430px; }
+  .p .name { font: var(--display-weight) min(30px, 11cqi)/1.05 var(--f-display); font-variation-settings: var(--display-settings); text-transform: var(--display-case); letter-spacing: var(--display-track); margin: 0 0 8px; }
+  .p .concept { margin: 0 0 14px; color: var(--ink-2); font-size: 14px; min-height: 2.9em; }
+  .p .art { width: 100%; height: 150px; object-fit: contain; display: block; margin-bottom: 14px; }
+  .p .art-dark { display: none; }
+  .p.p-dark .art-light.has-twin { display: none; }
+  .p.p-dark .art-dark { display: block; }
+  .chips { display: flex; gap: 0; margin-bottom: 14px; border: 1px solid var(--rule-soft); }
+  .chips i { flex: 1; height: 22px; }
+  .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn { user-select: none; display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; background: var(--ink); color: var(--bg); border: 2px solid var(--ink); border-radius: var(--radius); font: 600 13px/1 var(--f-text); }
+  .btn.acc { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .data { font: 400 12px/1.3 var(--f-data); color: var(--ink-3); }
+  .lbl { position: absolute; left: 22px; bottom: 10px; font: 500 11px/1 ui-monospace, monospace; color: var(--ink-3); letter-spacing: .04em; }
+  .p .rail { position: absolute; top: 14px; bottom: 14px; right: 8px; height: auto; z-index: 1; --rail-w: 22px; opacity: 1; }
+  .p .rail-tag { display: none; }
+  @media (pointer: coarse), (max-width: 760px) { .p .rail { opacity: 1; } }
+  @media (max-width: 700px) { .tile { grid-template-columns: minmax(0, 1fr); } .p .concept, .top p { font-size: 16px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Sauce styles</h1>
+  <p>Fifteen styles, each in light and dark, with its type, palette, sample art and scrollbar rail.</p>
+</header>
+<main class="board" id="board"></main>
+<script>
+(async function () {
+  const { initRail } = await import('../sauce-scrollbar/kit/rail.js');
+  initRail({ skin: 'default', header: false });
+  const index = await fetch('styles/index.json').then(r => r.json());
+  const css = [];
+  for (const s of index) {
+    let t = await fetch(`styles/${s.id}/tokens.css`).then(r => r.text());
+    t = t.replace(/@media \(prefers-color-scheme:dark\)\{\s*:root:not\(\[data-theme="light"\]\)\{[^}]*\}\s*\}/g, '')
+         .replace(/:root\[data-theme="dark"\]/g, `[data-style="${s.id}"] .p-dark`)
+         .replace(/:root\[data-theme="light"\]/g, `[data-style="${s.id}"] .p-light`)
+         .replace(/:root/g, `[data-style="${s.id}"]`);
+    css.push(t);
+    if (s.fonts) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = s.fonts; document.head.append(l); }
+  }
+  const st = document.createElement('style'); st.textContent = css.join('\n'); document.head.append(st);
+  const board = document.getElementById('board');
+  for (const s of index) {
+    const a = s.sample;
+    const art = a ? `<img class="art art-light${a.dark ? ' has-twin' : ''}" src="${a.src}" width="${a.width}" height="${a.height}" alt="">` +
+      (a.dark ? `<img class="art art-dark" src="${a.dark}" width="${a.width}" height="${a.height}" alt="">` : '') : '';
+    const panel = mode => `
+      <div class="p p-${mode}">
+        <p class="name">${s.id}</p>
+        <p class="concept">${s.concept}</p>
+        ${art}
+        <div class="chips">${['--bg', '--bg-2', '--ink', '--ink-3', '--accent', '--mat-1', '--mat-2', '--mat-3', '--mat-4'].map(v => `<i style="background:var(${v})"></i>`).join('')}</div>
+        <div class="row"><span class="btn">Primary</span><span class="btn acc">Accent</span><span class="data">real data, 12.5</span></div>
+        <span class="lbl">${mode}</span>
+        <div class="rail" data-skin="${s.id}" style="--rail-progress:.42;--rail-thumb-y:120px;--rail-thumb-h:${['darkroom', 'datasheet', 'ledger', 'flyer-wall'].includes(s.id) ? 120 : 48}px">
+          <div class="rail-track"></div>
+          <span class="rail-line"></span>
+          <div class="rail-marks">${[.15, .42, .7, .92].map((at, i) => `<span class="rail-mark${at <= .42 ? ' past' : ''}" style="--at:${at}"></span>`).join('')}</div>
+          <div class="rail-thumb"><span class="rail-grip"></span><span class="rail-head"></span></div>
+          <div class="rail-end"></div>
+        </div>
+      </div>`;
+    const tile = document.createElement('section');
+    tile.className = 'tile'; tile.dataset.style = s.id;
+    tile.innerHTML = panel('light') + panel('dark');
+    board.append(tile);
+  }
+  if (document.fonts) await document.fonts.ready;
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

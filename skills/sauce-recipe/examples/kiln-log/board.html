@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#1d1d1f">
+<meta name="description" content="Tasting board for firing-chart">
+<title>firing-chart | Sauce tasting board</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&amp;family=Barlow:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+<link rel="stylesheet" href="board.tokens.css">
+<style>
+:root{color-scheme:dark;--house-bg:#1d1d1f;--house-bg-2:#26262a;--house-ink:#e9e9e6;--house-ink-2:#c4c4c0;--house-ink-3:#9a9a96;--house-rule:#3a3a3f;--house-accent:#f2a541;--house-on-accent:#1d1d1f}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--house-bg);color:var(--house-ink);font:17px/1.55 system-ui,sans-serif;overscroll-behavior-y:none;scrollbar-color:var(--house-ink-3) var(--house-bg)}
+body{width:min(100% - 32px,1240px);margin:0 auto;padding:clamp(40px,7vw,88px) 0 96px;overflow-wrap:anywhere}
+::selection{background:var(--house-accent);color:var(--house-on-accent)}
+:focus-visible{outline:2px solid var(--house-accent);outline-offset:3px}
+header{display:grid;gap:18px;padding-bottom:40px;border-bottom:1px solid var(--house-rule)}
+header img{width:150px;height:auto}
+h1,h2{margin:0;line-height:1.1;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,64px);letter-spacing:-.02em}
+h2{font-size:26px}
+header p,.lead{margin:0;max-width:62ch;color:var(--house-ink-2)}
+section{padding-top:56px;display:grid;gap:20px}
+.pair{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:start}
+.pair.phone{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.pair.phone figure{max-width:360px}
+figure{margin:0}figure img{display:block;width:100%;height:auto;border:1px solid var(--house-rule)}
+figcaption{margin-top:8px;color:var(--house-ink-3);font-size:15px}
+.specimen{display:grid;gap:16px;align-content:start;padding:28px;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--f-text);border:1px solid var(--house-rule)}
+.specimen p{margin:0;max-width:46ch;font-size:var(--t-0);line-height:var(--lh-text);color:var(--ink-2)}
+.specimen .display{font-family:var(--f-display);font-variation-settings:var(--display-settings);font-weight:var(--display-weight);text-transform:var(--display-case);letter-spacing:var(--display-track);font-size:var(--t-3);line-height:var(--lh-tight);color:var(--ink)}
+.specimen .data{font-family:var(--f-data);font-size:var(--t--1);color:var(--ink-3)}
+.specimen .act{justify-self:start;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--accent);color:var(--on-accent);border-radius:var(--radius)}
+.specimen .card{padding:18px;background:var(--bg-2);border-top:var(--rule-w) solid var(--rule);border-radius:var(--radius);color:var(--ink-2);font-size:var(--t--1)}
+.specimen .roles{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.specimen .roles li{display:grid;gap:4px;width:64px;color:var(--ink-2);font-size:13px}.specimen .roles i{display:block;height:40px;border:1px solid var(--rule-soft)}
+.specimen ::selection{background:var(--ink);color:var(--bg)}
+.specimen .act::selection{background:var(--on-accent);color:var(--accent)}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.swatches li{display:grid;gap:6px;min-width:110px;font-size:15px}.swatches span{color:var(--house-ink-3)}
+.swatches i,td i{display:block;width:100%;height:44px;background:var(--swatch);border:1px solid var(--house-rule)}
+td i{display:inline-block;width:18px;height:18px;margin-right:8px;vertical-align:-3px}
+table{border-collapse:collapse;width:100%;max-width:880px}
+th,td{padding:10px 12px 10px 0;border-top:1px solid var(--house-rule);text-align:left;font-weight:400}
+thead th{color:var(--house-ink-3);font-size:15px}
+@media (max-width:760px){.pair{grid-template-columns:1fr}}
+.track{display:none}
+@supports (animation-timeline:scroll()){@media (pointer:coarse){
+html{scrollbar-width:none}
+.track{display:block;position:fixed;top:0;right:2px;bottom:0;width:3px;pointer-events:none;background:var(--house-rule)}
+.track i{display:block;height:100%;background:var(--house-accent);transform-origin:top;animation:read linear both;animation-timeline:scroll(root)}}}
+@keyframes read{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.track i{animation-timing-function:steps(12)}}
+</style></head>
+<body><header><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MjEiIGhlaWdodD0iMTc4IiB2aWV3Qm94PSItMSAtNjk4IDI5MTggOTk5IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlNhdWNlIj4KICA8dGl0bGU+U2F1Y2U8L3RpdGxlPgogIDxwYXRoIGNsYXNzPSJidWxiIiBkPSJNMTU4IC05LjJDMTg1LjkgMS4yIDIwNiA0Ny42IDIwNiAxMjZDMjA2IDE3NiAxNzcgMTg2LjQgMTc3IDIyNkMxNzcgMjU2LjQgMjAxLjYgMjgxIDIzMiAyODFDMjYyLjQgMjgxIDI4NyAyNTYuNCAyODcgMjI2QzI4NyAxODYuNCAyNTggMTc2IDI1OCAxMjZDMjU4IDYwLjEgMjc2LjIgMTIuNyAzMDYgMTIuNUwyOTYgLTY5LjJMMTY4IC02OS4yWiIgZmlsbD0iI0YyQTU0MSIvPjxwYXRoIGQ9Ik0yOTkgMTRRMjI5IDE0IDE3Ni41IC0yUTEyNCAtMTggODkgLTQ4UTU0IC03OCAzNy41IC0xMjAuNVEyMSAtMTYzIDIzIC0yMTVMMTczIC0yNDhRMTc1IC0yMDIgMTkyLjUgLTE3My41UTIxMCAtMTQ1IDI0MCAtMTMxLjVRMjcwIC0xMTggMzA3IC0xMThRMzM3IC0xMTggMzYwIC0xMjUuNVEzODMgLTEzMyAzOTYuNSAtMTQ2LjVRNDEwIC0xNjAgNDEwIC0xNzhRNDEwIC0yMDIgMzkyIC0yMTcuNVEzNzQgLTIzMyAzNDIuNSAtMjQ0UTMxMSAtMjU1IDI3MSAtMjY2UTIyOCAtMjc4IDE4NS41IC0yOTIuNVExNDMgLTMwNyAxMDggLTMyOVE3MyAtMzUxIDUxLjUgLTM4NlEzMCAtNDIxIDMwIC00NzNRMzAgLTUzNyA2Mi41IC01ODJROTUgLTYyNyAxNTIuNSAtNjUwLjVRMjEwIC02NzQgMjg0IC02NzRRMzYyIC02NzQgNDIzIC02NDcuNVE0ODQgLTYyMSA1MTcgLTU3MFE1NTAgLTUxOSA1NDMgLTQ0NUwzOTUgLTQyMVEzOTYgLTQ1MSAzODkgLTQ3NFEzODIgLTQ5NyAzNjcuNSAtNTEzUTM1MyAtNTI5IDMzMSAtNTM3LjVRMzA5IC01NDYgMjc5IC01NDZRMjQ4IC01NDYgMjI3LjUgLTUzOFEyMDcgLTUzMCAxOTYuNSAtNTE2UTE4NiAtNTAyIDE4NiAtNDg0UTE4NiAtNDYzIDIwMiAtNDQ5UTIxOCAtNDM1IDI0OCAtNDI0LjVRMjc4IC00MTQgMzE5IC00MDNRMzYyIC0zOTEgNDA1LjUgLTM3Ni41UTQ0OSAtMzYyIDQ4NiAtMzM4LjVRNTIzIC0zMTUgNTQ1LjUgLTI3OFE1NjggLTI0MSA1NjggLTE4NFE1NjggLTExOCA1MzMuNSAtNzRRNDk5IC0zMCA0MzguNSAtOFEzNzggMTQgMjk5IDE0WiIgZmlsbD0iI0YyQTU0MSIvPgogIDxnIGZpbGw9IiNGM0VGRTciPjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDkyNzY5MSAwIDAgMS4yMzc0MDc4IC01NC43MzM2IC0zLjMyMzcpIiBkPSJNNzQ4IDE0UTcwOCAxNCA2NzIgMFE2MzYgLTE0IDYxMyAtNDUuNVE1OTAgLTc3IDU5MCAtMTMwUTU5MCAtMTc5IDYwOSAtMjA5LjVRNjI4IC0yNDAgNjYwIC0yNTguNVE2OTIgLTI3NyA3MzAgLTI4Ni41UTc2OCAtMjk2IDgwNSAtMzAzUTg1NyAtMzEzIDg4MyAtMzE5UTkwOSAtMzI1IDkxOC41IC0zMzNROTI4IC0zNDEgOTI4IC0zNTVROTI4IC0zODQgOTA2LjUgLTM5OVE4ODUgLTQxNCA4NTAgLTQxNFE4MjggLTQxNCA4MDYgLTQwNlE3ODQgLTM5OCA3NzAgLTM3Ny41UTc1NiAtMzU3IDc1NyAtMzE5TDYxMyAtMzI5UTYxMSAtMzkyIDYzMiAtNDMzLjVRNjUzIC00NzUgNjg5LjUgLTQ5OC41UTcyNiAtNTIyIDc2OS41IC01MzJRODEzIC01NDIgODU2IC01NDJROTM1IC01NDIgOTg2IC01MTIuNVExMDM3IC00ODMgMTA2MS41IC00MjcuNVExMDg2IC0zNzIgMTA4NiAtMjkzVi0xOTlRMTA4NiAtMTY2IDEwODYgLTEzMi41UTEwODYgLTk5IDEwODYgLTY2UTEwODYgLTMzIDEwODYgMEg5NDZROTQ2IC0zNiA5NDYgLTczUTk0NiAtMTEwIDk0NiAtMTUxSDk0MFE5MzYgLTEwNiA5MTAuNSAtNjguNVE4ODUgLTMxIDg0My41IC04LjVRODAyIDE0IDc0OCAxNFpNODE1IC0xMDRRODMyIC0xMDQgODUxLjUgLTExMC41UTg3MSAtMTE3IDg4OC41IC0xMzJROTA2IC0xNDcgOTE3IC0xNzMuNVE5MjggLTIwMCA5MjggLTIzOVYtMjYzTDk1NSAtMjY2UTk0NyAtMjUzIDkyOC41IC0yNDVROTEwIC0yMzcgODg3IC0yMzIuNVE4NjQgLTIyOCA4NDAuNSAtMjIzLjVRODE3IC0yMTkgNzk3IC0yMTEuNVE3NzcgLTIwNCA3NjQuNSAtMTkxLjVRNzUyIC0xNzkgNzUyIC0xNTdRNzUyIC0xMzEgNzcwLjUgLTExNy41UTc4OSAtMTA0IDgxNSAtMTA0WiIvPjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMTAyNzIyMyAwIDAgMS4yNjkzNzAzIC03MC41NzQ4IC0zLjc3MTIpIiBkPSJNMTMwNCAxNFExMjE4IDE0IDExNzYuNSAtNDZRMTEzNSAtMTA2IDExMzUgLTIzMFYtNTI4SDEyOTdWLTIzMlExMjk3IC0xNzQgMTMxMy41IC0xNTFRMTMzMCAtMTI4IDEzNjEgLTEyOFExMzgzIC0xMjggMTQwMS41IC0xMzkuNVExNDIwIC0xNTEgMTQzNCAtMTc0LjVRMTQ0OCAtMTk4IDE0NTUuNSAtMjM1UTE0NjMgLTI3MiAxNDYzIC0zMjRWLTUyOEgxNjI1Vi0yMzhWMEgxNDg3Vi0yMDZIMTQ4MFExNDc0IC0xMjkgMTQ1MyAtODAuNVExNDMyIC0zMiAxMzk1IC05UTEzNTggMTQgMTMwNCAxNFoiLz48cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLjA4MzcwMjEgMCAwIDEuMjM3NDA3OCAtNDMuNTE4OSAtMy4zMjM3KSIgZD0iTTE5MzggMTRRMTg2NyAxNCAxODE2IC03LjVRMTc2NSAtMjkgMTczMyAtNjdRMTcwMSAtMTA1IDE2ODYgLTE1NFExNjcxIC0yMDMgMTY3MSAtMjU4UTE2NzEgLTMxNCAxNjg2IC0zNjQuNVExNzAxIC00MTUgMTczMi41IC00NTUuNVExNzY0IC00OTYgMTgxNC41IC01MTlRMTg2NSAtNTQyIDE5MzYgLTU0MlEyMDIwIC01NDIgMjA3MS41IC01MTAuNVEyMTIzIC00NzkgMjE0My41IC00MjlRMjE2NCAtMzc5IDIxNTUgLTMyMUwyMDE1IC0zMTBRMjAxNyAtMzQ2IDIwMDcuNSAtMzY5LjVRMTk5OCAtMzkzIDE5NzkgLTQwNC41UTE5NjAgLTQxNiAxOTMzIC00MTZRMTkwOSAtNDE2IDE4OTAuNSAtNDA3UTE4NzIgLTM5OCAxODU5LjUgLTM3OS41UTE4NDcgLTM2MSAxODQwLjUgLTMzM1ExODM0IC0zMDUgMTgzNCAtMjY2UTE4MzQgLTIxNiAxODQ1LjUgLTE4MFExODU3IC0xNDQgMTg4MC41IC0xMjVRMTkwNCAtMTA2IDE5NDAgLTEwNlExOTc3IC0xMDYgMTk5NiAtMTI0UTIwMTUgLTE0MiAyMDIxIC0xNjkuNVEyMDI3IC0xOTcgMjAyMyAtMjI0TDIxNzIgLTIxN1EyMTc4IC0xNzMgMjE2OCAtMTMxLjVRMjE1OCAtOTAgMjEyOS41IC01N1EyMTAxIC0yNCAyMDUzLjUgLTVRMjAwNiAxNCAxOTM4IDE0WiIvPjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDgxMTE4OCAwIDAgMS4yMzc0MDc4IC0zOS44Mjc4IC0zLjMyMzcpIiBkPSJNMjQ2MyAxNFEyMzg4IDE0IDIzMzcuNSAtNy41UTIyODcgLTI5IDIyNTYgLTY2LjVRMjIyNSAtMTA0IDIyMTEuNSAtMTUyUTIxOTggLTIwMCAyMTk4IC0yNTNRMjE5OCAtMzEwIDIyMTIuNSAtMzYyUTIyMjcgLTQxNCAyMjU3LjUgLTQ1NC41UTIyODggLTQ5NSAyMzM2LjUgLTUxOC41UTIzODUgLTU0MiAyNDUzIC01NDJRMjUyMSAtNTQyIDI1NjkuNSAtNTE4LjVRMjYxOCAtNDk1IDI2NDcgLTQ1M1EyNjc2IC00MTEgMjY4NC41IC0zNTZRMjY5MyAtMzAxIDI2ODIgLTIzN0wyMjk5IC0yMzFWLTMxOUwyNTU4IC0zMjRMMjUzNyAtMjczUTI1NDMgLTMxOSAyNTM1LjUgLTM1MC41UTI1MjggLTM4MiAyNTA4IC0zOTguNVEyNDg4IC00MTUgMjQ1MyAtNDE1UTI0MTYgLTQxNSAyMzk0IC0zOTZRMjM3MiAtMzc3IDIzNjMgLTM0Mi41UTIzNTQgLTMwOCAyMzU0IC0yNjFRMjM1NCAtMTgwIDIzODEgLTE0M1EyNDA4IC0xMDYgMjQ2NCAtMTA2UTI0ODggLTEwNiAyNTA0IC0xMTJRMjUyMCAtMTE4IDI1MzAgLTEyOS41UTI1NDAgLTE0MSAyNTQ0IC0xNTcuNVEyNTQ4IC0xNzQgMjU0NyAtMTk1TDI2OTUgLTE4N1EyNjk4IC0xNTQgMjY4OC41IC0xMTlRMjY3OSAtODQgMjY1MyAtNTRRMjYyNyAtMjQgMjU4MC41IC01UTI1MzQgMTQgMjQ2MyAxNFoiLz48L2c+Cjwvc3ZnPgo=" width="521" height="178" alt="Sauce">
+<h1>Tasting board: firing-chart</h1><p>The firing chart clipped beside the kiln.</p><p>Tasted skills/sauce-reduce/examples/after.html on 2026-12-10.</p></header>
+<main>
+<section><h2>Side by side</h2><p class="lead">The reference on the left, the style drawn with its own tokens on the right. Judge the relationships, not the pixels: the ground against the ink, how loud the accent is, how large the largest type is.</p>
+<div class="pair"><figure><img src="first.jpg" width="1440" height="900" alt="The reference at 1440" loading="lazy"><figcaption>The reference at 1440</figcaption></figure><div class="specimen light">
+<p class="display">firing-chart</p>
+<p>A studio that fires pottery keeps a log on the wall: a sheet of pale grid paper with the planned curve drawn in pencil, the real temperature inked over it as the kiln climbs, and the cones that slumped marked at the top. The ground is that paper, the ink is the brown-black of a soft pencil, the accent is the celadon green of the glaze test tiles pinned along the edge, and the only hot colour is the heat itself.</p>
+<p class="data">0123456789 · 12:40 · 1,222</p>
+<span class="act">the kiln&#39;s own chart on the first screen</span>
+<div class="card">Not this: a cream page with a photo of hands at a wheel, a script logo and three cards of class prices</div>
+<ul class="roles" aria-label="Palette roles"><li><i style="background:var(--bg)"></i>bg</li><li><i style="background:var(--bg-2)"></i>bg-2</li><li><i style="background:var(--bg-3)"></i>bg-3</li><li><i style="background:var(--ink)"></i>ink</li><li><i style="background:var(--accent)"></i>accent</li></ul>
+</div></div>
+<div class="pair phone"><figure><img src="phone.jpg" width="780" height="1688" alt="The reference on a phone" loading="lazy"><figcaption>The reference on a phone</figcaption></figure><div class="specimen dark">
+<p class="display">firing-chart</p>
+<p>A studio that fires pottery keeps a log on the wall: a sheet of pale grid paper with the planned curve drawn in pencil, the real temperature inked over it as the kiln climbs, and the cones that slumped marked at the top. The ground is that paper, the ink is the brown-black of a soft pencil, the accent is the celadon green of the glaze test tiles pinned along the edge, and the only hot colour is the heat itself.</p>
+<p class="data">0123456789 · 12:40 · 1,222</p>
+<span class="act">the kiln&#39;s own chart on the first screen</span>
+<div class="card">Not this: a cream page with a photo of hands at a wheel, a script logo and three cards of class prices</div>
+<ul class="roles" aria-label="Palette roles"><li><i style="background:var(--bg)"></i>bg</li><li><i style="background:var(--bg-2)"></i>bg-2</li><li><i style="background:var(--bg-3)"></i>bg-3</li><li><i style="background:var(--ink)"></i>ink</li><li><i style="background:var(--accent)"></i>accent</li></ul>
+</div></div></section>
+<section><h2>Recipe against style</h2><p class="lead">Kept means the style carries the reference's value; Moved and Changed are choices, and each one needs a reason in STYLE.md.</p>
+<table><thead><tr><th scope="col">Role</th><th scope="col">Reference</th><th scope="col">Style</th><th scope="col">Verdict</th></tr></thead><tbody>
+<tr data-slop-ignore="measured against the style"><th scope="row">Ground</th><td><i style="--swatch:#F7F7F4"></i>#F7F7F4</td><td><i style="--swatch:#F7F7F4"></i>#F7F7F4</td><td>Kept</td></tr>
+<tr data-slop-ignore="measured against the style"><th scope="row">Ink</th><td><i style="--swatch:#2A211B"></i>#2A211B</td><td><i style="--swatch:#2A211B"></i>#2A211B</td><td>Kept</td></tr>
+<tr data-slop-ignore="measured against the style"><th scope="row">Accent</th><td><i style="--swatch:#3D7768"></i>#3D7768</td><td><i style="--swatch:#3D7768"></i>#3D7768</td><td>Kept</td></tr>
+<tr data-slop-ignore="measured against the style"><th scope="row">Rule</th><td><i style="--swatch:#3D7768"></i>#3D7768</td><td><i style="--swatch:#8A8178"></i>#8A8178</td><td>Moved</td></tr>
+<tr><th scope="row">Display face</th><td>Bricolage Grotesque</td><td>Barlow Semi Condensed</td><td>Changed</td></tr>
+<tr><th scope="row">Text face</th><td>Bricolage Grotesque</td><td>Barlow</td><td>Changed</td></tr>
+<tr><th scope="row">Corner</th><td>0px</td><td>12px</td><td>Changed</td></tr>
+</tbody></table></section>
+<section><h2>Measured colours</h2><p class="lead">Grounds by the area they cover, then inks by the text they set.</p>
+<ul class="swatches">
+<li data-slop-ignore="measured from the reference" style="--swatch:#F7F7F4"><i></i>#F7F7F4 <span>43.5%</span></li>
+<li data-slop-ignore="measured from the reference" style="--swatch:#EEEFEB"><i></i>#EEEFEB <span>19.6%</span></li>
+<li data-slop-ignore="measured from the reference" style="--swatch:#E3E5DF"><i></i>#E3E5DF <span>16.8%</span></li>
+<li data-slop-ignore="measured from the reference" style="--swatch:#1F1B18"><i></i>#1F1B18 <span>11.4%</span></li>
+<li data-slop-ignore="measured from the reference" style="--swatch:#2E2823"><i></i>#2E2823 <span>0.3%</span></li>
+<li data-slop-ignore="measured from the reference" style="--swatch:#3D7768"><i></i>#3D7768 <span>0.2%</span></li>
+<li data-slop-ignore="measured from the reference" style="--swatch:#5D544C"><i></i>#5D544C <span>39.4%</span></li>
+<li data-slop-ignore="measured from the reference" style="--swatch:#2A211B"><i></i>#2A211B <span>17.7%</span></li>
+<li data-slop-ignore="measured from the reference" style="--swatch:#6C645C"><i></i>#6C645C <span>16.9%</span></li>
+<li data-slop-ignore="measured from the reference" style="--swatch:#B6AA9C"><i></i>#B6AA9C <span>13.1%</span></li>
+</ul></section>
+</main><div class="track" data-page-scrollbar aria-hidden="true"><i></i></div></body></html>

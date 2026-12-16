@@ -1,0 +1,37 @@
+{
+ "style": "datasheet",
+ "out": "art/_source",
+ "note": "The default art set for this style. Every subject starting with WRITE: is guidance; replace it with a real subject from the client's world before running (sauce_gen refuses WRITE: subjects).",
+ "jobs": [
+  {
+   "name": "package",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: the product as a chip package; better drawn in SVG from the real API list, use this only as a guide"
+  },
+  {
+   "name": "concept-one",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: a component that stands for the first feature (a relay for routing, a crystal for scheduling)"
+  },
+  {
+   "name": "concept-two",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: a component for the second feature"
+  },
+  {
+   "name": "concept-three",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: a component for the third feature"
+  },
+  {
+   "name": "not-found",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: a chip with one bent pin"
+  }
+ ]
+}

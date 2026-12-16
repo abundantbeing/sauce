@@ -1,0 +1,48 @@
+{
+ "style": "civic",
+ "fonts": "https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,400..900;1,400..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap",
+ "heroes": [
+  "plan",
+  "live",
+  "type",
+  "object"
+ ],
+ "moods": [
+  "ocean",
+  "forest",
+  "steel",
+  "brick",
+  "citrus",
+  "lagoon",
+  "graphite"
+ ],
+ "parts": {
+  "figure": [
+   "the route map",
+   "the you-are-here board",
+   "a building directory"
+  ],
+  "list": [
+   "services as stops",
+   "opening hours as a timetable",
+   "a programme line by line"
+  ],
+  "action": [
+   "a pictogram sign",
+   "a numbered ticket from the machine",
+   "a library card"
+  ],
+  "divider": [
+   "a route line",
+   "a platform edge",
+   "a line change"
+  ]
+ },
+ "cliche": "a stock photo of smiling people, a blue banner and icon cards for services",
+ "signals": [
+  "programmes as coloured lines",
+  "services as stops",
+  "you are here",
+  "pictograms that carry the meaning"
+ ]
+}

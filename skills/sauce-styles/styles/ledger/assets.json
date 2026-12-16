@@ -1,0 +1,43 @@
+{
+ "style": "ledger",
+ "out": "art/_source",
+ "note": "The default art set for this style. Every subject starting with WRITE: is guidance; replace it with a real subject from the client's world before running (sauce_gen refuses WRITE: subjects).",
+ "jobs": [
+  {
+   "name": "hero",
+   "kind": "plate",
+   "aspect": "landscape",
+   "subject": "WRITE: the instruments of the client's trade as one engraved vignette (an open ledger, a pen, a lamp; for a law firm a seal and a bound volume)"
+  },
+  {
+   "name": "service-one",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: one object for the first service area, engraved like a certificate vignette"
+  },
+  {
+   "name": "service-two",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: one object for the second service area"
+  },
+  {
+   "name": "service-three",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: one object for the third service area"
+  },
+  {
+   "name": "not-found",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: an empty ledger page with a single blotted entry"
+  },
+  {
+   "name": "footer",
+   "kind": "plate",
+   "aspect": "landscape",
+   "subject": "WRITE: the ledger closed with its ribbon marker, small, lots of empty paper"
+  }
+ ]
+}

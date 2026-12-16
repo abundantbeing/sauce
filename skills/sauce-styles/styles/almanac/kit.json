@@ -1,0 +1,48 @@
+{
+ "style": "almanac",
+ "fonts": "https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap",
+ "heroes": [
+  "live",
+  "type",
+  "object",
+  "plan"
+ ],
+ "moods": [
+  "night",
+  "bloom",
+  "saffron",
+  "moss",
+  "bone",
+  "clay",
+  "desert"
+ ],
+ "parts": {
+  "marks": [
+   "tonight's moon phase",
+   "red-letter days",
+   "sunrise and sunset"
+  ],
+  "list": [
+   "the month as a calendar",
+   "the readings of the day",
+   "the hours of the day"
+  ],
+  "divider": [
+   "a ruled line carrying the day's date",
+   "the moon stepping through its phases",
+   "a column rule"
+  ],
+  "action": [
+   "a seal",
+   "a calendar slip",
+   "a gathering card"
+  ]
+ },
+ "cliche": "a purple starry sky with gold serif type, tarot cards, crystals and a glow behind everything",
+ "signals": [
+  "black and vermilion on cream",
+  "the real moon tonight",
+  "the day as the unit of the page",
+  "red-letter days for gatherings"
+ ]
+}

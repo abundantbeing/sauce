@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Andorinha, coffee roasters in Graça</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="brand/favicon.ico" sizes="48x48">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="brand/icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<link rel="manifest" href="brand/site.webmanifest">
+<meta name="theme-color" content="#89C4E3">
+<meta name="description" content="Five single-origin coffees, roasted in Graça on Tuesdays and Fridays, each in its own printed steel tin.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Andorinha">
+<meta property="og:title" content="Andorinha: Five single-origin coffees, roasted in Graça on Tuesdays and Fridays, each in its own printed steel tin">
+<meta property="og:description" content="Five single-origin coffees, roasted in Graça on Tuesdays and Fridays, each in its own printed steel tin.">
+<meta property="og:url" content="https://andorinha.example.com/">
+<meta property="og:image" content="https://andorinha.example.com/brand/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Andorinha: Five single-origin coffees, roasted in Graça on Tuesdays and Fridays, each in its own printed steel tin.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Andorinha: Five single-origin coffees, roasted in Graça on Tuesdays and Fridays, each in its own printed steel tin">
+<meta name="twitter:description" content="Five single-origin coffees, roasted in Graça on Tuesdays and Fridays, each in its own printed steel tin.">
+<meta name="twitter:image" content="https://andorinha.example.com/brand/og.png">
+<meta name="twitter:image:alt" content="Andorinha: Five single-origin coffees, roasted in Graça on Tuesdays and Fridays, each in its own printed steel tin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@600;800;900&family=Schibsted+Grotesk:ital,wght@0,400..700;1,400&family=Sometype+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="scrollbar.css">
+<link rel="stylesheet" href="skins.css">
+<link rel="stylesheet" href="andorinha-tokens.css">
+<link rel="stylesheet" href="site.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script>
+  document.documentElement.classList.add('js');
+  setTimeout(function () { document.documentElement.classList.add('type-ready'); }, 2000);
+  (function () {
+    var q = new URLSearchParams(location.search);
+    if (q.get('reduce') === '1') document.documentElement.dataset.reduceMotion = 'true';
+    if (q.has('poster')) document.documentElement.classList.add('poster-mode');
+  })();
+</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="swallow" viewBox="0 0 100 100"><path d="M50 10Q55 12 55 19L55 27L58 31Q78 24 99 38Q80 40 61 47L58 58L73 95L55 68L50 66L45 68L27 95L42 58L39 47Q20 40 1 38Q22 24 42 31L45 27L45 19Q45 12 50 10Z"/></symbol>
+  <symbol id="bean" viewBox="-12 -9 24 18"><ellipse rx="11" ry="8"/><path d="M-8.5 1.6C-4 -3.2 4 4.2 8.5 -1.4" fill="none" style="stroke:var(--bean-crease, #000)" stroke-width="1.9" stroke-linecap="round"/></symbol>
+</svg>
+
+</head>
+<body>
+<header data-nav class="bar">
+  <a data-nav-skip href="#main">Skip to content</a>
+  <div class="bar-row">
+    <a class="mark" href="#top" aria-label="Andorinha, back to the top">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#swallow"/></svg>
+      <span class="mark-name">andorinha</span>
+    </a>
+    <div class="tag-hang" id="tag-hang">
+      <div class="tag-pend">
+        <span class="tag-string" aria-hidden="true"></span>
+        <button class="tag" id="buy" type="button" data-add="hand" data-buy aria-label="Add a tin of Timor-Leste, 250 g, €13,50, to the bag">
+          <span class="tag-eyelet" aria-hidden="true"></span>
+          <span class="tag-name" data-tag="short">Timor</span>
+          <span class="tag-price" data-tag="price">€13,50</span>
+          <span class="tag-act" data-tag-act>Add to bag</span>
+        </button>
+      </div>
+    </div>
+    <button class="menu-btn" type="button" data-nav-open aria-controls="menu" aria-expanded="false">
+      <span class="menu-word">Menu</span><span class="menu-bag" data-bag-count hidden></span>
+    </button>
+  </div>
+</header>
+<div class="stub" data-stub>
+  <button class="stub-btn" type="button" data-add="hand" data-buy aria-label="Add a tin of Timor-Leste, 250 g, €13,50, to the bag">
+    <span class="stub-tin" aria-hidden="true"><span></span></span>
+    <span class="stub-name" data-tag="short">Timor</span>
+    <span class="stub-price" data-tag="price">€13,50</span>
+    <span class="stub-act" data-tag-act>Add to bag</span>
+  </button>
+</div>
+
+<div id="menu" data-nav-sheet data-sheet="side" hidden>
+  <div data-nav-panel class="panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="panel-head">
+      <p class="panel-name"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#swallow"/></svg>andorinha</p>
+      <button class="panel-close" type="button" data-nav-close>Close</button>
+    </div>
+    <nav class="panel-links" aria-label="Sections">
+      <a href="#tins">The tins</a>
+      <a href="#roast">The roast</a>
+      <a href="#refill">Refills</a>
+      <a href="#bar">The bar</a>
+      <a href="#find">Find us</a>
+    </nav>
+    <div class="panel-bag" role="group" aria-labelledby="bag-title">
+      <p class="panel-label" id="bag-title">The bag</p>
+      <ul class="bag-list" data-bag-list></ul>
+      <p class="bag-note" data-bag-note>The bag is empty. Each tin holds 250 g of one origin.</p>
+      <div class="bag-acts">
+        <button class="bag-add" type="button" data-add="hand"><span data-tag-line>Add a tin of Timor-Leste</span></button>
+        <button class="bag-clear" type="button" data-bag-clear hidden>Empty the bag</button>
+      </div>
+    </div>
+    <div class="panel-foot">
+      <p class="panel-live" data-live data-bar-status>The bar keeps set hours: Tuesday to Friday 09:00 to 18:00, Saturday 10:00 to 19:00, Sunday 10:00 to 14:00.</p>
+      <p class="panel-addr">Rua das Andorinhas 14, Graça, Lisboa</p>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+  <section class="hero" id="top" data-palette data-ground="light" data-rail-label="The tin" aria-labelledby="hero-title">
+    <div class="paper-wipe" aria-hidden="true"><span class="roll-edge"></span></div>
+    <div class="sweep" aria-hidden="true"></div>
+    <h1 class="mast" id="hero-title"><span class="mast-word" data-mast>andorinha</span><span class="sr-only">, coffee roasters in Graça, Lisbon</span></h1>
+    <div class="stage" id="stage" data-ground="light">
+      <img class="stage-poster" src="poster.png" width="1200" height="1500" alt="An Andorinha coffee tin, printed in blue for the Ermera Lau cooperative in Timor-Leste, standing on the paper." fetchpriority="high">
+    </div>
+    <div class="tin-slot" aria-hidden="true"></div>
+    <div class="subject" data-hero-subject aria-hidden="true"></div>
+    <p class="lede"><span class="dateline">Graça, Lisbon.</span> Andorinha, the swallow, roasts five single-origin coffees on Tuesdays and Fridays and packs each one in its own printed steel tin.</p>
+    <div class="facts" aria-live="polite">
+      <p class="facts-origin" data-tight><span data-o="country">Timor-Leste</span>, <span data-o="region">Ermera</span></p>
+      <p class="facts-farm"><span data-o="farm">Ermera Lau cooperative</span>, <span data-o="altitude">1,560 m</span>, <span data-o="process">washed</span></p>
+      <p class="facts-notes" data-o="notes">Cane sugar, cedar, orange peel</p>
+      <p class="facts-roast data" data-o="roasted">Roasted Tuesday 24 November</p>
+    </div>
+    <div class="picker hero-picker" role="radiogroup" aria-label="Choose a tin" data-picker>
+      <button type="button" role="radio" aria-checked="true" data-pick="0" style="--roll:var(--roll-0);--roll-ink:var(--roll-0-ink);--roll-tin:var(--roll-0-tin)"><span class="sw" aria-hidden="true"></span><span class="nm">Timor</span></button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-pick="1" style="--roll:var(--roll-1);--roll-ink:var(--roll-1-ink);--roll-tin:var(--roll-1-tin)"><span class="sw" aria-hidden="true"></span><span class="nm">Ethiopia</span></button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-pick="2" style="--roll:var(--roll-2);--roll-ink:var(--roll-2-ink);--roll-tin:var(--roll-2-tin)"><span class="sw" aria-hidden="true"></span><span class="nm">Colombia</span></button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-pick="3" style="--roll:var(--roll-3);--roll-ink:var(--roll-3-ink);--roll-tin:var(--roll-3-tin)"><span class="sw" aria-hidden="true"></span><span class="nm">Brazil</span></button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-pick="4" style="--roll:var(--roll-4);--roll-ink:var(--roll-4-ink);--roll-tin:var(--roll-4-tin)"><span class="sw" aria-hidden="true"></span><span class="nm">Kenya</span></button>
+    </div>
+    <p class="bar-now data" data-live data-bar-status>Bar open Tuesday to Sunday</p>
+  </section>
+
+  <section class="shelf sheet" id="tins" data-palette data-ground="light" data-rail-label="The tins" aria-labelledby="tins-title">
+    <div class="paper-wipe" aria-hidden="true"><span class="roll-edge"></span></div>
+    <div class="shelf-head">
+      <h2 id="tins-title" data-reveal="up">Five tins on the shelf this week</h2>
+      <p data-reveal="up">Andorinha gives each farm one colour. It is printed on the steel of the tin, and the shelf rolls out that paper behind the tin you take down.</p>
+    </div>
+    <div class="shelf-row" data-scroll="strip">
+      <ul class="shelf-list" data-shelf data-bleed>
+        <li style="--i:0"><button class="tin-card" type="button" data-pick="0" aria-pressed="true" style="--roll:var(--roll-0);--roll-ink:var(--roll-0-ink);--roll-tin:var(--roll-0-tin)">
+          <span class="tin-pic"><svg class="tin-flat" viewBox="0 0 120 150" aria-hidden="true"><rect x="16" y="22" width="88" height="118" style="fill:var(--roll-tin)"/><rect x="14" y="14" width="92" height="20" style="fill:var(--roll-tin)"/><rect x="34" y="52" width="52" height="62" style="fill:var(--cream)"/></svg></span>
+          <span class="tin-name">Timor-Leste</span><span class="tin-farm">Ermera Lau, washed</span><span class="tin-price">€13,50 for 250 g</span></button></li>
+        <li style="--i:1"><button class="tin-card" type="button" data-pick="1" aria-pressed="false" style="--roll:var(--roll-1);--roll-ink:var(--roll-1-ink);--roll-tin:var(--roll-1-tin)">
+          <span class="tin-pic"><svg class="tin-flat" viewBox="0 0 120 150" aria-hidden="true"><rect x="16" y="22" width="88" height="118" style="fill:var(--roll-tin)"/><rect x="14" y="14" width="92" height="20" style="fill:var(--roll-tin)"/><rect x="34" y="52" width="52" height="62" style="fill:var(--cream)"/></svg></span>
+          <span class="tin-name">Ethiopia</span><span class="tin-farm">Hora Lume, washed</span><span class="tin-price">€15,50 for 250 g</span></button></li>
+        <li style="--i:2"><button class="tin-card" type="button" data-pick="2" aria-pressed="false" style="--roll:var(--roll-2);--roll-ink:var(--roll-2-ink);--roll-tin:var(--roll-2-tin)">
+          <span class="tin-pic"><svg class="tin-flat" viewBox="0 0 120 150" aria-hidden="true"><rect x="16" y="22" width="88" height="118" style="fill:var(--roll-tin)"/><rect x="14" y="14" width="92" height="20" style="fill:var(--roll-tin)"/><rect x="34" y="52" width="52" height="62" style="fill:var(--cream)"/></svg></span>
+          <span class="tin-name">Colombia</span><span class="tin-farm">La Golondrina, honey</span><span class="tin-price">€14,00 for 250 g</span></button></li>
+        <li style="--i:3"><button class="tin-card" type="button" data-pick="3" aria-pressed="false" style="--roll:var(--roll-3);--roll-ink:var(--roll-3-ink);--roll-tin:var(--roll-3-tin)">
+          <span class="tin-pic"><svg class="tin-flat" viewBox="0 0 120 150" aria-hidden="true"><rect x="16" y="22" width="88" height="118" style="fill:var(--roll-tin)"/><rect x="14" y="14" width="92" height="20" style="fill:var(--roll-tin)"/><rect x="34" y="52" width="52" height="62" style="fill:var(--cream)"/></svg></span>
+          <span class="tin-name">Brazil</span><span class="tin-farm">Três Pombas, natural</span><span class="tin-price">€12,50 for 250 g</span></button></li>
+        <li style="--i:4"><button class="tin-card" type="button" data-pick="4" aria-pressed="false" style="--roll:var(--roll-4);--roll-ink:var(--roll-4-ink);--roll-tin:var(--roll-4-tin)">
+          <span class="tin-pic"><svg class="tin-flat" viewBox="0 0 120 150" aria-hidden="true"><rect x="16" y="22" width="88" height="118" style="fill:var(--roll-tin)"/><rect x="14" y="14" width="92" height="20" style="fill:var(--roll-tin)"/><rect x="34" y="52" width="52" height="62" style="fill:var(--cream)"/></svg></span>
+          <span class="tin-name">Kenya</span><span class="tin-farm">Mukami Hill, washed</span><span class="tin-price">€17,00 for 250 g</span></button></li>
+      </ul>
+    </div>
+    <div class="shelf-detail" aria-live="polite">
+      <p class="sd-name" data-tight><span data-o="country">Timor-Leste</span>, <span data-o="region">Ermera</span></p>
+      <div class="sd-text">
+        <p class="sd-farm"><span data-o="farm">Ermera Lau cooperative</span>, <span data-o="altitude">1,560 m</span>, <span data-o="process">washed</span>. <span class="sd-notes" data-o="notes">Cane sugar, cedar, orange peel</span>.</p>
+        <p class="sd-roast data" data-o="roasted">Roasted Tuesday 24 November</p>
+      </div>
+      <button class="btn-tag sd-add" type="button" data-add="tins"><span data-tag-line>Add Timor-Leste to the bag, €13,50</span></button>
+    </div>
+  </section>
+
+  <section class="roast" id="roast" data-rail-label="The roast" aria-labelledby="roast-title">
+    <div class="roast-head">
+      <h2 id="roast-title" data-reveal="up"><span data-o="roastDay">Tuesday</span>’s roast, minute by minute</h2>
+      <div class="roast-side">
+        <p data-reveal="up" data-o="roastStory">The Ermera Lau lot went into Andorinha’s 5 kg drum at 202 °C on Tuesday 24 November. First crack came at 8 min 24 s, and the beans left the drum at 10 min 48 s, at 207 °C.</p>
+        <div class="roast-pick" role="radiogroup" aria-label="Choose the roast to read" data-picker>
+        <button type="button" role="radio" aria-checked="true" data-pick="0" style="--roll:var(--roll-0);--roll-ink:var(--roll-0-ink);--roll-tin:var(--roll-0-tin)"><span class="chip" aria-hidden="true"></span>Timor</button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-pick="1" style="--roll:var(--roll-1);--roll-ink:var(--roll-1-ink);--roll-tin:var(--roll-1-tin)"><span class="chip" aria-hidden="true"></span>Ethiopia</button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-pick="2" style="--roll:var(--roll-2);--roll-ink:var(--roll-2-ink);--roll-tin:var(--roll-2-tin)"><span class="chip" aria-hidden="true"></span>Colombia</button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-pick="3" style="--roll:var(--roll-3);--roll-ink:var(--roll-3-ink);--roll-tin:var(--roll-3-tin)"><span class="chip" aria-hidden="true"></span>Brazil</button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-pick="4" style="--roll:var(--roll-4);--roll-ink:var(--roll-4-ink);--roll-tin:var(--roll-4-tin)"><span class="chip" aria-hidden="true"></span>Kenya</button>
+        </div>
+      </div>
+    </div>
+    <figure class="curve" data-moment>
+      <div class="curve-plot">
+        <svg class="curve-svg" viewBox="0 0 1000 520" role="img" aria-labelledby="curve-cap" data-curve>
+          <g class="curve-bands" data-bands><rect x="52" y="34" width="237.68" height="380"></rect><text x="60" y="56">Drying</text><rect x="289.68" y="34" width="278.21" height="380"></rect><text x="297.68" y="56">Browning</text><rect x="567.90" y="34" width="147.39" height="380"></rect><text x="575.90" y="56">Crack</text></g>
+          <g class="curve-grid" data-grid><line x1="52" x2="789" y1="324.58" y2="324.58"></line><text x="44" y="330.58" text-anchor="end">100</text><line x1="52" x2="789" y1="212.82" y2="212.82"></line><text x="44" y="218.82" text-anchor="end">150</text><line x1="52" x2="789" y1="101.05" y2="101.05"></line><text x="44" y="107.05" text-anchor="end">200</text><text x="52" y="440" text-anchor="middle">0</text><text x="174.83" y="440" text-anchor="middle">2</text><text x="297.66" y="440" text-anchor="middle">4</text><text x="420.5" y="440" text-anchor="middle">6</text><text x="543.33" y="440" text-anchor="middle">8</text><text x="666.16" y="440" text-anchor="middle">10</text><text x="789" y="440" text-anchor="middle">12</text><line class="axis" x1="52" x2="789" y1="414" y2="414"></line><text x="789" y="22" text-anchor="end">°C, by minute</text></g>
+          <path class="curve-line" data-line pathLength="1" d="M52.0 96.6L55.1 120.1L58.1 142.3L61.2 163.1L64.3 182.8L67.4 201.1L70.4 218.2L73.5 234.0L76.6 248.7L79.6 262.1L82.7 274.4L85.8 285.5L88.8 295.4L91.9 304.2L95.0 311.9L98.1 318.6L101.1 324.2L104.2 328.7L107.3 332.3L110.3 335.0L113.4 336.8L116.5 337.7L119.6 338.0L122.6 335.1L125.7 332.2L128.8 329.3L131.8 326.4L134.9 323.6L138.0 320.8L141.1 318.1L144.1 315.3L147.2 312.6L150.3 309.9L153.3 307.3L156.4 304.6L159.5 302.0L162.6 299.5L165.6 296.9L168.7 294.4L171.8 291.9L174.8 289.4L177.9 287.0L181.0 284.5L184.0 282.1L187.1 279.7L190.2 277.4L193.3 275.1L196.3 272.8L199.4 270.5L202.5 268.2L205.5 266.0L208.6 263.7L211.7 261.5L214.8 259.4L217.8 257.2L220.9 255.1L224.0 253.0L227.0 250.9L230.1 248.8L233.2 246.8L236.2 244.7L239.3 242.7L242.4 240.8L245.5 238.8L248.5 236.8L251.6 234.9L254.7 233.0L257.7 231.1L260.8 229.2L263.9 227.4L267.0 225.5L270.0 223.7L273.1 221.9L276.2 220.2L279.2 218.4L282.3 216.6L285.4 214.9L288.5 213.2L291.5 211.5L294.6 209.8L297.7 208.2L300.7 206.5L303.8 204.9L306.9 203.3L309.9 201.7L313.0 200.1L316.1 198.6L319.2 197.0L322.2 195.5L325.3 194.0L328.4 192.5L331.4 191.0L334.5 189.5L337.6 188.0L340.7 186.6L343.7 185.2L346.8 183.8L349.9 182.4L352.9 181.0L356.0 179.6L359.1 178.2L362.2 176.9L365.2 175.6L368.3 174.2L371.4 172.9L374.4 171.6L377.5 170.4L380.6 169.1L383.6 167.8L386.7 166.6L389.8 165.4L392.9 164.2L395.9 163.0L399.0 161.8L402.1 160.6L405.1 159.4L408.2 158.2L411.3 157.1L414.4 156.0L417.4 154.8L420.5 153.7L423.6 152.6L426.6 151.5L429.7 150.5L432.8 149.4L435.9 148.3L438.9 147.3L442.0 146.2L445.1 145.2L448.1 144.2L451.2 143.2L454.3 142.2L457.3 141.2L460.4 140.2L463.5 139.3L466.6 138.3L469.6 137.4L472.7 136.4L475.8 135.5L478.8 134.6L481.9 133.7L485.0 132.8L488.1 131.9L491.1 131.0L494.2 130.1L497.3 129.2L500.3 128.4L503.4 127.5L506.5 126.7L509.6 125.9L512.6 125.0L515.7 124.2L518.8 123.4L521.8 122.6L524.9 121.8L528.0 121.0L531.0 120.3L534.1 119.5L537.2 118.7L540.3 118.0L543.3 117.2L546.4 116.5L549.5 115.8L552.5 115.0L555.6 114.3L558.7 113.6L561.8 112.9L564.8 112.2L567.9 111.5L571.0 110.8L574.0 110.2L577.1 109.5L580.2 108.8L583.3 108.2L586.3 107.5L589.4 106.9L592.5 106.3L595.5 105.6L598.6 105.0L601.7 104.4L604.7 103.8L607.8 103.2L610.9 102.6L614.0 102.0L617.0 101.4L620.1 100.8L623.2 100.2L626.2 99.7L629.3 99.1L632.4 98.6L635.5 98.0L638.5 97.5L641.6 96.9L644.7 96.4L647.7 95.8L650.8 95.3L653.9 94.8L657.0 94.3L660.0 93.8L663.1 93.3L666.2 92.8L669.2 92.3L672.3 91.8L675.4 91.3L678.5 90.8L681.5 90.3L684.6 89.9L687.7 89.4L690.7 88.9L693.8 88.5L696.9 88.0L699.9 87.6L703.0 87.1L706.1 86.7L709.2 86.3L712.2 85.8L715.3 85.4L715.3 85.4"/>
+          <g class="curve-marks" data-marks><circle cx="119.55" cy="338" r="7"></circle><text x="129.55" y="368" text-anchor="start">turning point 94 °C</text><circle cx="567.90" cy="111.52" r="7"></circle><text x="553.90" y="95.52" text-anchor="end">first crack 8:24</text><circle cx="715.30" cy="85.41" r="7"></circle><text x="715.30" y="131.41" text-anchor="middle">drop 207 °C</text></g>
+          <line class="curve-cursor" data-cursor x1="0" x2="0" y1="20" y2="470"/>
+          <circle class="curve-dot" data-dot r="9" cx="0" cy="0"/>
+        </svg>
+      </div>
+      <div class="curve-read" aria-live="polite">
+        <svg class="bean" viewBox="0 0 120 80" aria-hidden="true"><ellipse cx="60" cy="40" rx="54" ry="34" data-bean fill="rgb(124,140,84)"/><path d="M14 44 C40 28 80 56 106 36" fill="none" stroke="rgb(0 0 0 / .35)" stroke-width="5" stroke-linecap="round"/></svg>
+        <p class="read-time" data-tight><span data-read="time">0:00</span></p>
+        <dl class="read-list">
+          <div><dt>Bean</dt><dd data-read="temp">202 °C</dd></div>
+          <div><dt>Rate of rise</dt><dd data-read="ror">0 °C a minute</dd></div>
+        </dl>
+        <p class="read-stage" data-read="stage">Charge: the drum pulls the heat out of the green beans</p>
+      </div>
+      <div class="curve-scrub">
+        <label for="scrub">Minute of the roast</label>
+        <input id="scrub" type="range" min="0" max="648" step="5" value="0" data-scrub-input>
+      </div>
+      <figcaption id="curve-cap" class="sr-only" data-o="curveCap">Bean temperature through the roast, from the charge at 202 °C to the drop at 207 °C after 10 min 48 s.</figcaption>
+    </figure>
+  </section>
+
+  <section class="refill" id="refill" data-palette data-ground="dark" data-rail-label="Refills" aria-labelledby="refill-title" data-moment>
+    <h2 id="refill-title" class="sr-only">Refills</h2>
+    <p class="refill-line" data-words data-tight>Customers who bring an empty Andorinha tin back to the counter pay €2 less for a refill, as many times as the lid still shuts.</p>
+    <div class="refill-tin" aria-hidden="true" data-refill-tin data-pour>
+      <div class="rt-frame">
+        <svg class="rt-flat rt-flat-body" viewBox="0 0 200 260">
+          <rect class="rt-neck" data-pour-mouth x="40" y="74" width="120" height="16"/>
+          <rect class="rt-body" x="36" y="88" width="128" height="150"/>
+          <rect class="rt-label" x="56" y="120" width="88" height="86"/>
+          <use href="#swallow" x="76" y="130" width="48" height="48" class="rt-mark"/>
+          <rect class="rt-foot" x="32" y="234" width="136" height="8" rx="4"/>
+        </svg>
+        <img class="rt-shot rt-shot-body" alt="" width="480" height="600" hidden>
+        <div class="rt-pour"><svg class="rt-beans" viewBox="0 0 200 260" data-beans></svg></div>
+        <svg class="rt-flat rt-flat-lid" viewBox="0 0 200 260"><g class="rt-lid" data-pour-lid><rect x="34" y="40" width="132" height="34" rx="3"/><rect x="30" y="70" width="140" height="6" rx="3"/></g></svg>
+        <img class="rt-shot rt-shot-lid" alt="" width="480" height="600" hidden>
+      </div>
+    </div>
+  </section>
+
+  <section class="tasting sheet" id="bar" data-rail-label="The bar" aria-labelledby="bar-title">
+    <div class="bar-head">
+      <h2 id="bar-title" data-reveal="up">Six seats, set hours</h2>
+      <p data-reveal="up">The tasting bar at Rua das Andorinhas 14 seats six at one marble counter. It pours the week’s five origins as espresso, filter or a three-cup flight, and the flights start at 11:00 and 15:00.</p>
+      <p class="bar-live" data-live data-bar-long>Open Tuesday to Sunday.</p>
+    </div>
+    <div class="counter" data-moment>
+      <svg class="counter-plan" viewBox="0 0 640 190" aria-hidden="true" data-counter>
+        <rect class="counter-top" x="20" y="20" width="600" height="56" rx="4"/>
+        <g class="stools">
+          <g style="--i:0"><circle cx="85" cy="128" r="26"/><circle class="cup" cx="85" cy="48" r="10"/></g>
+          <g style="--i:1"><circle cx="175" cy="128" r="26"/><circle class="cup" cx="175" cy="48" r="10"/></g>
+          <g style="--i:2"><circle cx="265" cy="128" r="26"/><circle class="cup" cx="265" cy="48" r="10"/></g>
+          <g style="--i:3"><circle cx="355" cy="128" r="26"/><circle class="cup" cx="355" cy="48" r="10"/></g>
+          <g style="--i:4"><circle cx="445" cy="128" r="26"/><circle class="cup" cx="445" cy="48" r="10"/></g>
+          <g style="--i:5"><circle cx="535" cy="128" r="26"/><circle class="cup" cx="535" cy="48" r="10"/></g>
+        </g>
+      </svg>
+      <div class="week" role="list" aria-label="Opening hours this week" data-week></div>
+      <p class="week-read" aria-live="polite" data-week-read>Tuesday to Friday 09:00 to 18:00, Saturday 10:00 to 19:00, Sunday 10:00 to 14:00. Closed on Mondays. Flights at 11:00 and 15:00.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="finale" id="find" data-palette data-rail-label="Find us" aria-labelledby="find-title">
+  <div class="night" data-night data-ground="dark">
+    <svg class="night-scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <rect class="n-sky" width="1600" height="900"/>
+      <path class="n-hill" d="M0 330 L220 300 L420 318 L640 270 L860 290 L1080 250 L1300 286 L1600 262 L1600 900 L0 900Z"/>
+      <g class="n-roofs">
+        <path d="M80 330h180l-10-30h-160z"/><path d="M1300 300h220l-12-34h-196z"/>
+      </g>
+      <rect class="n-wall" x="160" y="330" width="1280" height="570"/>
+      <pattern id="azulejo" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" class="az-a"/><path d="M20 4 L36 20 L20 36 L4 20Z" class="az-b"/><circle cx="20" cy="20" r="5" class="az-c"/></pattern>
+      <rect x="160" y="330" width="1280" height="570" fill="url(#azulejo)" class="n-tiles"/>
+      <rect class="n-band" x="160" y="330" width="1280" height="22"/>
+      <g class="n-swallows">
+        <use href="#swallow" x="1250" y="150" width="64" height="64" transform="rotate(-18 1282 182)"/>
+        <use href="#swallow" x="1370" y="196" width="46" height="46" transform="rotate(-10 1393 219)"/>
+        <use href="#swallow" x="1150" y="230" width="38" height="38" transform="rotate(14 1169 249)"/>
+      </g>
+      <g class="n-shop">
+        <rect class="n-frame" x="560" y="470" width="480" height="430"/>
+        <rect class="n-glass" x="584" y="494" width="432" height="406"/>
+        <g class="n-lit" data-lit>
+          <rect class="n-room" x="584" y="494" width="432" height="406"/>
+          <rect class="n-counter" x="610" y="760" width="380" height="26"/>
+          <g class="n-stools"><rect x="630" y="800" width="30" height="100"/><rect x="690" y="800" width="30" height="100"/><rect x="750" y="800" width="30" height="100"/><rect x="820" y="800" width="30" height="100"/><rect x="880" y="800" width="30" height="100"/><rect x="940" y="800" width="30" height="100"/></g>
+          <g class="n-shelf"><rect x="620" y="560" width="360" height="8"/><rect x="640" y="510" width="34" height="50" style="fill:var(--roll-0-tin)"/><rect x="700" y="510" width="34" height="50" style="fill:var(--roll-1-tin)"/><rect x="760" y="510" width="34" height="50" style="fill:var(--roll-2-tin)"/><rect x="820" y="510" width="34" height="50" style="fill:var(--roll-3-tin)"/><rect x="880" y="510" width="34" height="50" style="fill:var(--roll-4-tin)"/></g>
+          <g class="n-lamps"><rect x="700" y="494" width="4" height="150"/><rect x="896" y="494" width="4" height="150"/><path d="M682 644h40l-8 24h-24z"/><path d="M878 644h40l-8 24h-24z"/></g>
+        </g>
+        <rect class="n-sign" x="610" y="430" width="380" height="38"/>
+      </g>
+      <g class="n-lamp-post"><rect x="1300" y="420" width="10" height="480"/><path d="M1278 420h54l-10 30h-34z"/></g>
+    </svg>
+    <div class="paper-roll" data-paper data-paper-tokens data-palette data-ground="light" aria-hidden="true"></div>
+    <span class="roll-core" data-paper-tokens aria-hidden="true"></span>
+    <div class="night-copy">
+      <h2 id="find-title" class="night-addr">Rua das Andorinhas 14</h2>
+      <p class="night-place">Graça, Lisboa, a short walk up from the 28 tram stop</p>
+      <p class="night-live" data-live data-bar-night>The bar is open Tuesday to Sunday and closed on Mondays.</p>
+      <div class="night-act">
+        <button class="btn-tag" type="button" data-add="hand"><span data-tag-line>Add a tin of Timor-Leste to the bag</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="essentials">
+    <p class="foot-name" data-fit-foot data-tight>andorinha</p>
+    <div class="foot-grid">
+      <div>
+        <h3>Visit</h3>
+        <p>Rua das Andorinhas 14<br>1170-000 Lisboa</p>
+        <ul class="hours-list" data-hours-list>
+          <li><span>Tuesday to Friday</span><span>09:00 to 18:00</span></li>
+          <li><span>Saturday</span><span>10:00 to 19:00</span></li>
+          <li><span>Sunday</span><span>10:00 to 14:00</span></li>
+          <li><span>Monday</span><span>closed</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Buy</h3>
+        <p>Tins go out on roast days. Two working days in Portugal, four in the EU, free over €40.</p>
+        <p>Unopened tins come back within 14 days.</p>
+      </div>
+      <div>
+        <h3>Wholesale</h3>
+        <p>Cafés and restaurants that pour Andorinha get beans in 2 kg bags on the same two roast days.</p>
+        <p><a href="mailto:wholesale@example.com">wholesale@example.com</a></p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p><a href="mailto:hello@example.com">hello@example.com</a></p>
+        <p><a href="tel:+351215550142">+351 21 555 0142</a></p>
+      </div>
+    </div>
+    <p class="legal">© 2026 Andorinha Torrefação. A sample site: the roaster, its farms and its figures are fictional.</p>
+  </div>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

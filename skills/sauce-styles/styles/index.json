@@ -1,0 +1,222 @@
+[
+ {
+  "id": "almanac",
+  "concept": "Today's page of an old almanac.",
+  "fits": "Spirituality and consciousness teachers, meditation, breathwork, astrology done with care, herbalists, retreats, manifestation and personal growth creators, poets, slow-living brands, anything seasonal or ritual.",
+  "fonts": "https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap",
+  "darkDefault": false,
+  "ground": "paper",
+  "sample": {
+   "src": "styles/almanac/sample.webp",
+   "width": 1200,
+   "height": 800,
+   "dark": "styles/almanac/sample-dark.webp"
+  }
+ },
+ {
+  "id": "civic",
+  "concept": "Public wayfinding.",
+  "fits": "Nonprofits and charities, schools and universities, libraries, local government and public services, health and community services, advocacy groups, foundations, open-source projects with public missions.",
+  "fonts": "https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,400..900;1,400..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap",
+  "darkDefault": false,
+  "ground": "light",
+  "sample": {
+   "src": "styles/civic/sample.webp",
+   "width": 1200,
+   "height": 800,
+   "dark": null
+  }
+ },
+ {
+  "id": "darkroom",
+  "concept": "Prints developing under the safelight.",
+  "fits": "Photographers, filmmakers, creative studios, design agencies, art directors, illustrators, architects' portfolios, galleries. Any portfolio where the work is images.",
+  "fonts": "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&family=Spline+Sans+Mono:wght@400;500&display=swap",
+  "darkDefault": true,
+  "ground": "dark",
+  "sample": {
+   "src": "styles/darkroom/sample.webp",
+   "width": 1536,
+   "height": 1024,
+   "dark": null
+  },
+  "accentHues": [
+   22,
+   34
+  ]
+ },
+ {
+  "id": "datasheet",
+  "concept": "The product's component datasheet.",
+  "fits": "Developer tools, APIs, databases, infrastructure, observability, AI models and inference products, security tools, hardware and embedded, technical B2B.",
+  "fonts": "https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,300..900;1,300..900&family=Chivo+Mono:wght@400;500&display=swap",
+  "darkDefault": false,
+  "ground": "light",
+  "sample": {
+   "src": "styles/datasheet/sample.webp",
+   "width": 1254,
+   "height": 1254,
+   "dark": "styles/datasheet/sample-dark.webp"
+  }
+ },
+ {
+  "id": "exploded-view",
+  "concept": "The product is a machine you can take apart.",
+  "fits": "Hardware and devices, developer tools and infrastructure explained by their mechanism, AI products with a real pipeline, robotics, engineering firms, product launches, technical explainers, science communication.",
+  "fonts": "https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&family=Martian+Mono:wght@400;500&display=swap",
+  "darkDefault": false,
+  "ground": "light",
+  "sample": {
+   "src": "styles/exploded-view/sample.webp",
+   "width": 1024,
+   "height": 1536,
+   "dark": null
+  }
+ },
+ {
+  "id": "field-guide",
+  "concept": "The naturalist's pocket guide and the trail map.",
+  "fits": "Tour operators, guides and outfitters, national parks and reserves, eco-lodges and campsites, trail and cycling routes, conservation groups, outdoor brands, travel writers, regional tourism.",
+  "fonts": "https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&family=Alegreya+Sans:wght@400;500;700&family=Alegreya+Sans+SC:wght@500;700&display=swap",
+  "darkDefault": false,
+  "ground": "paper",
+  "sample": {
+   "src": "styles/field-guide/sample.webp",
+   "width": 1200,
+   "height": 800,
+   "dark": "styles/field-guide/sample-dark.webp"
+  }
+ },
+ {
+  "id": "field-ready",
+  "concept": "The job site, marked out before digging.",
+  "fits": "Directional drilling and boring, excavation, civil and site work, utility locating, telecom and fibre builders, electrical and plumbing contractors, paving, surveying, engineering firms, municipal works.",
+  "fonts": "https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500..900&family=Public+Sans:ital,wght@0,400..700;1,400..700&family=Red+Hat+Mono:wght@400;500&display=swap",
+  "darkDefault": false,
+  "ground": "paper",
+  "sample": {
+   "src": "styles/field-ready/sample.webp",
+   "width": 1200,
+   "height": 800,
+   "dark": "styles/field-ready/sample-dark.webp"
+  }
+ },
+ {
+  "id": "floodlit",
+  "concept": "The ground at night, under the floodlights.",
+  "fits": "Clubs and leagues, gyms and coaches, running and cycling events, race series, fitness apps, sports tech and wearables, esports and games, stadiums and venues, ticketing for a fixture. Anything that has a score, a time, a distance or a date to turn up.",
+  "fonts": "https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Azeret+Mono:wght@400;600&display=swap",
+  "darkDefault": true,
+  "ground": "dark",
+  "sample": {
+   "src": "styles/floodlit/sample.webp",
+   "width": 1200,
+   "height": 800,
+   "dark": null
+  },
+  "banHues": [
+   [
+    100,
+    155
+   ]
+  ]
+ },
+ {
+  "id": "flyer-wall",
+  "concept": "The wall outside the venue.",
+  "fits": "Music venues, clubs, bars with live music, promoters, festivals, bands and DJs, theatres and comedy nights, record shops, zines, art collectives.",
+  "fonts": "https://fonts.googleapis.com/css2?family=Six+Caps&family=Hanken+Grotesk:ital,wght@0,400..800;1,400..800&family=Special+Elite&display=swap",
+  "darkDefault": false,
+  "ground": "paper",
+  "sample": {
+   "src": "styles/flyer-wall/sample.webp",
+   "width": 1200,
+   "height": 1200,
+   "dark": null
+  }
+ },
+ {
+  "id": "gallery",
+  "concept": "The drawing set and the material board.",
+  "fits": "Architects, interior designers, landscape architects, developers, high-end real estate, boutique hotels, furniture and lighting makers, galleries, luxury goods that sell on material and craft.",
+  "fonts": "https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,200..700;1,200..700&display=swap",
+  "darkDefault": false,
+  "ground": "light",
+  "sample": {
+   "src": "styles/gallery/sample.webp",
+   "width": 1200,
+   "height": 800,
+   "dark": "styles/gallery/sample-dark.webp"
+  }
+ },
+ {
+  "id": "ledger",
+  "concept": "The bound ledger.",
+  "fits": "Accountants and bookkeepers, tax advisers, wealth managers, small banks and credit unions, law firms, notaries, insurance brokers, consultancies, any professional service that sells care and accuracy.",
+  "fonts": "https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Courier+Prime:wght@400;700&display=swap",
+  "darkDefault": false,
+  "ground": "light",
+  "sample": {
+   "src": "styles/ledger/sample.webp",
+   "width": 1200,
+   "height": 800,
+   "dark": "styles/ledger/sample-dark.webp"
+  }
+ },
+ {
+  "id": "menu-card",
+  "concept": "Tonight's menu, letterpress printed this afternoon.",
+  "fits": "Restaurants, cafes, wine bars, cocktail bars, bakeries, small hotels and inns, caterers, food markets, supper clubs.",
+  "fonts": "https://fonts.googleapis.com/css2?family=Gloock&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap",
+  "darkDefault": false,
+  "ground": "light",
+  "sample": {
+   "src": "styles/menu-card/sample.webp",
+   "width": 1254,
+   "height": 1254,
+   "dark": "styles/menu-card/sample-dark.webp"
+  }
+ },
+ {
+  "id": "riso-broadsheet",
+  "concept": "A one-ink risograph broadsheet.",
+  "fits": "Blogs, newsletters, indie publications, zines, writers with archives, research notes, small labs, community projects, event programmes, podcasts with show notes. Anything whose content is a run of dated entries.",
+  "fonts": "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap",
+  "darkDefault": false,
+  "ground": "light",
+  "sample": {
+   "src": "styles/riso-broadsheet/sample.webp",
+   "width": 1200,
+   "height": 800,
+   "dark": "styles/riso-broadsheet/sample-dark.webp"
+  }
+ },
+ {
+  "id": "seamless",
+  "concept": "The photographer's seamless paper sweep.",
+  "fits": "Packaged goods, drinks, snacks, coffee, beauty and skincare, fragrance, fashion and accessories, shoes, small homeware, toys, independent shops, product launches. Anything sold as an object you can hold, photographed on its own.",
+  "fonts": "https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@600;800;900&family=Schibsted+Grotesk:ital,wght@0,400..700;1,400&family=Sometype+Mono:wght@400;500&display=swap",
+  "darkDefault": false,
+  "ground": "colour",
+  "sample": {
+   "src": "styles/seamless/sample.webp",
+   "width": 1200,
+   "height": 800,
+   "dark": null
+  }
+ },
+ {
+  "id": "window-seat",
+  "concept": "The view from the window seat.",
+  "fits": "Hotels, guesthouses and holiday rentals, tour and trip operators, rail and ferry lines, city and regional tourism, retreats, travel writers, restaurants with a view. Anything whose best argument is what you will see when you get there.",
+  "fonts": "https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..700;1,7..72,400&family=Commissioner:wght@400;500;600&family=Fragment+Mono&display=swap",
+  "darkDefault": false,
+  "ground": "photo",
+  "sample": {
+   "src": "styles/window-seat/sample.webp",
+   "width": 1200,
+   "height": 800,
+   "dark": null
+  }
+ }
+]

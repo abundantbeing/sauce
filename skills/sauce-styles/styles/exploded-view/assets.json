@@ -1,0 +1,31 @@
+{
+ "style": "exploded-view",
+ "out": "art/_source",
+ "note": "The default art set for this style. Every subject starting with WRITE: is guidance; replace it with a real subject from the client's world before running (sauce_gen refuses WRITE: subjects).",
+ "jobs": [
+  {
+   "name": "turnaround",
+   "kind": "turnaround",
+   "aspect": "square",
+   "subject": "WRITE: the client's object, every part visible, to plan the 3D model"
+  },
+  {
+   "name": "exploded",
+   "kind": "exploded",
+   "aspect": "portrait",
+   "subject": "WRITE: the same object pulled apart along its assembly axes, top to bottom"
+  },
+  {
+   "name": "backdrop",
+   "kind": "plate",
+   "aspect": "landscape",
+   "subject": "WRITE: a calm workshop or bench setting for the object, attach a render of the real model in refs"
+  },
+  {
+   "name": "not-found",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: a single part on its own with an empty mounting hole beside it"
+  }
+ ]
+}

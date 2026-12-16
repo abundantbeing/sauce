@@ -1,0 +1,43 @@
+{
+ "style": "almanac",
+ "out": "art/_source",
+ "note": "The default art set for this style. Every subject starting with WRITE: is guidance; replace it with a real subject from the client's world before running (sauce_gen refuses WRITE: subjects).",
+ "jobs": [
+  {
+   "name": "title-moon",
+   "kind": "plate",
+   "aspect": "landscape",
+   "subject": "WRITE: the moon over something from the creator's world, with the sky left as bare paper"
+  },
+  {
+   "name": "offering-one",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: a plant, animal or object that stands for the first offering (a seed in an open hand, a candle and an hourglass)"
+  },
+  {
+   "name": "offering-two",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: the second offering's emblem"
+  },
+  {
+   "name": "offering-three",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: the third offering's emblem"
+  },
+  {
+   "name": "not-found",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: an empty almanac page corner with a single star"
+  },
+  {
+   "name": "footer",
+   "kind": "plate",
+   "aspect": "landscape",
+   "subject": "WRITE: the moon setting behind a low hill, small, lots of bare paper"
+  }
+ ]
+}

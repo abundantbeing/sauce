@@ -1,0 +1,37 @@
+{
+ "style": "menu-card",
+ "out": "art/_source",
+ "note": "The default art set for this style. Every subject starting with WRITE: is guidance; replace it with a real subject from the client's world before running (sauce_gen refuses WRITE: subjects).",
+ "jobs": [
+  {
+   "name": "dish-one",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: a signature dish, seen from slightly above, one detail in the house ink"
+  },
+  {
+   "name": "dish-two",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: a second dish or a drink"
+  },
+  {
+   "name": "dish-three",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: the bread, the dessert or a detail of the room"
+  },
+  {
+   "name": "not-found",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: an empty plate with a folded napkin"
+  },
+  {
+   "name": "footer",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: a chair turned up on a table at closing time"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "style": "flyer-wall",
+ "out": "art/_source",
+ "note": "The default art set for this style. Every subject starting with WRITE: is guidance; replace it with a real subject from the client's world before running (sauce_gen refuses WRITE: subjects).",
+ "jobs": [
+  {
+   "name": "show-one",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: a collage for the headline show: the artist cut out, one image from their world, torn edges; set paper colour in style_block for each stock"
+  },
+  {
+   "name": "show-two",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: a collage for the second show on a different stock"
+  },
+  {
+   "name": "show-three",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: a collage for the third show"
+  },
+  {
+   "name": "not-found",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: a blank flyer with a single staple and a torn corner"
+  },
+  {
+   "name": "footer",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: a bucket of wheatpaste and a brush leaning on the wall"
+  }
+ ]
+}

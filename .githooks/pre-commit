@@ -1,0 +1,10 @@
+#!/bin/sh
+for role in AUTHOR COMMITTER; do
+  who="$(git var GIT_${role}_IDENT)"
+  if echo "$who" | grep -qiE 'claude|anthropic|noreply@openai|codex'; then
+    echo "pre-commit: the $(echo $role | tr A-Z a-z) is \"$who\". Commit as yourself: git config user.name and user.email." >&2
+    exit 1
+  fi
+done
+node scripts/check/check.mjs || exit 1
+exec node --test --test-reporter=dot "skills/**/*.test.mjs" "scripts/**/*.test.mjs"

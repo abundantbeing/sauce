@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en" class="loading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sauce scrollbars</title>
+<meta name="description" content="Every Sauce page scrollbar type, each in the style that picks it, light or dark.">
+<meta name="theme-color" content="#ECE7F1">
+<link rel="icon" href="../../../docs/brand/sauce-mark.svg" type="image/svg+xml">
+<link rel="icon" href="../../../docs/brand/icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../../docs/brand/icon-180.png">
+<meta property="og:image" content="https://abundantbeing.github.io/sauce/docs/brand/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link id="fonts" rel="stylesheet" href="">
+<link id="tokens" rel="stylesheet" href="../../sauce-styles/styles/riso-broadsheet/tokens.css">
+<link rel="stylesheet" href="../../sauce-styles/base.css">
+<link rel="stylesheet" href="../kit/scrollbar.css">
+<link rel="stylesheet" href="../kit/skins.css">
+<link rel="stylesheet" href="../kit/types.css">
+<style>
+  html.loading main { visibility: hidden; }
+  html.swap *, html.swap *::before, html.swap *::after { transition: none !important; }
+  .top { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 10px var(--gutter, 20px); background: var(--bg); border-bottom: 1px solid var(--rule-soft); }
+  .top .mark { display: inline-flex; align-items: center; min-height: 44px; font: 600 var(--t-0)/1 var(--f-display); margin-right: auto; text-decoration: none; letter-spacing: var(--display-track); }
+  .top label { display: flex; align-items: center; gap: 6px; font: 500 var(--t--1)/1 var(--f-data); color: var(--ink-2); }
+  .top select, .top button { min-height: 44px; padding: 0 12px; border: 1.5px solid var(--ink); background: var(--bg); color: var(--ink);
+    border-radius: var(--radius, 0); font: 500 var(--t--1)/1 var(--f-data); cursor: pointer; }
+  .top select { font-size: max(16px, var(--t--1)); }
+  .top button:hover { background: var(--ink); color: var(--bg); }
+  main { padding-top: 96px; }
+  @media (max-width: 600px) { .top { position: static; } main { padding-top: 0; } }
+  .hero { padding-block: clamp(48px, 9vw, 120px) clamp(32px, 6vw, 72px); }
+  .hero p { font-size: var(--t-1); color: var(--ink-2); max-width: 40ch; }
+  section.part { padding-block: clamp(40px, 7vw, 96px); border-top: 1px solid var(--rule-soft); }
+  section.part h2 { margin-bottom: .5em; }
+  section.part p { color: var(--ink-2); }
+  figure { margin: 28px 0 0; }
+  figure img { width: 100%; height: auto; }
+  figcaption { margin-top: 8px; font: var(--t--1)/1.4 var(--f-data); color: var(--ink-3); }
+  .strip { display: flex; gap: 14px; padding-bottom: 4px; }
+  .strip > div { flex: 0 0 min(72%, 260px); min-height: 150px; padding: 16px; background: var(--bg-2); border: 1px solid var(--rule-soft);
+    scroll-snap-align: start; display: flex; flex-direction: column; justify-content: space-between; }
+  .strip b { font: 600 var(--t-1)/1.1 var(--f-display); }
+  .strip span { font: var(--t--1)/1.3 var(--f-data); color: var(--ink-3); }
+  pre { padding: 16px; background: var(--bg-2); border: 1px solid var(--rule-soft); overflow: auto; font: var(--t--1)/1.5 var(--f-data); }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: var(--t--1); }
+  th, td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule-soft); vertical-align: top; }
+  th { font: 600 var(--t--1)/1.2 var(--f-data); }
+  footer.end { padding-block: 64px 120px; border-top: 2px solid var(--ink); color: var(--ink-3); font: var(--t--1)/1.5 var(--f-data); }
+  html.board main, html.board .top { display: none; }
+  .tiles { display: none; }
+  html.board .tiles { display: block; padding: 20px var(--gutter, 20px) 60px; }
+  .tiles header { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+  .tiles h1 { font-size: var(--t-3); }
+  .tiles header p { margin: 0; color: var(--ink-2); max-width: 52ch; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 22px 18px; }
+  .tile { position: relative; display: block; color: inherit; text-decoration: none; }
+  .tile .frame { position: relative; aspect-ratio: 1200 / 760; overflow: hidden; border: 1px solid var(--rule); background: var(--bg-2); }
+  .tile iframe { position: absolute; left: 0; top: 0; width: 1200px; height: 760px; border: 0; transform-origin: 0 0; transform: scale(var(--k, .37)); pointer-events: none; }
+  .tile .cap { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; font: 500 var(--t--1)/1.3 var(--f-data); }
+  .tile .cap span { color: var(--ink-3); }
+  .tile:hover .frame { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tiles .btn { white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="tiles" aria-label="All scrollbar types">
+  <header>
+    <div>
+      <h1>Sauce scrollbars</h1>
+      <p>Each style's second scrollbar type, shown in that style. Any type works with any style and any colours. Open a tile to scroll it for real.</p>
+    </div>
+    <button class="btn ghost" id="boardTheme" type="button">Dark</button>
+  </header>
+  <div class="grid" id="grid"></div>
+</div>
+
+<header class="top" data-nav>
+  <a class="mark" href="?">Sauce scrollbars</a>
+  <label>Type <select id="type"></select></label>
+  <label>Style <select id="style"></select></label>
+  <button id="theme" type="button" aria-pressed="false">Dark</button>
+</header>
+
+<main class="wrap">
+  <section class="hero" data-rail-label="Start">
+    <h1>Seven ways down the page</h1>
+    <p>The scrollbar is on screen for the whole visit, so it is designed like the header and the footer. Scroll, drag it, click it, hover it.</p>
+  </section>
+
+  <section class="part" data-rail-label="The rail">
+    <h2>The rail</h2>
+    <p>A marker on a track down the right edge, drawn from the style's world: a plug on its cable, the moon waxing, a ribbon hanging from the menu. Each section is a mark you can click, and a tag names the section you are in and how far through you are.</p>
+    <p>The rail is the default for every style. The other six types are for when the idea of the site wants something else.</p>
+    <figure id="fig1"></figure>
+  </section>
+
+  <section class="part" data-rail-label="The line">
+    <h2>The line</h2>
+    <p>A reading line under the header, filling as you read, with a tick where each section starts. Hover it and the tag tells you where a click would land; drag along it to scrub through the page. On phones it is a quiet progress line and touch scrolling stays as it is.</p>
+    <p>The simplest of the set, and the right one for editorial pages, short essays and anything with a strong header.</p>
+  </section>
+
+  <section class="part" data-rail-label="Segments">
+    <h2>Segments</h2>
+    <p>One bar per section down the edge, each as tall as its section and each filling as you read it. You can see the shape of the page at a glance: the long chapter, the short note, how much of this part is left.</p>
+    <p>Good for menus with courses, services with phases, ledgers with accounts, any page that is a list of parts.</p>
+  </section>
+
+  <section class="part" data-rail-label="Fill">
+    <h2>Fill</h2>
+    <p>The edge of the page soaks up the colour as you read. When you scroll fast the front of it stretches into a drip and springs back when you stop. Notches mark the sections.</p>
+    <p>Playful and physical: packs filling up, paint, ink, a glass being poured.</p>
+    <div class="strip" data-scroll="strip">
+      <div><b>Drip</b><span>the front stretches with speed</span></div>
+      <div><b>Flat</b><span>a clean edge, no drip</span></div>
+      <div><b>Any colour</b><span>it reads the accent token</span></div>
+      <div><b>Phones</b><span>slim, shown while scrolling</span></div>
+      <div><b>Reduced motion</b><span>no drip, no easing</span></div>
+    </div>
+  </section>
+
+  <section class="part" data-rail-label="The map">
+    <h2>The map</h2>
+    <p>A live miniature of the page itself, drawn from the real layout: headings dark, text as grey blocks, pictures as tone, buttons in the accent. It rests as a slim spine; hover it and the map opens. Drag the frame to move the view, or click anywhere on the map to go there.</p>
+    <p>For long documentation, contact sheets, portfolios and plans: anywhere seeing the whole page helps.</p>
+    <figure id="fig2"></figure>
+  </section>
+
+  <section class="part" data-rail-label="The dial">
+    <h2>The dial</h2>
+    <p>A dial in the corner. Turn it to scroll; the ring fills as you read and the number in the middle is how far through you are. Tap the middle and the sections open as a list above it.</p>
+    <p>The one type a thumb can reach on a phone, and a good object for brands made of knobs, instruments and machines.</p>
+    <pre><code>initScrollbar({ type: 'dial', skin: 'exploded-view' });</code></pre>
+  </section>
+
+  <section class="part" data-rail-label="The walker">
+    <h2>The walker</h2>
+    <p>A traveller on a path down the edge. A tram on its line with 45 degree jogs and a station at each section for a city service, footprints on switchbacks for a trail, a pin on a straight line for anything else. Drag anywhere on the path to go there.</p>
+    <p>The most illustrative of the set. The traveller can be your own drawing.</p>
+  </section>
+
+  <section class="part" data-rail-label="Everything else">
+    <h2>Everything else that scrolls</h2>
+    <p>Tables, code, menus, dialogs and panels get thin bars in the style's ink. Horizontal rows like the one above get their own track with a draggable thumb. High-contrast mode always gets the system scrollbars back.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Type</th><th>Best for</th><th>On phones</th></tr></thead>
+        <tbody>
+          <tr><td>rail</td><td>every style, with its skin</td><td>slim edge, shown while scrolling</td></tr>
+          <tr><td>line</td><td>editorial pages, essays</td><td>a progress line under the header</td></tr>
+          <tr><td>segments</td><td>menus, services, accounts</td><td>slim edge, shown while scrolling</td></tr>
+          <tr><td>fill</td><td>playful brands, packs, paint</td><td>slim edge, shown while scrolling</td></tr>
+          <tr><td>map</td><td>docs, portfolios, plans</td><td>a spine with the frame</td></tr>
+          <tr><td>dial</td><td>instruments, machines, knobs</td><td>in the corner, shown while scrolling</td></tr>
+          <tr><td>walker</td><td>trails, transit, journeys</td><td>slim path, shown while scrolling</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="end" data-rail-label="End">
+    Sauce scrollbars. Native scrolling stays in charge: wheel, keys, touch and find in page all work as usual.
+  </footer>
+</main>
+
+<script type="module">
+import { initScrollbar, SCROLL_TYPES } from '../kit/types.js';
+import { initStrip } from '../kit/rail.js';
+
+const $ = s => document.querySelector(s);
+const html = document.documentElement;
+const q = new URLSearchParams(location.search);
+const index = await fetch('../../sauce-styles/styles/index.json').then(r => r.json());
+
+const PICK = {
+  'riso-broadsheet': { type: 'line' }, 'field-ready': { type: 'segments' },
+  almanac: { type: 'segments' }, darkroom: { type: 'map' }, datasheet: { type: 'map' }, 'menu-card': { type: 'segments' },
+  'exploded-view': { type: 'dial' }, ledger: { type: 'segments' }, 'flyer-wall': { type: 'line' }, gallery: { type: 'map' },
+  'field-guide': { type: 'walker', path: 'switchback', walker: 'steps' }, civic: { type: 'walker', path: 'metro', walker: 'tram' },
+  floodlit: { type: 'segments' }, seamless: { type: 'fill' }, 'window-seat': { type: 'walker', path: 'meander', walker: 'tram' },
+};
+const WALKER = { 'field-guide': { path: 'switchback', walker: 'steps' }, civic: { path: 'metro', walker: 'tram' }, 'window-seat': { path: 'meander', walker: 'tram' } };
+
+const theme = q.get('theme');
+if (theme === 'dark' || theme === 'light') html.dataset.theme = theme;
+
+if (!q.get('type') && !q.get('style')) {
+  html.classList.add('board');
+  html.classList.remove('loading');
+  const grid = $('#grid');
+  for (const s of index) {
+    const pick = PICK[s.id] || { type: 'rail' };
+    const src = `?style=${s.id}&type=${pick.type}&at=0.46&hold=1${pick.type === 'map' || false ? '&open=1' : ''}`;
+    const a = document.createElement('a');
+    a.className = 'tile'; a.href = src.replace('&hold=1', '').replace('&open=1', '').replace('&at=0.46', '');
+    a.innerHTML = `<div class="frame"><iframe loading="lazy" tabindex="-1" title="${pick.type} in ${s.id}"></iframe></div><div class="cap"><b>${pick.type}</b><span>${s.id}</span></div>`;
+    a.querySelector('iframe').dataset.src = src;
+    grid.append(a);
+  }
+  const fit = () => document.querySelectorAll('.tile .frame').forEach(f => f.style.setProperty('--k', (f.clientWidth / 1200).toFixed(4)));
+  const load = () => document.querySelectorAll('.tile iframe').forEach(f => { f.src = f.dataset.src + (html.dataset.theme ? '&theme=' + html.dataset.theme : ''); });
+  addEventListener('resize', fit); fit(); load();
+  initScrollbar({ type: 'rail', skin: 'riso-broadsheet' });
+  const tb = $('#boardTheme');
+  const label = () => { tb.textContent = html.dataset.theme === 'dark' ? 'Light' : 'Dark'; };
+  label();
+  tb.addEventListener('click', () => { html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark'; label(); load(); });
+} else {
+  const styleSel = $('#style'), typeSel = $('#type');
+  for (const s of index) styleSel.append(new Option(s.id, s.id));
+  for (const t of SCROLL_TYPES) typeSel.append(new Option(t, t));
+  let bar = null;
+  const state = { style: index.find(s => s.id === q.get('style')) ? q.get('style') : 'riso-broadsheet' };
+  state.type = SCROLL_TYPES.includes(q.get('type')) ? q.get('type') : (PICK[state.style] || { type: 'rail' }).type;
+
+  async function loadStyle(id) {
+    const s = index.find(x => x.id === id);
+    const fonts = $('#fonts'), tokens = $('#tokens'), href = `../../sauce-styles/styles/${id}/tokens.css`;
+    html.classList.add('swap');
+    const waits = [];
+    if (fonts.getAttribute('href') !== s.fonts) waits.push(new Promise(r => { fonts.onload = r; fonts.onerror = r; fonts.href = s.fonts; }));
+    if (tokens.getAttribute('href') !== href) waits.push(new Promise(r => { tokens.onload = r; tokens.onerror = r; tokens.href = href; }));
+    await Promise.all(waits);
+    const img = (n, sample) => sample ? `<img src="../../sauce-styles/${sample.src}" width="${sample.width}" height="${sample.height}" alt="Sample plate for the ${id} style"><figcaption>The ${id} sample plate, drawn on the map as a block of tone.</figcaption>` : '';
+    $('#fig1').innerHTML = img(1, s.sample);
+    $('#fig2').innerHTML = img(2, s.sample);
+    await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]);
+    requestAnimationFrame(() => requestAnimationFrame(() => html.classList.remove('swap')));
+  }
+
+  function mount() {
+    if (bar) bar.destroy();
+    const extra = state.type === 'walker' ? (WALKER[state.style] || {}) : {};
+    bar = initScrollbar({ type: state.type, skin: state.style, ...extra });
+    $('meta[name="theme-color"]').content = getComputedStyle(document.body).backgroundColor;
+    history.replaceState(null, '', `?style=${state.style}&type=${state.type}` + (html.dataset.theme ? '&theme=' + html.dataset.theme : ''));
+  }
+
+  styleSel.value = state.style; typeSel.value = state.type;
+  styleSel.addEventListener('change', async () => {
+    state.style = styleSel.value;
+    state.type = (PICK[state.style] || { type: 'rail' }).type;
+    typeSel.value = state.type;
+    await loadStyle(state.style); mount();
+  });
+  typeSel.addEventListener('change', () => { state.type = typeSel.value; mount(); });
+  const tbtn = $('#theme');
+  const dark = () => html.dataset.theme === 'dark' || (!html.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+  const tlabel = () => { tbtn.textContent = dark() ? 'Light' : 'Dark'; tbtn.setAttribute('aria-pressed', String(dark())); };
+  tbtn.addEventListener('click', () => { html.dataset.theme = dark() ? 'light' : 'dark'; tlabel(); mount(); });
+
+  await loadStyle(state.style);
+  html.classList.remove('loading');
+  tlabel();
+  mount();
+  document.querySelectorAll('[data-scroll="strip"]').forEach(initStrip);
+
+  const at = parseFloat(q.get('at'));
+  if (at >= 0) {
+    await new Promise(r => setTimeout(r, 250));
+    scrollTo({ top: at * (html.scrollHeight - innerHeight), behavior: 'instant' });
+  }
+  if (q.get('hold')) setInterval(() => bar && bar.el.setAttribute('data-active', ''), 200);
+  if (q.get('open')) setTimeout(() => { bar && bar.el.setAttribute('data-open', ''); bar && bar.measure(); }, 300);
+}
+</script>
+</body>
+</html>

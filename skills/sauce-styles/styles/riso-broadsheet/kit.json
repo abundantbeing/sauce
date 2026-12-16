@@ -1,0 +1,39 @@
+{
+ "style": "riso-broadsheet",
+ "fonts": "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap",
+ "heroes": [
+  "type",
+  "picture",
+  "object",
+  "live"
+ ],
+ "parts": {
+  "masthead": [
+   "hung from a wire and slack when idle",
+   "a stamped date block",
+   "a folded corner with the issue"
+  ],
+  "divider": [
+   "registration marks",
+   "a cut line",
+   "a band of halftone"
+  ],
+  "list": [
+   "a contents column with dates",
+   "a ruled table of issues",
+   "a stack of slips"
+  ],
+  "action": [
+   "a slip to tear off",
+   "a rubber stamp",
+   "a plug and its socket"
+  ]
+ },
+ "cliche": "a beige page with a grain overlay, a serif headline in one colour and halftone dots sprinkled over everything as decoration",
+ "signals": [
+  "one ink, overprinted where two shapes meet",
+  "misregistration of a few pixels on large type only",
+  "pictures printed as halftone with visible dots",
+  "the columns and rules of a broadsheet"
+ ]
+}

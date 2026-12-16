@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "title": "Kiln Log / Firing review",
+  "scope": "Source review of the reduced dashboard example. No browser measurements claimed.",
+  "findings": [
+    {
+      "label": "Keep the kiln's own language",
+      "status": "Keep",
+      "basis": "Source",
+      "location": "After example, firing curve and cone marks",
+      "observation": "The curve distinguishes planned and actual heat. Cone positions tell a potter something a generic progress bar cannot.",
+      "next": "Keep the firing curve and cone marks together.",
+      "check": "The plan, current firing and cone marks are still present after the next layout change."
+    },
+    {
+      "label": "Check the live curve on a short phone",
+      "status": "Unverified",
+      "basis": "Inferred",
+      "location": "After example, chart resize logic",
+      "observation": "The chart calculates its plot from the measured width. There is no captured evidence here that the labels fit on a narrow phone.",
+      "next": "Capture the firing curve at 390 px before changing the layout.",
+      "check": "Read both temperature and cone labels without sideways scrolling."
+    }
+  ]
+}

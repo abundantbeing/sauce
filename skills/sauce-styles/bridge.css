@@ -1,0 +1,27 @@
+:root .iso, :root .iso[data-theme] {
+  --anatomy-page: var(--bg); --anatomy-card: var(--bg); --anatomy-paper: var(--bg);
+  --anatomy-face: var(--bg); --anatomy-top: color-mix(in oklab, var(--bg) 70%, white);
+  --anatomy-text: var(--ink-2); --anatomy-strong: var(--ink); --anatomy-muted: var(--ink-3);
+  --anatomy-shade-0: color-mix(in oklab, var(--ink) 22%, var(--bg));
+  --anatomy-shade-1: color-mix(in oklab, var(--ink) 15%, var(--bg));
+  --anatomy-shade-2: color-mix(in oklab, var(--ink) 9%, var(--bg));
+  --anatomy-shade-3: color-mix(in oklab, var(--ink) 4%, var(--bg));
+  --anatomy-lit-top: color-mix(in oklab, var(--accent) 35%, var(--bg));
+  --anatomy-lit-shade: color-mix(in oklab, var(--accent) 60%, var(--bg));
+  --anatomy-hi: var(--ink); --anatomy-mid: var(--ink-3);
+  --anatomy-lo: color-mix(in oklab, var(--ink) 40%, var(--bg));
+  --anatomy-faint: color-mix(in oklab, var(--ink) 20%, var(--bg));
+  --anatomy-lit: var(--accent);
+  --anatomy-halo: var(--ink); --anatomy-halo-opacity: .16; --anatomy-dot: var(--ink);
+  --anatomy-mono: var(--f-data);
+  --anatomy-lift: none;
+}
+
+:root {
+  --stage-bg: transparent;
+  --stage-outline: var(--outline, var(--ink));
+  --stage-accent: var(--accent);
+  --stage-halo: var(--ink);
+  --stage-mat-1: var(--mat-1); --stage-mat-2: var(--mat-2); --stage-mat-3: var(--mat-3);
+  --stage-mat-4: var(--mat-4); --stage-mat-5: var(--mat-5); --stage-mat-6: var(--mat-6);
+}

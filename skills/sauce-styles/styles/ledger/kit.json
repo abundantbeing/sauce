@@ -1,0 +1,47 @@
+{
+ "style": "ledger",
+ "fonts": "https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Courier+Prime:wght@400;700&display=swap",
+ "heroes": [
+  "type",
+  "live",
+  "object",
+  "plan"
+ ],
+ "moods": [
+  "graphite",
+  "steel",
+  "forest",
+  "ocean",
+  "bone",
+  "brick"
+ ],
+ "parts": {
+  "list": [
+   "green-ruled columns",
+   "the adding-machine tape",
+   "a statement of account"
+  ],
+  "marks": [
+   "totals double-underlined",
+   "red ink for what is owed",
+   "a tick in the margin"
+  ],
+  "action": [
+   "a fee slip",
+   "a received stamp",
+   "a consultation booked as a line in the book"
+  ],
+  "divider": [
+   "a ruled total line",
+   "the gutter of the bound book",
+   "a carried-forward line"
+  ]
+ },
+ "cliche": "navy and gold, a stock handshake and a skyline, and icon cards for services",
+ "signals": [
+  "green-ruled columns with real figures",
+  "totals double-underlined",
+  "red ink used only for red figures",
+  "fees in plain numbers"
+ ]
+}

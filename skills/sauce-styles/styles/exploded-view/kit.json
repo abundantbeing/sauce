@@ -1,0 +1,47 @@
+{
+ "style": "exploded-view",
+ "fonts": "https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&family=Martian+Mono:wght@400;500&display=swap",
+ "heroes": [
+  "stage",
+  "plan",
+  "demo",
+  "type"
+ ],
+ "moods": [
+  "steel",
+  "graphite",
+  "heat",
+  "ocean",
+  "citrus",
+  "brick"
+ ],
+ "parts": {
+  "figure": [
+   "an exploded assembly with leader lines",
+   "a section cut",
+   "the bill of materials"
+  ],
+  "list": [
+   "a bill of materials",
+   "a tolerance table",
+   "assembly order"
+  ],
+  "action": [
+   "a part tag",
+   "a spec plate",
+   "a build-to-order sheet"
+  ],
+  "divider": [
+   "a centreline with dimensions",
+   "an axis the parts travel along",
+   "a datum line"
+  ]
+ },
+ "cliche": "a product render floating on black with neon edges, spinning on its own",
+ "signals": [
+  "parts separate along their axes as you scroll",
+  "leader lines to real part names",
+  "real dimensions",
+  "the order it goes together"
+ ]
+}

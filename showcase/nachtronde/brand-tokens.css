@@ -1,0 +1,31 @@
+:root, :root[data-theme] {
+  color-scheme: dark;
+  --bg: #051109;
+  --bg-2: #0B1A11;
+  --bg-3: #15261B;
+  --ink: #E9F1EA;
+  --ink-2: #BAC7BE;
+  --ink-3: #8D9C92;
+  --rule: #E9F1EA;
+  --rule-soft: #24382B;
+  --accent: #EBA613;
+  --accent-ink: #F2B83F;
+  --focus: #E9F1EA;
+  --on-accent: #000000;
+  --mat-1: #EBA613;
+  --mat-2: #E9F1EA;
+  --mat-3: #15261B;
+  --name-dim: #56695C;
+  --lamp: 255, 226, 160;
+  --paper: #E6EFE7;
+  --paper-2: #D3DED5;
+  --paper-ink: #051109;
+  --paper-ink-2: #2C3D31;
+  --paper-accent-ink: #7A5200;
+}
+:root {
+  --night-bg: #051109; --night-bg-2: #0B1A11; --night-bg-3: #15261B;
+  --night-ink: #E9F1EA; --night-ink-2: #BAC7BE; --night-ink-3: #8D9C92;
+  --night-rule-soft: #24382B; --night-accent-ink: #F2B83F;
+  --paper-3: #C4D1C7; --paper-ink-3: #46574B; --paper-rule-soft: #B3C3B7; --gold-ink: #2C2000; --gold-pin: #F7C75A;
+}

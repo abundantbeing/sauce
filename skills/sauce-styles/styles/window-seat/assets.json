@@ -1,0 +1,31 @@
+{
+ "style": "window-seat",
+ "out": "art/_source",
+ "note": "The default art set for this style. Real photographs of the place come first; these are stand-ins until they arrive, or public-domain photographs of the actual place when there is no image generation. Every subject starting with WRITE: is guidance; replace it with a real subject from the client's world before running (sauce_gen refuses WRITE: subjects).",
+ "jobs": [
+  {
+   "name": "hero-view",
+   "kind": "photo",
+   "aspect": "landscape",
+   "subject": "WRITE: the place's best view at its best hour, with a calm sky or field where the name will sit"
+  },
+  {
+   "name": "stop-one",
+   "kind": "photo",
+   "aspect": "landscape",
+   "subject": "WRITE: the first stop of the trip or the first room of the stay, seen from where a guest would stand"
+  },
+  {
+   "name": "stop-two",
+   "kind": "photo",
+   "aspect": "portrait",
+   "subject": "WRITE: the second stop, a closer view, framed vertically"
+  },
+  {
+   "name": "footer-dusk",
+   "kind": "photo",
+   "aspect": "landscape",
+   "subject": "WRITE: the same place at dusk with a wide plain sky for the name"
+  }
+ ]
+}

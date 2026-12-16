@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dither print: the rule stack</title>
+<meta name="description" content="Cards that stack as you scroll, each with a character printed in two-colour Bayer dither that comes together out of loose dots and pulls a happy face as its card lands; then three figures that print the same way.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../kit/dither-print.css">
+<style>
+  :root { --night: #07070e; --star: #f7f3ea; --gutter: clamp(1.25rem, 4vw, 3.5rem); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--night); color: var(--star); font: 400 1.05rem/1.55 system-ui, sans-serif; }
+  ::selection { background: #ffbf2e; color: #07070e; }
+  h1, h3 { margin: 0; font-family: Archivo, system-ui, sans-serif; font-weight: 700; letter-spacing: -0.02em; line-height: 0.98; }
+  .wrap { max-width: 84rem; margin: 0 auto; padding: 0 var(--gutter); }
+  .intro { padding: 28vh 0 6vh; }
+  .intro h1 { font-size: clamp(2.6rem, 6vw, 5.2rem); max-width: 12ch; }
+  .intro p { max-width: 32rem; color: rgba(247, 243, 234, 0.7); }
+
+  .stack { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .stack::after { content: ''; height: 22svh; }
+  .card { position: sticky; top: calc(5rem + var(--i) * 0.85rem); }
+  .card__in { display: grid; gap: 1.25rem; padding: 0.75rem 0.75rem 1.6rem; border-radius: 1.75rem; background: var(--bg); color: var(--fg);
+    border-top: 1px solid rgba(255, 255, 255, 0.35); transform-origin: 50% 0; }
+  .card__print { height: 9.5rem; }
+  .card__words { display: grid; gap: 0.9rem; padding: 0 0.85rem; }
+  .tag { margin: 0; font: 500 0.7rem/1 'IBM Plex Mono', monospace; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.72; }
+  .card h3 { font-size: clamp(1.6rem, 2.9vw, 2.6rem); max-width: 15ch; }
+  .card p:not(.tag) { margin: 0; max-width: 34rem; opacity: 0.85; }
+  @media (min-width: 1024px) {
+    .stack { gap: 2rem; }
+    .card { top: calc(7.5rem + var(--i) * 1.3rem); }
+    .card__in { grid-template-columns: 1fr auto; align-items: center; gap: 3rem; padding: 1rem; border-radius: 2.25rem; }
+    .card__words { padding: 2rem 0 2rem 2.5rem; }
+    .card__print { order: 2; width: clamp(15rem, 23vw, 20rem); height: auto; aspect-ratio: 1; border-radius: 1.6rem; }
+  }
+
+  .figs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 0.9rem; margin: 0; padding: 18vh 0 40vh; }
+  .figs dt { margin: 0; }
+  .figs .dp { aspect-ratio: 5 / 4; --panel: #f2a414; --ink: #3a2cf0; font-family: Archivo, system-ui, sans-serif; }
+  .figs dd { margin: 0.85rem 0 0; color: rgba(247, 243, 234, 0.7); }
+  @media (min-width: 1024px) { .figs { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } .figs .dp { aspect-ratio: 1; } }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="intro">
+    <h1>Three things we will not bend on</h1>
+    <p>Scroll. Each friend comes together out of loose dots as its card rises into the stack, and smiles the moment it lands.</p>
+  </section>
+
+  <ol class="stack">
+    <li class="card" style="--i: 0; --bg: #f3eee4; --fg: #0d0c16">
+      <div class="card__in">
+        <div class="card__words"><p class="tag">House rule</p><h3>You own what runs your business</h3><p>Code in your name, accounts in your name, keys in your vault.</p></div>
+        <div class="dp card__print" data-face="bear" data-ink="#0d0c16" style="--panel: #e7dfcf; --ink: #0d0c16" aria-hidden="true">
+          <span class="dp__cap"><span>Bear</span><span class="dp__state"><b data-when="forming">Developing</b><b data-when="happy">Agrees</b></span></span>
+        </div>
+      </div>
+    </li>
+    <li class="card" style="--i: 1; --bg: #ffbf2e; --fg: #0d0c16">
+      <div class="card__in">
+        <div class="card__words"><p class="tag">House rule</p><h3>Keep is a good answer</h3><p>Most of a stack should stay. Say which, out loud, before building anything.</p></div>
+        <div class="dp card__print" data-face="cat" data-ink="#0d0c16" style="--panel: #f2a414; --ink: #0d0c16" aria-hidden="true">
+          <span class="dp__cap"><span>Cat</span><span class="dp__state"><b data-when="forming">Developing</b><b data-when="happy">Agrees</b></span></span>
+        </div>
+      </div>
+    </li>
+    <li class="card" style="--i: 2; --bg: #3a2cf0; --fg: #f7f3ea">
+      <div class="card__in">
+        <div class="card__words"><p class="tag">House rule</p><h3>A person stays in charge</h3><p>Agents draft and sort. Anything that goes out waits for a person to say yes.</p></div>
+        <div class="dp card__print" data-face="ghost" data-ink="#ffbf2e" data-light style="--panel: #2316c4; --ink: #ffbf2e" aria-hidden="true">
+          <span class="dp__cap"><span>Ghost</span><span class="dp__state"><b data-when="forming">Developing</b><b data-when="happy">Agrees</b></span></span>
+        </div>
+      </div>
+    </li>
+  </ol>
+
+  <dl class="figs">
+    <div><dt><span class="sr">1</span><div class="dp" data-text="1" aria-hidden="true"><span class="dp__cap"><span>Person</span><span class="dp__state"><b data-when="forming">Counting</b><b data-when="happy">Checked</b></span></span></div></dt><dd>person, from the first call to the handover</dd></div>
+    <div><dt><span class="sr">0</span><div class="dp" data-text="0" aria-hidden="true"><span class="dp__cap"><span>Handoffs</span><span class="dp__state"><b data-when="forming">Counting</b><b data-when="happy">Checked</b></span></span></div></dt><dd>handoffs between vendors</dd></div>
+    <div><dt><span class="sr">1 day</span><div class="dp" data-text="1&#10;day" aria-hidden="true"><span class="dp__cap"><span>Reply</span><span class="dp__state"><b data-when="forming">Counting</b><b data-when="happy">Checked</b></span></span></div></dt><dd>to a reply, every time</dd></div>
+  </dl>
+</main>
+
+<script type="module">
+import { ditherPrint, scrollProgress } from '../kit/dither-print.js';
+
+function face(kind, happy) {
+  return (ctx, w, h) => {
+    const S = Math.min(w, h * 0.84);
+    const cx = w / 2;
+    const cy = (h - S) * 0.3 + S / 2;
+    const r = S * 0.36;
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    if (kind === 'bear') {
+      for (const s of [-1, 1]) { ctx.moveTo(cx + s * r * 0.72 + r * 0.3, cy - r * 0.78); ctx.arc(cx + s * r * 0.72, cy - r * 0.78, r * 0.3, 0, Math.PI * 2); }
+      ctx.moveTo(cx + r, cy); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    } else if (kind === 'cat') {
+      ctx.moveTo(cx - r, cy + r * 0.2);
+      ctx.lineTo(cx - r * 0.95, cy - r * 1.15); ctx.lineTo(cx - r * 0.35, cy - r * 0.8);
+      ctx.lineTo(cx + r * 0.35, cy - r * 0.8); ctx.lineTo(cx + r * 0.95, cy - r * 1.15);
+      ctx.lineTo(cx + r, cy + r * 0.2);
+      ctx.quadraticCurveTo(cx + r, cy + r, cx, cy + r * 0.95);
+      ctx.quadraticCurveTo(cx - r, cy + r, cx - r, cy + r * 0.2);
+    } else {
+      ctx.moveTo(cx - r, cy + r);
+      ctx.lineTo(cx - r, cy - r * 0.1);
+      ctx.arc(cx, cy - r * 0.1, r, Math.PI, 0);
+      ctx.lineTo(cx + r, cy + r);
+      for (let i = 0; i < 4; i++) { const x0 = cx + r - (i * 2 * r) / 4; ctx.quadraticCurveTo(x0 - r / 4, cy + r * 0.7, x0 - r / 2, cy + r); }
+    }
+    ctx.closePath();
+    ctx.fillStyle = '#dcdcdc'; ctx.fill();
+    ctx.lineWidth = S * 0.04; ctx.strokeStyle = '#4a4a4a'; ctx.stroke();
+    const ex = r * 0.42, ey = cy + r * 0.05;
+    for (const s of [-1, 1]) {
+      if (happy) {
+        ctx.beginPath(); ctx.lineWidth = S * 0.055; ctx.strokeStyle = '#000'; ctx.lineCap = 'round';
+        ctx.arc(cx + s * ex, ey + r * 0.08, r * 0.17, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke();
+        ctx.beginPath(); ctx.fillStyle = '#8a8a8a'; ctx.arc(cx + s * r * 0.62, ey + r * 0.38, r * 0.12, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.beginPath(); ctx.fillStyle = '#000'; ctx.ellipse(cx + s * ex, ey, r * 0.17, r * 0.24, s * 0.18, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.fillStyle = '#fff'; ctx.arc(cx + s * ex - r * 0.05, ey - r * 0.09, r * 0.06, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+  };
+}
+
+const cards = [...document.querySelectorAll('.card')];
+cards.forEach((li, i) => {
+  const frame = li.querySelector('.dp');
+  const print = ditherPrint(frame, {
+    calm: face(frame.dataset.face, false),
+    happy: face(frame.dataset.face, true),
+    ink: frame.dataset.ink,
+    light: frame.hasAttribute('data-light'),
+    seed: i + 3,
+    lazy: false,
+  });
+  scrollProgress(li, {
+    end: () => parseFloat(getComputedStyle(li).top) || 0,
+    onProgress: (p) => { print.set(p / 0.88); print.smile(p > 0.985); },
+  });
+  const next = cards[i + 1];
+  if (next) {
+    const inner = li.querySelector('.card__in');
+    scrollProgress(next, {
+      end: () => parseFloat(getComputedStyle(next).top) || 0,
+      onProgress: (p) => { inner.style.transform = `translateY(${-10 * p}px) scale(${1 - 0.07 * p})`; },
+    });
+  }
+});
+
+document.querySelectorAll('.figs .dp').forEach((frame, i) => {
+  const print = ditherPrint(frame, { text: frame.dataset.text, ink: '#3a2cf0', seed: i + 21 });
+  const fig = frame.closest('div');
+  scrollProgress(fig, {
+    end: () => innerHeight * (0.45 - i * 0.04),
+    onProgress: (p) => { print.set(p / 0.9); print.smile(p > 0.985); },
+  });
+});
+</script>
+</body>
+</html>

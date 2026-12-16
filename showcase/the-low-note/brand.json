@@ -1,0 +1,17 @@
+{
+  "name": "The Low Note",
+  "tagline": "Jazz five nights a week, forty-two steps below Pell Street.",
+  "site": "https://thelownote.example",
+  "style": "flyer-wall",
+  "theme": "dark",
+  "colors": {
+    "bg": "#0A0A0B",
+    "ink": "#EEE8DD",
+    "accent": "#E9A23B",
+    "onAccent": "#0A0A0B"
+  },
+  "image": "hero.webp",
+  "monogram": "LN",
+  "out": "brand",
+  "base": "brand/"
+}

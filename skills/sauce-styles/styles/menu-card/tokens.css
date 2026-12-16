@@ -1,0 +1,50 @@
+:root{
+  color-scheme:light;
+  --bg:#F7F5F0; --bg-2:#EDEAE2; --bg-3:#E0DCD1;
+  --ink:#1B1A17; --ink-2:#3A3833; --ink-3:#5C5850;
+  --rule:#1B1A17; --rule-soft:#CFCABE;
+  --accent:#7A1F2B; --on-accent:#F7F5F0; --accent-ink:#7A1F2B;
+  --focus:#7A1F2B;
+  --press:inset 0 1px 0 rgba(255,255,255,.6), inset 0 -1px 0 rgba(0,0,0,.06);
+  --mat-1:#7A1F2B; --mat-2:#F7F5F0; --mat-3:#1B1A17; --mat-4:#C9A86A; --mat-5:#4A6B4F; --mat-6:#E8E1D3;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#15100F; --bg-2:#1E1716; --bg-3:#2A201E;
+  --ink:#F2ECE4; --ink-2:#D3CABF; --ink-3:#A79C90;
+  --rule:#F2ECE4; --rule-soft:#3D3230;
+  --accent:#F3B562; --on-accent:#15100F; --accent-ink:#F3B562;
+  --focus:#F3B562;
+  --press:inset 0 1px 0 rgba(255,255,255,.04), inset 0 -1px 0 rgba(0,0,0,.3);
+  --mat-1:#F3B562; --mat-2:#F2ECE4; --mat-3:#2A201E; --mat-4:#C9A86A; --mat-5:#5E8763; --mat-6:#7A1F2B;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#15100F; --bg-2:#1E1716; --bg-3:#2A201E;
+    --ink:#F2ECE4; --ink-2:#D3CABF; --ink-3:#A79C90;
+    --rule:#F2ECE4; --rule-soft:#3D3230;
+    --accent:#F3B562; --on-accent:#15100F; --accent-ink:#F3B562;
+    --focus:#F3B562;
+    --press:inset 0 1px 0 rgba(255,255,255,.04), inset 0 -1px 0 rgba(0,0,0,.3);
+    --mat-1:#F3B562; --mat-2:#F2ECE4; --mat-3:#2A201E; --mat-4:#C9A86A; --mat-5:#5E8763; --mat-6:#7A1F2B;
+  }
+}
+:root{
+  --f-display:"Gloock","Didot","Bodoni 72",Georgia,serif;
+  --f-text:"Libre Caslon Text","Big Caslon",Georgia,serif;
+  --f-data:"Libre Caslon Text",Georgia,serif;
+  --display-settings:normal; --display-weight:400; --display-case:none; --display-track:-.01em;
+  --t--1:.875rem;
+  --t-0:clamp(1.0625rem,1rem + .3vw,1.25rem);
+  --t-1:clamp(1.3rem,1.15rem + .6vw,1.65rem);
+  --t-2:clamp(1.75rem,1.4rem + 1.4vw,2.6rem);
+  --t-3:clamp(2.3rem,1.7rem + 2.6vw,3.9rem);
+  --t-4:clamp(3rem,2rem + 5.7vw,6.4rem);
+  --lh-tight:1; --lh-text:1.6;
+  --gutter:clamp(18px,4vw,56px); --max:1240px; --section:clamp(56px,8vw,128px);
+  --radius:0;
+  --rule-w:2px; --hair:1px;
+  --ease-out:cubic-bezier(.2,.8,.25,1); --ease-in:cubic-bezier(.5,0,.75,0); --ease-io:cubic-bezier(.6,0,.3,1);
+  --dur-1:.2s; --dur-2:.4s; --dur-3:.8s; --dur-4:1.4s;
+}

@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hotswap 65: every switch, taken apart</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="A sauce-stage demo: a 3D exploded-view hero driven by scroll, in the exploded-view style.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&family=Martian+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../sauce-styles/styles/exploded-view/tokens.css">
+<link rel="stylesheet" href="../../../sauce-styles/base.css">
+<link rel="stylesheet" href="../../../sauce-styles/bridge.css">
+<link rel="stylesheet" href="../../../sauce-nav-footer/kit/nav.css">
+<link rel="stylesheet" href="../../stage/stage.css">
+<link rel="stylesheet" href="../../../sauce-scrollbar/kit/scrollbar.css">
+<link rel="stylesheet" href="../../../sauce-scrollbar/kit/skins.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script>
+  try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  const q = new URLSearchParams(location.search);
+  if (q.get('theme')) document.documentElement.dataset.theme = q.get('theme');
+  if (q.get('reduce') === '1') document.documentElement.dataset.reduceMotion = 'true';
+  if (q.has('poster')) document.documentElement.classList.add('poster-mode');
+</script>
+<style>
+  .bar { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px;
+         padding: 14px var(--gutter); border-bottom: 2px solid transparent; }
+  [data-nav][data-scrolled] .bar { background: var(--bg); border-bottom-color: var(--rule); padding-block: 8px; }
+  .mark { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 700 var(--t-0)/1 var(--f-display); letter-spacing: -.02em; }
+  .mark svg { width: 26px; height: 26px; }
+  .links { display: flex; gap: 4px; justify-self: center; }
+  .links a { padding: 0 12px; text-decoration: none; font-weight: 500; }
+  .links a[aria-current] { text-decoration: none; background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 3px no-repeat; }
+  .links a:hover { background: linear-gradient(var(--ink), var(--ink)) 0 100% / 100% 3px no-repeat; }
+  .right { display: flex; align-items: center; gap: 12px; }
+  .readout { font: 500 var(--t--1)/1 var(--f-data); color: var(--ink-2); min-width: 15ch; text-align: right; }
+  .readout b { font-weight: 500; color: var(--ink); }
+  .order { min-height: 44px; padding: 0 18px; }
+
+  .keycap-btn { position: relative; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .keycap-btn .cap { position: absolute; inset: 4px 4px 7px; background: var(--bg-2); border: 2px solid var(--ink);
+    transition: transform var(--dur-1) var(--ease-out); }
+  .keycap-btn .cap::after { content: ""; position: absolute; left: 50%; top: 5px; width: 6px; height: 3px; margin-left: -3px; background: var(--ink-3); }
+  .keycap-btn[data-mode="dark"] .cap::after { background: var(--accent); box-shadow: 0 0 0 2px color-mix(in oklab, var(--accent) 35%, transparent); }
+  .keycap-btn:active .cap, .keycap-btn.pressed .cap { transform: translateY(3px); }
+  .keycap-btn .cap span { position: absolute; inset: auto 0 4px; text-align: center; font: 500 9px/1 var(--f-data); color: var(--ink-2); }
+  .menu-btn { display: none; min-width: 72px; }
+  .menu-btn .cap { inset: 4px 2px 7px; }
+  .menu-btn .cap span { inset: auto 0 9px; font-size: 11px; color: var(--ink); }
+  .menu-btn .cap::after { display: none; }
+
+  [data-nav-sheet] { display: flex; flex-direction: column; justify-content: flex-end; padding: 0; background: color-mix(in oklab, var(--ink) 35%, transparent);
+    clip-path: none; transition: background-color var(--dur-2); }
+  [data-nav-sheet][data-state="opening"], [data-nav-sheet][data-state="closing"] { background: transparent; clip-path: none; }
+  .tray { background: var(--bg); border-top: 2px solid var(--rule); padding: 18px var(--gutter) max(24px, env(safe-area-inset-bottom));
+    transform: none; transition: transform var(--dur-3) var(--ease-out); }
+  [data-nav-sheet][data-state="opening"] .tray, [data-nav-sheet][data-state="closing"] .tray { transform: translateY(100%); }
+  .tray-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .tray-head p { margin: 0; font: 500 var(--t--1)/1 var(--f-data); color: var(--ink-2); }
+  .tray-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 2px solid var(--rule); list-style: none; padding: 0; margin: 0 0 16px; }
+  .tray-grid li { border: 1px solid var(--rule-soft); }
+  .tray-grid a { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; width: 100%; min-height: 84px; padding: 12px 14px; text-decoration: none; font: 600 var(--t-1)/1.1 var(--f-display); }
+  .tray-grid a small { font: 500 var(--t--1)/1.3 var(--f-data); color: var(--ink-2); margin-top: 6px; }
+  .tray-grid a[aria-current] { background: linear-gradient(var(--accent), var(--accent)) 0 0 / 4px 100% no-repeat; }
+  .tray-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .close { min-height: 44px; padding: 0 14px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); cursor: pointer; font-weight: 600; }
+
+  @media (max-width: 1079px) {
+    .links, .readout { display: none; }
+    .menu-btn { display: inline-block; }
+    .bar { grid-template-columns: 1fr auto; }
+  }
+  @media (max-width: 420px) { .order { padding: 0 12px; } }
+
+  .track { position: relative; height: 640vh; }
+  .chapters { position: absolute; inset: 0; pointer-events: none; }
+  .chapter { position: absolute; left: 0; right: 0; height: 100svh; display: flex; align-items: flex-end;
+             top: calc(var(--at) * (100% - 100svh)); padding: 0 var(--gutter) clamp(24px, 6vh, 64px); }
+  .chapter.right { justify-content: flex-end; }
+  .chapter .box { pointer-events: auto; max-width: 30rem; }
+  .chapter:first-child .box { max-width: min(44rem, 46vw); }
+  .chapter h1, .chapter h2 { margin-bottom: .35em; }
+  .chapter h1 { font-size: var(--t-4); max-width: 14ch; }
+  .chapter p { font-size: var(--t-1); line-height: 1.4; max-width: 30ch; }
+  .chapter .data { color: var(--ink-2); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+  .specs { padding-block: var(--section); }
+  .specs h2 { margin-bottom: 1em; }
+  @media (max-width: 760px) {
+    .chapter, .chapter.right { justify-content: stretch; align-items: flex-end; }
+    .chapter .box { max-width: none; width: 100%; background: var(--bg); border-top: var(--rule-w) solid var(--rule); padding: 14px 0 4px; }
+    .chapter h1 { font-size: var(--t-3); }
+    .chapter p { font-size: var(--t-0); }
+  }
+
+  .foot { border-top: 2px solid var(--rule); padding: clamp(40px, 6vw, 88px) var(--gutter) 28px; }
+  .plate { position: relative; border: 2px solid var(--ink); padding: clamp(14px, 2.4vw, 28px) clamp(22px, 3.4vw, 44px); margin-bottom: clamp(32px, 5vw, 64px); }
+  .plate i { position: absolute; width: 9px; height: 9px; border: 2px solid var(--ink); border-radius: 50%; }
+  .plate i::after { content: ""; position: absolute; left: 50%; top: -1px; bottom: -1px; width: 2px; margin-left: -1px; background: var(--ink); transform: rotate(40deg); }
+  .plate i:nth-child(1) { left: 8px; top: 8px; } .plate i:nth-child(2) { right: 8px; top: 8px; }
+  .plate i:nth-child(3) { left: 8px; bottom: 8px; } .plate i:nth-child(4) { right: 8px; bottom: 8px; }
+  .plate-name { display: block; font: 800 100px/.86 var(--f-display); letter-spacing: -.035em; }
+  .plate-row { display: flex; justify-content: space-between; gap: 16px; margin-top: 10px; font: 500 var(--t--1)/1.3 var(--f-data); color: var(--ink-2); flex-wrap: wrap; }
+  .foot-grid { display: grid; grid-template-columns: 1.3fr repeat(3, 1fr); gap: clamp(24px, 4vw, 56px); }
+  .foot h2 { font: 600 var(--t-0)/1.2 var(--f-text); margin-bottom: 10px; }
+  .foot ul { list-style: none; padding: 0; margin: 0; }
+  .foot li > a { text-decoration: none; min-width: 44px; padding-right: 12px; }
+  .foot li > a:hover { text-decoration: underline; }
+  .box-list li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule-soft); }
+  .box-list span { font: 500 var(--t--1)/1.4 var(--f-data); color: var(--ink-2); white-space: nowrap; }
+  .small { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: clamp(36px, 5vw, 64px); padding-top: 16px; border-top: 1px solid var(--rule-soft); color: var(--ink-2); font-size: var(--t--1); }
+  .small nav { display: flex; gap: 20px; flex-wrap: wrap; }
+  .small a { text-decoration: none; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding-inline: 6px; }
+  @media (max-width: 1079px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .foot-grid { grid-template-columns: 1fr; } }
+
+  .poster-mode body { background: transparent; }
+  .poster-mode [data-nav], .poster-mode .chapters, .poster-mode main > :not(.track), .poster-mode .foot, .poster-mode .stage-ui, .poster-mode .rail { display: none; }
+  .poster-mode .track { height: 100svh; }
+</style>
+</head>
+<body>
+<header data-nav>
+  <a data-nav-skip href="#main">Skip to content</a>
+  <div class="bar">
+    <a class="mark" href="#main" aria-label="Hotswap 65, home">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M5 9 7 3h12l2 6v9H5z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><path d="M5 18h16v4H5z" fill="var(--bg-2)" stroke="var(--ink)" stroke-width="2"/></svg>
+      Hotswap 65
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#track">Switches</a><a href="#specs">Specs</a><a href="#box">In the box</a><a href="#support">Support</a>
+    </nav>
+    <div class="right">
+      <p class="readout" aria-live="polite"><b id="readout">Assembled</b></p>
+      <button class="keycap-btn" type="button" data-theme-toggle><span class="cap"><span aria-hidden="true">LED</span></span></button>
+      <a class="btn order" href="#buy">Order</a>
+      <button class="keycap-btn menu-btn" type="button" data-nav-open aria-controls="menu" aria-expanded="false"><span class="cap"><span>Menu</span></span></button>
+    </div>
+  </div>
+</header>
+
+<div id="menu" data-nav-sheet hidden role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="tray">
+    <div class="tray-head"><p>Parts tray</p><button class="close" type="button" data-nav-close>Close</button></div>
+    <ul class="tray-grid">
+      <li><a href="#track">Switches<small>take one apart</small></a></li>
+      <li><a href="#specs">Specs<small>travel, plate, layout</small></a></li>
+      <li><a href="#box">In the box<small>what ships with it</small></a></li>
+      <li><a href="#support">Support<small>manuals, repairs</small></a></li>
+    </ul>
+    <div class="tray-foot">
+      <a class="btn" href="#buy">Order one</a>
+      <button class="keycap-btn" type="button" data-theme-toggle><span class="cap"><span aria-hidden="true">LED</span></span></button>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+  <section class="track" id="track" aria-label="The switch, taken apart">
+    <div class="stage" id="stage">
+      <img class="stage-poster art-light" src="poster-light.webp" width="1600" height="1000" alt="A mechanical keyboard switch between two keys, shown assembled">
+      <img class="stage-poster art-dark" src="poster-dark.webp" width="1600" height="1000" alt="">
+    </div>
+    <div class="chapters">
+      <article class="chapter" style="--at:0" data-rail-label="Assembled">
+        <div class="box">
+          <h1>Every switch, taken apart</h1>
+          <p>A 65% keyboard built to be opened, tuned and repaired, one switch at a time.</p>
+          <div class="hero-actions"><a class="btn" href="#buy">Order one</a><a class="btn ghost" href="#specs">See the specs</a></div>
+        </div>
+      </article>
+      <article class="chapter right" style="--at:.42" data-rail-label="Stem and leaves">
+        <div class="box">
+          <h2>Pull one out without solder</h2>
+          <p>Each switch sits in a hot-swap socket. Lift it with the included puller and drop in another.</p>
+          <p class="data">contact closes at 2.0 mm / bottoms out at 4.0 mm</p>
+        </div>
+      </article>
+      <article class="chapter" style="--at:.64" data-rail-label="Exploded">
+        <div class="box">
+          <h2>Seven parts, all replaceable</h2>
+          <p>Keycap, stem, top housing, spring, leaves, bottom housing and the board. Tap any part to look closer.</p>
+        </div>
+      </article>
+      <article class="chapter right" style="--at:.82" data-rail-label="Board and LED">
+        <div class="box">
+          <h2>Light under every key</h2>
+          <p>A south-facing LED shines through the housing window, so legends stay lit from the front.</p>
+        </div>
+      </article>
+      <article class="chapter" style="--at:1" id="buy" data-rail-label="Back together">
+        <div class="box">
+          <h2>Back together in a click</h2>
+          <p>Seat the switch, press until it clicks, and the key is done.</p>
+          <div class="hero-actions"><a class="btn" href="#box">Order one</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="specs wrap" id="specs" data-rail-label="Specs">
+    <h2>Specifications</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Part</th><th>Detail</th><th style="text-align:right">Value</th></tr></thead>
+      <tbody>
+        <tr><td>Layout</td><td>65%, 68 keys</td><td class="data" style="text-align:right">68</td></tr>
+        <tr><td>Key pitch</td><td>centre to centre</td><td class="data" style="text-align:right">19.05 mm</td></tr>
+        <tr><td>Travel</td><td>total</td><td class="data" style="text-align:right">4.0 mm</td></tr>
+        <tr><td>Actuation</td><td>contact closes</td><td class="data" style="text-align:right">2.0 mm</td></tr>
+        <tr><td>Plate</td><td>aluminium</td><td class="data" style="text-align:right">1.5 mm</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+</main>
+
+<footer class="foot" data-rail-label="In the box">
+  <div class="plate">
+    <i></i><i></i><i></i><i></i>
+    <span class="plate-name" data-fit>Hotswap 65</span>
+    <div class="plate-row"><span>hot-swap mechanical keyboard</span><span>a sauce-stage demo, nothing is for sale</span></div>
+  </div>
+  <div class="foot-grid">
+    <section id="box" aria-labelledby="box-h">
+      <h2 id="box-h">What's in the box</h2>
+      <ul class="box-list">
+        <li>Keyboard, assembled <span>1</span></li>
+        <li>USB-C cable, braided <span>1.5 m</span></li>
+        <li>Switch and keycap puller <span>1</span></li>
+        <li>Spare switches <span>4</span></li>
+      </ul>
+    </section>
+    <nav aria-label="Product">
+      <h2>Product</h2>
+      <ul><li><a href="#track">Switches</a></li><li><a href="#specs">Specs</a></li><li><a href="#track">Build guide</a></li><li><a href="#specs">Firmware</a></li></ul>
+    </nav>
+    <nav aria-label="Support" id="support">
+      <h2>Support</h2>
+      <ul><li><a href="#support">Manuals</a></li><li><a href="#support">Two-year warranty</a></li><li><a href="#support">Repairs and parts</a></li><li><a href="mailto:hello@example.com">Contact</a></li></ul>
+    </nav>
+    <nav aria-label="Company">
+      <h2>Company</h2>
+      <ul><li><a href="#support">About</a></li><li><a href="#support">Press</a></li><li><a href="#support">Wholesale</a></li></ul>
+    </nav>
+  </div>
+  <div class="small">
+    <span>&copy; 2026 Hotswap (demo)</span>
+    <nav aria-label="Legal"><a href="#support">Privacy</a><a href="#support">Terms</a></nav>
+    <span>Design by Jon Komet, Komet Studios</span>
+  </div>
+</footer>
+
+<script type="module">
+  import { createStage } from '../../stage/stage.js';
+  import { initNav, initTheme, fitText } from '../../../sauce-nav-footer/kit/nav.js';
+  import { initRail } from '../../../sauce-scrollbar/kit/rail.js';
+  import { buildKeyboard, SHOTS } from './switch.js';
+  const q = new URLSearchParams(location.search);
+  const poster = q.has('poster');
+  const readout = document.getElementById('readout');
+  let shown = '';
+  const stage = createStage({
+    host: document.getElementById('stage'),
+    track: document.getElementById('track'),
+    build: buildKeyboard,
+    shots: SHOTS,
+    preserve: poster,
+    onFrame: s => {
+      const txt = s.focus ? (s.label?.title || s.focus) : s.explode > 0.02 ? `Exploded ${Math.round(s.explode * 100)}%` : 'Assembled';
+      if (txt !== shown) readout.textContent = shown = txt;
+    },
+  });
+  window.stage = stage;
+  if (poster && stage) stage.setProgress(+q.get('poster') || 0);
+  initNav({ root: document.querySelector('[data-nav]') });
+  initTheme();
+  fitText(document.querySelector('[data-fit]'));
+  if (!poster) initRail({ skin: 'exploded-view' });
+  document.querySelectorAll('.keycap-btn').forEach(b => b.addEventListener('pointerdown', () => { b.classList.add('pressed'); setTimeout(() => b.classList.remove('pressed'), 140); }));
+</script>
+</body>
+</html>

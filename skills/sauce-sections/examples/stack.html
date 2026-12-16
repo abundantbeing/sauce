@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sauce sections: the stack</title>
+<meta name="description" content="A section with one job: six layers that open in place, and a list of questions that open as rows. In any Sauce style, light or dark.">
+<link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link id="tokens" rel="stylesheet" href="../../sauce-styles/styles/riso-broadsheet/tokens.css">
+<link rel="stylesheet" href="../../sauce-styles/base.css">
+<link rel="stylesheet" href="../kit/expand.css">
+<style>
+  html.swap *, html.swap *::before, html.swap *::after { transition: none !important; }
+  .top { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 10px var(--gutter); background: var(--bg); border-bottom: 1px solid var(--rule-soft); }
+  .top b { margin-right: auto; font: 600 var(--t-0)/1 var(--f-display); letter-spacing: var(--display-track); }
+  .top { flex-wrap: nowrap; }
+  .top select { width: auto; max-width: 44vw; }
+  .top select, .top button { min-height: 44px; padding: 0 12px; border: 1.5px solid var(--ink); background: var(--bg); color: var(--ink);
+    border-radius: var(--radius, 0); font: 500 max(16px, var(--t--1))/1 var(--f-data); cursor: pointer; }
+
+  .intro { display: grid; gap: 1rem 2rem; align-items: end; margin-bottom: clamp(2rem, 5vw, 4rem); }
+  @media (min-width: 900px) { .intro { grid-template-columns: 1fr 1fr; } .intro p { justify-self: end; } }
+  .intro h2 { font-size: var(--t-3); max-width: 12ch; }
+  .intro p { margin: 0; font-size: var(--t-1); color: var(--ink-2); max-width: 30ch; }
+
+  .xp-stack > .xp:nth-child(1) { --tone: color-mix(in oklab, var(--accent) 8%, var(--bg-2)); }
+  .xp-stack > .xp:nth-child(2) { --tone: color-mix(in oklab, var(--accent) 15%, var(--bg-2)); }
+  .xp-stack > .xp:nth-child(3) { --tone: color-mix(in oklab, var(--accent) 22%, var(--bg-2)); }
+  .xp-stack > .xp:nth-child(4) { --tone: color-mix(in oklab, var(--accent) 29%, var(--bg-2)); }
+  .xp-stack > .xp:nth-child(5) { --tone: color-mix(in oklab, var(--accent) 36%, var(--bg-2)); }
+  .xp-stack > .xp:nth-child(6) { --tone: color-mix(in oklab, var(--accent) 43%, var(--bg-2)); }
+  .xp-stack .xp__name { font: var(--display-weight) clamp(1.35rem, 5.2vw, 3.1rem)/1 var(--f-display);
+    font-variation-settings: var(--display-settings); text-transform: var(--display-case); letter-spacing: var(--display-track); }
+  .gets { display: grid; gap: .9rem 2rem; margin: 1.25rem 0 1.5rem; padding: 0; list-style: none; }
+  @media (min-width: 640px) { .gets { grid-template-columns: 1fr 1fr; } }
+  .gets b { display: block; font-weight: 600; }
+  .gets span { display: block; margin-top: .2rem; font-size: .92em; color: var(--ink-2); line-height: 1.4; }
+  .xp__inner .line { margin: 0; max-width: 36rem; font-size: var(--t-1); line-height: 1.4; }
+  .xp-rows .xp__name { font: 600 var(--t-1)/1.2 var(--f-text); }
+  .xp-rows .xp__inner p { color: var(--ink-2); }
+</style>
+</head>
+<body>
+<header class="top">
+  <b>Sauce sections</b>
+  <select id="style" aria-label="Style"></select>
+  <button id="theme" type="button" aria-pressed="false">Dark</button>
+</header>
+
+<main>
+  <section class="section" aria-labelledby="make">
+    <div class="wrap">
+      <div class="intro">
+        <h2 id="make">Six things, one studio.</h2>
+        <p>Book one, or run them all together.</p>
+      </div>
+      <ul class="xp-stack" data-expand="one" id="stack"></ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq">
+    <div class="wrap" style="max-width: 860px">
+      <div class="intro" style="grid-template-columns: 1fr">
+        <h2 id="faq">Questions people ask.</h2>
+      </div>
+      <ul class="xp-rows" data-expand="many">
+        <li class="xp">
+          <button class="xp__head" type="button" aria-expanded="true" aria-controls="q-time"><span class="xp__name">How long does a site take?</span><span class="xp__mark" aria-hidden="true"></span></button>
+          <div class="xp__panel" id="q-time"><div class="xp__inner"><p>Most sites take four to eight weeks from the first call to launch day. A tool or a store takes longer, and we say how much longer before we start.</p></div></div>
+        </li>
+        <li class="xp">
+          <button class="xp__head" type="button" aria-expanded="true" aria-controls="q-edit"><span class="xp__name">Can we edit it ourselves afterwards?</span><span class="xp__mark" aria-hidden="true"></span></button>
+          <div class="xp__panel" id="q-edit"><div class="xp__inner"><p>Yes. Every page you will want to change is editable from a plain dashboard, and you get a short film showing how.</p></div></div>
+        </li>
+        <li class="xp">
+          <button class="xp__head" type="button" aria-expanded="true" aria-controls="q-cost"><span class="xp__name">What does it cost?</span><span class="xp__mark" aria-hidden="true"></span></button>
+          <div class="xp__panel" id="q-cost"><div class="xp__inner"><p>Every price, with what it includes, is on <a href="#">the pricing page</a>. This answer points there instead of quoting a number out of context.</p></div></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+import { initExpand } from '../kit/expand.js';
+
+const $ = (s) => document.querySelector(s);
+const html = document.documentElement;
+const q = new URLSearchParams(location.search);
+
+const LAYERS = [
+  { id: 'brand', name: 'Brand', line: 'A name, a mark and a voice that sound like you on every surface.',
+    gets: [['Mark and wordmark', 'Drawn for the sizes it will live at, from a tab icon up.'], ['Colour and type', 'A small set that holds together in both themes.'], ['Voice', 'How you sound, with words to use and words to drop.'], ['Kit', 'Files and a one-page guide anyone can follow.']] },
+  { id: 'site', name: 'Website', line: 'A site with one idea, built to load fast on the cheapest phone.',
+    gets: [['Design', 'Every page drawn at phone and desktop width.'], ['Build', 'Fast, accessible, and yours to edit.'], ['Words', 'Written with you, not filled in later.'], ['Launch', 'Domain, analytics and share cards set up.']] },
+  { id: 'product', name: 'Product', line: 'Tools and apps people use every day, from the first sketch to the release.',
+    gets: [['Flows', 'The jobs people come to do, drawn end to end.'], ['Interface', 'Screens that look like your brand.'], ['Prototype', 'Something to hold before it is built.'], ['Build', 'Shipped in small, working steps.']] },
+  { id: 'motion', name: 'Motion', line: 'Movement with a reason: films, living logos and the way a page answers a tap.',
+    gets: [['Living mark', 'Your logo with a pulse, for the site and socials.'], ['Films', 'Short cuts for a launch or a feed.'], ['Interaction', 'How every control answers a hand.'], ['Guide', 'Timings and easing, written down.']] },
+  { id: 'content', name: 'Content', line: 'Pictures and words that keep the site and the feeds moving after launch.',
+    gets: [['Art', 'Plates and spots drawn in the brand style.'], ['Writing', 'Pages, posts and emails in your voice.'], ['Calendar', 'A plan that fits the hours you have.'], ['Templates', 'So the next post takes minutes.']] },
+  { id: 'care', name: 'Care', line: 'Someone who looks after it all once it is live, so it stays fast and current.',
+    gets: [['Updates', 'Security and versions kept current.'], ['Changes', 'Small edits done the same week.'], ['Speed', 'Checked every month on a real phone.'], ['Report', 'One short note on what changed and why.']] },
+];
+
+$('#stack').innerHTML = LAYERS.map((l, i) => `
+  <li class="xp" id="${l.id}" style="z-index:${i + 1}">
+    <div class="xp__card">
+      <button class="xp__head" type="button" aria-expanded="true" aria-controls="p-${l.id}">
+        <span class="xp__name">${l.name}</span><span class="xp__mark" aria-hidden="true"></span>
+      </button>
+      <div class="xp__panel" id="p-${l.id}"><div class="xp__inner">
+        <p class="line">${l.line}</p>
+        <ul class="gets" aria-label="What you get with ${l.name}">${l.gets.map(([t, b]) => `<li><b>${t}</b><span>${b}</span></li>`).join('')}</ul>
+        <a class="btn" href="#${l.id}">See ${l.name}</a>
+      </div></div>
+    </div>
+  </li>`).join('');
+
+if (!q.has('nojs')) document.querySelectorAll('[data-expand]').forEach((el) => initExpand(el));
+
+const theme = q.get('theme');
+if (theme === 'dark' || theme === 'light') html.dataset.theme = theme;
+const index = await fetch('../../sauce-styles/styles/index.json').then((r) => r.json()).catch(() => []);
+const sel = $('#style');
+for (const s of index) sel.append(new Option(s.id, s.id));
+async function loadStyle(id) {
+  const s = index.find((x) => x.id === id);
+  if (!s) return;
+  html.classList.add('swap');
+  const swap = (el, href) => el.getAttribute('href') === href ? null : new Promise((r) => { el.onload = r; el.onerror = r; el.href = href; });
+  await Promise.all([swap($('#fonts'), s.fonts), swap($('#tokens'), `../../sauce-styles/styles/${id}/tokens.css`)]);
+  await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2500))]);
+  requestAnimationFrame(() => requestAnimationFrame(() => html.classList.remove('swap')));
+}
+sel.value = index.some((s) => s.id === q.get('style')) ? q.get('style') : 'riso-broadsheet';
+if (sel.value !== 'riso-broadsheet') loadStyle(sel.value);
+sel.addEventListener('change', () => loadStyle(sel.value));
+const tb = $('#theme');
+const dark = () => html.dataset.theme === 'dark' || (!html.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+const label = () => { tb.textContent = dark() ? 'Light' : 'Dark'; tb.setAttribute('aria-pressed', String(dark())); };
+label();
+tb.addEventListener('click', () => { html.dataset.theme = dark() ? 'light' : 'dark'; label(); });
+</script>
+</body>
+</html>

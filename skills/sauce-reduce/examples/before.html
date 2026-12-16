@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KilnLog AI ✨ Dashboard</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; transition: all .3s ease; }
+  body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; background: #0b0a1a; color: #e9e6ff; min-height: 100vh; overflow-x: hidden; }
+  .blob { position: fixed; width: 620px; height: 620px; border-radius: 50%; filter: blur(90px); opacity: .55; z-index: 0; pointer-events: none; }
+  .blob.a { background: radial-gradient(circle, #7c3aed, transparent 70%); top: -180px; right: -120px; }
+  .blob.b { background: radial-gradient(circle, #2563eb, transparent 70%); bottom: -220px; left: 160px; }
+  .shell { position: relative; z-index: 1; display: flex; }
+  aside { width: 252px; min-height: 100vh; padding: 22px 15px; background: rgba(20, 16, 48, .6); backdrop-filter: blur(18px); border-right: 1px solid rgba(139, 92, 246, .35); }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 21px; margin-bottom: 31px; }
+  .logo .mark { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #8b5cf6, #3b82f6); display: grid; place-items: center; box-shadow: 0 0 24px rgba(139, 92, 246, .7); }
+  .logo span:last-child { background: linear-gradient(90deg, #c4b5fd, #60a5fa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .navlabel { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8b84c9; margin: 18px 6px 9px; font-weight: 700; }
+  nav a { display: flex; align-items: center; gap: 11px; padding: 11px 13px; border-radius: 999px; color: #c9c3f5; text-decoration: none; font-size: 14px; margin-bottom: 3px; }
+  nav a.active { background: linear-gradient(90deg, #7c3aed, #2563eb); color: white; box-shadow: 0 0 20px rgba(124, 58, 237, .55); }
+  nav a:hover { transform: scale(1.04); }
+  .pill { margin-left: auto; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(236, 72, 153, .25); color: #f9a8d4; box-shadow: 0 0 12px rgba(236, 72, 153, .6); }
+  main { flex: 1; padding: 34px 41px; }
+  .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; }
+  h1 { font-size: 38px; font-weight: 900; letter-spacing: -.03em; background: linear-gradient(90deg, #fff, #a78bfa 60%, #60a5fa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { color: #a5a0d6; margin-bottom: 29px; font-size: 15px; }
+  .search { padding: 11px 18px; width: 280px; border-radius: 999px; border: 1px solid rgba(139, 92, 246, .5); background: rgba(255, 255, 255, .04); color: white; font: inherit; font-size: 14px; }
+  .actions { display: flex; gap: 10px; margin: 0 0 30px; }
+  .btn { padding: 12px 22px; border-radius: 999px; border: 0; color: white; font-weight: 700; font-size: 14px; cursor: pointer; text-decoration: none; display: inline-block; }
+  .btn.primary { background: linear-gradient(90deg, #8b5cf6, #ec4899); box-shadow: 0 8px 30px rgba(236, 72, 153, .45); }
+  .btn.ghost { background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .18); }
+  .btn.ai { background: linear-gradient(90deg, #06b6d4, #3b82f6); box-shadow: 0 0 22px rgba(6, 182, 212, .6); }
+  .btn:hover { transform: translateY(-4px) scale(1.05); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 26px; }
+  .card { background: linear-gradient(160deg, rgba(124, 58, 237, .18), rgba(37, 99, 235, .08)); border: 1px solid rgba(139, 92, 246, .3); border-radius: 22px; box-shadow: 0 10px 40px rgba(76, 29, 149, .35); }
+  .card:hover { transform: scale(1.03); }
+  .stat { padding: 21px; }
+  .stat:nth-child(2) { padding: 19px 23px; }
+  .stat .ico { font-size: 26px; filter: drop-shadow(0 0 10px rgba(167, 139, 250, .9)); }
+  .stat .k { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #9f97d8; margin: 12px 0 6px; font-weight: 700; }
+  .stat .v { font-size: 30px; font-weight: 800; }
+  .stat .d { font-size: 12px; color: #4ade80; margin-top: 6px; font-weight: 700; }
+  .spark { display: flex; gap: 3px; align-items: flex-end; height: 22px; margin-top: 10px; }
+  .spark i { flex: 1; border-radius: 3px; background: linear-gradient(#a78bfa, #3b82f6); }
+  .row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; margin-bottom: 26px; }
+  .panel { padding: 24px; }
+  .panel h2 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+  .eyebrow { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #a78bfa; margin-bottom: 6px; font-weight: 700; }
+  .bars { display: flex; align-items: flex-end; gap: 12px; height: 190px; margin-top: 18px; }
+  .bars div { flex: 1; border-radius: 999px 999px 6px 6px; box-shadow: 0 0 16px rgba(167, 139, 250, .5); }
+  .days { display: flex; gap: 12px; margin-top: 8px; }
+  .days span { flex: 1; text-align: center; font-size: 10px; letter-spacing: .12em; color: #8b84c9; font-weight: 700; }
+  .ai { position: relative; overflow: hidden; }
+  .ai .glow { position: absolute; inset: -40%; background: radial-gradient(circle at 30% 30%, rgba(236, 72, 153, .35), transparent 60%); }
+  .ai p { position: relative; color: #d6d1ff; font-size: 14px; line-height: 1.6; margin-top: 10px; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: linear-gradient(90deg, #f472b6, #a78bfa); color: #1a1033; margin-left: 8px; vertical-align: middle; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #4ade80; margin-right: 8px; box-shadow: 0 0 10px #4ade80; }
+  .animate-pulse { animation: pulse 2s cubic-bezier(.4, 0, .6, 1) infinite; }
+  .animate-bounce { animation: bounce 1s infinite; }
+  @keyframes pulse { 50% { opacity: .5; } }
+  @keyframes bounce { 0%, 100% { transform: translateY(-12%); } 50% { transform: none; } }
+  .feat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 26px; }
+  .feat .card { padding: 22px; }
+  .feat .num { font-size: 12px; color: #a78bfa; font-weight: 800; letter-spacing: .1em; }
+  .feat h3 { font-size: 17px; font-weight: 800; margin: 8px 0 6px; }
+  .feat p { font-size: 13px; color: #a5a0d6; line-height: 1.55; }
+  .feat .em { font-size: 28px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 14px; }
+  th { text-align: left; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #8b84c9; padding: 10px 8px; font-weight: 700; }
+  td { padding: 13px 8px; border-top: 1px solid rgba(139, 92, 246, .18); }
+  .status { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .s-hot { background: rgba(244, 63, 94, .2); color: #fda4af; box-shadow: 0 0 12px rgba(244, 63, 94, .5); }
+  .s-q { background: rgba(250, 204, 21, .15); color: #fde68a; }
+  .s-ok { background: rgba(74, 222, 128, .15); color: #86efac; }
+  .trust { margin-top: 30px; text-align: center; color: #8b84c9; font-size: 13px; }
+  .mt-\[13px\] { margin-top: 13px; }
+  .p-\[11px\] { padding: 11px; }
+</style>
+</head>
+<body>
+<div class="blob a"></div><div class="blob b"></div>
+<div class="shell">
+  <aside>
+    <div class="logo"><span class="mark">🔥</span><span>KilnLog AI</span></div>
+    <div class="navlabel">Navigation</div>
+    <nav>
+      <a class="active" href="#">🏠 Dashboard</a>
+      <a href="#">🔥 Firings <span class="pill">3 🔥</span></a>
+      <a href="#">📦 Shelf queue <span class="pill">47</span></a>
+      <a href="#">👥 Members</a>
+      <a href="#">💰 Billing</a>
+      <a href="#">🤖 AI Insights <span class="badge">New ✨</span></a>
+      <a href="#">⚙️ Settings</a>
+    </nav>
+    <div class="navlabel">Kilns</div>
+    <nav>
+      <a href="#"><span class="dot animate-pulse"></span>Big Bertha</a>
+      <a href="#"><span class="dot animate-pulse"></span>The Gas Kiln</a>
+      <a href="#"><span class="dot"></span>Test Kiln</a>
+    </nav>
+  </aside>
+  <main>
+    <div class="top">
+      <h1>Welcome back, Maya! 👋</h1>
+      <input class="search" placeholder="Search anything...">
+    </div>
+    <p class="sub">Supercharge your studio with AI-powered firing insights — seamless scheduling, zero cracked pots!!</p>
+    <div class="actions">
+      <a class="btn primary" href="#">🚀 Schedule Firing</a>
+      <a class="btn ai" href="#">✨ Ask AI</a>
+      <a class="btn ghost" href="#">Export Report</a>
+    </div>
+
+    <section class="stats">
+      <div class="card stat"><div class="ico">🔥</div><div class="k">Firings this month</div><div class="v">24</div><div class="d">+12%!!</div><div class="spark"><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:100%"></i></div></div>
+      <div class="card stat"><div class="ico">📦</div><div class="k">Pieces in queue</div><div class="v">47</div><div class="d">+8 this week 🎉</div><div class="spark"><i style="height:60%"></i><i style="height:30%"></i><i style="height:80%"></i><i style="height:65%"></i><i style="height:90%"></i></div></div>
+      <div class="card stat"><div class="ico">⚡</div><div class="k">Energy cost</div><div class="v">$1,204.50</div><div class="d">-3% 😬</div><div class="spark"><i style="height:90%"></i><i style="height:70%"></i><i style="height:75%"></i><i style="height:60%"></i><i style="height:55%"></i></div></div>
+      <div class="card stat p-[11px]"><div class="ico">💎</div><div class="k">Revenue</div><div class="v">$123,456</div><div class="d">+24%!!</div><div class="spark"><i style="height:30%"></i><i style="height:50%"></i><i style="height:45%"></i><i style="height:80%"></i><i style="height:100%"></i></div></div>
+    </section>
+
+    <section class="row">
+      <div class="card panel">
+        <div class="eyebrow">Analytics</div>
+        <h2>Firing Activity 📈</h2>
+        <div class="bars">
+          <div style="height:45%;background:#f472b6"></div><div style="height:70%;background:#a78bfa"></div><div style="height:55%;background:#60a5fa"></div>
+          <div style="height:85%;background:#34d399"></div><div style="height:65%;background:#fbbf24"></div><div style="height:95%;background:#f87171"></div><div style="height:35%;background:#22d3ee"></div>
+        </div>
+        <div class="days"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+      </div>
+      <div class="card panel ai">
+        <div class="glow"></div>
+        <div class="eyebrow">Insights</div>
+        <h2>AI Firing Coach <span class="badge">Beta 🚀</span></h2>
+        <p>Our next-gen AI analyzes every firing to unlock perfect glazes. Big Bertha is running hot — consider a slower ramp!</p>
+        <p class="mt-[13px]"><span class="dot animate-bounce"></span>Analyzing 3 live firings...</p>
+      </div>
+    </section>
+
+    <section class="feat">
+      <div class="card"><div class="num">01 /</div><div class="em">📅</div><h3>Smart Scheduling</h3><p>Effortlessly book kiln time with our magical calendar.</p></div>
+      <div class="card"><div class="num">02 /</div><div class="em">🧪</div><h3>Glaze Library</h3><p>Unlock 500+ recipes and elevate your craft.</p></div>
+      <div class="card"><div class="num">03 /</div><div class="em">📊</div><h3>Cost Tracking</h3><p>Seamless billing for every member and every piece.</p></div>
+    </section>
+
+    <section class="card panel">
+      <div class="eyebrow">Schedule</div>
+      <h2>Upcoming Firings 🔥</h2>
+      <table>
+        <thead><tr><th>Kiln</th><th>Type</th><th>Cone</th><th>Pieces</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Big Bertha</td><td>Glaze</td><td>6</td><td>38</td><td><span class="status s-hot">🔥 Firing!</span></td></tr>
+          <tr><td>The Gas Kiln</td><td>Reduction</td><td>10</td><td>22</td><td><span class="status s-hot">🔥 Firing!</span></td></tr>
+          <tr><td>Test Kiln</td><td>Bisque</td><td>04</td><td>9</td><td><span class="status s-q">⏳ Queued</span></td></tr>
+          <tr><td>Big Bertha</td><td>Bisque</td><td>04</td><td>41</td><td><span class="status s-ok">✅ Done</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+    <p class="trust">Trusted by 10,000+ studios worldwide 🌍</p>
+  </main>
+</div>
+</body>
+</html>

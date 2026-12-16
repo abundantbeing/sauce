@@ -1,0 +1,49 @@
+{
+ "style": "seamless",
+ "fonts": "https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@600;800;900&family=Schibsted+Grotesk:ital,wght@0,400..700;1,400&family=Sometype+Mono:wght@400;500&display=swap",
+ "heroes": [
+  "product",
+  "type",
+  "stage",
+  "picture"
+ ],
+ "moods": [
+  "candy",
+  "citrus",
+  "orchard",
+  "bloom",
+  "lagoon",
+  "rouge",
+  "saffron",
+  "heat"
+ ],
+ "parts": {
+  "figure": [
+   "the range standing on one floor",
+   "the turn",
+   "one close-up"
+  ],
+  "picker": [
+   "paper swatches",
+   "roll tabs at the top of the set",
+   "a strip of colours under the product"
+  ],
+  "action": [
+   "a solid accent block",
+   "a price tag on a string",
+   "the bag count in the header"
+  ],
+  "divider": [
+   "a new roll coming down",
+   "the floor band",
+   "a paper edge"
+  ]
+ },
+ "cliche": "pastel gradient blobs behind a floating can, with splashes and fruit flying round it",
+ "signals": [
+  "the whole page in one saturated paper",
+  "one product alone with its real shadow",
+  "the name huge behind the product",
+  "a new roll for each product"
+ ]
+}

@@ -1,0 +1,50 @@
+:root{
+  color-scheme:light;
+  --bg:#ECEEEA; --bg-2:#E1E4DF; --bg-3:#D2D6D0;
+  --ink:#121513; --ink-2:#343A36; --ink-3:#545E58;
+  --rule:#121513; --rule-soft:#C3C8C2;
+  --accent:#2346E0; --on-accent:#FFFFFF; --accent-ink:#2346E0;
+  --focus:#2346E0;
+  --signal-2:#FF6A2A; --outline:#121513;
+  --mat-1:#2346E0; --mat-2:#FF6A2A; --mat-3:#C8CCD0; --mat-4:#2B2F33; --mat-5:#D9A93F; --mat-6:#E9E4D8;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0F1211; --bg-2:#161A18; --bg-3:#1F2422;
+  --ink:#E8ECE9; --ink-2:#C2C9C4; --ink-3:#8E9792;
+  --rule:#E8ECE9; --rule-soft:#2C332F;
+  --accent:#6B86FF; --on-accent:#0F1211; --accent-ink:#8FA3FF;
+  --focus:#8FA3FF;
+  --signal-2:#FF7A3D; --outline:#050606;
+  --mat-1:#4A6BFF; --mat-2:#FF7A3D; --mat-3:#AEB4BA; --mat-4:#3A3F44; --mat-5:#D9A93F; --mat-6:#D9D3C6;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0F1211; --bg-2:#161A18; --bg-3:#1F2422;
+    --ink:#E8ECE9; --ink-2:#C2C9C4; --ink-3:#8E9792;
+    --rule:#E8ECE9; --rule-soft:#2C332F;
+    --accent:#6B86FF; --on-accent:#0F1211; --accent-ink:#8FA3FF;
+    --focus:#8FA3FF;
+    --signal-2:#FF7A3D; --outline:#050606;
+    --mat-1:#4A6BFF; --mat-2:#FF7A3D; --mat-3:#AEB4BA; --mat-4:#3A3F44; --mat-5:#D9A93F; --mat-6:#D9D3C6;
+  }
+}
+:root{
+  --f-display:"Host Grotesk",system-ui,sans-serif;
+  --f-text:"Host Grotesk",system-ui,sans-serif;
+  --f-data:"Martian Mono",ui-monospace,Menlo,Consolas,monospace;
+  --display-settings:normal; --display-weight:600; --display-case:none; --display-track:-.025em;
+  --t--1:.75rem;
+  --t-0:clamp(1rem,.96rem + .2vw,1.125rem);
+  --t-1:clamp(1.2rem,1.1rem + .45vw,1.45rem);
+  --t-2:clamp(1.6rem,1.3rem + 1.2vw,2.4rem);
+  --t-3:clamp(2.2rem,1.6rem + 2.6vw,3.8rem);
+  --t-4:clamp(3rem,1.9rem + 4.8vw,6.2rem);
+  --lh-tight:.96; --lh-text:1.55;
+  --gutter:clamp(16px,3vw,40px); --max:1480px; --section:clamp(56px,8vw,128px);
+  --radius:0;
+  --rule-w:2px; --hair:1px;
+  --ease-out:cubic-bezier(.16,1,.3,1); --ease-in:cubic-bezier(.7,0,.84,0); --ease-io:cubic-bezier(.87,0,.13,1);
+  --dur-1:.15s; --dur-2:.35s; --dur-3:.8s; --dur-4:1.6s;
+}

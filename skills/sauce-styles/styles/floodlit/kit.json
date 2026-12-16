@@ -1,0 +1,55 @@
+{
+ "style": "floodlit",
+ "fonts": "https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Azeret+Mono:wght@400;600&display=swap",
+ "banHues": [
+  [
+   100,
+   155
+  ]
+ ],
+ "heroes": [
+  "live",
+  "plan",
+  "type",
+  "object",
+  "picture"
+ ],
+ "moods": [
+  "heat",
+  "citrus",
+  "ocean",
+  "night",
+  "rouge",
+  "lagoon",
+  "orchard"
+ ],
+ "parts": {
+  "board": [
+   "a segment scoreboard",
+   "split-flap departures",
+   "a lap clock"
+  ],
+  "divider": [
+   "a pitch line",
+   "a lane line",
+   "the halfway line"
+  ],
+  "list": [
+   "the league table",
+   "the fixture list",
+   "the start list"
+  ],
+  "action": [
+   "a ticket block",
+   "a race bib with the number",
+   "a gate pass"
+  ]
+ },
+ "cliche": "neon lime on black, diagonal slashes, italic capitals shouting a slogan and a slow-motion sweat video",
+ "signals": [
+  "a night ground with floodlight-white lines",
+  "amber scoreboard figures",
+  "real fixtures, times and scores",
+  "the crowd as a field of points"
+ ]
+}

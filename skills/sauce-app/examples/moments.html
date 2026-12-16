@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holdline moments</title>
+<meta name="description" content="The sauce-app moment kit on a landing page: the product shown working in its own screens, in any Sauce style. Add ?style=datasheet (or any style id) and ?theme=light.">
+<meta name="theme-color" content="#090a0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='4' width='18' height='4' rx='2' fill='%2357c7a4'/%3E%3Crect x='3' y='10' width='12' height='4' rx='2' fill='%2357c7a4'/%3E%3Crect x='3' y='16' width='6' height='4' rx='2' fill='%2357c7a4'/%3E%3C/svg%3E">
+<link id="fonts" rel="stylesheet" href="data:text/css,">
+<style>
+  @font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque.woff2") format("woff2-variations"); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
+</style>
+<style id="house">
+  :root {
+    color-scheme: dark;
+    --bg: #090a0a; --bg-2: #131515; --bg-3: #1d2020;
+    --ink: #f4f6f5; --ink-2: #b9c1bd; --ink-3: #8d9692;
+    --accent: #3fe0a5; --on-accent: #04130d; --accent-ink: #5cebb6; --focus: #3fe0a5;
+    --f-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    --f-text: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    --f-data: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    --radius: 12px;
+  }
+</style>
+<link id="tokens" rel="stylesheet" href="data:text/css,">
+<link rel="stylesheet" href="../../sauce-motion/assets/sauce-motion.css">
+<link rel="stylesheet" href="../kit/moments.css">
+<link rel="stylesheet" href="../../sauce-nav-footer/kit/nav.css">
+<link rel="stylesheet" href="../../sauce-scrollbar/kit/scrollbar.css">
+<link rel="stylesheet" href="../../sauce-scrollbar/kit/types.css">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--ink); font: 400 16px/1.5 var(--f-text); -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .wrap { width: min(1240px, 100% - 48px); margin: 0 auto; }
+  header.top { display: flex; align-items: center; gap: 12px; height: 76px; font: 600 17px/1 var(--f-display); }
+  header.top svg { width: 22px; height: 22px; color: var(--accent); }
+  header.top[data-nav] { position: relative; inset: auto; z-index: 5; }
+  header.top nav { display: flex; gap: 28px; margin-left: 48px; font: 500 15px/1 var(--f-text); color: var(--ink-2); }
+  header.top nav a { color: inherit; text-decoration: none; background: linear-gradient(var(--accent), var(--accent)) 0 calc(50% + 12px) / 0 1px no-repeat; transition: color .2s, background-size .35s var(--ease-out, ease); }
+  header.top nav a:hover, header.top nav a:focus-visible, header.top nav a[aria-current] { color: var(--ink); background-size: 100% 1px; text-decoration: none; }
+  .menu-btn { display: none; align-items: center; gap: 10px; margin-left: auto; min-height: 44px; padding: 0 14px; border: 1px solid color-mix(in oklab, var(--ink) 18%, transparent); border-radius: var(--radius); background: color-mix(in oklab, var(--ink) 4%, transparent); color: var(--ink); font: 600 15px/1 var(--f-text); cursor: pointer; }
+  .menu-btn svg { width: 18px; height: 18px; color: var(--accent); }
+  .menu { --row: 64px; }
+  .menu [data-nav-panel] { display: grid; grid-template-rows: auto 1fr auto; gap: 28px; background: var(--bg); border-left: 1px solid color-mix(in oklab, var(--ink) 12%, transparent); }
+  .menu__top { display: flex; align-items: center; gap: 10px; font: 600 17px/1 var(--f-display); }
+  .menu__top > svg { width: 22px; height: 22px; color: var(--accent); }
+  .menu__close { display: grid; place-items: center; width: 44px; height: 44px; margin-left: auto; border: 1px solid color-mix(in oklab, var(--ink) 18%, transparent); border-radius: 50%; background: none; color: var(--ink); cursor: pointer; }
+  .menu__close svg { width: 18px; height: 18px; }
+  .menu__lines { display: grid; align-content: start; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .menu__lines small { display: block; margin-bottom: 10px; color: var(--ink-3); font: 500 13px/1 var(--f-text); letter-spacing: .04em; }
+  .menu__lines a { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 14px; min-height: var(--row); padding: 8px 12px; border-radius: var(--radius); color: var(--ink); text-decoration: none; transition: background-color .2s; }
+  .menu__lines a:hover, .menu__lines a:focus-visible { background: color-mix(in oklab, var(--ink) 6%, transparent); }
+  .menu__lines a > i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: color-mix(in oklab, var(--accent) 18%, transparent); color: var(--accent-ink); font: 600 14px/1 var(--f-text); font-style: normal; }
+  .menu__lines b { display: block; font: 600 22px/1.15 var(--f-display); letter-spacing: -.01em; }
+  .menu__lines span > span { display: block; margin-top: 4px; color: var(--ink-3); font-size: 14px; }
+  .menu__lines a > em { padding: 5px 10px; border-radius: 999px; background: color-mix(in oklab, var(--accent) 16%, transparent); color: var(--accent-ink); font: 500 13px/1 var(--f-text); font-style: normal; }
+  .menu__end { display: grid; gap: 14px; }
+  .menu__end .go { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; border-radius: var(--radius); background: var(--accent); color: var(--on-accent); font: 600 16px/1 var(--f-text); text-decoration: none; }
+  .menu__end p { color: var(--ink-3); font-size: 14px; }
+  .menu__end p a { color: var(--ink); }
+  .menu__lines li { opacity: 0; translate: 24px 0; transition: opacity .3s var(--ease-out, ease), translate .45s var(--ease-out, ease); }
+  .menu[data-state="open"] .menu__lines li { opacity: 1; translate: 0 0; }
+  .menu[data-state="open"] .menu__lines li:nth-child(2) { transition-delay: 60ms; }
+  .menu[data-state="open"] .menu__lines li:nth-child(3) { transition-delay: 120ms; }
+  .menu[data-state="open"] .menu__lines li:nth-child(4) { transition-delay: 180ms; }
+  @media (prefers-reduced-motion: reduce) { .menu__lines li { opacity: 1; translate: none; transition: none; } }
+  header.top .go { display: inline-flex; align-items: center; min-height: 44px; margin-left: auto; padding: 0 18px; border-radius: var(--radius); background: var(--accent); color: var(--on-accent); font: 600 15px/1 var(--f-text); text-decoration: none; }
+  .hero { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 40px; align-items: center; min-height: max(620px, 100svh - 76px); padding: 12px 0 40px; }
+
+  .hero h1 { font: 650 clamp(42px, 5vw, 68px)/1 var(--f-display); letter-spacing: -.03em; }
+  .hero p { margin-top: 20px; max-width: 36ch; color: var(--ink-2); font-size: 18px; }
+  .hero .go { display: inline-flex; margin-top: 28px; padding: 14px 20px; border-radius: var(--radius); background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; }
+  .hero { grid-template-rows: 1fr auto; }
+  .hero__facts { grid-column: 1 / -1; align-self: end; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; margin: 0; padding: 20px 0 0; border-top: 1px solid color-mix(in oklab, var(--ink) 12%, var(--bg)); color: var(--ink-2); font-size: 15px; list-style: none; }
+  .hero__facts li { display: flex; align-items: center; gap: 10px; }
+  .hero__facts li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .hero .sm-stage { aspect-ratio: 16 / 11; min-height: 0; max-height: calc(100svh - 150px); }
+  .hero .sm-stage > .sm-window { min-height: 470px; }
+  .sm-window__bar .tabs { display: flex; gap: 4px; margin-left: 8px; }
+  .sm-window__bar .tabs span { padding: 5px 10px; border-radius: 8px; }
+  .go::selection { background: var(--on-accent); color: var(--accent); }
+  @media (max-width: 560px) { .sm-window__bar .tabs span:not([aria-current]) { display: none; } }
+  .sm-window__bar .tabs span[aria-current] { background: color-mix(in oklab, var(--ink) 8%, transparent); color: var(--ink); }
+  section.features, section.setup { padding: 0 0 120px; }
+  .head { display: grid; gap: 12px; margin-bottom: 36px; max-width: 760px; }
+  .head h2 { font: 650 clamp(30px, 3.2vw, 44px)/1.08 var(--f-display); letter-spacing: -.02em; }
+  .head p { max-width: 46ch; color: var(--ink-2); font-size: 17px; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .band { padding: 120px 0; }
+  .band--light { --bg: #eef2f0; --ink: #0b0e0d; --ink-2: #39413e; --ink-3: #59625e; --accent-ink: #0f8a5f; background: var(--bg); color: var(--ink); }
+  .band--accent { --bg: var(--accent); --ink: #04130d; --ink-2: #0e3324; --ink-3: #1d4a37; --accent-ink: #04130d; background: var(--bg); color: var(--ink); }
+  .band--accent ::selection { background: var(--ink); color: var(--bg); }
+  .band--light .sm, .band--accent .sm { --bg: #0c0f0e; --bg-2: #141817; --bg-3: #1f2422; --ink: #f4f6f5; --ink-2: #b9c1bd; --ink-3: #8d9692; --accent-ink: #5cebb6; }
+  .band--accent .sm-card { border-color: color-mix(in oklab, var(--ink) 22%, transparent); }
+  .band--accent .sm-stage { --sm-glow: #e6fff4; }
+  section.features, section.setup { padding: 0; }
+  footer.end { padding: 120px 0 32px; }
+  footer.end .finale { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: center; }
+  footer.end .ask h2 { font: 650 clamp(36px, 4.4vw, 64px)/1.02 var(--f-display); letter-spacing: -.03em; max-width: 13ch; }
+  footer.end .ask p { margin-top: 20px; max-width: 34ch; color: var(--ink-2); font-size: 18px; }
+  footer.end .ask__go { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; margin-top: 32px; color: var(--ink-3); font-size: 15px; }
+  footer.end .go { padding: 14px 20px; border-radius: var(--radius); background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; }
+  footer.end .finale .sm-stage { min-height: 300px; }
+  footer.end .big { display: flex; align-items: center; gap: .12em; margin-top: 120px; font: 700 clamp(56px, 20.5vw, 296px)/.9 var(--f-display); letter-spacing: -.05em; }
+  footer.end .big svg { width: .62em; height: .62em; color: var(--accent); flex: none; }
+  footer.end .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 56px; padding-top: 32px; border-top: 1px solid color-mix(in oklab, var(--ink) 14%, var(--bg)); }
+  footer.end .facts > * { display: grid; align-content: start; gap: 0; }
+  footer.end .facts h3 { margin-bottom: 6px; color: var(--ink-3); font: 500 15px/1.3 var(--f-text); }
+  footer.end .facts a { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: 0; color: var(--ink); font-size: 17px; text-decoration: none; background: linear-gradient(var(--accent), var(--accent)) 0 calc(50% + 12px) / 0 1px no-repeat; transition: background-size .35s var(--ease-out, ease); }
+  footer.end .facts a:hover, footer.end .facts a:focus-visible { background-size: 100% 1px; }
+  footer.end .facts p { color: var(--ink-3); font-size: 15px; }
+  footer.end .legal { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 56px; color: var(--ink-3); font-size: 14px; }
+  footer.end .legal { align-items: center; }
+  footer.end .legal a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; color: inherit; }
+  @media (max-width: 960px) { .hero, .cards, footer.end .finale { grid-template-columns: 1fr; } footer.end .facts { grid-template-columns: 1fr 1fr; } header.top nav { display: none; } .menu-btn { display: inline-flex; } header.top > .go { display: none; } .hero { grid-template-rows: auto minmax(0, 1fr) auto; gap: 20px; height: max(560px, 100svh - 76px); min-height: 0; padding: 4px 0 16px; } .hero .sm-stage { align-self: stretch; aspect-ratio: auto; max-height: none; min-height: 0; } .hero .sm-stage > .sm-window { min-height: 0; } .hero h1 { font-size: clamp(34px, 9.5vw, 48px); } .hero .go { margin-top: 20px; } .hero__facts { justify-content: flex-start; padding-top: 14px; font-size: 14px; } .hero__facts li:nth-child(n+3) { display: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="2" fill="currentColor"/><rect x="3" y="10" width="12" height="4" rx="2" fill="currentColor"/><rect x="3" y="16" width="6" height="4" rx="2" fill="currentColor"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 10h16M9 3v4M15 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-lines" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="3" rx="1.5" fill="currentColor"/><rect x="6" y="10.5" width="15" height="3" rx="1.5" fill="currentColor"/><rect x="9" y="16" width="12" height="3" rx="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-hang" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-4 3v-3H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="wrap">
+  <header class="top" data-nav><svg aria-hidden="true"><use href="#i-mark"/></svg> Holdline
+    <nav aria-label="Main"><a href="#how">How it works</a><a href="#setup">Set it up</a><a href="#talk">Talk to us</a></nav>
+    <a class="go" href="#setup">Start a free month</a>
+    <button class="menu-btn" type="button" data-nav-open aria-controls="menu" aria-expanded="false"><svg aria-hidden="true"><use href="#i-lines"/></svg>Menu</button></header>
+
+  <div class="menu" id="menu" data-nav-sheet data-sheet="side" hidden aria-label="Menu" role="dialog" aria-modal="true">
+    <div data-nav-panel>
+      <div class="menu__top"><svg aria-hidden="true"><use href="#i-mark"/></svg> Holdline
+        <button class="menu__close" type="button" data-nav-close aria-label="Close the menu"><svg aria-hidden="true"><use href="#i-hang"/></svg></button></div>
+      <ol class="menu__lines">
+        <li><small>Three lines open</small></li>
+        <li><a href="#how"><i>1</i><span><b>How it works</b><span>What it does on every call</span></span><em>Live</em></a></li>
+        <li><a href="#setup"><i>2</i><span><b>Set it up</b><span>Ready in an afternoon</span></span></a></li>
+        <li><a href="#talk"><i>3</i><span><b>Talk to us</b><span>Weekdays, 8 am to 6 pm</span></span></a></li>
+      </ol>
+      <div class="menu__end"><a class="go" href="#setup">Start a free month</a><p>Or call <a href="tel:+441614960731">0161 496 0731</a></p></div>
+    </div>
+  </div>
+
+  <section class="hero" data-rail-label="Holdline">
+    <div>
+      <h1 data-reveal="up">Every call to the clinic, answered.</h1>
+      <p data-reveal="up">Holdline picks up when your front desk cannot, books the visit and tells the vet what is coming in.</p>
+      <a class="go" href="#setup" data-reveal="up">Start a free month</a>
+    </div>
+    <div class="sm-stage" data-place="rise" data-bleed data-size="hero" data-reveal="fade">
+      <figure class="sm sm-window" data-moment="call" data-loop data-group="hero" style="--sm-w: 680px" aria-label="Holdline answering a call about a dog that ate chocolate">
+        <div class="sm-window__bar"><span class="sm-dots" aria-hidden="true"><i></i><i></i><i></i></span><b>Holdline</b>
+          <span class="tabs"><span aria-current="true">Calls</span><span>Diary</span><span>Prices</span></span>
+          <span class="sm-tag">Tue 18 Mar</span></div>
+        <div class="sm-window__body">
+          <ul class="sm-list">
+            <li aria-current="true"><span class="sm-face" data-tone="1">PS</span><span><b>Priya Shah</b><small>Dog ate chocolate</small></span><span class="sm-chip" data-state="new">Live</span></li>
+            <li><span class="sm-face" data-tone="4">TM</span><span><b>Tom Marsh</b><small>Flea treatment</small></span><span class="sm-chip" data-state="good">Booked</span></li>
+            <li><span class="sm-face" data-tone="2">AO</span><span><b>Ama Owusu</b><small>Price of a dental</small></span><span class="sm-chip" data-state="wait">Quoted</span></li>
+            <li><span class="sm-face" data-tone="5">JR</span><span><b>Jo Reid</b><small>Cat not eating</small></span><span class="sm-chip" data-state="good">Booked</span></li>
+            <li><span class="sm-face" data-tone="3">LK</span><span><b>Leo Kim</b><small>Opening hours</small></span><span class="sm-chip">Answered</span></li>
+            <li><span class="sm-face" data-tone="6">MB</span><span><b>Mia Brook</b><small>Repeat medication</small></span><span class="sm-chip" data-state="good">Booked</span></li>
+          </ul>
+          <div class="sm-call">
+            <div class="sm-call__who"><span class="sm-face" data-tone="1">PS</span><span><b>Priya Shah</b><small>07700 900 482</small></span><span class="sm-call__time">2:14</span></div>
+            <div class="sm-wave" data-bars="40" aria-hidden="true"></div>
+            <ol class="sm-caps">
+              <li class="sm-cap" data-who="them" data-step="1"><small>Priya</small><span>Bella just ate half a bar of dark chocolate.</span></li>
+              <li class="sm-cap" data-who="us" data-step="2"><small>Holdline</small><span>How much does Bella weigh, and when did she eat it?</span></li>
+              <li class="sm-cap" data-who="them" data-step="3"><small>Priya</small><span>About eight kilos. Ten minutes ago.</span></li>
+              <li class="sm-cap" data-who="us" data-step="4"><small>Holdline</small><span>Bring her in now. Dr Hale can see her at 4:30.</span></li>
+            </ol>
+            <ul class="sm-did">
+              <li data-step="5"><b>Booked</b><span>4:30, Dr Hale</span></li>
+              <li data-step="6"><b>Texted the vet</b><span>Chocolate, 8 kg</span></li>
+            </ul>
+          </div>
+        </div>
+      </figure>
+    </div>
+    <ul class="hero__facts" data-reveal="up">
+      <li>Answers within two rings</li>
+      <li>£89 a month per clinic line</li>
+      <li>Live by the end of the day</li>
+      <li>Emergencies go straight to the on-call vet</li>
+    </ul>
+  </section>
+
+</div>
+<div class="band band--light" data-rail-label="What it does"><div class="wrap">
+  <section class="features" id="how">
+    <div class="head"><h2 data-reveal="up">What Holdline does on every call</h2><p data-reveal="up">The same four things at 2 pm or 2 am.</p></div>
+    <div class="cards" data-stagger>
+      <article class="sm-card" data-edge="glow" data-reveal="up">
+        <h3>Answers on the second ring</h3>
+        <p>Day, night and lunch breaks, in your clinic's name.</p>
+        <div class="sm-stage" data-place="rise" data-bleed data-tone="4">
+          <figure class="sm sm-phone" data-moment="answer" data-group="cards" style="--sm-w: 270px" aria-label="A call answered on a phone">
+            <div class="sm-phone__screen">
+              <div class="sm-phone__status"><span>9:41</span><span>Holdline</span></div>
+              <div class="sm-call">
+                <div class="sm-call__who"><span class="sm-face" data-tone="5">JR</span><span><b>Jo Reid</b><small>Incoming</small></span><span class="sm-call__time">0:38</span></div>
+                <div class="sm-wave" data-bars="22" aria-hidden="true"></div>
+                <ol class="sm-caps">
+                  <li class="sm-cap" data-who="them" data-step="1"><small>Jo</small><span>Milo has not eaten since yesterday.</span></li>
+                  <li class="sm-cap" data-who="us" data-step="2"><small>Holdline</small><span>I can get him seen this afternoon.</span></li>
+                </ol>
+                <ul class="sm-did"><li data-step="3"><b>Booked</b><span>3:30, Dr Patel</span></li></ul>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </article>
+      <article class="sm-card" data-reveal="up">
+        <h3>Books the visit</h3>
+        <p>Straight into the right vet's diary, never on top of another.</p>
+        <div class="sm-stage" data-place="rise" data-bleed data-tone="2">
+          <figure class="sm sm-window" data-moment="book" data-group="cards" style="--sm-w: 440px" aria-label="A visit booked into the diary">
+            <div class="sm-window__bar"><span class="sm-dots" aria-hidden="true"><i></i><i></i><i></i></span><b>Dr Hale</b> Tuesday</div>
+            <div style="padding: 16px">
+              <div class="sm-day" style="--rows: 7">
+                <span class="sm-hour">2:00</span><span class="sm-hour">2:30</span><span class="sm-hour">3:00</span><span class="sm-hour">3:30</span><span class="sm-hour">4:00</span><span class="sm-hour">4:30</span><span class="sm-hour">5:00</span>
+                <div class="sm-book" style="--at: 1; --len: 2"><b>Spay, Luna</b><small>Theatre</small></div>
+                <div class="sm-book" style="--at: 4; --len: 1"><b>Vaccines, Rex</b><small>Room 2</small></div>
+                <div class="sm-book" data-tone="new" style="--at: 6; --len: 1" data-step="1"><b>Bella, chocolate</b><small>Booked by Holdline</small></div>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </article>
+      <article class="sm-card" data-reveal="up">
+        <h3>Quotes from your price list</h3>
+        <p>The prices you set, never a guess.</p>
+        <div class="sm-stage" data-place="fit">
+          <figure class="sm sm-window sm-search" data-moment="quote" data-group="cards" style="padding: 16px; --sm-w: 400px" aria-label="A price found in the clinic's list">
+            <div class="sm-query"><svg aria-hidden="true"><use href="#i-find"/></svg><span data-type data-step="1">dental clean small dog</span></div>
+            <ul class="sm-results">
+              <li data-step="2"><span><mark>Dental clean</mark>, dog under 10 kg</span><span>£240</span></li>
+              <li data-step="2"><span><mark>Dental clean</mark>, dog over 10 kg</span><span>£295</span></li>
+              <li data-step="3"><span>Pre-anaesthetic bloods</span><span>£68</span></li>
+            </ul>
+          </figure>
+        </div>
+      </article>
+      <article class="sm-card" data-reveal="up">
+        <h3>Tells you what is coming in</h3>
+        <p>A text after every call: who, what for, and when.</p>
+        <div class="sm-stage" data-place="rise" data-bleed data-tone="4">
+          <figure class="sm sm-notes" data-moment="notify" data-group="cards" style="--sm-w: 360px" aria-label="Alerts on the vet's phone">
+            <div class="sm-note" data-step="1"><span class="sm-mark"><svg aria-hidden="true"><use href="#i-mark"/></svg></span><b>Booked: Bella, 4:30</b><time>now</time><p>Chocolate, 8 kg, eaten at 3:50. Dr Hale.</p></div>
+            <div class="sm-note" data-step="2"><span class="sm-mark" data-tone="4"><svg aria-hidden="true"><use href="#i-cal"/></svg></span><b>Diary: Dr Hale</b><time>now</time><p>New at 4:30, Bella Shah, emergency.</p></div>
+            <div class="sm-note"><span class="sm-mark" data-tone="3"><svg aria-hidden="true"><use href="#i-text"/></svg></span><b>Priya Shah</b><time>1m</time><p>Thank you, on our way now.</p></div>
+          </figure>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</div></div>
+<div class="band band--accent" data-rail-label="Set up"><div class="wrap">
+  <section class="setup" id="setup">
+    <div class="head"><h2 data-reveal="up">Set it up in an afternoon</h2><p data-reveal="up">Forward your number, add your price list, choose when it answers.</p></div>
+    <div class="cards" data-stagger>
+      <article class="sm-card" data-reveal="up">
+        <h3>Choose when it answers</h3>
+        <p>Every call, after hours, or only when the desk is busy.</p>
+        <div class="sm-stage" data-place="fit">
+          <figure class="sm sm-window" data-moment="rules" style="padding: 8px 18px; --sm-w: 420px" aria-label="Holdline's answering rules">
+            <ul class="sm-toggles">
+              <li><span><b>After two rings</b><small>When nobody at the desk picks up</small></span><span class="sm-switch" data-on data-flip-at="1"></span></li>
+              <li><span><b>Nights and weekends</b><small>Every call, 6 pm to 8 am</small></span><span class="sm-switch" data-on data-flip-at="2"></span></li>
+              <li><span><b>Emergencies to the on-call vet</b><small>Bleeding, poisoning, breathing</small></span><span class="sm-switch" data-on data-flip-at="3"></span></li>
+            </ul>
+          </figure>
+        </div>
+      </article>
+      <article class="sm-card" data-reveal="up">
+        <h3>Three steps, then it is live</h3>
+        <p>Most clinics are answering by the end of the day.</p>
+        <div class="sm-stage" data-place="fit" data-tone="2">
+          <figure class="sm sm-window" data-moment="steps" style="padding: 12px 18px; --sm-w: 420px" aria-label="The three steps to start">
+            <ol class="sm-checks">
+              <li data-done data-flip-at="1">Forward the clinic's number to Holdline</li>
+              <li data-done data-flip-at="2">Add your vets, rooms and price list</li>
+              <li data-done data-flip-at="3">Choose when Holdline answers</li>
+            </ol>
+          </figure>
+        </div>
+      </article>
+    </div>
+  </section>
+</div></div>
+<div class="wrap" data-rail-label="Start">
+  <footer class="end">
+    <div class="finale">
+      <div class="ask">
+        <h2 data-reveal="up">Go home at six. Holdline has the phone.</h2>
+        <p data-reveal="up">Every call answered tonight, and the diary filling before you are back.</p>
+        <div class="ask__go" data-reveal="up"><a class="go" href="#setup">Start a free month</a><span>£89 a month per clinic line, no contract</span></div>
+      </div>
+      <article class="sm-card" data-edge="glow" data-reveal="up">
+        <h3>8:02 the next morning</h3>
+        <p>What the practice manager reads before the doors open.</p>
+        <div class="sm-stage" data-place="fit" data-tone="4">
+          <figure class="sm sm-notes" data-moment="morning" style="--sm-w: 400px" aria-label="The overnight report on the practice manager's phone">
+            <div class="sm-note" data-step="1"><span class="sm-mark"><svg aria-hidden="true"><use href="#i-mark"/></svg></span><b>Last night at Northfield Vets</b><time>8:02</time><p>11 calls answered, 6 visits booked, nobody waited past two rings.</p></div>
+            <div class="sm-note" data-step="2"><span class="sm-mark" data-tone="1"><svg aria-hidden="true"><use href="#i-text"/></svg></span><b>Emergency at 2:14</b><time>8:02</time><p>Rex swallowed a sock. Sent straight to Dr Patel, on call.</p></div>
+            <div class="sm-note" data-step="3"><span class="sm-mark" data-tone="2"><svg aria-hidden="true"><use href="#i-cal"/></svg></span><b>Today's diary</b><time>8:02</time><p>Full until 11:30. First free slot is with Dr Hale.</p></div>
+          </figure>
+        </div>
+      </article>
+    </div>
+    <div class="big" data-reveal="up"><svg aria-hidden="true"><use href="#i-mark"/></svg>Holdline</div>
+    <div class="facts">
+      <nav aria-label="Product"><h3>Product</h3><a href="#how">How it works</a><a href="#setup">Pricing</a><a href="#">Changelog</a><a href="#">Status</a></nav>
+      <nav aria-label="For clinics"><h3>For clinics</h3><a href="#">Book a demo call</a><a href="#">Security</a><a href="#">Where call data is kept</a></nav>
+      <div id="talk"><h3>Talk to a person</h3><a href="tel:+441614960731">0161 496 0731</a><a href="mailto:hello@holdline.example">hello@holdline.example</a><p>Weekdays, 8 am to 6 pm</p></div>
+    </div>
+    <div class="legal"><span>© 2026 Holdline Ltd</span><a href="#">Privacy</a><a href="#">Terms</a></div>
+  </footer>
+</div>
+
+<script type="module">
+  import { initMoments } from '../kit/moments.js';
+  import { reveal } from '../../sauce-motion/assets/sauce-motion.js';
+  import { initScrollbar } from '../../sauce-scrollbar/kit/types.js';
+  import { initNav } from '../../sauce-nav-footer/kit/nav.js';
+
+  const q = new URLSearchParams(location.search), style = q.get('style'), theme = q.get('theme');
+  if (style && /^[a-z0-9-]+$/.test(style)) {
+    const href = `../../sauce-styles/styles/${style}/tokens.css`;
+    try {
+      const css = await (await fetch(href)).text();
+      document.getElementById('house').remove();
+      document.getElementById('tokens').href = href;
+      const fonts = css.match(/https:\/\/fonts\.googleapis\.com\/css2\S+/);
+      if (fonts) document.getElementById('fonts').href = fonts[0];
+      document.documentElement.dataset.theme = theme || 'dark';
+      await new Promise(r => document.getElementById('tokens').addEventListener('load', r, { once: true }));
+    } catch (e) {}
+  } else if (theme) document.documentElement.dataset.theme = theme;
+
+  initNav({ root: document.querySelector('header.top'), hide: false });
+  reveal();
+  initMoments();
+  initScrollbar({ type: 'segments' });
+</script>
+</body>
+</html>

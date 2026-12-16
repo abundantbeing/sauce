@@ -1,0 +1,183 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { deal, roll, check, readHistory, remember, reset, nearRepeat, styles, sameHueFamily } from './deal.mjs';
+
+function sandbox() {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'sauce-deal-'));
+  return { home: path.join(root, 'home'), project: path.join(root, 'project') };
+}
+
+test('the same seed and the same history give the same hand', () => {
+  const a = deal({ ...sandbox(), seed: 'same', dry: true });
+  const b = deal({ ...sandbox(), seed: 'same', dry: true });
+  assert.deepEqual([a.style, a.ground, a.mood, a.hero, a.nav, a.tempo, a.lenses], [b.style, b.ground, b.mood, b.hero, b.nav, b.tempo, b.lenses]);
+});
+
+test('a style that lists its moods is only ever dealt one of them', () => {
+  const fits = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '../../sauce-styles/styles/field-ready/kit.json'), 'utf8')).moods;
+  assert.ok(fits.length && !fits.includes('bloom') && !fits.includes('candy'));
+  for (let i = 0; i < 40; i++) {
+    const h = deal({ ...sandbox(), seed: `fit-${i}`, dry: true, set: { style: 'field-ready', ground: 'paper' } });
+    assert.ok(fits.includes(h.mood), `field-ready was dealt ${h.mood}`);
+  }
+});
+
+test('every dealt style exists and every part is filled', () => {
+  const ids = styles().map((s) => s.id);
+  for (let i = 0; i < 30; i++) {
+    const h = deal({ ...sandbox(), seed: `fill-${i}`, dry: true });
+    assert.ok(ids.includes(h.style));
+    for (const k of ['ground', 'hero', 'nav', 'tempo', 'voice']) assert.ok(h[k], `${k} is empty`);
+    assert.equal(h.lenses.length, 3);
+    assert.equal(new Set(h.lenses).size, 3);
+  }
+});
+
+test('a deal is recorded in both histories and steers the next one away', () => {
+  const box = sandbox();
+  const seen = [];
+  for (let i = 0; i < 6; i++) seen.push(deal({ ...box, seed: `run-${i}` }).style);
+  assert.equal(readHistory(box).length, 6);
+  assert.ok(fs.existsSync(path.join(box.home, 'history.json')));
+  assert.ok(fs.existsSync(path.join(box.project, '.sauce', 'history.json')));
+  assert.ok(new Set(seen.slice(-3)).size === 3, `the last three builds repeat a style: ${seen.join(', ')}`);
+});
+
+test('history can be switched off and reset', () => {
+  const box = sandbox();
+  deal({ ...box, seed: 'off', noHistory: true });
+  assert.equal(readHistory(box).length, 0);
+  process.env.SAUCE_HISTORY = 'off';
+  deal({ ...box, seed: 'env-off' });
+  delete process.env.SAUCE_HISTORY;
+  assert.equal(readHistory(box).length, 0);
+  deal({ ...box, seed: 'on' });
+  assert.equal(readHistory(box).length, 1);
+  assert.equal(reset(box).length, 2);
+  assert.equal(readHistory(box).length, 0);
+});
+
+test('the same brief five times gives at least four styles and three grounds', () => {
+  const briefs = ['an invoicing app for freelance designers', 'a 30-seat bistro in a former tram depot', 'a drain contractor covering three counties', 'a furniture designer in Lisbon', 'a jazz club below a street in Porto', ''];
+  for (const brief of briefs) for (let run = 0; run < 8; run++) {
+    const box = sandbox();
+    const hands = Array.from({ length: 5 }, (_, i) => deal({ ...box, seed: `variety-${run}-${i}`, brief }));
+    assert.ok(new Set(hands.map((h) => h.style)).size >= 4, `"${brief}" dealt ${hands.map((h) => h.style).join(', ')}`);
+    assert.ok(new Set(hands.map((h) => h.ground)).size >= 3, `"${brief}" dealt grounds ${hands.map((h) => h.ground).join(', ')}`);
+  }
+});
+
+test('a dry deal writes nothing', () => {
+  const box = sandbox();
+  deal({ ...box, seed: 'dry', dry: true });
+  assert.equal(fs.existsSync(box.home), false);
+  assert.equal(fs.existsSync(path.join(box.project, '.sauce')), false);
+});
+
+test('without image generation no hero needs art', () => {
+  for (let i = 0; i < 40; i++) {
+    const h = deal({ ...sandbox(), seed: `noart-${i}`, dry: true, noArt: true });
+    assert.equal(h.detail.hero.art, false, `${h.hero} needs art`);
+  }
+});
+
+test('the brief steers the style to one that fits', () => {
+  let menu = 0;
+  for (let i = 0; i < 20; i++) if (deal({ ...sandbox(), seed: `fit-${i}`, dry: true, brief: 'a bakery and cafe' }).style === 'menu-card') menu++;
+  assert.ok(menu >= 8, `menu-card dealt ${menu} of 20 times for a bakery`);
+});
+
+test('a brief word every style shares does not outweigh the words that fit', () => {
+  let floodlit = 0;
+  const brief = 'A night criterium cycling race series on closed city streets, with rider entries and spectator passes';
+  for (let i = 0; i < 20; i++) if (deal({ ...sandbox(), seed: `race-${i}`, dry: true, brief }).style === 'floodlit') floodlit++;
+  assert.ok(floodlit >= 12, `floodlit dealt ${floodlit} of 20 times for a night race series`);
+});
+
+test('one word that names the trade is enough to lead the deal', () => {
+  let fits = 0;
+  const brief = 'A Lisbon coffee roaster selling single-origin beans in printed tins, with a tasting bar';
+  for (let i = 0; i < 20; i++) if (['seamless', 'menu-card'].includes(deal({ ...sandbox(), seed: `coffee-${i}`, dry: true, brief }).style)) fits++;
+  assert.ok(fits >= 10, `a style made for coffee or printed menus dealt ${fits} of 20 times`);
+});
+
+test('a set part is kept and the rest is dealt', () => {
+  const h = deal({ ...sandbox(), seed: 'set', dry: true, set: { style: 'ledger', ground: 'dark' } });
+  assert.equal(h.style, 'ledger');
+  assert.equal(h.ground, 'dark');
+});
+
+test('a near repeat of a recent build is caught', () => {
+  const past = { at: '2026-01-01', style: 'ledger', ground: 'light', mood: 'steel', hero: 'type', nav: 'top-bar', tempo: 'brisk' };
+  assert.ok(nearRepeat({ ...past }, [past]));
+  assert.equal(nearRepeat({ ...past, style: 'gallery', ground: 'dark', hero: 'plan', mood: 'clay' }, [past]), null);
+  const box = sandbox();
+  deal({ ...box, project: `${box.project}-other`, seed: 'first', set: past });
+  deal({ ...box, seed: 'second', set: past });
+  assert.equal(check(box).ok, false);
+});
+
+test('a hand dealt again for the same project is not a repeat of the hand it replaced', () => {
+  const past = { style: 'ledger', ground: 'light', mood: 'steel', hero: 'type', nav: 'top-bar', tempo: 'brisk' };
+  const box = sandbox();
+  deal({ ...box, seed: 'first', set: past });
+  deal({ ...box, seed: 'again', set: past });
+  assert.equal(check(box).ok, true);
+});
+
+test('taste moves the odds and a dislike undoes a like', () => {
+  const box = sandbox();
+  remember('like', ['gallery'], box);
+  remember('like', ['gallery'], box);
+  remember('dislike', ['gallery'], box);
+  const t = JSON.parse(fs.readFileSync(path.join(box.home, 'taste.json'), 'utf8'));
+  assert.equal(t.likes.gallery, 1);
+  assert.equal(t.dislikes.gallery, 1);
+});
+
+test('an app is never dealt a voice made only for sites', () => {
+  for (let i = 0; i < 30; i++) assert.ok(['plain', 'spec', 'dry'].includes(deal({ ...sandbox(), seed: `app-${i}`, dry: true, kind: 'app' }).voice));
+});
+
+test('a roll picks one of n, the same for the same seed', () => {
+  const a = roll(3, 'r');
+  assert.ok(a.pick >= 1 && a.pick <= 3);
+  assert.equal(roll(3, 'r').pick, a.pick);
+});
+
+test('a roll never picks a struck candidate', () => {
+  for (let i = 0; i < 40; i++) assert.notEqual(roll(3, `strike-${i}`, [2]).pick, 2);
+  assert.equal(roll(3, 'last', [1, 3]).pick, 2);
+  assert.equal(roll(2, 'none', [1, 2]).pick, null);
+});
+
+test('every site nav that keeps a bar keeps something live in it, as the hero rules ask', () => {
+  const pools = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'pools.json'), 'utf8'));
+  for (const nav of pools.navs.site.filter((n) => /\bbar\b/.test(n.says))) assert.match(nav.says, /\blive\b/, `${nav.id}: ${nav.says}`);
+});
+
+test('two builds in a row never share a hue family, so two purple sites cannot follow each other', () => {
+  const box = sandbox();
+  let last = null;
+  for (let i = 0; i < 40; i++) {
+    const hand = deal({ ...box, seed: `hue-${i}`, set: { ground: 'dark' } });
+    if (last) assert.equal(sameHueFamily(hand.mood, last), false, `${last} then ${hand.mood}`);
+    last = hand.mood;
+  }
+  assert.equal(sameHueFamily('night', 'bloom'), true);
+  assert.equal(sameHueFamily('night', 'clay'), false);
+});
+
+test('the colourways cover the wheel, so no hue family is left out', () => {
+  const moods = JSON.parse(fs.readFileSync(new URL('../../sauce-styles/scripts/moods.json', import.meta.url), 'utf8')).moods;
+  const covered = new Array(360).fill(false);
+  for (const { hues: [lo, hi] } of Object.values(moods)) for (let h = lo; h <= hi; h++) covered[h % 360] = true;
+  let gap = 0;
+  let worst = 0;
+  for (let h = 0; h < 720; h++) { gap = covered[h % 360] ? 0 : gap + 1; worst = Math.max(worst, gap); }
+  assert.ok(worst <= 12, `a ${worst} degree stretch of the wheel has no mood`);
+});

@@ -1,0 +1,50 @@
+:root{
+  color-scheme:light;
+  --bg:#DCD8CF; --bg-2:#CFCAC0; --bg-3:#C1BBAF;
+  --ink:#111111; --ink-2:#2A2A28; --ink-3:#42413D;
+  --rule:#111111; --rule-soft:#A9A398;
+  --accent:var(--stock); --on-accent:#111111; --accent-ink:#111111;
+  --focus:#111111;
+  --stock-1:#FF3EA5; --stock-2:#C8F526; --stock-3:#FF7A1A; --stock-4:#FFE14D; --stock:var(--stock-1); --tape:#111111;
+  --mat-1:var(--stock-1); --mat-2:var(--stock-2); --mat-3:var(--stock-3); --mat-4:var(--stock-4); --mat-5:#111111; --mat-6:#DCD8CF;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111214; --bg-2:#1A1B1E; --bg-3:#25262A;
+  --ink:#F1EFEA; --ink-2:#D2CFC8; --ink-3:#A39F97;
+  --rule:#F1EFEA; --rule-soft:#3A3B40;
+  --accent:var(--stock); --on-accent:#111111; --accent-ink:#FF6FBE;
+  --focus:#FFE14D;
+  --stock-1:#FF3EA5; --stock-2:#C8F526; --stock-3:#FF7A1A; --stock-4:#FFE14D; --stock:var(--stock-1); --tape:#3A3B40;
+  --mat-1:var(--stock-1); --mat-2:var(--stock-2); --mat-3:var(--stock-3); --mat-4:var(--stock-4); --mat-5:#F1EFEA; --mat-6:#25262A;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#111214; --bg-2:#1A1B1E; --bg-3:#25262A;
+    --ink:#F1EFEA; --ink-2:#D2CFC8; --ink-3:#A39F97;
+    --rule:#F1EFEA; --rule-soft:#3A3B40;
+    --accent:var(--stock); --on-accent:#111111; --accent-ink:#FF6FBE;
+    --focus:#FFE14D;
+    --stock-1:#FF3EA5; --stock-2:#C8F526; --stock-3:#FF7A1A; --stock-4:#FFE14D; --stock:var(--stock-1); --tape:#3A3B40;
+    --mat-1:var(--stock-1); --mat-2:var(--stock-2); --mat-3:var(--stock-3); --mat-4:var(--stock-4); --mat-5:#F1EFEA; --mat-6:#25262A;
+  }
+}
+:root{
+  --f-display:"Six Caps","Impact","Arial Narrow",sans-serif;
+  --f-text:"Hanken Grotesk",system-ui,sans-serif;
+  --f-data:"Special Elite","Courier New",monospace;
+  --display-settings:normal; --display-weight:400; --display-case:uppercase; --display-track:.01em;
+  --t--1:.875rem;
+  --t-0:clamp(1.0625rem,1rem + .3vw,1.25rem);
+  --t-1:clamp(1.6rem,1.3rem + 1.2vw,2.3rem);
+  --t-2:clamp(2.4rem,1.7rem + 3vw,4.2rem);
+  --t-3:clamp(3.4rem,2rem + 6vw,7.6rem);
+  --t-4:clamp(4.4rem,2.2rem + 9.6vw,11rem);
+  --lh-tight:.86; --lh-text:1.5;
+  --gutter:clamp(16px,3vw,40px); --max:1440px; --section:clamp(56px,8vw,128px);
+  --radius:0;
+  --rule-w:2px; --hair:1px;
+  --ease-out:cubic-bezier(.2,1.35,.4,1); --ease-in:cubic-bezier(.5,0,.75,0); --ease-io:cubic-bezier(.7,0,.3,1);
+  --dur-1:.12s; --dur-2:.25s; --dur-3:.5s; --dur-4:.9s;
+}

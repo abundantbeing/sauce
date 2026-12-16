@@ -1,0 +1,49 @@
+{
+ "style": "menu-card",
+ "fonts": "https://fonts.googleapis.com/css2?family=Gloock&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap",
+ "heroes": [
+  "object",
+  "type",
+  "picture",
+  "live"
+ ],
+ "moods": [
+  "rouge",
+  "clay",
+  "saffron",
+  "orchard",
+  "brick",
+  "moss",
+  "heat",
+  "bone"
+ ],
+ "parts": {
+  "list": [
+   "the menu with dotted leaders",
+   "wine by the glass and the bottle",
+   "a specials slip clipped to the card"
+  ],
+  "detail": [
+   "the bite of letterpress",
+   "a deckled edge",
+   "the day printed at the top"
+  ],
+  "action": [
+   "a reservation card",
+   "a table tent",
+   "a booking slip with the time"
+  ],
+  "divider": [
+   "a deep letterpress rule",
+   "a fold line",
+   "the next course"
+  ]
+ },
+ "cliche": "a full-screen photo of a plated dish with a script logo and a 'Reserve a table' pill over it",
+ "signals": [
+  "tonight's real date and dishes",
+  "letterpress bite on cotton card",
+  "dotted leaders to the prices",
+  "one sheet, read top to bottom like a menu"
+ ]
+}

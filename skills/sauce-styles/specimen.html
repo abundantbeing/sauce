@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en" class="loading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sauce style specimen</title>
+<meta name="description" content="One Sauce style at a time: its palette, type, components, sample art and scrollbar rail, with live recolour into any brand's colours.">
+<meta name="theme-color" content="#F4EFE4">
+<link rel="icon" href="../../docs/brand/sauce-mark.svg" type="image/svg+xml">
+<link rel="icon" href="../../docs/brand/icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../docs/brand/icon-180.png">
+<meta property="og:image" content="https://abundantbeing.github.io/sauce/docs/brand/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link id="tokens" rel="stylesheet" href="styles/riso-broadsheet/tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="bridge.css">
+<link rel="stylesheet" href="../sauce-scrollbar/kit/scrollbar.css">
+<link rel="stylesheet" href="../sauce-scrollbar/kit/skins.css">
+<link id="fonts" rel="stylesheet" href="">
+<style>
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center;
+         padding: 10px var(--gutter); background: var(--bg); border-bottom: var(--hair) solid var(--rule-soft); }
+  .bar label { margin: 0; font: 500 var(--t--1)/1 var(--f-data); }
+  .bar select { width: auto; min-height: 44px; }
+  .bar .grow { flex: 1; }
+  .theme { display: flex; gap: 4px; }
+  .theme button { user-select: none; min-height: 44px; padding: 0 12px; border: 2px solid var(--ink); background: transparent; border-radius: var(--radius); cursor: pointer; }
+  .theme button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .hero { display: grid; gap: clamp(24px, 4vw, 56px); grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; }
+  .hero h1 { max-width: 24ch; }
+  .hero .lede { font-size: var(--t-1); line-height: 1.4; max-width: 34ch; margin-top: .6em; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.4em; }
+  .art { width: 100%; }
+  #artbox { aspect-ratio: 3 / 2; } #artbox:has(img[height]) { aspect-ratio: auto; }
+  #h1 { min-height: calc(var(--t-4) * var(--lh-tight) * 2); } #lede { min-height: 2.8em; } #sid { min-height: 1.3em; }
+  .grid2 { display: grid; gap: clamp(24px, 4vw, 56px); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .sw { border: var(--hair) solid var(--rule-soft); }
+  .sw b { display: block; height: 64px; }
+  .sw span { display: block; padding: 8px 10px; font: 400 var(--t--1)/1.4 var(--f-data); }
+  .mats { display: flex; gap: 0; margin-top: 16px; }
+  .mats i { flex: 1; height: 28px; }
+  .scale > * + * { margin-top: .5em; }
+  .eyeline { color: var(--ink-3); font: 400 var(--t--1)/1.3 var(--f-data); margin-bottom: .4em; }
+  @media (max-width: 760px) { .hero, .grid2 { grid-template-columns: minmax(0, 1fr); } .bar { position: static; } }
+  html.swap *, html.swap *::before, html.swap *::after { transition: none !important; }
+  .recolor { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .recolor label { display: inline-flex; align-items: center; gap: 6px; margin: 0; font: 500 var(--t--1)/1 var(--f-data); }
+  .recolor input { width: 44px; min-height: 44px; padding: 2px; border: 2px solid var(--ink); background: var(--bg); }
+  .recolor button { min-height: 44px; padding: 0 12px; border: 2px solid var(--ink); background: transparent; color: var(--ink); border-radius: var(--radius); cursor: pointer; font: 500 var(--t--1)/1 var(--f-text); }
+  html.loading main { visibility: hidden; }
+  :root { --rail-top: 66px; }
+  .strip { display: flex; gap: 16px; }
+  .strip > div { flex: 0 0 min(70vw, 260px); min-height: 150px; padding: 16px; background: var(--bg-2); border: var(--hair) solid var(--rule-soft); scroll-snap-align: start; }
+  .panel { height: 220px; overflow-y: auto; border: var(--hair) solid var(--rule-soft); padding: 12px 16px; }
+  .wide { min-width: 900px; }
+</style>
+<script>
+  try { const t = localStorage.getItem('sauce-specimen-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  { const q = new URLSearchParams(location.search); if (q.get('theme')) document.documentElement.dataset.theme = q.get('theme'); }
+</script>
+</head>
+<body>
+<div class="bar">
+  <label for="pick">Style</label>
+  <select id="pick" aria-label="Style"></select>
+  <span class="grow"></span>
+  <div class="recolor" role="group" aria-label="Recolor this style">
+    <label>Paper <input type="color" id="cPaper"></label>
+    <label>Ink <input type="color" id="cInk"></label>
+    <label>Accent <input type="color" id="cAccent"></label>
+    <button type="button" id="cReset">Style colours</button>
+    <button type="button" id="cCopy">Copy recolor command</button>
+  </div>
+  <div class="theme" role="group" aria-label="Theme">
+    <button type="button" data-t="light">Light</button>
+    <button type="button" data-t="dark">Dark</button>
+    <button type="button" data-t="">System</button>
+  </div>
+</div>
+
+<main>
+  <section class="section wrap hero" data-rail-label="Hero">
+    <div>
+      <p class="eyeline" id="sid"></p>
+      <h1 id="h1"></h1>
+      <p class="lede" id="lede"></p>
+      <div class="actions"><a class="btn" href="#components">Primary action</a><a class="btn ghost" href="#palette">Secondary</a></div>
+    </div>
+    <div id="artbox"></div>
+  </section>
+
+  <hr class="rule">
+
+  <section class="section wrap grid2" id="type" data-rail-label="Type">
+    <div class="scale">
+      <p class="eyeline">Type</p>
+      <h2>Section heads stay moderate</h2>
+      <h3>A third level for sub-sections</h3>
+      <p>Body text sets the reading rhythm: a comfortable measure, real leading, and a voice that sounds like the client rather than like a template. Links look like <a href="#type">links in running text</a>, and nothing here is filler that would survive into a real build.</p>
+      <p class="data" id="dataline"></p>
+    </div>
+    <div>
+      <p class="eyeline">Table</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Item</th><th>Detail</th><th style="text-align:right">Value</th></tr></thead>
+        <tbody><tr><td>First row</td><td>Real data only</td><td class="data" style="text-align:right">12.5</td></tr>
+        <tr><td>Second row</td><td>Units in their own column</td><td class="data" style="text-align:right">480</td></tr>
+        <tr><td>Third row</td><td>Tabular figures</td><td class="data" style="text-align:right">7,031</td></tr></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <hr class="rule hair">
+
+  <section class="section wrap" id="palette" data-rail-label="Palette">
+    <p class="eyeline">Palette (contrast against --bg, measured live)</p>
+    <ul class="swatches" id="swatches"></ul>
+    <p class="eyeline" style="margin-top:24px">3D and figure materials (--mat-1 to --mat-6)</p>
+    <div class="mats" id="mats" aria-hidden="true"></div>
+  </section>
+
+  <hr class="rule hair">
+
+  <section class="section wrap" id="scroll" data-rail-label="Scroll surfaces">
+    <p class="eyeline">Scroll surfaces: the page rail, code, a table, a strip, a panel</p>
+    <div class="grid2">
+      <pre><code>/* a code block scrolls sideways with the style's own thin bar */
+const rail = initRail({ skin: document.documentElement.dataset.style, marks: '[data-rail-label]' });
+document.querySelectorAll('[data-scroll="strip"]').forEach(initStrip);   // horizontal strips get a branded track
+</code></pre>
+      <div class="panel" tabindex="0" aria-label="A scrolling panel"><p>A panel that scrolls on its own: a menu, a dialog, a list of filters.</p><p>Its bar is the style's thin bar, in the style's ink on its tone step.</p><p>Keyboard: focus it and use the arrow keys.</p><p>Touch: swipe; the system shows its own overlay bar on phones.</p><p>High contrast: the system bar comes back.</p><p>End of the panel.</p></div>
+    </div>
+    <div class="table-wrap" style="margin-top:24px"><table class="wide"><thead><tr><th>Surface</th><th>How it is branded</th><th>Phones</th><th>High contrast</th><th>Reduced motion</th></tr></thead>
+      <tbody><tr><td>Page</td><td>The style's rail (rail.js + skins.css)</td><td>Thin, shows while scrolling</td><td>System bar</td><td>No easing</td></tr>
+      <tr><td>Code, tables, panels</td><td>scrollbar-color in the style's ink</td><td>System overlay</td><td>System bar</td><td>Unchanged</td></tr>
+      <tr><td>Strips</td><td>initStrip track under the strip</td><td>Swipe, track shows position</td><td>System bar</td><td>Jumps, no glide</td></tr></tbody></table></div>
+    <div data-scroll="strip" class="strip" style="margin-top:24px" tabindex="0" aria-label="A horizontal strip">
+      <div>One</div><div>Two</div><div>Three</div><div>Four</div><div>Five</div><div>Six</div>
+    </div>
+  </section>
+
+  <hr class="rule hair">
+
+  <section class="section wrap grid2" id="components" data-rail-label="Components">
+    <div>
+      <p class="eyeline">Form</p>
+      <label for="em">Email</label>
+      <input id="em" type="email" placeholder="you@example.com" autocomplete="email">
+      <div class="actions"><button class="btn" type="button">Send</button><button class="btn ghost" type="button">Cancel</button></div>
+    </div>
+    <div>
+      <p class="eyeline">Concept</p>
+      <p id="concept"></p>
+      <p class="muted" id="fits"></p>
+    </div>
+  </section>
+</main>
+
+<script>
+(async function () {
+  const $ = s => document.querySelector(s);
+  const COPY = {
+    'riso-broadsheet': ['Notes from the edge of the homelab', 'Machines on shift, a human in the hammock, and the entries that come out of it.', 'No. 041 / Filed 2026.10.18 / 6 min'],
+    'field-ready': ['Boring under roads since 2009', 'Directional drilling for fibre and power across South Florida. Request a locate or a bid.', 'STA 12+50 / DEPTH 6\'-0" / 4" HDPE'],
+    'almanac': ['The almanac for Sunday', 'Readings, gatherings and quiet practice, arranged by tonight\'s sky.', 'Waxing crescent / 23% lit'],
+    'darkroom': ['Nadia Okafor, photographer', 'Portraits and places, printed by hand. Commissions open for spring.', 'Frame 14 / Ilford HP5 / 2026'],
+    'datasheet': ['Branch Postgres per pull request', 'Copy-on-write Postgres branches in under a second, with production data masked.', 'p99 branch create 410 ms / 1 TB'],
+    'menu-card': ['The Ferry House', 'Tonight: mussels in white wine, the half chicken, and a pear tart. Book a table.', 'Mussels, cider, bread ........ 24'],
+    'ledger': ['Calder & Rhee, accountants', 'Tax, accounts and advice for small firms, in plain figures. Book a consultation.', 'Fee from 450.00 / reply within 1 day'],
+    'flyer-wall': ['Friday: the Low Tide', 'Doors 8pm, music 9, out by midnight. Tear off a ticket at the bottom.', 'DOORS 20:00 / 18+ / $15 ADV'],
+    'gallery': ['Studio Halden, architects', 'Houses and small public buildings in stone, oak and light.', 'Section A / ground floor'],
+    'field-guide': ['The Kestrel Ridge trail', 'Three days along the ridge, two nights in huts, a kingfisher at every ford.', '42 km / 1,860 m climb / June to Sept'],
+    'civic': ['Northside Library and Learning', 'Free classes, help with forms, and a quiet place to study. Find what you need.', 'Open today 9:00 to 20:00'],
+    'floodlit': ['Rovers v Eastfield', 'Saturday under the lights at Quay Park. Kick-off 19:45, gates open at 18:30.', 'KO 19:45 / CAP 8,200 / ROUND 14'],
+    'seamless': ['Marigold soda', 'Bitter orange, cane sugar and a little salt, in a 330 ml can. Four cans or twelve.', '330 ml / 4 for 12.00 / ships in 2 days'],
+    'window-seat': ['Larchmere, on the lake', 'Six rooms over the water, forty minutes from the city by the valley line. Breakfast on the jetty.', 'Arr 09:42 / from 140 a night / 6 rooms'],
+    'exploded-view': ['Every switch, taken apart', 'A hot-swap mechanical keyboard built to be opened, tuned and repaired.', 'travel 4.0 mm / actuation 45 gf'],
+  };
+  const { initRail, initStrip } = await import('../sauce-scrollbar/kit/rail.js');
+  const rail = initRail({ skin: new URLSearchParams(location.search).get('style') || 'riso-broadsheet' });
+  document.querySelectorAll('[data-scroll="strip"]').forEach(initStrip);
+  window.rail = rail;
+  const index = await fetch('styles/index.json').then(r => r.json());
+  const pick = $('#pick');
+  index.forEach(s => pick.add(new Option(s.id, s.id)));
+  const lum = c => { const f = x => (x /= 255) <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; return .2126 * f(c[0]) + .7152 * f(c[1]) + .0722 * f(c[2]); };
+  const rgbOf = v => { const d = document.createElement('i'); d.style.color = v; document.body.append(d); const m = getComputedStyle(d).color.match(/[\d.]+/g).map(Number); d.remove(); return m; };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+  const hex = c => '#' + c.slice(0, 3).map(n => Math.round(n).toString(16).padStart(2, '0')).join('').toUpperCase();
+
+  function paint(s) {
+    const cs = getComputedStyle(document.documentElement);
+    const bg = rgbOf(cs.getPropertyValue('--bg'));
+    document.querySelector('meta[name="theme-color"]').content = hex(bg);
+    $('#swatches').innerHTML = ['--bg', '--bg-2', '--bg-3', '--ink', '--ink-2', '--ink-3', '--accent', '--accent-ink', '--on-accent', '--rule-soft'].map(v => {
+      const c = rgbOf(cs.getPropertyValue(v).trim() || 'transparent');
+      return `<li class="sw"><b style="background:var(${v})"></b><span>${v}<br>${hex(c)} &middot; ${ratio(c, bg).toFixed(2)}:1</span></li>`;
+    }).join('');
+    $('#mats').innerHTML = [1, 2, 3, 4, 5, 6].map(n => `<i style="background:var(--mat-${n})"></i>`).join('');
+  }
+
+  async function load(id) {
+    const s = index.find(x => x.id === id) || index[0];
+    pick.value = s.id;
+    history.replaceState(null, '', '?style=' + s.id);
+    const fontsLink = $('#fonts');
+    const fontsIn = fontsLink.getAttribute('href') === s.fonts ? Promise.resolve()
+      : new Promise(res => { fontsLink.onload = res; fontsLink.onerror = res; fontsLink.href = s.fonts; });
+    if (rail) rail.skin(s.id);
+    const link = $('#tokens'), href = `styles/${s.id}/tokens.css`;
+    document.documentElement.classList.add('swap');
+    if (link.getAttribute('href') !== href)
+      await new Promise(res => { link.onload = res; link.onerror = res; link.href = href; });
+    requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('swap')));
+    const [h, l, d] = COPY[s.id] || [s.id, s.concept, ''];
+    $('#sid').textContent = s.id; $('#h1').textContent = h; $('#lede').textContent = l; $('#dataline').textContent = d;
+    $('#concept').textContent = s.concept; $('#fits').textContent = s.fits;
+    const a = s.sample;
+    $('#artbox').innerHTML = a ? `<img class="art${a.dark ? ' art-light' : ''}" src="${a.src}" width="${a.width}" height="${a.height}" alt="Sample art for ${s.id}">`
+      + (a.dark ? `<img class="art art-dark" src="${a.dark}" width="${a.width}" height="${a.height}" alt="">` : '') : '';
+    await fontsIn;
+    await new Promise(r => requestAnimationFrame(r));
+    await Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 2500))]);
+    document.documentElement.classList.remove('loading');
+    document.documentElement.dataset.style = s.id;
+    seedPicks();
+    if (rail) rail.measure();
+    paint(s);
+  }
+
+  const brandStyle = Object.assign(document.createElement('style'), { id: 'brand' });
+  document.head.append(brandStyle);
+  const swatch = { paper: $('#cPaper'), ink: $('#cInk'), accent: $('#cAccent') };
+  const hexOf = v => { const c = rgbOf(v); return '#' + c.slice(0, 3).map(n => Math.round(n).toString(16).padStart(2, '0')).join(''); };
+  function seedPicks() {
+    brandStyle.textContent = '';
+    const light = document.documentElement.dataset.theme;
+    document.documentElement.dataset.theme = 'light';
+    const cs = getComputedStyle(document.documentElement);
+    swatch.paper.value = hexOf(cs.getPropertyValue('--bg').trim());
+    swatch.ink.value = hexOf(cs.getPropertyValue('--ink').trim());
+    swatch.accent.value = hexOf(cs.getPropertyValue('--accent').trim());
+    if (light) document.documentElement.dataset.theme = light; else delete document.documentElement.dataset.theme;
+  }
+  function recolor() {
+    const P = swatch.paper.value, I = swatch.ink.value, A = swatch.accent.value;
+    const lightBlock = `--bg:${P};--bg-2:color-mix(in oklab,${P} 93%,${I});--bg-3:color-mix(in oklab,${P} 85%,${I});--ink:${I};--ink-2:color-mix(in oklab,${I} 82%,${P});--ink-3:color-mix(in oklab,${I} 66%,${P});--rule:${I};--rule-soft:color-mix(in oklab,${P} 72%,${I});--accent:${A};--accent-ink:color-mix(in oklab,${A} 65%,${I});--on-accent:${I};--focus:${I};--mat-1:${A};--mat-2:${I};--mat-3:color-mix(in oklab,${P} 80%,${I});`;
+    const D = `color-mix(in oklab,${I} 45%,#000)`;
+    const darkBlock = `--bg:${D};--bg-2:color-mix(in oklab,${I} 52%,#000);--bg-3:color-mix(in oklab,${I} 60%,#000);--ink:${P};--ink-2:color-mix(in oklab,${P} 84%,${I});--ink-3:color-mix(in oklab,${P} 68%,${I});--rule:${P};--rule-soft:color-mix(in oklab,${I} 70%,#000);--accent:${A};--accent-ink:color-mix(in oklab,${A} 75%,#fff);--on-accent:${D};--focus:${P};--mat-1:${A};--mat-2:${P};--mat-3:color-mix(in oklab,${I} 60%,#000);`;
+    const darkDefault = getComputedStyle(document.documentElement).colorScheme === 'dark' && !document.documentElement.dataset.theme;
+    brandStyle.textContent = darkDefault
+      ? `:root{${darkBlock}} :root[data-theme="light"]{${lightBlock}} :root[data-theme="dark"]{${darkBlock}}`
+      : `:root{${lightBlock}} :root[data-theme="dark"]{${darkBlock}} @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){${darkBlock}}}`;
+    paint();
+    if (rail) rail.measure();
+  }
+  Object.values(swatch).forEach(i => i.addEventListener('input', recolor));
+  $('#cReset').onclick = () => { seedPicks(); paint(); };
+  $('#cCopy').onclick = async () => {
+    const cmd = `python skills/sauce-styles/scripts/recolor.py ${$('#pick').value} --paper "${swatch.paper.value}" --ink "${swatch.ink.value}" --accent "${swatch.accent.value}" --out brand.css --art-dir art`;
+    try { await navigator.clipboard.writeText(cmd); $('#cCopy').textContent = 'Copied'; setTimeout(() => $('#cCopy').textContent = 'Copy recolor command', 1500); } catch (e) { prompt('Recolor command', cmd); }
+  };
+
+  function setTheme(t) {
+    document.documentElement.classList.add('swap');
+    requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('swap')));
+    if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
+    try { t ? localStorage.setItem('sauce-specimen-theme', t) : localStorage.removeItem('sauce-specimen-theme'); } catch (e) {}
+    document.querySelectorAll('.theme button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === (t || ''))));
+    paint();
+  }
+  document.querySelectorAll('.theme button').forEach(b => b.onclick = () => setTheme(b.dataset.t));
+  setTheme(new URLSearchParams(location.search).get('theme') || document.documentElement.dataset.theme || '');
+  pick.onchange = () => load(pick.value);
+  await load(new URLSearchParams(location.search).get('style') || 'riso-broadsheet');
+  { const y = +new URLSearchParams(location.search).get('scroll'); if (y) { scrollTo(0, y); rail && rail.measure(); } }
+})();
+</script>
+</body>
+</html>

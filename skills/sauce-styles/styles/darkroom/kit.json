@@ -1,0 +1,50 @@
+{
+ "style": "darkroom",
+ "fonts": "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&family=Spline+Sans+Mono:wght@400;500&display=swap",
+ "accentHues": [
+  22,
+  34
+ ],
+ "heroes": [
+  "picture",
+  "type",
+  "object"
+ ],
+ "moods": [
+  "night",
+  "graphite",
+  "bone",
+  "rouge",
+  "steel",
+  "clay"
+ ],
+ "parts": {
+  "frames": [
+   "a contact-sheet strip",
+   "one print on the easel",
+   "a test strip of exposures"
+  ],
+  "marks": [
+   "a grease-pencil circle",
+   "crop marks in grease pencil",
+   "an X through a frame"
+  ],
+  "action": [
+   "your picks sent with the form",
+   "a pull-cord light switch",
+   "the email as one large link"
+  ],
+  "reveal": [
+   "develop in through the tones",
+   "the enlarger flash",
+   "the safelight coming on"
+  ]
+ },
+ "cliche": "a masonry grid with hover zoom, overlaid titles, a script signature logo and film grain over the whole site",
+ "signals": [
+  "safelight red as the only colour besides the work",
+  "contact sheets at one honest size",
+  "picks circled in grease pencil",
+  "prints that develop rather than fade"
+ ]
+}

@@ -1,0 +1,448 @@
+{
+ "kind": "page",
+ "source": "skills/sauce-reduce/examples/after.html",
+ "title": "Kiln Log",
+ "tasted": "2026-12-10",
+ "shots": [
+  "first.jpg",
+  "screen-2.jpg",
+  "phone.jpg"
+ ],
+ "phone": {
+  "largest": {
+   "size": 30,
+   "family": "Bricolage Grotesque"
+  },
+  "text": 16,
+  "sideways": false
+ },
+ "height": 1316,
+ "grounds": [
+  {
+   "color": "#F7F7F4",
+   "n": 1253,
+   "share": 0.435
+  },
+  {
+   "color": "#EEEFEB",
+   "n": 564,
+   "share": 0.196
+  },
+  {
+   "color": "#E3E5DF",
+   "n": 483,
+   "share": 0.168
+  },
+  {
+   "color": "#1F1B18",
+   "n": 327,
+   "share": 0.114
+  },
+  {
+   "color": "picture",
+   "n": 217,
+   "share": 0.075
+  },
+  {
+   "color": "gradient",
+   "n": 23,
+   "share": 0.008
+  },
+  {
+   "color": "#2E2823",
+   "n": 8,
+   "share": 0.003
+  },
+  {
+   "color": "#3D7768",
+   "n": 5,
+   "share": 0.002
+  }
+ ],
+ "inks": [
+  {
+   "color": "#5D544C",
+   "n": 369,
+   "share": 0.394
+  },
+  {
+   "color": "#2A211B",
+   "n": 166,
+   "share": 0.177
+  },
+  {
+   "color": "#6C645C",
+   "n": 158,
+   "share": 0.169
+  },
+  {
+   "color": "#B6AA9C",
+   "n": 123,
+   "share": 0.131
+  },
+  {
+   "color": "#EFE6DA",
+   "n": 54,
+   "share": 0.058
+  },
+  {
+   "color": "#336557",
+   "n": 40,
+   "share": 0.043
+  },
+  {
+   "color": "#F7F7F4",
+   "n": 15,
+   "share": 0.016
+  },
+  {
+   "color": "#B6440F",
+   "n": 12,
+   "share": 0.013
+  }
+ ],
+ "faces": [
+  {
+   "family": "Bricolage Grotesque",
+   "weight": 400,
+   "style": "normal",
+   "size": 15,
+   "lead": 1.5,
+   "track": 0,
+   "case": "none",
+   "chars": 213,
+   "share": 0.227
+  },
+  {
+   "family": "Bricolage Grotesque",
+   "weight": 400,
+   "style": "normal",
+   "size": 15,
+   "lead": 1.55,
+   "track": 0,
+   "case": "none",
+   "chars": 114,
+   "share": 0.122
+  },
+  {
+   "family": "Bricolage Grotesque",
+   "weight": 400,
+   "style": "normal",
+   "size": 14,
+   "lead": 1.5,
+   "track": 0,
+   "case": "none",
+   "chars": 103,
+   "share": 0.11
+  },
+  {
+   "family": "Bricolage Grotesque",
+   "weight": 400,
+   "style": "normal",
+   "size": 13,
+   "lead": 1.5,
+   "track": 0,
+   "case": "none",
+   "chars": 83,
+   "share": 0.089
+  },
+  {
+   "family": "Bricolage Grotesque",
+   "weight": 500,
+   "style": "normal",
+   "size": 15,
+   "lead": 1.5,
+   "track": 0,
+   "case": "none",
+   "chars": 81,
+   "share": 0.086
+  },
+  {
+   "family": "Bricolage Grotesque",
+   "weight": 400,
+   "style": "normal",
+   "size": 14,
+   "lead": "normal",
+   "track": 0,
+   "case": "none",
+   "chars": 56,
+   "share": 0.06
+  },
+  {
+   "family": "Bricolage Grotesque",
+   "weight": 500,
+   "style": "normal",
+   "size": 14,
+   "lead": 1.5,
+   "track": 0,
+   "case": "none",
+   "chars": 48,
+   "share": 0.051
+  },
+  {
+   "family": "Bricolage Grotesque",
+   "weight": 600,
+   "style": "normal",
+   "size": 18,
+   "lead": 1.2,
+   "track": -0.01,
+   "case": "none",
+   "chars": 45,
+   "share": 0.048
+  },
+  {
+   "family": "Bricolage Grotesque",
+   "weight": 500,
+   "style": "normal",
+   "size": 13,
+   "lead": 1.5,
+   "track": 0,
+   "case": "none",
+   "chars": 44,
+   "share": 0.047
+  },
+  {
+   "family": "Bricolage Grotesque",
+   "weight": 400,
+   "style": "normal",
+   "size": 13,
+   "lead": 1.35,
+   "track": 0,
+   "case": "none",
+   "chars": 42,
+   "share": 0.045
+  },
+  {
+   "family": "Bricolage Grotesque",
+   "weight": 400,
+   "style": "normal",
+   "size": 12,
+   "lead": "normal",
+   "track": 0,
+   "case": "none",
+   "chars": 37,
+   "share": 0.039
+  },
+  {
+   "family": "Bricolage Grotesque",
+   "weight": 560,
+   "style": "normal",
+   "size": 20,
+   "lead": 1.2,
+   "track": -0.01,
+   "case": "none",
+   "chars": 27,
+   "share": 0.029
+  }
+ ],
+ "families": [
+  {
+   "key": "Bricolage Grotesque",
+   "n": 937,
+   "share": 1
+  }
+ ],
+ "sizes": [
+  {
+   "key": 15,
+   "n": 408,
+   "share": 0.435
+  },
+  {
+   "key": 14,
+   "n": 207,
+   "share": 0.221
+  },
+  {
+   "key": 13,
+   "n": 169,
+   "share": 0.18
+  },
+  {
+   "key": 18,
+   "n": 54,
+   "share": 0.058
+  },
+  {
+   "key": 12,
+   "n": 39,
+   "share": 0.042
+  },
+  {
+   "key": 20,
+   "n": 27,
+   "share": 0.029
+  },
+  {
+   "key": 34,
+   "n": 16,
+   "share": 0.017
+  },
+  {
+   "key": 22,
+   "n": 9,
+   "share": 0.01
+  },
+  {
+   "key": 30,
+   "n": 8,
+   "share": 0.009
+  }
+ ],
+ "radii": [
+  {
+   "key": "0px",
+   "n": 3,
+   "share": 0.214
+  },
+  {
+   "key": "12px",
+   "n": 3,
+   "share": 0.214
+  },
+  {
+   "key": "9px",
+   "n": 2,
+   "share": 0.143
+  },
+  {
+   "key": "50px",
+   "n": 2,
+   "share": 0.143
+  },
+  {
+   "key": "round",
+   "n": 2,
+   "share": 0.143
+  },
+  {
+   "key": "7px",
+   "n": 1,
+   "share": 0.071
+  }
+ ],
+ "borders": [
+  {
+   "key": "1px #3D7768",
+   "n": 383,
+   "share": 0.923
+  },
+  {
+   "key": "2px #FF8A2A",
+   "n": 16,
+   "share": 0.039
+  },
+  {
+   "key": "2px #B6AA9C",
+   "n": 16,
+   "share": 0.039
+  }
+ ],
+ "shadows": [],
+ "spacing": [
+  {
+   "key": 12,
+   "n": 59,
+   "share": 0.261
+  },
+  {
+   "key": 8,
+   "n": 39,
+   "share": 0.173
+  },
+  {
+   "key": 10,
+   "n": 27,
+   "share": 0.119
+  },
+  {
+   "key": 20,
+   "n": 25,
+   "share": 0.111
+  },
+  {
+   "key": 22,
+   "n": 12,
+   "share": 0.053
+  },
+  {
+   "key": 18,
+   "n": 10,
+   "share": 0.044
+  },
+  {
+   "key": 6,
+   "n": 8,
+   "share": 0.035
+  },
+  {
+   "key": 16,
+   "n": 8,
+   "share": 0.035
+  },
+  {
+   "key": 4,
+   "n": 8,
+   "share": 0.035
+  },
+  {
+   "key": 28,
+   "n": 6,
+   "share": 0.027
+  }
+ ],
+ "moves": [
+  {
+   "key": "140ms ease",
+   "n": 29,
+   "share": 1
+  }
+ ],
+ "running": [
+  {
+   "name": "breathe",
+   "duration": 3200,
+   "easing": "linear",
+   "loops": "forever"
+  }
+ ],
+ "keyframes": [],
+ "unused": [],
+ "reduced": true,
+ "heavy": 0,
+ "loaded": [
+  "Bricolage Grotesque"
+ ],
+ "pictures": 0,
+ "folder": "skills/sauce-recipe/examples/kiln-log",
+ "roles": {
+  "roles": {
+   "--bg": "#F7F7F4",
+   "--bg-2": "#EEEFEB",
+   "--bg-3": "#E3E5DF",
+   "--ink": "#2A211B",
+   "--ink-2": "#5D544C",
+   "--ink-3": "#6C645C",
+   "--rule": "#3D7768",
+   "--rule-w": "1px",
+   "--accent": "#3D7768",
+   "--on-accent": "#F7F7F4",
+   "--accent-ink": "#3D7768",
+   "--f-display": "Bricolage Grotesque",
+   "--f-text": "Bricolage Grotesque",
+   "--f-data": null,
+   "--display-weight": 560,
+   "--display-case": "none",
+   "--display-track": "-0.01em",
+   "--lh-tight": 1.2,
+   "--lh-text": 1.5,
+   "--radius": "0px",
+   "--dur-2": "140ms",
+   "--ease-out": "ease"
+  },
+  "notes": [
+   "Bricolage Grotesque is one of the tasteful defaults the critique scan flags. Keep it only if it is the brand's real face; otherwise take type from the subject's world.",
+   "--f-data was not measured; write it from the rest of the recipe."
+  ]
+ }
+}

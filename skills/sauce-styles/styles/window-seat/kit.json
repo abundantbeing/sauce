@@ -1,0 +1,49 @@
+{
+ "style": "window-seat",
+ "fonts": "https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..700;1,7..72,400&family=Commissioner:wght@400;500;600&family=Fragment+Mono&display=swap",
+ "ground": "photo",
+ "heroes": [
+  "view",
+  "picture",
+  "plan",
+  "live"
+ ],
+ "moods": [
+  "ocean",
+  "lagoon",
+  "desert",
+  "clay",
+  "forest",
+  "saffron",
+  "night"
+ ],
+ "parts": {
+  "figure": [
+   "the line of stops",
+   "the window with its shade",
+   "the timetable"
+  ],
+  "action": [
+   "a ticket with a perforated edge",
+   "a boarding pass",
+   "a room key tag"
+  ],
+  "divider": [
+   "the shade coming up",
+   "a platform edge",
+   "the next stop announced"
+  ],
+  "list": [
+   "the timetable",
+   "the rooms as stops",
+   "the days of the stay"
+  ]
+ },
+ "cliche": "a drone video of a beach with 'Discover paradise', a floating search bar and destination cards with hearts",
+ "signals": [
+  "the photograph as the ground",
+  "names set where the view is calm",
+  "the trip as a line of stops",
+  "booking as a ticket"
+ ]
+}

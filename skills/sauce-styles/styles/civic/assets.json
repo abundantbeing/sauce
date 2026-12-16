@@ -1,0 +1,37 @@
+{
+ "style": "civic",
+ "out": "art/_source",
+ "note": "The default art set for this style. Every subject starting with WRITE: is guidance; replace it with a real subject from the client's world before running (sauce_gen refuses WRITE: subjects).",
+ "jobs": [
+  {
+   "name": "hero",
+   "kind": "plate",
+   "aspect": "landscape",
+   "subject": "WRITE: the neighbourhood the organisation serves, with its building, people of many ages and abilities, and transit"
+  },
+  {
+   "name": "program-one",
+   "kind": "plate",
+   "aspect": "landscape",
+   "subject": "WRITE: a scene of the first program in action"
+  },
+  {
+   "name": "program-two",
+   "kind": "plate",
+   "aspect": "landscape",
+   "subject": "WRITE: a scene of the second program"
+  },
+  {
+   "name": "not-found",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: a bus stop with no bus and a sign pointing home, without text"
+  },
+  {
+   "name": "footer",
+   "kind": "plate",
+   "aspect": "landscape",
+   "subject": "WRITE: the building at closing time with its lights on"
+  }
+ ]
+}

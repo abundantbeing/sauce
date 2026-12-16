@@ -1,0 +1,69 @@
+{
+  "name": "sauce",
+  "description": "Sauce: design skills by Jon Komet (Komet Studios) for agents that build websites and apps.",
+  "owner": {
+    "name": "Jon Komet"
+  },
+  "plugins": [
+    {
+      "name": "sauce",
+      "description": "Concept-driven website and app design: a dealer that gives every build its own style, ground, hero, navigation and tempo, away from the last builds, a style library by industry with kits of parts, a recipe taster that turns a reference site or picture into a checked style, image generation with any provider (public-domain pictures and drawn art without one) for art and sketch comps, cinematic 3D heroes, designed headers, footers and scrollbars, favicons and social share cards, physical motion, well-defined sections, dither prints that come together on scroll, apps and dashboards whose data leads, a style-aware check for the tells of AI-made design with before-and-after plates, a juror's critique with a house-rule scan, a finish gate that holds a build until the scan is clear, speed without changing the look, a responsive audit, and a showcase film of the finished site.",
+      "version": "1.0.0",
+      "source": "./",
+      "skills": [
+        "./skills/sauce",
+        "./skills/sauce-styles",
+        "./skills/sauce-recipe",
+        "./skills/sauce-imagegen",
+        "./skills/sauce-brand",
+        "./skills/sauce-stage",
+        "./skills/sauce-nav-footer",
+        "./skills/sauce-scrollbar",
+        "./skills/sauce-motion",
+        "./skills/sauce-responsive",
+        "./skills/sauce-sections",
+        "./skills/sauce-dither-print",
+        "./skills/sauce-speed",
+        "./skills/sauce-reduce",
+        "./skills/sauce-critique",
+        "./skills/sauce-app",
+        "./skills/sauce-reel"
+      ],
+      "author": {
+        "name": "Jon Komet",
+        "url": "https://kometstudios.com"
+      },
+      "license": "MIT",
+      "keywords": [
+        "design",
+        "frontend",
+        "web-design",
+        "agent-skills",
+        "image-generation",
+        "motion",
+        "responsive",
+        "three.js",
+        "scrollbars",
+        "favicon",
+        "social-share-card",
+        "sections",
+        "accordion",
+        "performance",
+        "web-performance",
+        "ai-slop",
+        "design-review",
+        "critique",
+        "redesign",
+        "brand-matching",
+        "dashboard",
+        "data-visualization",
+        "charts",
+        "web-app",
+        "dither",
+        "video"
+      ],
+      "homepage": "https://github.com/abundantbeing/sauce",
+      "repository": "https://github.com/abundantbeing/sauce"
+    }
+  ]
+}

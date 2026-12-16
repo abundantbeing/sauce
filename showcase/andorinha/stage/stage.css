@@ -1,0 +1,46 @@
+.stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.stage-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
+.stage-canvas:active { cursor: grabbing; }
+
+.stage-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.stage-live .stage-poster { visibility: hidden; }
+
+.stage-ui { position: absolute; inset: 0; pointer-events: none; }
+.stage-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.stage-lines line { stroke: var(--ink); stroke-width: 1; opacity: 0; }
+
+.stage-callout {
+  position: absolute; left: 0; top: 0; visibility: hidden; opacity: 0;
+  display: grid; gap: 2px; padding: 6px 10px 7px;
+  background: var(--bg); color: var(--ink); border: var(--hair, 1px) solid var(--ink);
+  font: 500 var(--t--1, .8125rem)/1.25 var(--f-data, ui-monospace, monospace);
+  white-space: nowrap; will-change: transform, opacity;
+}
+.stage-callout b { font: 600 var(--t--1, .8125rem)/1.25 var(--f-text, system-ui, sans-serif); }
+.stage-callout span { color: var(--ink-2); }
+
+.stage-spot {
+  position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; padding: 0;
+  border: 0; background: none; cursor: pointer; pointer-events: auto; opacity: 0;
+  transition: opacity var(--dur-2, .3s);
+}
+.stage-spot::before {
+  content: ""; position: absolute; inset: 14px; border: 2px solid var(--accent); border-radius: 50%;
+  background: color-mix(in oklab, var(--bg) 70%, transparent);
+  transition: transform var(--dur-1, .15s) var(--ease-out, ease);
+}
+.stage-spot.on { opacity: 1; }
+.stage-spot:hover::before, .stage-spot:focus-visible::before { transform: scale(1.25); background: var(--accent); }
+.stage-spot:focus-visible { outline: 2px solid var(--focus, var(--ink)); outline-offset: 2px; border-radius: 50%; opacity: 1; }
+
+.stage-back {
+  position: absolute; right: var(--gutter, 16px); top: calc(var(--gutter, 16px) + 56px);
+  min-height: 44px; padding: 0 14px; pointer-events: auto; cursor: pointer;
+  border: 2px solid var(--ink); border-radius: var(--radius, 0); background: var(--bg); color: var(--ink);
+  font: 600 var(--t--1, .8125rem)/1 var(--f-text, system-ui, sans-serif);
+}
+.stage-back:hover { background: var(--ink); color: var(--bg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-spot, .stage-spot::before { transition: none; }
+}

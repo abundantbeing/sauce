@@ -1,0 +1,50 @@
+:root{
+  color-scheme:light;
+  --bg:#E9EEF2; --bg-2:#DCE3E9; --bg-3:#CCD5DD;
+  --ink:#10161C; --ink-2:#2E3943; --ink-3:#4C5864;
+  --rule:#10161C; --rule-soft:#BCC6CF;
+  --accent:#C2412D; --on-accent:#FFFFFF; --accent-ink:#A8331F;
+  --focus:#10161C;
+  --scrim:rgba(8,12,16,.55);
+  --mat-1:#C2412D; --mat-2:#10161C; --mat-3:#E9EEF2; --mat-4:#6E7F8E; --mat-5:#B9A27A; --mat-6:#2E3943;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0D1218; --bg-2:#151C24; --bg-3:#1E2731;
+  --ink:#EEF2F5; --ink-2:#C6CED6; --ink-3:#97A2AD;
+  --rule:#EEF2F5; --rule-soft:#2C3743;
+  --accent:#FF7A5C; --on-accent:#0D1218; --accent-ink:#FF8D73;
+  --focus:#FF7A5C;
+  --scrim:rgba(4,7,10,.6);
+  --mat-1:#FF7A5C; --mat-2:#EEF2F5; --mat-3:#1E2731; --mat-4:#6E7F8E; --mat-5:#B9A27A; --mat-6:#0D1218;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0D1218; --bg-2:#151C24; --bg-3:#1E2731;
+    --ink:#EEF2F5; --ink-2:#C6CED6; --ink-3:#97A2AD;
+    --rule:#EEF2F5; --rule-soft:#2C3743;
+    --accent:#FF7A5C; --on-accent:#0D1218; --accent-ink:#FF8D73;
+    --focus:#FF7A5C;
+    --scrim:rgba(4,7,10,.6);
+    --mat-1:#FF7A5C; --mat-2:#EEF2F5; --mat-3:#1E2731; --mat-4:#6E7F8E; --mat-5:#B9A27A; --mat-6:#0D1218;
+  }
+}
+:root{
+  --f-display:"Literata",Georgia,serif;
+  --f-text:"Commissioner",system-ui,sans-serif;
+  --f-data:"Fragment Mono",ui-monospace,Menlo,Consolas,monospace;
+  --display-settings:"opsz" 72; --display-weight:500; --display-case:none; --display-track:-.02em;
+  --t--1:.8125rem;
+  --t-0:clamp(1rem,.96rem + .2vw,1.125rem);
+  --t-1:clamp(1.25rem,1.1rem + .6vw,1.6rem);
+  --t-2:clamp(1.9rem,1.4rem + 1.9vw,3rem);
+  --t-3:clamp(2.6rem,1.8rem + 3.4vw,4.8rem);
+  --t-4:clamp(3.4rem,2rem + 6.4vw,8rem);
+  --lh-tight:.95; --lh-text:1.55;
+  --gutter:clamp(16px,2.4vw,32px); --max:1560px; --section:clamp(64px,9vw,144px);
+  --radius:0;
+  --rule-w:1.5px; --hair:1px;
+  --ease-out:cubic-bezier(.33,1,.68,1); --ease-in:cubic-bezier(.32,0,.67,0); --ease-io:cubic-bezier(.65,0,.35,1);
+  --dur-1:.2s; --dur-2:.45s; --dur-3:1s; --dur-4:1.8s;
+}

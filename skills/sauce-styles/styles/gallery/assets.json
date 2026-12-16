@@ -1,0 +1,31 @@
+{
+ "style": "gallery",
+ "out": "art/_source",
+ "note": "The default art set for this style. Every subject starting with WRITE: is guidance; replace it with a real subject from the client's world before running (sauce_gen refuses WRITE: subjects).",
+ "jobs": [
+  {
+   "name": "concept",
+   "kind": "plate",
+   "aspect": "landscape",
+   "subject": "WRITE: a sectional perspective through the client's signature project or a typical project, one warm material picked out"
+  },
+  {
+   "name": "detail-one",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: a construction detail drawn in section: a window reveal, a stair, a joint"
+  },
+  {
+   "name": "not-found",
+   "kind": "plate",
+   "aspect": "landscape",
+   "subject": "WRITE: an empty room with one chair and a tall window"
+  },
+  {
+   "name": "footer",
+   "kind": "plate",
+   "aspect": "landscape",
+   "subject": "WRITE: the building in elevation at dusk, small, lots of empty paper"
+  }
+ ]
+}

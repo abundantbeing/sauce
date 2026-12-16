@@ -1,0 +1,36 @@
+:root{
+  color-scheme:dark;
+  --bg:#0E0B0A; --bg-2:#171210; --bg-3:#221A17;
+  --ink:#EFE7E1; --ink-2:#CBC1BA; --ink-3:#9C918A;
+  --rule:#EFE7E1; --rule-soft:#3A302C;
+  --accent:#E5341D; --on-accent:#0E0B0A; --accent-ink:#FF6A55;
+  --focus:#EFE7E1;
+  --mat-1:#E5341D; --mat-2:#EFE7E1; --mat-3:#2A2421; --mat-4:#8C8079; --mat-5:#C9B79C; --mat-6:#0E0B0A;
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#F4F1EC; --bg-2:#E9E5DE; --bg-3:#DBD5CB;
+  --ink:#141110; --ink-2:#36302C; --ink-3:#57504A;
+  --rule:#141110; --rule-soft:#CBC4BA;
+  --accent:#D9261C; --on-accent:#FFFFFF; --accent-ink:#B81E15;
+  --focus:#141110;
+  --mat-1:#D9261C; --mat-2:#141110; --mat-3:#F4F1EC; --mat-4:#8C8079; --mat-5:#C9B79C; --mat-6:#2A2421;
+}
+:root{
+  --f-display:"Familjen Grotesk",system-ui,sans-serif;
+  --f-text:"Familjen Grotesk",system-ui,sans-serif;
+  --f-data:"Spline Sans Mono",ui-monospace,Menlo,Consolas,monospace;
+  --display-settings:normal; --display-weight:600; --display-case:none; --display-track:-.02em;
+  --t--1:.8125rem;
+  --t-0:clamp(1rem,.96rem + .2vw,1.125rem);
+  --t-1:clamp(1.2rem,1.1rem + .45vw,1.45rem);
+  --t-2:clamp(1.6rem,1.3rem + 1.2vw,2.3rem);
+  --t-3:clamp(2.2rem,1.6rem + 2.6vw,3.8rem);
+  --t-4:clamp(3rem,1.9rem + 4.8vw,6.4rem);
+  --lh-tight:.98; --lh-text:1.5;
+  --gutter:clamp(16px,2.4vw,32px); --max:1600px; --section:clamp(56px,8vw,128px);
+  --radius:0;
+  --rule-w:2px; --hair:1px;
+  --ease-out:cubic-bezier(.25,1,.5,1); --ease-in:cubic-bezier(.5,0,.75,0); --ease-io:cubic-bezier(.7,0,.3,1);
+  --dur-1:.2s; --dur-2:.4s; --dur-3:.9s; --dur-4:1.6s;
+}

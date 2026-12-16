@@ -1,0 +1,146 @@
+.rail .rail-thumb::before, .rail .rail-track::before, .rail .rail-track::after, .rail .rail-mark::before, .rail .rail-end::before { content: ""; position: absolute; }
+
+.rail[data-skin="riso-broadsheet"] { --rail-thumb-size: 56px; }
+.rail[data-skin="riso-broadsheet"] .rail-track::before { top: 0; bottom: 0; right: 10px; width: 1px; background: var(--rule-soft); }
+.rail[data-skin="riso-broadsheet"] .rail-track::after { top: 0; right: 9.5px; width: 2px; height: calc(var(--rail-thumb-y) + 2px); background: var(--accent); }
+.rail[data-skin="riso-broadsheet"] .rail-thumb { transform: translate3d(0, var(--rail-thumb-y), 0) rotate(var(--rail-swing)); transform-origin: 50% 0; }
+.rail[data-skin="riso-broadsheet"] .rail-thumb::before { left: 5px; right: 3px; top: 0; bottom: 8px; background: var(--ink); }
+.rail[data-skin="riso-broadsheet"] .rail-grip { position: absolute; left: 7px; right: 5px; bottom: 0; height: 8px; border-inline: 3px solid var(--ink); }
+.rail[data-skin="riso-broadsheet"]:hover .rail-thumb::before, .rail[data-skin="riso-broadsheet"][data-drag] .rail-thumb::before { background: var(--accent); }
+.rail[data-skin="riso-broadsheet"] .rail-mark::before { right: 7px; top: 3px; width: 6px; height: 6px; border: 1.5px solid var(--ink); background: var(--bg); }
+.rail[data-skin="riso-broadsheet"] .rail-mark.past::before { background: var(--accent); }
+.rail[data-skin="riso-broadsheet"] .rail-end { height: 28px; }
+.rail[data-skin="riso-broadsheet"] .rail-end::before { right: 3px; bottom: 4px; width: 15px; height: 18px; border: 2px solid var(--ink); background: var(--bg); }
+.rail[data-skin="riso-broadsheet"][data-at-end] .rail-end::before { background: var(--accent); }
+
+.rail[data-skin="field-ready"] { --rail-thumb-size: 40px; }
+.rail[data-skin="field-ready"] .rail-track::before { top: 0; bottom: 0; right: 10px; width: 2px; background: repeating-linear-gradient(to bottom, var(--ink-3) 0 10px, transparent 10px 18px); }
+.rail[data-skin="field-ready"] .rail-track::after { top: 0; right: 8px; width: 6px; height: calc(var(--rail-thumb-y) + var(--rail-thumb-h) / 2); background: var(--accent); }
+.rail[data-skin="field-ready"] .rail-thumb::before { left: 3px; right: 3px; top: calc(50% - 14px); height: 28px; background: var(--ink); clip-path: polygon(10% 0, 90% 0, 90% 62%, 50% 100%, 10% 62%); }
+.rail[data-skin="field-ready"] .rail-grip { position: absolute; left: 6px; right: 6px; top: calc(50% - 10px); height: 4px; background: var(--accent); }
+.rail[data-skin="field-ready"] .rail-mark::before { right: 4px; top: 0; width: 12px; height: 9px; background: var(--mark-survey, var(--accent)); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.rail[data-skin="field-ready"] .rail-mark.past::before { background: var(--ink-3); }
+.rail[data-skin="field-ready"] .rail-end { height: 16px; }
+.rail[data-skin="field-ready"] .rail-end::before { right: 2px; bottom: 2px; width: 18px; height: 12px; border: 2px solid var(--ink); border-top: 0; }
+
+.rail[data-skin="almanac"] { --rail-thumb-size: 44px; }
+.rail[data-skin="almanac"] .rail-track::before { top: 0; bottom: 0; right: 10px; width: 1px; background: var(--ink-3); }
+.rail[data-skin="almanac"] .rail-thumb::before { right: 2px; top: calc(50% - 9px); width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--ink); background: var(--ink);
+  box-shadow: inset calc((1 - var(--rail-progress)) * 18px) 0 0 0 var(--bg); }
+.rail[data-skin="almanac"] .rail-mark::before { right: 8px; top: 4px; width: 5px; height: 5px; border-radius: 50%; border: 1px solid var(--accent); background: var(--bg); }
+.rail[data-skin="almanac"] .rail-mark.past::before { background: var(--accent); }
+
+.rail[data-skin="darkroom"] .rail-track::before { top: 0; bottom: 0; right: 2px; width: 18px; background:
+  repeating-linear-gradient(to bottom, transparent 0 4px, var(--bg) 4px 8px) left 2px top 0 / 3px 100% no-repeat,
+  repeating-linear-gradient(to bottom, transparent 0 4px, var(--bg) 4px 8px) right 2px top 0 / 3px 100% no-repeat,
+  color-mix(in oklab, var(--ink) 18%, var(--bg)); }
+.rail[data-skin="darkroom"] .rail-thumb::before { left: 1px; right: 1px; top: 0; bottom: 0; border: 2px solid var(--accent); border-radius: 4px; }
+.rail[data-skin="darkroom"] .rail-mark::before { right: 4px; top: 5px; width: 14px; height: 2px; background: var(--ink-3); }
+.rail[data-skin="darkroom"] .rail-mark.past::before { background: var(--accent); }
+
+.rail[data-skin="datasheet"] .rail-track::before { top: 0; bottom: 0; right: 4px; width: 14px; background:
+  repeating-linear-gradient(to bottom, var(--rule-soft) 0 1px, transparent 1px 8px) right 0 top 0 / 6px 100% no-repeat,
+  repeating-linear-gradient(to bottom, var(--ink-3) 0 1px, transparent 1px 40px) right 0 top 0 / 14px 100% no-repeat; }
+.rail[data-skin="datasheet"] .rail-thumb::before { right: 9px; top: 0; bottom: 0; width: 2px; background: var(--accent); }
+.rail[data-skin="datasheet"] .rail-grip { position: absolute; right: 6px; top: calc(50% - 4px); width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 30%, transparent); }
+.rail[data-skin="datasheet"] .rail-mark::before { right: 2px; top: 5px; width: 18px; height: 2px; background: var(--ink-3); }
+.rail[data-skin="datasheet"] .rail-mark.past::before { background: var(--accent); }
+
+.rail[data-skin="menu-card"] { --rail-thumb-size: 44px; }
+.rail[data-skin="menu-card"] .rail-track::before { top: 0; bottom: 0; right: 10px; width: 1px; background: var(--rule-soft); }
+.rail[data-skin="menu-card"] .rail-track::after { top: 0; right: 5px; width: 11px; height: calc(var(--rail-thumb-y) + var(--rail-thumb-h) - 10px); background: var(--accent); }
+.rail[data-skin="menu-card"] .rail-thumb::before { right: 5px; bottom: 0; width: 11px; height: 22px; background: var(--accent); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 70%, 0 100%); }
+.rail[data-skin="menu-card"] .rail-mark::before { right: 9px; top: 5px; width: 3px; height: 3px; border-radius: 50%; background: var(--ink-3); }
+
+.rail[data-skin="exploded-view"] { --rail-thumb-size: 48px; }
+.rail[data-skin="exploded-view"] .rail-track::before { top: 0; bottom: 0; right: 7px; width: 8px; background: var(--mat-3); border-inline: 1px solid var(--ink); }
+.rail[data-skin="exploded-view"] .rail-track::after { top: 0; bottom: 0; right: 16px; width: 5px; background:
+  repeating-linear-gradient(to bottom, var(--ink-3) 0 1px, transparent 1px 6px) right 0 top 0 / 3px 100% no-repeat,
+  repeating-linear-gradient(to bottom, var(--ink) 0 1px, transparent 1px 30px) right 0 top 0 / 5px 100% no-repeat; }
+.rail[data-skin="exploded-view"] .rail-thumb::before { right: 3px; width: 16px; top: 2px; bottom: 2px; background: var(--accent); border: 2px solid var(--ink); }
+.rail[data-skin="exploded-view"] .rail-grip { position: absolute; right: 8px; top: calc(50% - 3px); width: 6px; height: 6px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--ink); }
+.rail[data-skin="exploded-view"] .rail-mark::before { right: 4px; top: 4px; width: 14px; height: 4px; background: var(--ink); }
+.rail[data-skin="exploded-view"] .rail-mark.past::before { background: var(--accent); }
+.rail[data-skin="exploded-view"] .rail-end { height: 10px; }
+.rail[data-skin="exploded-view"] .rail-end::before { right: 3px; bottom: 0; width: 16px; height: 8px; background: var(--ink); }
+
+.rail[data-skin="ledger"] .rail-track::before { top: 0; bottom: 0; right: 3px; width: 16px; border-left: 1px solid var(--accent); border-right: 1px solid var(--accent); }
+.rail[data-skin="ledger"] .rail-thumb::before { right: 5px; width: 12px; top: 0; bottom: 0; background: repeating-linear-gradient(to bottom, var(--bg-2) 0 5px, var(--ink-3) 5px 6px), var(--bg-2);
+  border: 1px solid var(--ink-3); clip-path: polygon(0 0, 100% 0, 100% 96%, 83% 100%, 66% 96%, 50% 100%, 33% 96%, 16% 100%, 0 96%); }
+.rail[data-skin="ledger"] .rail-mark::before { right: 4px; top: 4px; width: 14px; height: 4px; border-block: 1px solid var(--ink); }
+.rail[data-skin="ledger"] .rail-mark.past::before { border-color: var(--accent); }
+.rail[data-skin="ledger"] .rail-end { height: 8px; }
+.rail[data-skin="ledger"] .rail-end::before { right: 3px; bottom: 2px; width: 16px; height: 4px; border-block: 1px solid var(--ink); }
+
+.rail[data-skin="flyer-wall"] .rail-thumb::before { right: 1px; width: 20px; top: 0; bottom: 0; background: var(--tape, var(--ink));
+  clip-path: polygon(0 3%, 20% 0, 45% 2%, 70% 0, 100% 2%, 100% 97%, 75% 100%, 50% 98%, 25% 100%, 0 98%); }
+.rail[data-skin="flyer-wall"] .rail-thumb::after { background: none; }
+.rail[data-skin="flyer-wall"] .rail-mark::before { right: 6px; top: 4px; width: 10px; height: 4px; border: 2px solid var(--ink-3); border-bottom: 0; }
+.rail[data-skin="flyer-wall"] .rail-mark.past::before { border-color: var(--accent); }
+
+.rail[data-skin="gallery"] { --rail-thumb-size: 44px; }
+.rail[data-skin="gallery"] .rail-track::before { top: 6px; bottom: 6px; right: 10px; width: 1px; background: var(--ink); }
+.rail[data-skin="gallery"] .rail-track::after { top: 0; right: 6px; width: 9px; height: 1px; background: var(--ink); transform: rotate(-45deg); }
+.rail[data-skin="gallery"] .rail-thumb::before { right: 3px; top: calc(50% - 8px); width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--ink);
+  background: linear-gradient(90deg, var(--ink) 50%, var(--bg) 50%); }
+.rail[data-skin="gallery"] .rail-mark::before { right: 6px; top: 3px; width: 9px; height: 6px; background: var(--ink-3); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.rail[data-skin="gallery"] .rail-mark.past::before { background: var(--accent); }
+
+.rail[data-skin="field-guide"] { --rail-thumb-size: 44px; }
+.rail[data-skin="field-guide"] .rail-track::before { top: 0; bottom: 0; right: 10px; width: 2px; background: repeating-linear-gradient(to bottom, var(--ink-3) 0 6px, transparent 6px 11px); }
+.rail[data-skin="field-guide"] .rail-thumb::before { right: 5px; width: 12px; top: calc(50% - 11px); height: 22px; background: var(--accent); border-radius: 2px; }
+.rail[data-skin="field-guide"] .rail-mark::before { right: 5px; top: 1px; width: 12px; height: 10px; border: 0; background: var(--ink-3); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.rail[data-skin="field-guide"] .rail-mark.past::before { background: var(--accent); }
+
+.rail[data-skin="civic"] { --rail-thumb-size: 44px; }
+.rail[data-skin="civic"] .rail-track::before { top: 4px; bottom: 4px; right: 7px; width: 6px; border-radius: 3px; background: var(--accent); }
+.rail[data-skin="civic"] .rail-thumb::before { right: 1px; top: calc(50% - 10px); width: 20px; height: 20px; border-radius: 50%; background: var(--bg); border: 5px solid var(--ink); }
+.rail[data-skin="civic"] .rail-mark::before { right: 5px; top: 1px; width: 10px; height: 10px; border-radius: 50%; background: var(--bg); border: 2px solid var(--ink); }
+.rail[data-skin="civic"] .rail-mark.past::before { background: var(--ink); }
+
+.rail[data-skin="floodlit"] { --rail-thumb-size: 36px; }
+.rail[data-skin="floodlit"] .rail-track::before { top: 0; bottom: 0; right: 3px; width: 16px; background: var(--bg-3); border-inline: 2px solid var(--ink); box-sizing: border-box; }
+.rail[data-skin="floodlit"] .rail-track::after { top: 0; right: 10px; width: 2px; height: calc(var(--rail-thumb-y) + var(--rail-thumb-h) / 2); background: var(--accent); }
+.rail[data-skin="floodlit"] .rail-thumb::before { right: 5px; top: calc(50% - 8px); width: 12px; height: 16px; background: var(--ink); clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%); }
+.rail[data-skin="floodlit"]:hover .rail-thumb::before, .rail[data-skin="floodlit"][data-drag] .rail-thumb::before { background: var(--accent); }
+.rail[data-skin="floodlit"] .rail-mark::before { right: 3px; top: 4px; width: 16px; height: 2px; background: var(--ink-3); }
+.rail[data-skin="floodlit"] .rail-mark.past::before { background: var(--accent); }
+.rail[data-skin="floodlit"] .rail-end { height: 14px; }
+.rail[data-skin="floodlit"] .rail-end::before { right: 3px; bottom: 4px; width: 16px; height: 4px; background: var(--ink-3); }
+.rail[data-skin="floodlit"][data-at-end] .rail-end::before { background: var(--accent); }
+
+.rail[data-skin="seamless"] { --rail-thumb-size: 30px; }
+.rail[data-skin="seamless"] .rail-track::before { top: 0; bottom: 0; right: 10px; width: 2px; background: var(--rule-soft); }
+.rail[data-skin="seamless"] .rail-track::after { top: 0; right: 4px; width: 14px; height: calc(var(--rail-thumb-y) + var(--rail-thumb-h) / 2); background: var(--bg-3); box-shadow: inset 0 0 0 1px var(--rule-soft); }
+.rail[data-skin="seamless"] .rail-thumb::before { right: 2px; top: calc(50% - 7px); width: 18px; height: 14px; border-radius: 7px; background: var(--ink); }
+.rail[data-skin="seamless"] .rail-grip { position: absolute; right: 8px; top: calc(50% - 2px); width: 6px; height: 4px; border-radius: 2px; background: var(--bg); }
+.rail[data-skin="seamless"]:hover .rail-thumb::before, .rail[data-skin="seamless"][data-drag] .rail-thumb::before { background: var(--accent); }
+.rail[data-skin="seamless"] .rail-mark::before { right: 6px; top: 3px; width: 10px; height: 5px; background: var(--ink-3); opacity: .55; }
+.rail[data-skin="seamless"] .rail-mark.past::before { background: var(--accent); opacity: 1; }
+.rail[data-skin="seamless"] .rail-end { height: 22px; }
+.rail[data-skin="seamless"] .rail-end::before { right: 4px; bottom: 4px; width: 16px; height: 14px; border-left: 2px solid var(--rule-soft); border-bottom: 2px solid var(--rule-soft); border-bottom-left-radius: 14px; }
+.rail[data-skin="seamless"][data-at-end] .rail-end::before { border-color: var(--accent); }
+
+.rail[data-skin="window-seat"] { --rail-thumb-size: 30px; }
+.rail[data-skin="window-seat"] .rail-track::before { top: 0; bottom: 0; right: 10px; width: 2px; background: var(--ink-3); }
+.rail[data-skin="window-seat"] .rail-track::after { top: 0; right: 9px; width: 4px; height: calc(var(--rail-thumb-y) + var(--rail-thumb-h) / 2); background: var(--accent); }
+.rail[data-skin="window-seat"] .rail-thumb::before { right: 4px; top: calc(50% - 12px); width: 14px; height: 24px; border-radius: 6px 6px 3px 3px; background: var(--ink); }
+.rail[data-skin="window-seat"] .rail-grip { position: absolute; right: 7px; top: calc(50% - 8px); width: 8px; height: 5px; border-radius: 2px; background: var(--bg); }
+.rail[data-skin="window-seat"]:hover .rail-thumb::before, .rail[data-skin="window-seat"][data-drag] .rail-thumb::before { background: var(--accent); }
+.rail[data-skin="window-seat"] .rail-mark::before { right: 6px; top: 1px; width: 10px; height: 10px; border-radius: 50%; background: var(--bg); border: 2px solid var(--ink-3); box-sizing: border-box; }
+.rail[data-skin="window-seat"] .rail-mark.past::before { background: var(--accent); border-color: var(--accent); }
+.rail[data-skin="window-seat"] .rail-end { height: 18px; }
+.rail[data-skin="window-seat"] .rail-end::before { right: 3px; bottom: 4px; width: 16px; height: 4px; background: var(--ink-3); }
+.rail[data-skin="window-seat"][data-at-end] .rail-end::before { background: var(--accent); }
+
+.rail[data-skin="default"] .rail-track::before { top: 0; bottom: 0; right: 9px; width: 4px; background: var(--sb-track); }
+.rail[data-skin="default"] .rail-thumb::before { right: 7px; width: 8px; top: 0; bottom: 0; background: var(--sb-thumb); }
+
+@media (pointer: coarse), (max-width: 760px) {
+  .rail .rail-track { contain: paint; }
+  .rail .rail-thumb::before { inset: 0 2px !important; width: auto !important; height: auto !important; transform: none !important; border: 0 !important; border-radius: 3px !important; clip-path: none !important; background: var(--sb-thumb, var(--ink)) !important; }
+  .rail .rail-grip, .rail .rail-end { display: none; }
+}
+@media (pointer: coarse), (max-width: 760px) {
+  .rail[data-skin="seamless"] { --rail-w: 14px; --rail-phone-size: 22px; --rail-phone-track: color-mix(in oklab, var(--ink) 30%, var(--bg)); }
+}

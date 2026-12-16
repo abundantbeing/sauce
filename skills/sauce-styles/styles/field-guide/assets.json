@@ -1,0 +1,43 @@
+{
+ "style": "field-guide",
+ "out": "art/_source",
+ "note": "The default art set for this style. Every subject starting with WRITE: is guidance; replace it with a real subject from the client's world before running (sauce_gen refuses WRITE: subjects).",
+ "jobs": [
+  {
+   "name": "hero",
+   "kind": "plate",
+   "aspect": "landscape",
+   "subject": "WRITE: the landscape of the place as a field-guide plate: its signature view with the trail visible"
+  },
+  {
+   "name": "species-one",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: a highlight species of the area, accurate, in its habitat"
+  },
+  {
+   "name": "species-two",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: a second species or a signature plant"
+  },
+  {
+   "name": "place-one",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: the lodge, hut or camp in its setting"
+  },
+  {
+   "name": "not-found",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: a trail sign post with blank boards pointing nowhere"
+  },
+  {
+   "name": "footer",
+   "kind": "plate",
+   "aspect": "landscape",
+   "subject": "WRITE: a tent under the stars beside a small fire, small, lots of empty paper"
+  }
+ ]
+}

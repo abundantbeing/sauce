@@ -1,0 +1,47 @@
+:root{
+  color-scheme:light;
+  --bg:#F1EADB; --bg-2:#E7DECB; --bg-3:#DACDB3;
+  --ink:#1D1A16; --ink-2:#3B352C; --ink-3:#5B5245;
+  --rule:#1D1A16; --rule-soft:#C8BBA0;
+  --accent:#B8301A; --on-accent:#F1EADB; --accent-ink:#A72914;
+  --focus:#1D1A16;
+  --mat-1:#B8301A; --mat-2:#1D1A16; --mat-3:#F1EADB; --mat-4:#B9A27A; --mat-5:#2C3A4A; --mat-6:#8C7B5A;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#12141C; --bg-2:#1A1D28; --bg-3:#252938;
+  --ink:#EDE6D6; --ink-2:#CFC6B2; --ink-3:#A39A86;
+  --rule:#EDE6D6; --rule-soft:#3A3E4E;
+  --accent:#E2553A; --on-accent:#12141C; --accent-ink:#EE7A62;
+  --focus:#EDE6D6;
+  --mat-1:#E2553A; --mat-2:#EDE6D6; --mat-3:#1A1D28; --mat-4:#C8B288; --mat-5:#3B4C60; --mat-6:#9C8B6A;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#12141C; --bg-2:#1A1D28; --bg-3:#252938;
+    --ink:#EDE6D6; --ink-2:#CFC6B2; --ink-3:#A39A86;
+    --rule:#EDE6D6; --rule-soft:#3A3E4E;
+    --accent:#E2553A; --on-accent:#12141C; --accent-ink:#EE7A62;
+    --focus:#EDE6D6;
+    --mat-1:#E2553A; --mat-2:#EDE6D6; --mat-3:#1A1D28; --mat-4:#C8B288; --mat-5:#3B4C60; --mat-6:#9C8B6A;
+  }
+}
+:root{
+  --f-display:"IM Fell English","Iowan Old Style",Georgia,serif;
+  --f-text:"EB Garamond",Garamond,Georgia,serif;
+  --f-data:"EB Garamond",Garamond,Georgia,serif;
+  --display-settings:normal; --display-weight:400; --display-case:none; --display-track:0;
+  --t--1:.875rem;
+  --t-0:clamp(1.125rem,1.05rem + .35vw,1.3125rem);
+  --t-1:clamp(1.35rem,1.2rem + .6vw,1.7rem);
+  --t-2:clamp(1.8rem,1.45rem + 1.4vw,2.6rem);
+  --t-3:clamp(2.4rem,1.8rem + 2.6vw,4rem);
+  --t-4:clamp(3.2rem,2.2rem + 4.4vw,6.2rem);
+  --lh-tight:1.02; --lh-text:1.6;
+  --gutter:clamp(18px,4vw,56px); --max:1280px; --section:clamp(56px,8vw,128px);
+  --radius:0;
+  --rule-w:2px; --hair:1px;
+  --ease-out:cubic-bezier(.22,.61,.36,1); --ease-in:cubic-bezier(.55,0,.68,.53); --ease-io:cubic-bezier(.45,.05,.55,.95);
+  --dur-1:.3s; --dur-2:.7s; --dur-3:1.4s; --dur-4:4s;
+}

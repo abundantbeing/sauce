@@ -1,0 +1,38 @@
+:root{
+  color-scheme:dark;
+  --bg:#0A0E12; --bg-2:#121820; --bg-3:#1B232D;
+  --ink:#F3F5F0; --ink-2:#C9CFD4; --ink-3:#98A1AA;
+  --rule:#F3F5F0; --rule-soft:#2A3440;
+  --accent:#FFB21E; --on-accent:#0A0E12; --accent-ink:#FFC24D;
+  --focus:#FFB21E;
+  --pitch:#1F5A33;
+  --mat-1:#FFB21E; --mat-2:#F3F5F0; --mat-3:#1F5A33; --mat-4:#5A6570; --mat-5:#2A3440; --mat-6:#0A0E12;
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#EEF0EC; --bg-2:#E2E5E0; --bg-3:#D3D7D1;
+  --ink:#0B0F14; --ink-2:#2C333B; --ink-3:#4F5862;
+  --rule:#0B0F14; --rule-soft:#C3C9CF;
+  --accent:#F0A202; --on-accent:#0B0F14; --accent-ink:#8A5600;
+  --focus:#0B0F14;
+  --pitch:#2E7D46;
+  --mat-1:#F0A202; --mat-2:#0B0F14; --mat-3:#2E7D46; --mat-4:#5A6570; --mat-5:#C3C9CF; --mat-6:#EEF0EC;
+}
+:root{
+  --f-display:"Saira Condensed","Arial Narrow",sans-serif;
+  --f-text:"Barlow",system-ui,sans-serif;
+  --f-data:"Azeret Mono",ui-monospace,Menlo,Consolas,monospace;
+  --display-settings:normal; --display-weight:800; --display-case:uppercase; --display-track:.005em;
+  --t--1:.8125rem;
+  --t-0:clamp(1rem,.96rem + .2vw,1.125rem);
+  --t-1:clamp(1.25rem,1.1rem + .6vw,1.6rem);
+  --t-2:clamp(1.8rem,1.4rem + 1.6vw,2.8rem);
+  --t-3:clamp(2.6rem,1.8rem + 3.4vw,4.8rem);
+  --t-4:clamp(3.6rem,2rem + 7.4vw,9rem);
+  --lh-tight:.88; --lh-text:1.5;
+  --gutter:clamp(16px,2.4vw,32px); --max:1520px; --section:clamp(64px,9vw,144px);
+  --radius:2px;
+  --rule-w:3px; --hair:1px;
+  --ease-out:cubic-bezier(.16,1,.3,1); --ease-in:cubic-bezier(.5,0,.75,0); --ease-io:cubic-bezier(.83,0,.17,1);
+  --dur-1:.15s; --dur-2:.3s; --dur-3:.7s; --dur-4:1.4s;
+}

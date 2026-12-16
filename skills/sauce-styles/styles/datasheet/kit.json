@@ -1,0 +1,49 @@
+{
+ "style": "datasheet",
+ "fonts": "https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,300..900;1,300..900&family=Chivo+Mono:wght@400;500&display=swap",
+ "heroes": [
+  "demo",
+  "live",
+  "type",
+  "plan",
+  "stage"
+ ],
+ "moods": [
+  "graphite",
+  "steel",
+  "ocean",
+  "night",
+  "lagoon",
+  "citrus",
+  "moss"
+ ],
+ "parts": {
+  "figure": [
+   "a block diagram",
+   "a timing diagram",
+   "a pinout"
+  ],
+  "list": [
+   "absolute maximum ratings",
+   "ordering information",
+   "revision history"
+  ],
+  "action": [
+   "an order code block",
+   "the install line to copy",
+   "a part number tag"
+  ],
+  "divider": [
+   "a page header with the part number",
+   "a revision bar in the margin",
+   "a figure caption rule"
+  ]
+ },
+ "cliche": "a dark page with a glowing gradient, a fake dashboard built from boxes and three icon feature cards",
+ "signals": [
+  "the product as a component with a part number",
+  "tables of real figures with units",
+  "figures with labelled axes",
+  "the changelog as revision history"
+ ]
+}

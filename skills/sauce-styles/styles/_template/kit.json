@@ -1,0 +1,10 @@
+{
+ "style": "WRITE: the folder name",
+ "fonts": "WRITE: the Google Fonts css2 URL for the faces this style uses",
+ "heroes": ["WRITE: two to five hero forms from sauce/scripts/pools.json that suit this world"],
+ "parts": {
+  "WRITE: a slot such as divider, list, action, marks or figure": ["WRITE: three versions of it, each a real thing from this world"]
+ },
+ "cliche": "WRITE: the category look this style is mistaken for, concretely, so the deal can say not this",
+ "signals": ["WRITE: three or four things a visitor must see to recognise the style"]
+}

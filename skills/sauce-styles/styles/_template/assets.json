@@ -1,0 +1,31 @@
+{
+ "style": "style-id",
+ "out": "art/_source",
+ "note": "Replace every WRITE: subject before running.",
+ "jobs": [
+  {
+   "name": "hero",
+   "kind": "plate",
+   "aspect": "landscape",
+   "subject": "WRITE: the story of the site as one scene"
+  },
+  {
+   "name": "spot-one",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: one object from the world"
+  },
+  {
+   "name": "not-found",
+   "kind": "plate",
+   "aspect": "landscape",
+   "subject": "WRITE: the concept's joke for nothing here"
+  },
+  {
+   "name": "footer",
+   "kind": "plate",
+   "aspect": "landscape",
+   "subject": "WRITE: the last frame of the story"
+  }
+ ]
+}

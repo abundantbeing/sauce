@@ -1,0 +1,43 @@
+{
+ "style": "field-ready",
+ "out": "art/_source",
+ "note": "The default art set for this style. Every subject starting with WRITE: is guidance; replace it with a real subject from the client's world before running (sauce_gen refuses WRITE: subjects).",
+ "jobs": [
+  {
+   "name": "hero",
+   "kind": "plate",
+   "aspect": "landscape",
+   "subject": "WRITE: a cutaway of the client's signature crossing: the surface, the soil, existing utilities in their locate colours and the client's work passing them"
+  },
+  {
+   "name": "service-one",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: the tool or the line for the first service, drawn plainly"
+  },
+  {
+   "name": "service-two",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: the tool or the line for the second service"
+  },
+  {
+   "name": "service-three",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: the tool or the line for the third service"
+  },
+  {
+   "name": "not-found",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: a single locate flag standing in an empty lot"
+  },
+  {
+   "name": "footer",
+   "kind": "plate",
+   "aspect": "landscape",
+   "subject": "WRITE: the rig loaded on its trailer heading home, small, lots of empty paper"
+  }
+ ]
+}

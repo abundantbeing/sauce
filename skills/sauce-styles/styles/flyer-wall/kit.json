@@ -1,0 +1,48 @@
+{
+ "style": "flyer-wall",
+ "fonts": "https://fonts.googleapis.com/css2?family=Six+Caps&family=Hanken+Grotesk:ital,wght@0,400..800;1,400..800&family=Special+Elite&display=swap",
+ "heroes": [
+  "object",
+  "type",
+  "picture",
+  "live"
+ ],
+ "moods": [
+  "night",
+  "rouge",
+  "heat",
+  "candy",
+  "bloom",
+  "citrus",
+  "saffron"
+ ],
+ "parts": {
+  "action": [
+   "a tear-off ticket tab",
+   "a stamped wristband",
+   "a ticket stub"
+  ],
+  "divider": [
+   "a strip of gaffer tape",
+   "staples in the plaster",
+   "a torn paper edge"
+  ],
+  "list": [
+   "listings as flyers on the wall",
+   "the month on a column",
+   "a running order"
+  ],
+  "paper": [
+   "fluorescent stock",
+   "photocopied newsprint",
+   "a screenprint on kraft"
+  ]
+ },
+ "cliche": "a dark page with neon glow text, a stock photo of a concert crowd and a carousel of event cards",
+ "signals": [
+  "fluorescent paper and photocopied black",
+  "tear-off tabs with real dates",
+  "flyers layered on a wall",
+  "the venue and doors time on every sheet"
+ ]
+}

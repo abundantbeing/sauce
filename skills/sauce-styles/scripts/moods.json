@@ -1,0 +1,177 @@
+{
+ "moods": {
+  "night": {
+   "hues": [
+    255,
+    290
+   ],
+   "accent": "warm"
+  },
+  "citrus": {
+   "hues": [
+    95,
+    125
+   ],
+   "accent": "hot"
+  },
+  "clay": {
+   "hues": [
+    35,
+    60
+   ],
+   "accent": "cool"
+  },
+  "ocean": {
+   "hues": [
+    195,
+    230
+   ],
+   "accent": "hot"
+  },
+  "forest": {
+   "hues": [
+    135,
+    160
+   ],
+   "accent": "gold"
+  },
+  "candy": {
+   "hues": [
+    335,
+    360
+   ],
+   "accent": "green"
+  },
+  "steel": {
+   "hues": [
+    225,
+    255
+   ],
+   "accent": "signal"
+  },
+  "heat": {
+   "hues": [
+    20,
+    40
+   ],
+   "accent": "cool"
+  },
+  "bloom": {
+   "hues": [
+    300,
+    330
+   ],
+   "accent": "lime"
+  },
+  "desert": {
+   "hues": [
+    65,
+    85
+   ],
+   "accent": "teal"
+  },
+  "rouge": {
+   "hues": [
+    5,
+    20
+   ],
+   "accent": "teal"
+  },
+  "lagoon": {
+   "hues": [
+    165,
+    195
+   ],
+   "accent": "rose"
+  },
+  "saffron": {
+   "hues": [
+    85,
+    100
+   ],
+   "accent": "violet"
+  },
+  "moss": {
+   "hues": [
+    110,
+    135
+   ],
+   "accent": "warm",
+   "chroma": 0.55
+  },
+  "graphite": {
+   "hues": [
+    235,
+    265
+   ],
+   "accent": "signal",
+   "chroma": 0.25
+  },
+  "bone": {
+   "hues": [
+    60,
+    80
+   ],
+   "accent": "cool",
+   "chroma": 0.35
+  },
+  "orchard": {
+   "hues": [
+    140,
+    160
+   ],
+   "accent": "hot",
+   "chroma": 0.7
+  },
+  "brick": {
+   "hues": [
+    25,
+    40
+   ],
+   "accent": "green",
+   "chroma": 0.6
+  }
+ },
+ "accents": {
+  "warm": [
+   45,
+   75
+  ],
+  "hot": [
+   15,
+   35
+  ],
+  "cool": [
+   230,
+   260
+  ],
+  "gold": [
+   75,
+   95
+  ],
+  "green": [
+   140,
+   165
+  ],
+  "signal": [
+   30,
+   45
+  ],
+  "lime": [
+   115,
+   130
+  ],
+  "teal": [
+   175,
+   195
+  ],
+  "rose": [
+   350,
+   365
+  ],
+  "violet": [
+   285,
+   305
+  ]
+ }
+}

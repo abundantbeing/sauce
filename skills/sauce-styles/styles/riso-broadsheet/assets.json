@@ -1,0 +1,43 @@
+{
+ "style": "riso-broadsheet",
+ "out": "art/_source",
+ "note": "The default art set for this style. Every subject starting with WRITE: is guidance; replace it with a real subject from the client's world before running (sauce_gen refuses WRITE: subjects).",
+ "jobs": [
+  {
+   "name": "hero",
+   "kind": "plate",
+   "aspect": "landscape",
+   "subject": "WRITE: the site's central joke or story as one wide scene from its world, the scene floating on bare stock"
+  },
+  {
+   "name": "dept-one",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: one object that stands for the first department or category"
+  },
+  {
+   "name": "dept-two",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: one object for the second department"
+  },
+  {
+   "name": "dept-three",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "WRITE: one object for the third department"
+  },
+  {
+   "name": "not-found",
+   "kind": "plate",
+   "aspect": "landscape",
+   "subject": "WRITE: the concept's joke for \"nothing here\""
+  },
+  {
+   "name": "footer",
+   "kind": "plate",
+   "aspect": "landscape",
+   "subject": "WRITE: the last frame of the story, small, in the lower half, lots of empty stock above"
+  }
+ ]
+}

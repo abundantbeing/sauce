@@ -1,0 +1,42 @@
+{
+ "grounds": ["paper", "light", "dark", "colour", "photo"],
+ "heroes": [
+  {"id": "picture", "art": true, "kinds": ["site"], "says": "One picture made for this screen, the name set huge in its calm part, the action as the style's object."},
+  {"id": "type", "art": false, "kinds": ["site", "app"], "says": "The type is the picture: the name or the offer set so large it is the composition, one real fact beside it in the data face, no image."},
+  {"id": "object", "art": false, "kinds": ["site"], "says": "The style's object at hero size (the ticket, the card, the pack, the title block), carrying the real facts and the one action, live under the hand."},
+  {"id": "live", "art": false, "kinds": ["site", "app", "dashboard"], "says": "A live board is the hero: the figure that changes (open now, the next departure, the score, today's price), real and updating, the name beside it."},
+  {"id": "plan", "art": false, "kinds": ["site", "dashboard"], "says": "A drawing of the place or the system (a plan, a map, a section, a route) in lines, that the visitor enters by tapping a part of it."},
+  {"id": "stage", "art": false, "kinds": ["site"], "says": "One 3D object the visitor turns (sauce-stage), framed like a cover, the name set beside it."},
+  {"id": "view", "art": true, "kinds": ["site"], "says": "The full-bleed view: one real photograph of the place, the name in its calm part, coloured by what is under it."},
+  {"id": "product", "art": true, "kinds": ["site"], "says": "The product alone on its ground with its own shadow, its name set huge above or beside it so the word reads whole at every width: the product may touch the bottom edge of the letters, never stand in front of them."},
+  {"id": "demo", "art": false, "kinds": ["app", "dashboard", "site"], "says": "The real product working at hero size: the actual app or a recording of it, never a mock-up built from boxes."}
+ ],
+ "navs": {
+  "site": [
+   {"id": "top-bar", "says": "A top bar with something live in it and the action as the style's object."},
+   {"id": "menu-panel", "says": "A labelled menu button that opens a side panel; the bar keeps the name, one live thing and the action, and every other link moves into the panel."},
+   {"id": "side-tab", "says": "A tab on the edge of the screen that opens a Contents card over the page."},
+   {"id": "centre-mark", "says": "The name and the mark in the middle of the bar, the links on its left, one live thing and the action on its right."}
+  ],
+  "app": [
+   {"id": "side-rail", "says": "A rail of the app's places down the left, labelled, the current one marked, collapsing to icons with labels on hover."},
+   {"id": "top-bar", "says": "A top bar with the app's places as tabs and the one action on the right."}
+  ]
+ },
+ "tempos": [
+  {"id": "brisk", "scale": 0.75, "stagger": 40, "ease": "cubic-bezier(.16,1,.3,1)", "says": "Quick and sure: durations at three quarters of the style's, 40 ms between items, a long ease-out."},
+  {"id": "measured", "scale": 1, "stagger": 70, "ease": "cubic-bezier(.22,1,.36,1)", "says": "The style's own durations, 70 ms between items, a soft ease-out."},
+  {"id": "patient", "scale": 1.4, "stagger": 110, "ease": "cubic-bezier(.33,1,.68,1)", "says": "Unhurried: durations at 1.4 times the style's, 110 ms between items, a gentle ease-out."},
+  {"id": "mechanical", "scale": 0.6, "stagger": 0, "ease": "cubic-bezier(.83,0,.17,1)", "says": "Detents, not glides: short eased steps at 0.6 times the style's durations, things move together and stop dead."},
+  {"id": "sprung", "scale": 1, "stagger": 50, "ease": "spring(380, 29)", "says": "A spring with stiffness 380 and damping 29, overshoot under 4 percent, 50 ms between items."}
+ ],
+ "voices": [
+  {"id": "plain", "kinds": ["site", "app", "dashboard"], "says": "Plain and exact: short sentences, the facts in the order the visitor needs them, numbers as numbers, no adjective the product cannot prove."},
+  {"id": "host", "kinds": ["site"], "says": "The host at the door: second person, warm and brief, the way a good owner talks to a regular; one line of welcome at most."},
+  {"id": "maker", "kinds": ["site"], "says": "The maker's notebook: first person, the materials and the steps named, one honest difficulty told."},
+  {"id": "local", "kinds": ["site"], "says": "The local paper: third person, a dateline, who, what, where and when in the first sentence, quotes only from real people."},
+  {"id": "spec", "kinds": ["site", "app", "dashboard"], "says": "The spec sheet: nouns and figures, labelled values, actions in the imperative, nothing that cannot be measured."},
+  {"id": "dry", "kinds": ["site", "app"], "says": "Dry wit: one understatement a screen at most, never a pun in a headline, the facts still first."}
+ ],
+ "lenses": ["the place", "an object of its world", "a printed thing", "a ritual or an hour", "a tool of the trade", "its constraint", "a neighbouring craft", "its output", "its shape", "its name", "its opposite"]
+}

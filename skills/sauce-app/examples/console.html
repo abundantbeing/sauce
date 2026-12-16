@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiln Log console</title>
+<meta name="description" content="The sauce-app kit: an app screen whose chrome stays quiet and whose colour lives in the data. Add ?style=datasheet (or any Sauce style) and ?theme=light to see it in another world.">
+<meta name="theme-color" content="#eeefeb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23eeefeb'/%3E%3Cpath d='M6.3 2.2h2.6l2.9 11.6H3.6z' fill='%232a211b'/%3E%3C/svg%3E">
+<link id="fonts" rel="stylesheet" href="data:text/css,">
+<style>
+  @font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque.woff2") format("woff2-variations"); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
+</style>
+<style id="house">
+  :root {
+    color-scheme: light;
+    --bg: #eeefeb; --bg-2: #f7f7f4; --bg-3: #e3e5df;
+    --ink: #2a211b; --ink-2: #5d544c; --ink-3: #6c645c;
+    --accent: #3d7768; --on-accent: #f7f7f4; --accent-ink: #336557; --focus: #3d7768;
+    --trace-1: #e2601d;
+    --f-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    --f-text: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    --f-data: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    --display-weight: 600; --radius: 12px;
+  }
+</style>
+<link id="tokens" rel="stylesheet" href="data:text/css,">
+<link rel="stylesheet" href="../kit/app.css">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--ink); font: 400 15px/1.5 var(--f-text); -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+  .shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; }
+  aside { border-right: 1px solid var(--sa-rule); background: color-mix(in oklab, var(--bg) 96%, var(--ink)); padding: 20px 12px; display: flex; flex-direction: column; gap: 24px; }
+  .brand { display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 8px; font-weight: 600; font-size: 15px; }
+  .brand svg { width: 18px; height: 18px; color: var(--accent); }
+  nav { display: flex; flex-direction: column; gap: 2px; }
+  nav h2 { font-size: 12px; font-weight: 500; color: var(--ink-3); padding: 0 8px 6px; }
+  nav a { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 8px; border-radius: 6px; color: var(--ink-2); transition: background-color 120ms, color 120ms; }
+  nav a:hover { background: var(--bg-2); color: var(--ink); }
+  nav a[aria-current] { background: var(--bg-3); color: var(--ink); }
+  nav a .n { margin-left: auto; font: 400 12px var(--f-data); color: var(--ink-3); }
+  .cone { width: 16px; height: 16px; flex: none; color: var(--ink-3); }
+  .hot .cone, .cone.hot { color: var(--trace-1, var(--accent)); }
+  .sa-state[data-tone="live"] { color: var(--trace-1, var(--sa-accent-ink)); }
+  main { padding: 28px 32px 48px; display: grid; gap: 16px; max-width: 1440px; align-content: start; }
+  .head { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+  .head h1 { font: var(--display-weight, 500) 24px/1.2 var(--f-display); letter-spacing: -.01em; text-transform: var(--display-case, none); }
+  .head p { color: var(--ink-3); }
+  .head .tools { margin-left: auto; display: flex; gap: 8px; }
+  .btn { height: 36px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 8px; font: 500 14px var(--f-text); border: 1px solid var(--sa-rule); color: var(--ink-2); background: transparent; transition: background-color 120ms, color 120ms; }
+  .btn:hover { background: var(--bg-2); color: var(--ink); }
+  .btn.primary { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+  .grid-2 { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; }
+  #curve { height: 300px; }
+  #weeks { height: 200px; }
+  .sa-panel__head .reading { font: 560 32px/1 var(--f-text); color: var(--trace-1, var(--accent-ink)); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .sa-panel__head .reading small { font-size: 14px; letter-spacing: 0; color: var(--ink-2); margin-left: 2px; }
+  .states { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .skel-row { display: grid; grid-template-columns: 1fr 64px 48px; gap: 16px; align-items: center; height: 44px; border-bottom: 1px solid var(--sa-rule-soft); }
+  .menu { display: none; font: inherit; cursor: pointer; }
+  .side-nav { display: flex; flex-direction: column; gap: 24px; }
+  @media (max-width: 1100px) { .grid-2, .states { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    .shell { grid-template-columns: minmax(0, 1fr); }
+    aside { flex-direction: row; align-items: center; padding: 12px 16px; border-right: 0; border-bottom: 1px solid var(--sa-rule); }
+    aside { position: relative; z-index: 10; }
+    .side-nav { position: absolute; inset: 100% 0 auto; padding: 16px; border-bottom: 1px solid var(--sa-rule); background: color-mix(in oklab, var(--bg) 96%, var(--ink)); box-shadow: 0 24px 48px -24px color-mix(in oklab, var(--ink) 30%, transparent); opacity: 0; translate: 0 -8px; visibility: hidden; transition: opacity 180ms, translate 240ms, visibility 0s 240ms; }
+    aside[data-open] .side-nav { opacity: 1; translate: 0 0; visibility: visible; transition: opacity 180ms, translate 240ms; }
+    .side-nav nav a { height: 44px; }
+    .brand, .btn { height: 44px; }
+    .menu { display: inline-flex; margin-left: auto; }
+    main { padding: 20px 16px 40px; }
+    .head .tools { margin-left: 0; width: 100%; }
+    .head .tools .primary { flex: 1; justify-content: center; }
+    #curve { height: 220px; }
+    .sa-panel__head { flex-wrap: wrap; }
+    .sa-panel__meta, .sa-empty, .head p { font-size: 15px; }
+  }
+</style>
+</head>
+<body class="sa">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cone-stand" viewBox="0 0 16 16"><path fill="currentColor" d="M6.6 2h2.8l2.4 12H4.2z"/></symbol>
+  <symbol id="cone-slump" viewBox="0 0 16 16"><path fill="currentColor" d="M5 14h6.6l-.5-5.2c-.3-2.6 1-4.6 3.2-5.6l-.6-1.2c-3 .9-5 3.4-5.3 6.6L5 14z"/></symbol>
+  <symbol id="cone-bent" viewBox="0 0 16 16"><path fill="currentColor" d="M4.4 14h7.2l-.2-2.8c.1-1.6 1.2-2.6 2.9-2.7v-1.4c-3.1-.1-5.3 1.4-5.9 4.1L4.4 14z"/></symbol>
+</svg>
+<div class="shell">
+  <aside>
+    <a class="brand" href="#"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#cone-slump"/></svg>Kiln Log</a>
+    <button class="btn menu" type="button" aria-expanded="false" aria-controls="side-nav">Menu</button>
+    <div class="side-nav" id="side-nav">
+    <nav aria-label="Main">
+      <a href="#" aria-current="page">Overview</a>
+      <a href="#">Firings<span class="n">3</span></a>
+      <a href="#">Shelf queue<span class="n">47</span></a>
+      <a href="#">Members</a>
+      <a href="#">Billing</a>
+    </nav>
+    <nav aria-label="Kilns">
+      <h2>Kilns</h2>
+      <a class="hot" href="#"><svg class="cone" aria-hidden="true"><use href="#cone-slump"/></svg>Big Bertha<span class="n">1,012°</span></a>
+      <a class="hot" href="#"><svg class="cone" aria-hidden="true"><use href="#cone-slump"/></svg>The Gas Kiln<span class="n">884°</span></a>
+      <a href="#"><svg class="cone" aria-hidden="true"><use href="#cone-stand"/></svg>Test Kiln<span class="n">Idle</span></a>
+    </nav>
+    </div>
+  </aside>
+
+  <main>
+    <div class="head">
+      <div><h1>Overview</h1><p>October 2026</p></div>
+      <div class="tools"><a class="btn" href="#">Export</a><a class="btn primary" href="#">Schedule a firing</a></div>
+    </div>
+
+    <section class="sa-figs" aria-label="This month">
+      <div class="sa-fig"><div class="sa-fig__label">Firings this month</div><div class="sa-fig__value">24</div><div class="sa-fig__vs"><span class="sa-delta">+12%</span> vs September</div></div>
+      <div class="sa-fig"><div class="sa-fig__label">Pieces on the shelf</div><div class="sa-fig__value">47</div><div class="sa-fig__vs"><span class="sa-delta">+8</span> this week</div></div>
+      <div class="sa-fig"><div class="sa-fig__label">Energy cost</div><div class="sa-fig__value">$1,204</div><div class="sa-fig__vs"><span class="sa-delta" data-good="true">−3%</span> vs September</div></div>
+      <div class="sa-fig"><div class="sa-fig__label">Kiln hours</div><div class="sa-fig__value">212<small>h</small></div><div class="sa-fig__vs"><span class="sa-delta">+18h</span> vs September</div></div>
+    </section>
+
+    <div class="grid-2">
+      <section class="sa-panel">
+        <div class="sa-panel__head">
+          <div><h2 class="sa-panel__title">Big Bertha, glaze firing to cone 6</h2><div class="sa-panel__meta">38 pieces · hour 7 of about 10</div></div>
+          <div class="reading" data-live>1,012<small>°C</small></div>
+        </div>
+        <div id="curve"></div>
+        <div class="sa-legend"><span><i class="is-lead"></i>This firing</span><span><i class="is-dashed"></i>Planned schedule</span></div>
+      </section>
+      <section class="sa-panel">
+        <div class="sa-panel__head"><h2 class="sa-panel__title">Firings per week</h2><span class="sa-panel__meta">this week leads</span></div>
+        <div id="weeks"></div>
+      </section>
+    </div>
+
+    <section class="sa-panel">
+      <div class="sa-panel__head"><h2 class="sa-panel__title">Upcoming firings</h2></div>
+      <div class="sa-table-wrap">
+        <table class="sa-table">
+          <thead><tr><th>Kiln</th><th>Firing</th><th class="is-num">Cone</th><th class="is-num">Pieces</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td class="is-key">Big Bertha</td><td>Glaze</td><td class="is-num">6</td><td class="is-num">38</td><td><span class="sa-state" data-tone="live"><svg aria-hidden="true"><use href="#cone-slump"/></svg>Firing</span></td></tr>
+            <tr><td class="is-key">The Gas Kiln</td><td>Reduction</td><td class="is-num">10</td><td class="is-num">22</td><td><span class="sa-state" data-tone="live"><svg aria-hidden="true"><use href="#cone-slump"/></svg>Firing</span></td></tr>
+            <tr><td class="is-key">Test Kiln</td><td>Bisque</td><td class="is-num">04</td><td class="is-num">9</td><td><span class="sa-state"><svg aria-hidden="true"><use href="#cone-stand"/></svg>Queued</span></td></tr>
+            <tr><td class="is-key">Big Bertha</td><td>Bisque</td><td class="is-num">04</td><td class="is-num">41</td><td><span class="sa-state"><svg aria-hidden="true"><use href="#cone-bent"/></svg>Done</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="states">
+      <section class="sa-panel">
+        <div class="sa-panel__head"><h2 class="sa-panel__title">Test Kiln this week</h2></div>
+        <div class="sa-empty"><b>Nothing booked yet</b><span>The next open slot is Thursday at 09:00.</span><a class="btn" href="#">Book it</a></div>
+      </section>
+      <section class="sa-panel" aria-busy="true">
+        <div class="sa-panel__head"><h2 class="sa-panel__title">Shelf queue</h2><span class="sa-panel__meta">loading</span></div>
+        <div class="skel-row"><span class="sa-skel" style="width:60%"></span><span class="sa-skel"></span><span class="sa-skel"></span></div>
+        <div class="skel-row"><span class="sa-skel" style="width:45%"></span><span class="sa-skel"></span><span class="sa-skel"></span></div>
+        <div class="skel-row"><span class="sa-skel" style="width:70%"></span><span class="sa-skel"></span><span class="sa-skel"></span></div>
+      </section>
+    </div>
+  </main>
+</div>
+<script type="module">
+  import { chart } from '../kit/chart.js';
+  const side = document.querySelector('aside'), menu = side.querySelector('.menu');
+  const setOpen = (on) => { side.toggleAttribute('data-open', on); menu.setAttribute('aria-expanded', String(on)); };
+  menu.addEventListener('click', () => setOpen(!side.hasAttribute('data-open')));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && side.hasAttribute('data-open')) { setOpen(false); menu.focus(); } });
+  matchMedia('(min-width: 761px)').addEventListener('change', () => setOpen(false));
+
+  const q = new URLSearchParams(location.search), style = q.get('style'), theme = q.get('theme');
+  if (style && /^[a-z0-9-]+$/.test(style)) {
+    const href = `../../sauce-styles/styles/${style}/tokens.css`;
+    try {
+      const css = await (await fetch(href)).text();
+      document.getElementById('house').remove();
+      document.getElementById('tokens').href = href;
+      const fonts = css.match(/https:\/\/fonts\.googleapis\.com\/css2\S+/);
+      if (fonts) document.getElementById('fonts').href = fonts[0];
+      document.documentElement.dataset.theme = theme || 'light';
+      await new Promise(r => document.getElementById('tokens').addEventListener('load', r, { once: true }));
+    } catch (e) {}
+  } else if (theme) document.documentElement.dataset.theme = theme;
+
+  chart(document.getElementById('curve'), {
+    type: 'area', label: 'Big Bertha: temperature against time, this firing and the planned schedule',
+    x: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], xName: 'Hour', xFormat: h => h + 'h',
+    series: [
+      { name: 'This firing', lead: true, values: [20, 124, 286, 448, 622, 772, 905, 1012, null, null, null] },
+      { name: 'Planned', dashed: true, values: [20, 120, 280, 440, 600, 725, 850, 975, 1100, 1195, 1222] },
+    ],
+    y: { min: 0, max: 1300, step: 200, unit: '°C' }, yFormat: v => v.toLocaleString('en-US'),
+    marks: [{ y: 1222, label: 'cone 6, 1222°C' }], now: 7,
+  });
+  chart(document.getElementById('weeks'), {
+    type: 'bars', label: 'Firings per week, last eight weeks',
+    x: ['Sep 1', 'Sep 8', 'Sep 15', 'Sep 22', 'Sep 29', 'Oct 6', 'Oct 13', 'Oct 20'], xName: 'Week',
+    series: [{ name: 'Firings', lead: true, values: [4, 5, 3, 6, 5, 7, 6, 8] }], highlight: 7,
+    y: { min: 0, max: 8, step: 2 },
+  });
+</script>
+</body>
+</html>

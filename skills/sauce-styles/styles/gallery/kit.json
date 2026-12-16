@@ -1,0 +1,47 @@
+{
+ "style": "gallery",
+ "fonts": "https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,200..700;1,200..700&display=swap",
+ "heroes": [
+  "plan",
+  "picture",
+  "stage",
+  "type"
+ ],
+ "moods": [
+  "bone",
+  "graphite",
+  "clay",
+  "desert",
+  "moss",
+  "steel"
+ ],
+ "parts": {
+  "figure": [
+   "a plan with a north arrow",
+   "a section",
+   "an elevation"
+  ],
+  "list": [
+   "the material board",
+   "the project schedule",
+   "the drawing register"
+  ],
+  "action": [
+   "a title block",
+   "a drawing stamp",
+   "a site visit request on a transmittal"
+  ],
+  "divider": [
+   "a section-cut marker",
+   "a dimension line",
+   "a level marker"
+  ]
+ },
+ "cliche": "a full-screen slideshow of interiors with thin wide-tracked sans type and an arrow",
+ "signals": [
+  "drawings at scale with a north arrow",
+  "real materials as swatches",
+  "walking the plan",
+  "title blocks carrying the facts"
+ ]
+}

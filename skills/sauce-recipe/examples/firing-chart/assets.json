@@ -1,0 +1,31 @@
+{
+ "style": "firing-chart",
+ "out": "art/_source",
+ "note": "Subjects are from the reference studio; rewrite them for another client.",
+ "jobs": [
+  {
+   "name": "hero",
+   "kind": "plate",
+   "aspect": "landscape",
+   "subject": "a loaded kiln with its door open, shelves of bisque pots and a cone pack on the middle shelf"
+  },
+  {
+   "name": "spot-one",
+   "kind": "spot",
+   "aspect": "square",
+   "subject": "a cone pack of three cones, the middle one bent over"
+  },
+  {
+   "name": "not-found",
+   "kind": "plate",
+   "aspect": "landscape",
+   "subject": "an empty kiln shelf with one cracked tile"
+  },
+  {
+   "name": "footer",
+   "kind": "plate",
+   "aspect": "landscape",
+   "subject": "the unloading shelf: finished bowls and mugs in a row, one celadon test tile"
+  }
+ ]
+}

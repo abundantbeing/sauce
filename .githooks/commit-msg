@@ -1,0 +1,7 @@
+#!/bin/sh
+message_file="$1"
+ai='(claude|anthropic|openai|chatgpt|codex|copilot|gemini|cursor)'
+if grep -qiE "^co-authored-by:.*${ai}|generated (with|by) .*${ai}|claude\.(ai|com)/code|noreply@anthropic\.com" "$message_file"; then
+  echo "commit-msg: commits are credited to their human author only. Remove the AI co-author, the session link or the 'generated with' line." >&2
+  exit 1
+fi
