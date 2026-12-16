@@ -254,19 +254,55 @@ def clearance(t):
     return 1.0
 
 
-def mark(rounded=True, size=1000):
-    """the S and its drip, amber on black, as it sits in the README header; plain so it reads at 16 pixels.
-    The letter is centred on the tile and the drip hangs below it, sized so the drop clears the bottom edge."""
+DITHER = [('#bf4827', '.:'), ('#ff793b', '-+x:'), ('#ffb764', '%@*#')]
+
+
+def noise(i, j, seed):
+    h = (i * 374761393 + j * 668265263 + seed * 2147483647) & 0xFFFFFFFF
+    h = ((h ^ (h >> 13)) * 1274126177) & 0xFFFFFFFF
+    return (h ^ (h >> 16)) / 0xFFFFFFFF
+
+
+def dither(size, cell, keep, seed=21):
+    """the README header's ASCII dither in its three inks: dense toward the tile's edges, clear round the
+    middle, and never over the boxes in keep (the S and the drip), so the letter stands clean"""
+    groups = {}
+    n = int(size // cell)
+    off = (size - n * cell) / 2
+    for j in range(n):
+        for i in range(n):
+            x, y = off + (i + .5) * cell, off + (j + .78) * cell
+            if any(l - cell * .7 < x < r + cell * .7 and t - cell * .9 < y < b + cell * .5 for l, t, r, b in keep):
+                continue
+            v = clearance(math.hypot(x / size - .5, y / size - .5) / .58) * (.3 + .7 * noise(i, j, seed))
+            if v < .14:
+                continue
+            ink, chars = DITHER[0 if v < .32 else 1 if v < .62 else 2]
+            op = round(.14 + .6 * v, 2)
+            groups.setdefault((ink, op), []).append(f'<text x="{x:.0f}" y="{y:.0f}">{chars[int(noise(j, i, seed + 7) * len(chars))]}</text>')
+    body = ''.join(f'<g fill="{ink}" opacity="{op}">{"".join(ts)}</g>' for (ink, op), ts in sorted(groups.items()))
+    return (f'<g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="{cell * 1.2:.0f}" text-anchor="middle" '
+            f'aria-hidden="true">{body}</g>')
+
+
+def mark(rounded=True, size=1000, field=True):
+    """the S and its drip, amber on black, as it sits in the README header. The letter is centred on the tile
+    and the drip hangs below it, sized so the drop clears the bottom edge. The tile carries the header's ASCII
+    dither round the edges; the favicon (field=False) is plain so it reads at 16 pixels."""
     scale = size * .46 / (y1 - y0)
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
     scale = min(scale, size * .43 / (DRIP['cy'] + DRIP['R'] - cy))
     tx, ty = size / 2 - cx * scale, size / 2 - cy * scale
     rx = 224 if rounded else 0
+    keep = [(tx + x0 * scale, ty + y0 * scale, tx + x1 * scale, ty + y1 * scale),
+            (tx + (TX - DRIP['R'] - 20) * scale, ty + y1 * scale, tx + (TX + DRIP['R'] + 20) * scale, ty + (DRIP['cy'] + DRIP['R']) * scale)]
+    ground = dither(size, size * .045, keep) if field else ''
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 {size} {size}" role="img" aria-label="Sauce">
   <title>Sauce</title>
   <defs><clipPath id="tile"><rect width="{size}" height="{size}" rx="{rx}"/></clipPath></defs>
   <g clip-path="url(#tile)">
     <rect width="{size}" height="{size}" fill="{GROUND}"/>
+    {ground}
     <g transform="translate({tx:.1f} {ty:.1f}) scale({scale:.4f})">{the_s(False)}</g>
   </g>
 </svg>
@@ -320,6 +356,7 @@ files = {
     'sauce-logo-still-dark.svg': wordmark(PAPER, False),
     'sauce-mark.svg': mark(),
     'sauce-mark-square.svg': mark(rounded=False),
+    'favicon.svg': mark(field=False),
     'social-preview.svg': social(),
 }
 for name, svg in files.items():
