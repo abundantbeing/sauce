@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tide Lighting Studio | Cove 38</title>
+<link rel="preload" href="art/cove.webp" as="image">
+<link rel="preload" href="art/beam-728.webp" as="image">
+<link rel="icon" href="brand/favicon.ico" sizes="48x48">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="brand/icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<link rel="manifest" href="brand/site.webmanifest">
+<meta name="theme-color" content="#0b1117">
+<meta name="description" content="Cove 38. One pendant, three optics.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tide">
+<meta property="og:title" content="Tide: Cove 38. One pendant, three optics">
+<meta property="og:description" content="Cove 38. One pendant, three optics.">
+<meta property="og:image" content="brand/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tide pendant in brushed steel and brass.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tide: Cove 38. One pendant, three optics">
+<meta name="twitter:description" content="Cove 38. One pendant, three optics.">
+<meta name="twitter:image" content="brand/og.png">
+<meta name="twitter:image:alt" content="Tide pendant in brushed steel and brass.">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="site.css">
+<noscript><style>[data-control]{display:none}</style></noscript>
+<script src="tide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#study">Skip to beam study</a>
+<main>
+<section class="hero" id="optics" aria-labelledby="model">
+<header class="wrap">
+<a class="brand" href="#optics" aria-label="Tide lighting studio"><img width="40" height="40" src="art/mark.svg" alt="">Tide</a>
+<nav aria-label="Main"><a href="#study">Beam study</a><a href="#details">Construction</a></nav>
+<button class="cut" type="button" id="quick" data-control>Save card</button>
+<noscript><a class="cut" href="#details">Details</a></noscript>
+</header>
+<div class="intro wrap">
+<div class="type">
+<h1 id="model">Cove 38</h1>
+<p>A spun-steel pendant with three interchangeable optics.</p>
+</div>
+<figure class="scene" data-stage data-ask="beam" aria-label="A reading table under the pendant. Changing the lens or height alters the pool of light on the books and coffee cup. Illustrative rendering, not to scale.">
+<div class="throw" aria-hidden="true">
+<img src="art/beam-212.webp" width="1440" height="720" alt="" class="pool" data-spread="212">
+<img src="art/beam-353.webp" width="1440" height="720" alt="" class="pool" data-spread="353" data-lens="20">
+<img src="art/beam-522.webp" width="1440" height="720" alt="" class="pool" data-spread="522">
+<img src="art/beam-728.webp" width="1440" height="720" alt="" class="pool" data-spread="728" fetchpriority="high" data-lens="40">
+<img src="art/beam-925.webp" width="1440" height="720" alt="" class="pool" data-spread="925">
+<img src="art/beam-1155.webp" width="1440" height="720" alt="" class="pool" data-spread="1155" data-lens="60">
+<img src="art/beam-1550.webp" width="1440" height="720" alt="" class="pool" data-spread="1550">
+<img src="art/beam-2771.webp" width="1440" height="720" alt="" class="pool" data-spread="2771">
+</div>
+<div class="light" data-light-from=".pendant" aria-hidden="true"></div>
+<div class="pendant">
+<img class="shell" width="1680" height="880" src="art/cove.webp" alt="Cove 38 pendant with a fluted crown and a warm brass reflector." fetchpriority="high">
+
+</div>
+</figure>
+<div class="optics">
+<fieldset class="switch" data-control data-ask="optic">
+<legend class="sr">Select the beam angle</legend>
+<label>
+<input type="radio" name="lens" value="20">
+<span class="degree">20°</span><span class="sketch spot"></span><span>Spot</span>
+</label>
+<label>
+<input type="radio" name="lens" value="40" checked>
+<span class="degree">40°</span><span class="sketch medium"></span><span>Medium</span>
+</label>
+<label>
+<input type="radio" name="lens" value="60">
+<span class="degree">60°</span><span class="sketch flood"></span><span>Flood</span>
+</label>
+</fieldset>
+<noscript><p>40° medium optic</p></noscript>
+<div class="tune" data-control>
+<label for="suspension">Height above table</label><output id="suspended" for="suspension">1.0 m</output>
+<input id="suspension" type="range" min="6" max="24" step="1" value="10" aria-valuetext="1.0 metre">
+</div>
+<div class="reading"><span>Estimated pool</span><output class="readout" id="readout">Ø 728 mm</output></div>
+</div>
+</div>
+<div class="heroFoot wrap"><a href="#study">Compare coverage <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v15M4 11l6 6 6-6"/></svg></a><span>Illustrative room view</span></div>
+</section>
+<section class="work" id="study" aria-labelledby="chart">
+<div class="wrap">
+<div class="heading"><h2 id="chart">How wide is the pool?</h2>
+<p>Set the distance from the lens to your table. See which optic keeps the light where you want it.</p></div>
+<div class="bench">
+<div class="blueprint">
+<div class="drawing" data-reveal="draw">
+<svg viewBox="0 0 640 436" width="640" height="436" aria-hidden="true">
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#29323b" stroke-width="1"/></pattern>
+<linearGradient id="tint" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#ffae76" stop-opacity=".04"/><stop offset="100%" stop-color="#ffae76" stop-opacity=".34"/></linearGradient></defs>
+<path d="M0 0H640V436H0Z" fill="url(#grid)"/>
+<path d="M320 16V402" stroke="#b1bbc3" stroke-dasharray="3 7"/>
+<path d="M32 374H608" stroke="#b1bbc3" stroke-width="2"/>
+<path pathLength="1" id="cone" d="M320 254L276.3 374H363.7Z" stroke="#ffae76" fill="url(#tint)" stroke-width="1.8"/>
+<g id="elevation" transform="translate(320,254)" stroke="#f5f3ed" stroke-width="1.5" fill="#151d25">
+<path d="M0-350V-19M-5-17H5V-10L22.8 0H-22.8L-5-10Z"/>
+<path d="M-5-10H5M-2-17V-10M2-17V-10"/>
+</g>
+<line id="width" x1="276.3" x2="363.7" y1="374" y2="374" stroke="#ffae76" stroke-width="5"/>
+<path pathLength="1" id="rule" d="M276.3 380V391M276.3 386H363.7M363.7 380V391" stroke="#ffae76" fill="none" stroke-width="1.5"/>
+<path pathLength="1" id="drop" d="M146 254H88V374H146" stroke="#aab7bf" fill="none" stroke-width="1.4"/>
+</svg>
+<span class="rise" id="rise">1.0 m</span><span class="reach" id="reach">Ø 728 mm</span>
+</div>
+<div class="caption"><span>Section</span><span>Top of table</span></div>
+</div>
+<div class="studyControl">
+<div class="height" data-ask="height" data-control>
+<label for="height">Height above surface</label><output id="measure" for="height">1.0 m</output>
+<input id="height" type="range" min="6" max="24" step="1" value="10" aria-valuetext="1.0 metre">
+</div>
+<noscript><p>Reference height: 1.0 m. Switch on JavaScript for a custom study, or print this page to keep these reference values.</p></noscript>
+<table data-ask="compare" aria-label="Comparison of beam diameters">
+<thead><tr><th>Optic</th><th>Light diameter</th></tr></thead>
+<tbody>
+<tr><th scope="row"><button type="button" class="choice" data-angle="20" aria-pressed="false" disabled>Spot <span>20°</span></button></th><td id="d20">353 mm</td></tr>
+<tr><th scope="row"><button type="button" class="choice" data-angle="40" aria-pressed="true" disabled>Medium <span>40°</span></button></th><td id="d40">728 mm</td></tr>
+<tr><th scope="row"><button type="button" class="choice" data-angle="60" aria-pressed="false" disabled>Flood <span>60°</span></button></th><td id="d60">1155 mm</td></tr>
+</tbody>
+</table>
+<p class="formula">Diameter is twice the height times the tangent of half the beam angle. This sketch estimates coverage, not brightness. The room view is illustrative, not to scale.</p>
+<div class="saveArea" data-ask="spec" data-control>
+<button class="save" type="button" id="save">Save fixture card<span>PNG</span></button>
+<p id="status" role="status"></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="details" aria-labelledby="material" class="materials wrap">
+<figure><img src="art/rib.webp" alt="A close view of the straight flutes meeting the turned edge of the shade." width="1410" height="1128" loading="lazy"></figure>
+<div>
+<h2 id="material">Inside the shade</h2>
+<p>The same housing takes all three optics. The stepped shoulder hides the join between the crown and the shell.</p>
+<dl><div><dt>Crown</dt><dd>48 straight flutes</dd></div><div><dt>Shell</dt><dd>Spun steel, Ø 380 mm</dd></div><div><dt>Reflector</dt><dd>Satin brass</dd></div><div><dt>Body height</dt><dd>138 mm</dd></div></dl>
+</div>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="#optics"><img width="40" height="40" src="art/mark.svg" alt="">Tide</a>
+<p>Lighting studies. Concept fixture, not a photometric report.</p>
+<a class="top" href="#optics">Back to top</a></footer>
+<div data-page-scrollbar aria-hidden="true"></div>
+</body>
+</html>

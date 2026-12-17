@@ -1,0 +1,15 @@
+:root, :root[data-theme] {
+ color-scheme: dark;
+ --bg: #0b1117;
+ --bg-2: #151d25;
+ --bg-3: #24313d;
+ --ink: #f5f3ed;
+ --ink-2: #b1bbc3;
+ --ink-3: #99a6b0;
+ --rule: #a4acb5;
+ --rule-soft: #434a51;
+ --accent: #ffae76;
+ --accent-ink: #ffae76;
+ --focus: #ffae76;
+ --on-accent: #0b1117;
+}
