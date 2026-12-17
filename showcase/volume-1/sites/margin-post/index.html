@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margin Post | Folded correspondence</title>
+<link rel="preload" href="art/coast.webp" as="image">
+<link rel="icon" href="brand/favicon.ico" sizes="48x48">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="brand/icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<link rel="manifest" href="brand/site.webmanifest">
+<meta name="theme-color" content="#8ad2ef">
+<meta name="description" content="Print a folded card. Write the rest by hand.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Margin Post">
+<meta property="og:title" content="Margin Post: Print a folded card. Write the rest by hand">
+<meta property="og:description" content="Print a folded card. Write the rest by hand.">
+<meta property="og:image" content="brand/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Margin Post: Print a folded card. Write the rest by hand.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Margin Post: Print a folded card. Write the rest by hand">
+<meta name="twitter:description" content="Print a folded card. Write the rest by hand.">
+<meta name="twitter:image" content="brand/og.jpg">
+<meta name="twitter:image:alt" content="Margin Post: Print a folded card. Write the rest by hand.">
+
+<link rel="stylesheet" href="type/font.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="studio.css">
+<script defer src="art/port.js"></script>
+<script defer src="press.js"></script>
+<script defer src="desk.js"></script>
+<noscript><style>.card canvas,.interactive,.proof,.options,.scene-change{display:none!important}.still{display:block!important}</style></noscript>
+</head>
+<body>
+<a href="#desk" class="skip">Skip to the writing desk</a>
+<svg class="tools" aria-hidden="true" width="0" height="0"><defs>
+<symbol id="wing" viewBox="0 0 76 32"><path fill="currentColor" fill-rule="evenodd" d="M75 4 65 29H23l3-7Q13 23 9 19q8 1 19-2l.8-2Q12 17 4 12q14 1 27-3l.6-1Q9 11 0 5C16 7 22 4 34 4H75ZM35 8l-7 18h35l6-17-21 13Zm2-1 12 11 17-11Z"/></symbol>
+<symbol id="arrow" viewBox="0 0 20 20"><path d="M3 17 17 3M3 3h14v14" fill="none" stroke="currentColor" stroke-width="2.7"/></symbol>
+<symbol id="swift" viewBox="0 0 62 84"><path fill="currentColor" d="M1 0Q33 5 45 30Q54 26 61 33L52 37Q52 63 18 84Q39 58 34 45L1 50L24 40L0 39L31 35Q27 19 1 0Z"/></symbol>
+</defs></svg>
+<div class="rail" aria-hidden="true"><div></div></div>
+<main>
+<section id="editions" aria-label="Illustrated stationery" data-sky="port">
+<div class="landscape">
+<nav aria-label="Studio">
+<div class="links"><a href="#views" class="line">Editions</a><a href="#guide" class="line">Print guide</a></div>
+<a class="wordmark" href="#editions"><svg aria-hidden="true"><use href="#wing"/></svg>Margin Post</a>
+<a class="quick line" href="#desk">Make a card <svg class="arr" aria-hidden="true"><use href="#arrow"/></svg></a>
+</nav>
+<div class="window">
+<div class="offer">
+<h1>Wish you<br>were here.</h1>
+<p>Print a folded card. Write the rest by hand.</p>
+<a class="stamp" href="#desk">Make a card <svg class="arr down" aria-hidden="true"><use href="#arrow"/></svg></a>
+</div>
+<div class="flight" aria-hidden="true">
+<div class="orb"></div>
+<svg viewBox="0 0 120 152"><use href="#swift" x="68" y="12" width="42" height="55" transform="rotate(-12 89 36)"/><use href="#swift" x="5" y="65" width="34" height="45" transform="rotate(15 22 88)"/><use href="#swift" x="74" y="110" width="28" height="38"/></svg>
+</div>
+<a class="product" href="#desk" aria-label="Make the Port Light card">
+<div class="folded">
+<div class="card">
+<canvas id="sample" width="1200" height="1500" aria-label="Port Light: a lighthouse and two swifts over a rocky coast" role="img"></canvas>
+<noscript><img class="still" width="1145" height="1374" alt="Lighthouse above the waves" src="art/port.webp"></noscript>
+</div>
+</div>
+</a>
+</div>
+</div>
+<div class="choices" id="views" data-ask="edition">
+<h2 id="view-title">Choose a view</h2>
+<div class="interactive" role="group" aria-labelledby="view-title">
+<button data-view="port" aria-pressed="true">Port Light</button>
+<button data-view="pass" aria-pressed="false">High Pass</button>
+<button data-view="train" aria-pressed="false">Night Train</button>
+</div>
+<noscript>Port Light</noscript>
+</div>
+</section>
+<section id="desk" aria-labelledby="title-desk">
+<h2 id="title-desk">The writing desk</h2>
+<noscript>Enable JavaScript to set both panels and save a printable PDF. The print guide is below.</noscript>
+<div class="workspace">
+<figure class="proof">
+<div class="table">
+<div class="spread">
+<canvas id="back" width="1200" height="1500" aria-label="Back panel on the left" role="img"></canvas>
+<canvas id="front" width="1200" height="1500" aria-label="Front panel on the right" role="img"></canvas>
+</div>
+</div>
+<figcaption><span>Outside spread</span><strong>100 × 125 mm folded</strong><span>Blank inside</span></figcaption>
+</figure>
+<div class="options">
+<div class="row"><label for="view">View</label>
+<select id="view" autocomplete="off"><option value="port">Port Light</option><option value="pass">High Pass</option><option value="train">Night Train</option></select></div>
+<div class="row" data-ask="ink" role="group" aria-labelledby="ink-title"><span id="ink-title">Ink</span>
+<div class="swatches">
+<button data-ink="navy" aria-label="Navy ink" aria-pressed="true"></button>
+<button data-ink="teal" aria-label="Teal ink" aria-pressed="false"></button>
+<button data-ink="red" aria-label="Vermilion ink" aria-pressed="false"></button>
+<span id="ink-name">Navy</span></div></div>
+<div data-ask="panels" class="fields">
+<div class="row"><label for="caption">Front caption</label><input id="caption" maxlength="32" autocomplete="off" spellcheck="false" value="Across the water" placeholder="Leave blank"></div>
+<div class="row"><label for="sign">Back signature</label><input id="sign" maxlength="32" spellcheck="false" autocomplete="off" placeholder="Add a name" value=""></div>
+</div>
+<div class="row" role="group" aria-labelledby="fold-title" data-ask="fold"><span id="fold-title">Fold</span><div class="pairs"><button data-fold="side" aria-pressed="true">Side</button><button data-fold="top" aria-pressed="false">Top</button></div></div>
+<div class="row" role="group" aria-labelledby="sheet-title"><span id="sheet-title">Sheet</span><div class="pairs"><button data-sheet="a4" aria-pressed="true">A4</button><button data-sheet="letter" aria-pressed="false">US Letter</button></div></div>
+<button id="save" class="stamp" data-ask="save">Save print PDF <svg aria-hidden="true" class="arr" viewBox="0 0 20 20"><path d="M10 1v13L4 8M10 14l6-6M2 16v2h16v-2" stroke="currentColor" fill="none" stroke-width="2"/></svg></button>
+<p id="note" role="status">One sheet, printed on one side. Your text stays here.</p>
+</div>
+</div>
+</section>
+<section id="guide" aria-labelledby="guide-title">
+<h2 id="guide-title">Print guide</h2>
+<div class="guide-grid">
+<article>
+<svg aria-hidden="true" viewBox="0 0 230 160"><path d="M52 56 60 8H169L178 56M54 31 33 32 12 62V130H51M175 31 197 32 217 62V130H178M13 62H216M27 81H35M47 81H54M40 104H189M65 104 45 151H186L166 104M115 110V145" /><path d="M125 110H160L170 143H126Z" class="fill"/></svg>
+<h3>Print</h3>
+<p>Choose A4 or US Letter. Print the PDF on one side at 100% scale. Turn off “Fit to page”.</p>
+</article>
+<article>
+<svg aria-hidden="true" viewBox="0 0 230 160"><path d="M114 147 24 126 24 20 114 44 204 20 204 126Z M114 44V147 M65 20Q113-8 168 19 M152 20 168 19 161 5"/><path d="M133 57 190 41V108L133 124Z" class="fill"/></svg>
+<h3>Trim &amp; fold</h3>
+<p id="fold-line">Mark the crease between the arrows before trimming to the corner marks. Fold the left panel behind the right.</p>
+</article>
+<article>
+<svg aria-hidden="true" viewBox="0 0 230 160"><path d="M34 140 64 16 168 9 138 147Z M168 9 211 137 140 147M56 126 127 129M184 60 208 38M194 82 225 75M190 44 182 54"/><path d="M51 112 72 26 153 20 132 115Z" class="fill"/><path d="M71 91 89 68 111 92 126 78M115 52a8 8 0 1 1-16 0 8 8 0 1 1 16 0" class="reverse"/></svg>
+<h3>Write &amp; send</h3>
+<p>The inside is all yours. Add a note by hand, slip the card into a C6 envelope and check local postage.</p>
+</article>
+</div>
+</section>
+</main>
+<footer><a href="#editions" class="wordmark"><svg aria-hidden="true"><use href="#wing"/></svg>Margin Post</a><a class="line" href="#editions">Back to top <svg class="arr" aria-hidden="true"><use href="#arrow"/></svg></a></footer>
+</body>
+</html>

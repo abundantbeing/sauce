@@ -1,0 +1,13 @@
+:root, :root[data-theme] {
+  color-scheme: light;
+  --bg: #b7dfe9;
+  --bg-2: #fff3dc;
+  --bg-3: #8ad2ef;
+  --ink: #081f3a;
+  --accent: #c6340c;
+  --on-accent: #fff3dc;
+  --sun: #ff732b;
+  --f-display: "Barlow Semi Condensed", sans-serif;
+  --f-text: "Barlow Semi Condensed", sans-serif;
+  --display-weight: 900;
+}
