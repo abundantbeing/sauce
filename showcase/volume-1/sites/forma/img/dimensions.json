@@ -1,0 +1,58 @@
+{
+ "afternoon-1280.webp": [
+  1280,
+  960
+ ],
+ "afternoon-480.webp": [
+  480,
+  360
+ ],
+ "afternoon-800.webp": [
+  800,
+  600
+ ],
+ "afternoon.webp": [
+  1448,
+  1086
+ ],
+ "lip-480.webp": [
+  480,
+  640
+ ],
+ "lip-800.webp": [
+  800,
+  1067
+ ],
+ "lip.webp": [
+  1086,
+  1448
+ ],
+ "portrait-480.webp": [
+  480,
+  1040
+ ],
+ "portrait-800.webp": [
+  800,
+  1733
+ ],
+ "portrait.webp": [
+  852,
+  1846
+ ],
+ "sella-1280.webp": [
+  1280,
+  720
+ ],
+ "sella-480.webp": [
+  480,
+  270
+ ],
+ "sella-800.webp": [
+  800,
+  450
+ ],
+ "sella.webp": [
+  1672,
+  941
+ ]
+}
