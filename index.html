@@ -1,147 +1,192 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sauce</title>
-<meta name="description" content="Sauce design skills by Jon Komet (Komet Studios): every preview in the pack, from one page.">
-<link rel="icon" href="docs/brand/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="docs/brand/icon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="docs/brand/icon-180.png">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Sauce: design skills for agents">
-<meta property="og:description" content="Design skills that make your coding agent build websites and apps like a design studio. 17 skills, 15 styles, for Claude Code, Codex and Hermes.">
-<meta property="og:url" content="https://abundantbeing.github.io/sauce/">
-<meta property="og:image" content="https://abundantbeing.github.io/sauce/docs/brand/social-preview.png">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Sauce: design skills that make your agent build like a studio">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://abundantbeing.github.io/sauce/docs/brand/social-preview.png">
-<meta name="theme-color" content="#1d1d1f">
-<link rel="stylesheet" href="skills/sauce-scrollbar/kit/scrollbar.css">
-<link rel="stylesheet" href="skills/sauce-scrollbar/kit/types.css">
-<style>
-  :root {
-    color-scheme: dark;
-    --bg: #1d1d1f; --bg-2: #26262a; --bg-3: #313136;
-    --ink: #e9e9e6; --ink-2: #c4c4c0; --ink-3: #9a9a96; --rule-soft: #3a3a3f;
-    --accent: #f2a541; --on-accent: #1d1d1f;
-  }
-  html { overscroll-behavior-y: none; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
-  .wrap { width: min(100% - 32px, 1180px); margin-inline: auto; }
-  header { padding: 56px 0 28px; }
-  h1 { margin: 0 0 20px; line-height: 0; }
-  h1 img { width: clamp(220px, 34vw, 380px); height: auto; margin-top: calc(clamp(220px, 34vw, 380px) * -0.096); }
-  header p { margin: 0; max-width: 60ch; color: var(--ink-2); font-size: 18px; }
-  .shot { display: block; margin: 28px 0 8px; border: 1px solid var(--rule-soft); overflow: hidden; aspect-ratio: 2 / 1; }
-  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; padding: 24px 0 40px; }
-  .card { display: flex; flex-direction: column; gap: 8px; min-height: 150px; padding: 20px; background: var(--bg-2); border: 1px solid var(--rule-soft);
-    color: inherit; text-decoration: none; transition: border-color .2s, background-color .2s; }
-  .card:hover { border-color: var(--accent); background: var(--bg-3); }
-  .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .card b { font: 700 21px/1.15 system-ui, sans-serif; }
-  .card span { color: var(--ink-2); }
-  .card code { margin-top: auto; font: 12px/1.3 ui-monospace, monospace; color: var(--ink-3); overflow-wrap: anywhere; }
-  footer { padding: 28px 0 64px; border-top: 1px solid var(--rule-soft); color: var(--ink-3); font-size: 16px; }
-  footer p { margin: 0 0 6px; }
-  footer code { color: var(--ink-2); }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Explore Volume 1 of Sites Made With One Shot. Ten working websites, each started with one brief and Sauce.">
+  <title>Sites Made With One Shot · Volume 1 · Sauce</title>
+  <link rel="canonical" href="https://abundantbeing.github.io/sauce/">
+  <meta property="og:url" content="https://abundantbeing.github.io/sauce/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sites Made With One Shot · Volume 1">
+  <meta property="og:description" content="Ten interactive sites. One starting brief each. Built with Sauce.">
+  <meta property="og:image" content="https://abundantbeing.github.io/sauce/showcase/volume-1/ink/share.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="An amber ASCII cover above a selection of Volume 1 sites.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://abundantbeing.github.io/sauce/showcase/volume-1/ink/share.webp">
+  <link rel="icon" href="showcase/volume-1/ink/icon-32.png" sizes="32x32">
+  <link rel="icon" href="showcase/volume-1/ink/icon-512.png" sizes="512x512">
+  <link rel="apple-touch-icon" href="showcase/volume-1/ink/icon-180.png">
+  <link rel="stylesheet" href="showcase/volume-1/style.css">
+  <link rel="stylesheet" href="showcase/volume-1/directory.css">
+  <script defer src="showcase/volume-1/ink/volume.js"></script>
 </head>
-<body>
-<main class="wrap">
-  <header data-rail-label="Sauce">
-    <h1><img src="docs/brand/sauce-logo-dark.svg" width="521" height="292" alt="Sauce"></h1>
-    <p>Design skills for agents that build websites and apps. Fifteen styles by industry, each in any colours. Art and direction comps through Codex. Cinematic 3D heroes, designed headers, footers and scrollbars, physical motion, well-defined sections, apps and dashboards whose data leads, a check for the tells of AI-made design, speed without changing the look, and a responsive audit.</p>
-    <a class="shot" href="skills/sauce-styles/board.html" aria-label="Open the style board">
-      <img src="docs/style-board.webp" width="1440" height="3698" alt="The style board: every style in light and dark, each with its scrollbar rail">
-    </a>
-  </header>
-
-  <nav class="cards" aria-label="Previews" data-rail-label="Previews">
-    <a class="card" href="showcase/nachtronde/">
-      <b>Nachtronde</b>
-      <span>A demo site over six pages for a night bike race in Rotterdam, with a lap clock in the hero and a ticket that tears off.</span>
-      <code>showcase/nachtronde/</code>
-    </a>
-    <a class="card" href="showcase/skarv/">
-      <b>Skarv Arkitektur</b>
-      <span>A demo site for timber architects on the Hardangerfjord, whose hero develops a print in a darkroom tray.</span>
-      <code>showcase/skarv/</code>
-    </a>
-    <a class="card" href="showcase/andorinha/">
-      <b>Andorinha</b>
-      <span>A demo site for a Lisbon coffee roaster, with a printed steel tin for each origin to spin in 3D.</span>
-      <code>showcase/andorinha/</code>
-    </a>
-    <a class="card" href="skills/sauce-styles/board.html">
-      <b>Style board</b>
-      <span>All fifteen styles side by side, light and dark, each with its own rail scrollbar.</span>
-      <code>skills/sauce-styles/board.html</code>
-    </a>
-    <a class="card" href="skills/sauce-styles/specimen.html">
-      <b>Specimen</b>
-      <span>One style at a time: palette, type, components, sample art and the rail, with live recolour into any brand's colours.</span>
-      <code>skills/sauce-styles/specimen.html</code>
-    </a>
-    <a class="card" href="skills/sauce-scrollbar/examples/gallery.html">
-      <b>Scrollbars</b>
-      <span>The six page scrollbar types beside the rails: line, segments, fill, map, dial and walker, each in the style that picks it.</span>
-      <code>skills/sauce-scrollbar/examples/gallery.html</code>
-    </a>
-    <a class="card" href="skills/sauce-stage/examples/keyswitch/index.html">
-      <b>3D stage</b>
-      <span>A keyswitch hero with scroll-directed camera shots, an exploded view, the nameplate header, parts-tray phone menu and footer.</span>
-      <code>skills/sauce-stage/examples/keyswitch/</code>
-    </a>
-    <a class="card" href="skills/sauce-motion/examples/lab.html">
-      <b>Motion lab</b>
-      <span>Every motion recipe, physical and springy, with the reduced version at <code>?reduce=1</code>.</span>
-      <code>skills/sauce-motion/examples/lab.html</code>
-    </a>
-    <a class="card" href="skills/sauce-sections/examples/stack.html">
-      <b>Sections</b>
-      <span>A section with one job: layers and rows that open in place, in any style and theme, with the page without its script at <code>?nojs</code>.</span>
-      <code>skills/sauce-sections/examples/stack.html</code>
-    </a>
-    <a class="card" href="skills/sauce-dither-print/examples/stack.html">
-      <b>Dither print</b>
-      <span>Rule cards that stack, each with a friend printed in dither that forms as its card rises and smiles as it lands, then figures that print in.</span>
-      <code>skills/sauce-dither-print/examples/stack.html</code>
-    </a>
-    <a class="card" href="skills/sauce-reduce/examples/after.html">
-      <b>Reduce</b>
-      <span>A vibecoded studio dashboard, reduced: 134 tells to none, same content and sections. The original is <code>before.html</code> beside it.</span>
-      <code>skills/sauce-reduce/examples/</code>
-    </a>
-    <a class="card" href="skills/sauce-recipe/examples/kiln-log/board.html">
-      <b>Tasting board</b>
-      <span>The reduced dashboard tasted into a recipe, and the style written from it set beside it, role by role: what was kept, what moved and why.</span>
-      <code>skills/sauce-recipe/examples/kiln-log/board.html</code>
-    </a>
-    <a class="card" href="skills/sauce-app/examples/console.html">
-      <b>App console</b>
-      <span>An app screen from the kit, with the data leading. Add <code>?style=datasheet</code> or any style, and <code>&amp;theme=dark</code>.</span>
-      <code>skills/sauce-app/examples/console.html</code>
-    </a>
-    <a class="card" href="skills/sauce-app/examples/moments.html">
-      <b>Product moments</b>
-      <span>A landing page for a phone-answering product: the call, the booking and the overnight report, each played on a lit stage.</span>
-      <code>skills/sauce-app/examples/moments.html</code>
-    </a>
-  </nav>
-
-  <footer data-rail-label="Install">
-    <p>Install for Claude Code, Codex and Hermes: <code>install.ps1</code> on Windows, <code>install.sh</code> elsewhere. Usage is in the README.</p>
-    <p>Made and maintained by Jon Komet, <a href="https://kometstudios.com">Komet Studios</a>.</p>
-  </footer>
+<body id="top">
+<svg class="symbols" aria-hidden="true" width="0" height="0">
+  <symbol id="arrow" viewBox="0 0 24 24">
+    <path d="M4.5 19.5l15-15M5 4.5h14.5V19" fill="none" stroke="currentColor" stroke-width="2.1"/>
+  </symbol>
+</svg>
+<a class="skip" href="#sites">Skip to sites</a>
+<header class="imprint gutter">
+  <div class="brand"><img src="showcase/volume-1/ink/sauce.svg" alt="Sauce" width="488" height="128"><span>Komet Studios</span></div>
+  <nav class="chapter-nav" aria-label="Explore Sauce"><a href="#previews">Preview library</a><a href="https://github.com/abundantbeing/sauce">GitHub</a></nav>
+  <button type="button" class="motion" hidden>
+    <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
+      <path class="pause" d="M3 2h3.5v12H3zm6.5 0H13v12H9.5z"/>
+      <path class="play" d="M3 1l12 7-12 7z"/>
+    </svg>
+    <span>Pause motion</span>
+  </button>
+</header>
+<main>
+  <div class="cover">
+    <canvas aria-hidden="true" width="0" height="0"></canvas>
+    <h1><span>Sites Made</span> <span>With <em>One Shot.</em></span></h1>
+    <p>Each of these ten sites started with one brief.</p>
+  </div>
+  <div class="bar gutter" id="sites" tabindex="-1">
+    <div class="edition"><span aria-hidden="true"></span>VOLUME 1</div>
+    <div class="views" role="group" aria-label="Gallery view" hidden>
+      <button type="button" aria-controls="gallery" aria-pressed="true" value="grid">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
+          <path d="M1 1h6v6H1zm8 0h6v6H9zM1 9h6v6H1zm8 0h6v6H9z"/>
+        </svg>Grid
+      </button>
+      <button type="button" aria-controls="gallery" aria-pressed="false" value="index">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
+          <path d="M1 2h14v2H1zm0 5h14v2H1zm0 5h14v2H1z"/>
+        </svg>Index
+      </button>
+    </div>
+  </div>
+  <section class="folio gutter" id="gallery" aria-label="Volume 1 website examples">
+    <article>
+      <a href="showcase/volume-1/sites/second-set/index.html" aria-labelledby="second-set" aria-describedby="second-set-action">
+        <figure><img src="showcase/volume-1/previews/second-set.webp" alt="" decoding="async" width="960" height="600"></figure>
+        <div class="type">REPAIR STUDIO</div>
+        <h2 id="second-set">Second Set</h2>
+        <p id="second-set-action">Mark a board. Save its repair slip.</p>
+        <svg class="arrow" width="24" height="24" aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+    </article>
+    <article>
+      <a href="showcase/volume-1/sites/signal-fm/index.html" aria-labelledby="signal-fm" aria-describedby="signal-fm-action">
+        <figure><img src="showcase/volume-1/previews/signal-fm.webp" alt="" decoding="async" width="960" height="600"></figure>
+        <div class="type">LISTENING CLUB</div>
+        <h2 id="signal-fm">Signal FM</h2>
+        <p id="signal-fm-action">Reorder a set. Press your own sleeve.</p>
+        <svg class="arrow" width="24" height="24" aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+    </article>
+    <article>
+      <a href="showcase/volume-1/sites/forma/index.html" aria-labelledby="forma" aria-describedby="forma-action">
+        <figure><img src="showcase/volume-1/previews/forma.webp" alt="" decoding="async" width="960" height="600"></figure>
+        <div class="type">FURNITURE STUDIO</div>
+        <h2 id="forma">Forma / Sella</h2>
+        <p id="forma-action">Fold the chair. Save its spec.</p>
+        <svg class="arrow" width="24" height="24" aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+    </article>
+    <article>
+      <a href="showcase/volume-1/sites/pigment/index.html" aria-labelledby="pigment" aria-describedby="pigment-action">
+        <figure><img src="showcase/volume-1/previews/pigment.webp" alt="" loading="lazy" decoding="async" width="960" height="600"></figure>
+        <div class="type">PRINT STUDIO</div>
+        <h2 id="pigment">Pigment</h2>
+        <p id="pigment-action">Turn an image into two printable ink plates.</p>
+        <svg class="arrow" width="24" height="24" aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+    </article>
+    <article>
+      <a href="showcase/volume-1/sites/tide/index.html" aria-labelledby="tide" aria-describedby="tide-action">
+        <figure><img src="showcase/volume-1/previews/tide.webp" alt="" loading="lazy" decoding="async" width="960" height="600"></figure>
+        <div class="type">LIGHTING STUDIO</div>
+        <h2 id="tide">Tide</h2>
+        <p id="tide-action">Shape the beam. Take its spec with you.</p>
+        <svg class="arrow" width="24" height="24" aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+    </article>
+    <article>
+      <a href="showcase/volume-1/sites/sinter/index.html" aria-labelledby="sinter" aria-describedby="sinter-action">
+        <figure><img src="showcase/volume-1/previews/sinter.webp" alt="" loading="lazy" decoding="async" width="960" height="600"></figure>
+        <div class="type">TILE STUDIO</div>
+        <h2 id="sinter">Sinter</h2>
+        <p id="sinter-action">Turn one tile into a wall. Save the layout as a sample board.</p>
+        <svg class="arrow" width="24" height="24" aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+    </article>
+    <article>
+      <a href="showcase/volume-1/sites/fieldcase/index.html" aria-labelledby="fieldcase" aria-describedby="fieldcase-action">
+        <figure><img src="showcase/volume-1/previews/fieldcase.webp" alt="" loading="lazy" decoding="async" width="960" height="600"></figure>
+        <div class="type">FIELD EQUIPMENT</div>
+        <h2 id="fieldcase">Fieldcase</h2>
+        <p id="fieldcase-action">Pack a gear case and save your measured foam layout.</p>
+        <svg class="arrow" width="24" height="24" aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+    </article>
+    <article>
+      <a href="showcase/volume-1/sites/margin-post/index.html" aria-labelledby="margin-post" aria-describedby="margin-post-action">
+        <figure><img src="showcase/volume-1/previews/margin-post.webp" alt="" loading="lazy" decoding="async" width="960" height="600"></figure>
+        <div class="type">STATIONERY</div>
+        <h2 id="margin-post">Margin Post</h2>
+        <p id="margin-post-action">Pick a destination and print a foldable card.</p>
+        <svg class="arrow" width="24" height="24" aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+    </article>
+    <article>
+      <a href="showcase/volume-1/sites/threadform/index.html" aria-labelledby="threadform" aria-describedby="threadform-action">
+        <figure><img src="showcase/volume-1/previews/threadform.webp" alt="" loading="lazy" decoding="async" width="960" height="600"></figure>
+        <div class="type">WEAVING STUDIO</div>
+        <h2 id="threadform">Threadform</h2>
+        <p id="threadform-action">Weave a check, change the yarns and save a seamless tile.</p>
+        <svg class="arrow" width="24" height="24" aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+    </article>
+    <article>
+      <a href="showcase/volume-1/sites/switchyard/index.html" aria-labelledby="switchyard" aria-describedby="switchyard-action">
+        <figure><img src="showcase/volume-1/previews/switchyard.webp" alt="" loading="lazy" decoding="async" width="960" height="600"></figure>
+        <div class="type">MODEL RAILWAY</div>
+        <h2 id="switchyard">Switchyard</h2>
+        <p id="switchyard-action">Run a tabletop train, repaint the engine and save your track plan.</p>
+        <svg class="arrow" width="24" height="24" aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+    </article>
+  </section>
+  <section class="library gutter" id="previews" aria-labelledby="previews-title">
+    <div class="edition"><span aria-hidden="true"></span>THE LIBRARY</div>
+    <h2 id="previews-title">More from <em>Sauce.</em></h2>
+    <p class="library-intro">Explore the original client studies, then take a closer look at the skills behind the work.</p>
+    <div class="library-group"><h3>Studio studies</h3>
+      <ul>
+        <li><a href="showcase/nachtronde/"><span>Nachtronde</span><span class="entry-copy">A demo site over six pages for a night bike race in Rotterdam, with a lap clock in the hero and a ticket that tears off.</span><svg class="arrow" width="18" height="18" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li><a href="showcase/skarv/"><span>Skarv Arkitektur</span><span class="entry-copy">A demo site for timber architects on the Hardangerfjord, whose hero develops a print in a darkroom tray.</span><svg class="arrow" width="18" height="18" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li><a href="showcase/andorinha/"><span>Andorinha</span><span class="entry-copy">A demo site for a Lisbon coffee roaster, with a printed steel tin for each origin to spin in 3D.</span><svg class="arrow" width="18" height="18" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+      </ul>
+    </div>
+    <div class="library-group"><h3>Skill previews</h3>
+      <ul>
+        <li><a href="skills/sauce-styles/board.html"><span>Style board</span><span class="entry-copy">All fifteen styles side by side, light and dark, each with its own rail scrollbar.</span><svg class="arrow" width="18" height="18" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li><a href="skills/sauce-styles/specimen.html"><span>Specimen</span><span class="entry-copy">One style at a time: palette, type, components, sample art and the rail, with live recolour into any brand's colours.</span><svg class="arrow" width="18" height="18" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li><a href="skills/sauce-scrollbar/examples/gallery.html"><span>Scrollbars</span><span class="entry-copy">The six page scrollbar types beside the rails: line, segments, fill, map, dial and walker, each in the style that picks it.</span><svg class="arrow" width="18" height="18" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li><a href="skills/sauce-stage/examples/keyswitch/index.html"><span>3D stage</span><span class="entry-copy">A keyswitch hero with scroll-directed camera shots, an exploded view, the nameplate header, parts-tray phone menu and footer.</span><svg class="arrow" width="18" height="18" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li><a href="skills/sauce-motion/examples/lab.html"><span>Motion lab</span><span class="entry-copy">Every motion recipe, physical and springy, with the reduced version at <code>?reduce=1</code>.</span><svg class="arrow" width="18" height="18" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li><a href="skills/sauce-sections/examples/stack.html"><span>Sections</span><span class="entry-copy">A section with one job: layers and rows that open in place, in any style and theme, with the page without its script at <code>?nojs</code>.</span><svg class="arrow" width="18" height="18" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li><a href="skills/sauce-dither-print/examples/stack.html"><span>Dither print</span><span class="entry-copy">Rule cards that stack, each with a friend printed in dither that forms as its card rises and smiles as it lands, then figures that print in.</span><svg class="arrow" width="18" height="18" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li><a href="skills/sauce-reduce/examples/after.html"><span>Reduce</span><span class="entry-copy">A vibecoded studio dashboard, reduced: 134 tells to none, same content and sections. The original is <code>before.html</code> beside it.</span><svg class="arrow" width="18" height="18" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li><a href="skills/sauce-recipe/examples/kiln-log/board.html"><span>Tasting board</span><span class="entry-copy">The reduced dashboard tasted into a recipe, and the style written from it set beside it, role by role: what was kept, what moved and why.</span><svg class="arrow" width="18" height="18" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li><a href="skills/sauce-app/examples/console.html"><span>App console</span><span class="entry-copy">An app screen from the kit, with the data leading. Add <code>?style=datasheet</code> or any style, and <code>&amp;theme=dark</code>.</span><svg class="arrow" width="18" height="18" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li><a href="skills/sauce-app/examples/moments.html"><span>Product moments</span><span class="entry-copy">A landing page for a phone-answering product: the call, the booking and the overnight report, each played on a lit stage.</span><svg class="arrow" width="18" height="18" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
 </main>
-<script type="module">
-  import { initScrollbar } from './skills/sauce-scrollbar/kit/types.js';
-  initScrollbar({ type: 'segments' });
-</script>
+<footer class="gutter">
+  <div class="brand"><img src="showcase/volume-1/ink/sauce.svg" alt="Sauce" width="488" height="128"><span>Design skills that pop, not slop.<small>By <a href="https://kometstudios.com">Jon Komet · Komet Studios</a></small></span></div>
+  <a href="#top">Back to top<svg class="arrow" width="20" height="20" aria-hidden="true"><use href="#arrow"/></svg></a>
+</footer>
+<div class="sbar" aria-hidden="true" hidden><div class="sbar-fill"></div><span class="sbar-tag"></span></div>
 </body>
 </html>
