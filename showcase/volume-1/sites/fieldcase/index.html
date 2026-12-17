@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldcase F/01 · Cut to fit.</title>
+<meta name="description" content="Plan a 420 × 280 mm field kit, check the clearances and take away a dimensioned foam layout.">
+<meta name="theme-color" content="#262f24">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fieldcase F/01">
+<meta property="og:description" content="Cut once. Pack right. An interactive foam fit deck.">
+<meta property="og:image" content="assets/share.webp">
+<meta property="og:image:alt" content="An olive Fieldcase shown open with camera, lens and recorder packed inside.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="assets/share.webp">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="assets/manifest.webmanifest">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/hero.css">
+<script defer src="assets/hero.js"></script>
+<script defer src="assets/deck.js"></script>
+</head>
+<body>
+<span class="rail" data-page-scrollbar aria-hidden="true"><i></i></span>
+<a class="skip" href="#deck">Skip to fit deck</a>
+<header class="wrap mast cut-mast" id="top">
+<a class="wordmark" href="#top" aria-label="Fieldcase home"><img src="assets/mark.svg" width="34" height="34" alt=""><span>Fieldcase</span></a>
+<nav aria-label="Main"><a href="#shell">The shell</a><a href="#notes">Cut notes</a></nav>
+<a class="head-link" href="#deck">Open fit deck <span aria-hidden="true"><svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l12 12M6 16h10V6"></path></svg></span></a>
+</header>
+<main>
+<section class="cut-hero" aria-labelledby="headline">
+<div class="cut-layout">
+<div class="cut-copy">
+<h1 id="headline">Cut to <br>fit.</h1>
+<p>Plan your foam before you cut.</p>
+</div>
+<figure class="cut-stage" id="cut-visual">
+<div class="cut-art">
+<img src="assets/outline.svg" class="cut-print" width="1000" height="1000" alt="">
+<img src="assets/packed.webp" class="cut-photo" width="1000" height="1000" alt="Overhead view of an open olive Fieldcase fitted with a camera body, lens, recorder and two gear packs." fetchpriority="high">
+</div>
+<div class="cut-guide" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></span></div>
+<input class="cut-slider" type="range" min="0" max="100" value="59" aria-label="Reveal more of the packed case or cut drawing" aria-describedby="cut-instructions" hidden>
+<figcaption id="cut-instructions"><span>PACKED CASE</span><span class="cut-help">Drag to compare</span><span>CUT DRAWING</span></figcaption>
+</figure>
+<a class="cut-action" href="#deck">Open fit deck</a>
+</div>
+</section>
+<section class="section wrap" id="deck" aria-labelledby="deck-title" data-ask="pack">
+<div class="section-head">
+<div><p class="index"><i></i> 01 / WORK SURFACE</p><h2 id="deck-title">The fit deck</h2></div>
+<p>Select a kit or start empty. The plan holds an 8 mm gap between pieces and keeps 12 mm of foam at the walls.</p>
+</div>
+<div class="interactive">
+<div class="fit-shell">
+<div class="fit-top">
+<label for="preset">Load plan</label>
+<select id="preset"><option value="camera">Camera / 05</option><option value="sound">Field sound / 03</option><option value="empty">Empty case</option><option value="custom" hidden>Custom plan</option></select>
+<span id="take-count">Current fit</span>
+</div>
+<div class="tray-wrap">
+<svg id="tray" viewBox="-20 -20 460 320" width="460" height="320" aria-label="F/01 foam tray, 420 by 280 millimetres. Select equipment with the adjacent list." role="img"></svg>
+</div>
+<div class="fit-foot">
+<p id="status" role="status" aria-live="polite">Ready to fit.</p>
+<p id="fit-note">Drag a piece, or select it and use the move controls.</p>
+</div>
+</div>
+<div class="fit-side">
+<div class="inventory">
+<h3>Equipment</h3>
+<div id="items" class="items"></div>
+</div>
+<div class="work-actions">
+<div class="action-description"><h3 id="active-part">Position</h3><span id="part-size"></span></div>
+<div class="move" role="group" aria-label="Move selected equipment by 5 millimetres">
+<button type="button" class="move-button" data-dir="left" aria-label="Move left 5 millimetres"><svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4m0 0 5-5m-5 5 5 5"></path></svg></button><button type="button" class="move-button" data-dir="up" aria-label="Move up 5 millimetres"><svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16V4m0 0 5 5m-5-5-5 5"></path></svg></button><button type="button" class="move-button" data-dir="down" aria-label="Move down 5 millimetres"><svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v12m0 0 5-5m-5 5-5-5"></path></svg></button><button type="button" class="move-button" data-dir="right" aria-label="Move right 5 millimetres"><svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12m0 0-5-5m5 5-5 5"></path></svg></button>
+<button type="button" id="rotate" aria-label="Rotate selected item 90 degrees"><span class="rotation-copy">Rotate</span> <span aria-hidden="true"><svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 9.5a5.9 5.9 0 1 0-1.6 5.9M16 4v6h-6"></path></svg></span></button>
+</div>
+</div>
+<button type="button" id="export" data-ask="export">Download layout PNG <span aria-hidden="true"><svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v12m0 0 5-5m-5 5-5-5"></path></svg></span></button>
+</div>
+</div>
+<noscript><div class="fallback"><p>This is the camera layout. Turn on JavaScript to place pieces in your own plan.</p><img src="assets/sample.png" width="2000" height="1480" alt="Dimensioned camera kit, laid out within the 420 by 280 mm cut plan."><a class="main-action" href="assets/sample.png" download>Get this camera layout <span aria-hidden="true"><svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v12m0 0 5-5m-5 5-5-5"></path></svg></span></a></div></noscript>
+</section>
+<section id="shell" class="material" aria-labelledby="shell-title" data-ask="shell">
+<div class="wrap material-inner">
+<div class="material-copy"><p class="index"><i></i> 02 / SHELL NOTE</p><h2 id="shell-title">The foam is the fit.</h2><p>A flat base gives you a reference. Closed-cell foam carries the load, with a solid strip around every pocket. Plan where your fingertips go before you cut.</p><dl><div><dt>Tray</dt><dd>420 × 280 mm</dd></div><div><dt>Wall inset</dt><dd>12 mm</dd></div><div><dt>Minimum gap</dt><dd>8 mm</dd></div></dl></div>
+<figure><img src="assets/detail.webp" width="1024" height="748" alt="The corner of a Fieldcase, with the foam edge, hinge, grip and an orange spring latch in view." loading="lazy"><figcaption>F/01 DETAIL · TWO-POINT LATCH / SOLID FOAM EDGE</figcaption></figure>
+</div>
+</section>
+<section id="notes" class="wrap final-notes" aria-labelledby="notes-title">
+<div><p class="index"><i></i> 03 / AT THE BENCH</p><h2 id="notes-title">From plan<br>to foam.</h2><a class="quiet-action" href="#deck">Back to the fit deck <span aria-hidden="true"><svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16L16 4M6 4h10v10"></path></svg></span></a></div>
+<ol><li><b>Check the shape.</b> Use the plan as a footprint. Trace your actual gear, including knobs, cables and the space your fingers need.</li><li><b>Check the scale.</b> The PNG carries a 50 mm scale bar. Measure it on paper before transferring the plan. It isn’t a cut file.</li><li><b>Check the depth.</b> The deck only fits the top view. Measure foam thickness and lid clearance separately before cutting.</li></ol>
+</section>
+</main>
+<footer class="wrap"><a class="wordmark" href="#top" aria-label="Fieldcase, back to top"><img src="assets/mark.svg" width="34" height="34" alt="">Fieldcase</a><p>F/01 · Equipment layout study</p><a href="#top">Back to top <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16V4m0 0 5 5m-5-5-5 5"></path></svg></a></footer>
+</body>
+</html>
