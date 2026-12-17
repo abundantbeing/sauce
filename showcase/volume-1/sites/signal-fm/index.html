@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080907">
+  <title>16 Bar Club | Signal FM</title>
+  <meta name="description" content="Four artists. Sixteen bars each. You pick the order. Play all four tracks and print your own record sleeve.">
+  <meta property="og:title" content="16 Bar Club | Signal FM">
+  <meta property="og:image" content="preview.jpg">
+  <meta property="og:image:alt" content="16 Bar Club by Signal FM: an acid yellow flyer and black record">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:description" content="Four artists. Sixteen bars each. You pick the order.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="preview.jpg">
+  <link rel="icon" href="icons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="icons/site.webmanifest">
+  <link rel="preload" as="image" href="wall.webp">
+  <link rel="stylesheet" href="rail.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="rail.js"></script>
+  <script defer src="audio-data.js"></script>
+  <script defer src="signal.js"></script>
+  <noscript><style>button,.rail,#mix,a[href="#mix"],.cue,.single canvas,.stage canvas{display:none!important}.sheet noscript{display:contents}.nosound{display:flex!important}.sheet .marks{display:none}.archive .go{display:none}.archive li audio{display:block;width:100%}.archive li details{position:static;width:auto}.archive details summary{position:static}.archive details summary span,.archive li details>p{display:block}.archive li{display:block}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#club">Skip to content</a>
+<header data-nav>
+  <a class="brand" href="#club"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 106 68" fill="currentColor" aria-hidden="true"><path d="M94 14H36C27 14 23 17 23 21c0 5 5 8 13 8h29c17 0 28 7 28 18 0 12-11 19-28 19H22L8 54h57c9 0 14-3 14-7s-5-7-14-7H35C18 40 8 33 8 22 8 10 19 3 35 3h47L94 14ZM15 42c5 3 11 5 20 5H70c0 2-3 4-7 4H35c-10 0-17-2-20-9ZM36 18h47l5 4H36c-4 0-7-1-7-2 0-2 4-2 7-2Z"/></svg>Signal FM</a>
+  <nav aria-label="Quick links"><a href="#cuts">The cuts</a><a href="#mix">Make a mix</a></nav>
+  <button id="menu" aria-haspopup="dialog" aria-controls="contents">Menu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M1 7H23M1 12H23M1 17H23"/></svg></button>
+</header>
+<main>
+<section id="club" aria-labelledby="heading" data-rail-label="16 Bar Club">
+  <div class="package">
+    <div class="disc" aria-hidden="true"><canvas id="vinyl" width="1200" height="1200"></canvas><div class="label"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 106 68" fill="currentColor" aria-hidden="true"><path d="M94 14H36C27 14 23 17 23 21c0 5 5 8 13 8h29c17 0 28 7 28 18 0 12-11 19-28 19H22L8 54h57c9 0 14-3 14-7s-5-7-14-7H35C18 40 8 33 8 22 8 10 19 3 35 3h47L94 14ZM15 42c5 3 11 5 20 5H70c0 2-3 4-7 4H35c-10 0-17-2-20-9ZM36 18h47l5 4H36c-4 0-7-1-7-2 0-2 4-2 7-2Z"/></svg><b id="disc-id">A1</b></div></div>
+    <div class="sheet printed">
+      <div class="meta"><span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 106 68" fill="currentColor" aria-hidden="true"><path d="M94 14H36C27 14 23 17 23 21c0 5 5 8 13 8h29c17 0 28 7 28 18 0 12-11 19-28 19H22L8 54h57c9 0 14-3 14-7s-5-7-14-7H35C18 40 8 33 8 22 8 10 19 3 35 3h47L94 14ZM15 42c5 3 11 5 20 5H70c0 2-3 4-7 4H35c-10 0-17-2-20-9ZM36 18h47l5 4H36c-4 0-7-1-7-2 0-2 4-2 7-2Z"/></svg>Signal FM</span><span>120 BPM <i class="star" aria-hidden="true"></i></span></div>
+      <h1 id="heading">16 BAR <span>CLUB</span></h1>
+      <div class="stage" data-ask="visual"><canvas id="signal" width="1024" height="1024" role="img" aria-label="A coil printed in black ink bending to the music"></canvas><noscript><img src="still.webp" alt="The Slipstream coil" width="1024" height="1024"></noscript></div>
+      <p class="lead">Four artists. Sixteen bars each.<br><a href="#mix">You pick the order.</a></p>
+      <button class="ticket" id="play-set" data-ask="play" data-audio="audio" aria-controls="audio"><svg class="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2L22 12L5 22Z"/><path class="pause" d="M4 3H10V21H4ZM14 3H20V21H14Z"/></svg><span>Play the set</span><time>2:08</time></button>
+      <noscript><a class="ticket nosound" href="#cuts">Hear the tracks</a></noscript>
+      <div class="marks" aria-hidden="true"><i class="barcode"></i><i class="star"></i></div>
+    </div>
+  </div>
+  <div class="cue">
+   <button id="cue-prev" class="prev" aria-label="Previous cut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2 12H21M12 3L21 12L12 21"/></svg></button>
+   <p><span id="catalog">01 / 04</span><strong id="track-name">Slipstream</strong><span id="artist">Miro Vale</span></p>
+   <button id="cue-next" aria-label="Next cut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2 12H21M12 3L21 12L12 21"/></svg></button>
+  </div>
+</section>
+<section class="archive" id="cuts" data-ask="discover" aria-labelledby="cuts-title" data-rail-label="The cuts">
+ <div class="inner">
+  <div class="archive-title"><h2 id="cuts-title">The cuts</h2><p>A minute would be generous.<br>We gave each artist 32 seconds.</p></div>
+  <div class="single printed" data-moment><canvas width="1024" height="1024" id="single" role="img" aria-label="Selected record sleeve"></canvas><noscript><img src="still.webp" alt="Slipstream" width="1024" height="1024"></noscript></div>
+  <ol>
+    <li style="--tone:#e2fb35">
+      <button data-cut="0" aria-label="Play Slipstream" class="cut" aria-controls="audio"><svg class="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2L22 12L5 22Z"/><path class="pause" d="M4 3H10V21H4ZM14 3H20V21H14Z"/></svg><span class="cut-name"><strong>Slipstream</strong><span>Miro Vale</span></span><time>0:32</time></button>
+      <details open>
+        <summary aria-label="Sleeve note for Slipstream"><span>Sleeve note</span><i aria-hidden="true"></i></summary>
+        <p>Four kicks to a bar. A chord on the one, another just before the three. Listen at 0:14 when the floor drops out.</p>
+      </details>
+      <noscript><h3>Slipstream / Miro Vale</h3><audio controls preload="none" src="music/0.mp3"></audio></noscript>
+    </li>
+    <li style="--tone:#ff765c">
+      <button data-cut="1" aria-label="Play Index" class="cut" aria-controls="audio"><svg class="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2L22 12L5 22Z"/><path class="pause" d="M4 3H10V21H4ZM14 3H20V21H14Z"/></svg><span class="cut-name"><strong>Index</strong><span>Laika Noon</span></span><time>0:32</time></button>
+      <details >
+        <summary aria-label="Sleeve note for Index"><span>Sleeve note</span><i aria-hidden="true"></i></summary>
+        <p>Six kicks tucked into two seconds. Follow the little double hit in the second half of the bar.</p>
+      </details>
+      <noscript><h3>Index / Laika Noon</h3><audio controls preload="none" src="music/1.mp3"></audio></noscript>
+    </li>
+    <li style="--tone:#a4d2ff">
+      <button data-cut="2" aria-label="Play Soft Focus" class="cut" aria-controls="audio"><svg class="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2L22 12L5 22Z"/><path class="pause" d="M4 3H10V21H4ZM14 3H20V21H14Z"/></svg><span class="cut-name"><strong>Soft Focus</strong><span>Minor Park</span></span><time>0:32</time></button>
+      <details >
+        <summary aria-label="Sleeve note for Soft Focus"><span>Sleeve note</span><i aria-hidden="true"></i></summary>
+        <p>The keys hang in the air. Above them, every third pluck jumps an octave.</p>
+      </details>
+      <noscript><h3>Soft Focus / Minor Park</h3><audio controls preload="none" src="music/2.mp3"></audio></noscript>
+    </li>
+    <li style="--tone:#ffc32c">
+      <button data-cut="3" aria-label="Play In Orbit" class="cut" aria-controls="audio"><svg class="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2L22 12L5 22Z"/><path class="pause" d="M4 3H10V21H4ZM14 3H20V21H14Z"/></svg><span class="cut-name"><strong>In Orbit</strong><span>Ida Low</span></span><time>0:32</time></button>
+      <details >
+        <summary aria-label="Sleeve note for In Orbit"><span>Sleeve note</span><i aria-hidden="true"></i></summary>
+        <p>The rim hits a shade behind the beat. Count the last few notes as they disappear, one by one.</p>
+      </details>
+      <noscript><h3>In Orbit / Ida Low</h3><audio controls preload="none" src="music/3.mp3"></audio></noscript>
+    </li></ol>
+  <a class="go" href="#mix">Make a mix <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2 12H21M12 3L21 12L12 21"/></svg></a>
+ </div>
+</section>
+<section id="mix" aria-labelledby="mix-title" data-rail-label="Make a mix" class="printed">
+ <div class="inner">
+   <div class="desk">
+    <h2 id="mix-title">Make a mix</h2>
+    <p>Pick the opener. Move the others up or down. Keep the sleeve.</p>
+    <ol id="order" data-ask="order">
+    <li data-song="0"><strong>Slipstream</strong><button class="up" data-up="0" aria-label="Move Slipstream earlier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2 12H21M12 3L21 12L12 21"/></svg></button><button class="down" data-down="0" aria-label="Move Slipstream later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2 12H21M12 3L21 12L12 21"/></svg></button></li>
+    <li data-song="1"><strong>Index</strong><button class="up" data-up="1" aria-label="Move Index earlier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2 12H21M12 3L21 12L12 21"/></svg></button><button class="down" data-down="1" aria-label="Move Index later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2 12H21M12 3L21 12L12 21"/></svg></button></li>
+    <li data-song="2"><strong>Soft Focus</strong><button class="up" data-up="2" aria-label="Move Soft Focus earlier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2 12H21M12 3L21 12L12 21"/></svg></button><button class="down" data-down="2" aria-label="Move Soft Focus later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2 12H21M12 3L21 12L12 21"/></svg></button></li>
+    <li data-song="3"><strong>In Orbit</strong><button class="up" data-up="3" aria-label="Move In Orbit earlier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2 12H21M12 3L21 12L12 21"/></svg></button><button class="down" data-down="3" aria-label="Move In Orbit later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2 12H21M12 3L21 12L12 21"/></svg></button></li></ol>
+    <span class="sr" id="change" role="status"></span>
+    <div class="mix-actions">
+      <button class="ticket" id="listen"><svg class="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2L22 12L5 22Z"/><path class="pause" d="M4 3H10V21H4ZM14 3H20V21H14Z"/></svg><span>Play my mix</span></button>
+      <button class="ticket outline" id="save" data-ask="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 1V16M5 9L12 16L19 9M3 15V21H21V15"/></svg>Save cover</button>
+    </div>
+   </div>
+   <div class="print" data-moment>
+     <canvas id="cover" width="1600" height="1600" role="img" aria-label="Your mix cover"></canvas>
+     <div><span id="edition">Edition 01 / 24</span><button id="reset">Reset</button></div>
+   </div>
+ </div>
+</section>
+</main>
+<footer id="about" data-rail-label="About Signal FM">
+ <div class="inner">
+  <h2 class="sr">About Signal FM</h2>
+  <p>Signal FM is a listening project. Four short records share a tempo, so the sequence is yours. The grooves on each sleeve move to the sound.</p>
+  <button class="ticket" id="again"><svg class="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2L22 12L5 22Z"/><path class="pause" d="M4 3H10V21H4ZM14 3H20V21H14Z"/></svg>Play it again</button>
+  <a href="#club" class="brand" data-moment><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 106 68" fill="currentColor" aria-hidden="true"><path d="M94 14H36C27 14 23 17 23 21c0 5 5 8 13 8h29c17 0 28 7 28 18 0 12-11 19-28 19H22L8 54h57c9 0 14-3 14-7s-5-7-14-7H35C18 40 8 33 8 22 8 10 19 3 35 3h47L94 14ZM15 42c5 3 11 5 20 5H70c0 2-3 4-7 4H35c-10 0-17-2-20-9ZM36 18h47l5 4H36c-4 0-7-1-7-2 0-2 4-2 7-2Z"/></svg>Signal FM</a>
+  <span>16 Bar Club / 120 BPM</span><a class="top" href="#club">Back to top <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2 12H21M12 3L21 12L12 21"/></svg></a>
+ </div>
+</footer>
+<audio id="audio" preload="metadata" src="music/0.mp3"></audio>
+<aside id="dock" aria-label="Now playing" hidden>
+  <p aria-live="polite"><strong id="title">Slipstream</strong><span id="who">Miro Vale</span></p>
+  <div class="controls">
+   <button id="prev" class="prev" aria-label="Previous track"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2 12H21M12 3L21 12L12 21"/></svg></button>
+   <button id="play" aria-label="Pause" aria-controls="audio"><svg class="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2L22 12L5 22Z"/><path class="pause" d="M4 3H10V21H4ZM14 3H20V21H14Z"/></svg></button>
+   <button id="next" data-ask="next" aria-label="Next track"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2 12H21M12 3L21 12L12 21"/></svg></button>
+  </div>
+  <div class="seek" data-ask="seek">
+   <time id="elapsed">0:00</time><label><span class="sr">Playback position</span><canvas id="wave" width="1024" height="92" aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="32" value="0" step=".1"></label><time>0:32</time>
+  </div>
+  <button id="mute" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M3 19 Q3 17 5 17 H12 L23 9 Q25 8 25 10 V38 Q25 40 23 39 L12 31 H5 Q3 31 3 29Z"/><g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path class="loud" d="M30 18 Q34 24 30 30 M35 13 Q43 24 35 35 M40 8 Q52 24 40 40"/><path class="quiet" d="M31 18 L43 30 M43 18 L31 30"/></g></svg></button>
+</aside>
+<p id="error" role="status" hidden>Audio unavailable. Choose another cut.</p>
+<dialog id="contents" aria-label="Menu" data-sheet="side">
+ <div class="printed">
+  <button id="close" autofocus>Close ×</button>
+  <nav aria-label="Contents">
+   <a href="#club">16 Bar Club</a><a href="#cuts">The cuts</a><a href="#mix">Make a mix</a><a href="#about">About Signal FM</a>
+  </nav>
+  <button class="ticket" id="menu-play"><svg class="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2L22 12L5 22Z"/><path class="pause" d="M4 3H10V21H4ZM14 3H20V21H14Z"/></svg><span>Play the set</span></button>
+  <span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 106 68" fill="currentColor" aria-hidden="true"><path d="M94 14H36C27 14 23 17 23 21c0 5 5 8 13 8h29c17 0 28 7 28 18 0 12-11 19-28 19H22L8 54h57c9 0 14-3 14-7s-5-7-14-7H35C18 40 8 33 8 22 8 10 19 3 35 3h47L94 14ZM15 42c5 3 11 5 20 5H70c0 2-3 4-7 4H35c-10 0-17-2-20-9ZM36 18h47l5 4H36c-4 0-7-1-7-2 0-2 4-2 7-2Z"/></svg>Signal FM</span>
+ </div>
+</dialog>
+</body>
+</html>
