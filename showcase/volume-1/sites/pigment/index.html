@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<noscript><style>.js,.skip,#toggle,#archive,a[href="#archive"]{display:none!important}.work noscript{display:block;grid-area:2/2;padding-block:24px}.work noscript a{display:block;padding:14px 0;text-decoration:underline}.work{margin-bottom:28px}</style></noscript>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pigment · Two-ink print studio</title>
+<link rel="icon" href="assets/brand/favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/brand/icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="assets/brand/site.webmanifest">
+<meta name="theme-color" content="#fbf8ef">
+<meta name="description" content="Two-ink print studio">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pigment">
+<meta property="og:title" content="Pigment: Two-ink print studio">
+<meta property="og:description" content="Two-ink print studio">
+<meta property="og:image" content="assets/brand/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pigment: Two-ink print studio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pigment: Two-ink print studio">
+<meta name="twitter:description" content="Two-ink print studio">
+<meta name="twitter:image" content="assets/brand/og.png">
+<meta name="twitter:image:alt" content="Pigment: Two-ink print studio">
+<link rel="stylesheet" href="styles/ink.css">
+<link rel="stylesheet" href="styles/press.css">
+<script defer src="scripts/plates.js"></script>
+<script defer src="scripts/export.js"></script>
+<script defer src="scripts/studio.js"></script>
+</head>
+<body>
+<div class="rail" aria-hidden="true" hidden><div></div></div>
+<a href="#mix" class="skip">Skip to ink settings</a>
+<div id="studio" class="page">
+<header>
+<a href="#studio" class="mark" aria-label="Pigment home"><img src="assets/marks/pigment.svg" alt="Pigment" width="3814" height="991"><img src="assets/marks/register.svg" alt="" width="100" height="62"></a>
+<nav aria-label="Main"><a href="#studio" aria-current="location">Studio</a><a href="#archive">Print archive</a><a href="#process">How it works</a></nav>
+<button id="reset" type="button" class="quiet js">Reset</button>
+<button type="button" id="toggle" aria-expanded="false" aria-controls="phoneNav">Menu</button>
+<nav id="phoneNav" aria-label="Mobile" hidden><a href="#studio">Studio</a><a href="#archive">Print archive</a><a href="#process">How it works</a></nav>
+</header>
+<main>
+<section class="work" data-hero-short aria-labelledby="headline">
+<div class="intro">
+<h1 id="headline">Two-ink<br> print studio</h1>
+<div data-ask="original" class="js">
+<button id="upload" type="button" aria-describedby="types"><span aria-hidden="true">+</span> <span>Use <span class="possessive">your </span>image</span></button>
+<input type="file" id="file" accept="image/png,image/webp,image/jpeg" hidden>
+<span id="types" class="sr">JPEG, PNG or WebP up to 20 MB, processed locally.</span>
+</div>
+</div>
+<div class="stage" tabindex="-1">
+<div class="bed">
+<div class="slug js"><span id="title">Fetch</span><span>1536 × 1024 px</span></div>
+<div class="sheet">
+<img class="standin" src="assets/proofs/fetch.webp" width="1536" height="1024" alt="A flying whippet catches a red disc, printed in vermilion and indigo.">
+<canvas id="result" width="1536" height="1024" role="img" aria-label="Two-ink print preview" hidden></canvas>
+<div id="split" hidden>
+<input type="range" id="divider" min="0" max="100" step="1" value="50" aria-label="Compare proof and plate" aria-describedby="dividerTip">
+<span id="dividerTip" class="sr">Drag or use the arrow keys to move the split. Press Escape to return to the print.</span>
+<span class="handle" aria-hidden="true"><svg width="32" height="22" viewBox="0 0 32 22" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M12 5l-6 6 6 6m8-12 6 6-6 6"/></svg></span>
+</div>
+</div>
+<div class="readout js" aria-hidden="true"><span id="leftLegend">Proof</span><span id="rightLegend">Both inks</span></div>
+<div class="targets" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</div>
+<div class="plates js" data-ask="plates" role="group" aria-label="Plate view">
+<button type="button" data-plate="0" aria-pressed="true"><canvas width="336" height="224" aria-hidden="true"></canvas><span>Proof</span></button>
+<button type="button" data-plate="1" aria-pressed="false"><canvas width="336" height="224" aria-hidden="true"></canvas><span>Plate A</span></button>
+<button type="button" data-plate="2" aria-pressed="false"><canvas width="336" height="224" aria-hidden="true"></canvas><span>Plate B</span></button>
+<button type="button" id="compare" aria-pressed="false" aria-controls="split" aria-label="Split view: compare a plate with the proof"><svg width="32" height="32" fill="none" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5H2v22h10M20 5h10v22H20M16 1v30"/><path d="M20 8h7v16h-7z" fill="currentColor" stroke="none"/></svg><span>Split<span class="mode"> view</span></span></button>
+</div>
+</div>
+<div id="mix" class="js">
+<div class="inkset" data-ask="inks">
+<button type="button" class="chip" aria-haspopup="dialog" id="pickA"><canvas width="480" height="144" aria-hidden="true"></canvas><span><b>Vermilion</b></span><small>A</small></button>
+<button type="button" class="chip" aria-haspopup="dialog" id="pickB"><canvas width="480" height="144" aria-hidden="true"></canvas><span><b>Indigo</b></span><small>B</small></button>
+</div>
+<div class="adjust">
+<label for="balance">Ink balance</label>
+<input id="balance" type="range" min="-60" max="60" step="1" value="0">
+<output for="balance">0</output>
+<label for="dots">Dot spacing</label>
+<input id="dots" type="range" min="4" max="20" value="7">
+<output for="dots">7</output>
+<label for="shift">Shift A right</label>
+<input id="shift" aria-label="Shift A right" type="range" min="0" max="24" value="2">
+<output for="shift">2</output>
+</div>
+<div class="save" data-ask="download">
+<button type="button" id="download" disabled>Download ZIP<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 2v15M4 10l8 8 8-8M3 22h18" stroke="currentColor" fill="none" stroke-width="2.5"/></svg></button>
+<div id="notice" role="status" aria-live="polite">ZIP · Proof + 2 plates · 1536 × 1024</div>
+</div>
+</div>
+<noscript><p>Turn on JavaScript to mix your own inks, or take the sample files.</p><a download href="assets/proofs/fetch.zip">Download the Fetch print and plates</a></noscript>
+</section>
+<section class="archive" id="archive" data-ask="archive">
+<div><h2>Print archive</h2><p>Choose a print to load its image and inks.</p></div>
+<div id="examples">
+<button type="button" data-key="fetch" aria-pressed="true"><img src="assets/proofs/fetch.webp" width="1536" height="1024" loading="lazy" alt="Whippet in flight"><b>Fetch</b></button>
+<button type="button" data-key="bloom" aria-pressed="false"><img src="assets/proofs/bloom.webp" width="1536" height="1024" loading="lazy" alt="Three poppies leaning together"><b>In bloom</b></button>
+<button type="button" data-key="eddy" aria-pressed="false"><img src="assets/proofs/eddy.webp" width="1536" height="1024" loading="lazy" alt="Koi turning in the water"><b>Eddy</b></button>
+</div>
+</section>
+<section class="notes" id="process">
+<h2>How it works</h2>
+<div>
+<details open><summary>What goes on each plate?</summary><p>Ink A catches the warm colors and midtones. Ink B picks up the shadows. Each plate has its own angled dot screen. Where the two dots overlap, you see a third color. The overprint percentage counts that shared area.</p><p>Slide the balance left for more A or right for more B. Each swatch shows the part of the sheet hit by that ink, including the overlap. Dot spacing sets the distance between dots. Shift A moves the first plate to the right.</p></details>
+<details><summary>What’s in the ZIP?</summary><p>A color proof and two black-and-white PNGs, all 1536 × 1024 pixels. Black on each plate shows where that ink prints. You get both plates even when you’re looking at just one.</p><p>These are pre-screened digital separations, not a physical color match. Ask your printer about size and screening before making a master.</p></details>
+<details><summary>How do I compare the plates?</summary><p>Pick Plate A or Plate B, then turn on Split view. Drag across the print or use the arrow keys. The proof stays on the left. Switch plates, swap colors or adjust the dots without moving the split. Choose Proof to see the full print again.</p></details>
+<details><summary>Does my image leave my device?</summary><p>No. Your browser fits the whole picture on the sheet without cropping. Transparent areas become paper. Use a JPEG, PNG or WebP file up to 20 MB.</p><p>Download before you reload or choose another image. The studio doesn’t save a copy.</p></details>
+</div>
+</section>
+</main>
+<footer><a href="#studio" aria-label="Pigment home"><img class="footerName" alt="Pigment" width="3814" height="991" src="assets/marks/pigment.svg"><img src="assets/marks/register.svg" width="100" height="62" alt=""></a><span>Two-ink print studio</span><a href="#studio">Back to studio</a></footer>
+</div>
+<dialog id="colors" aria-labelledby="pickTitle">
+<div class="dialogtop"><h2 id="pickTitle">Ink A</h2><form method="dialog"><button class="quiet">Close</button></form></div>
+<div id="choices"></div>
+<p>The other plate’s ink stays reserved.</p>
+</dialog>
+</body>
+</html>
