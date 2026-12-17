@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switchyard · Miniature Railway Studio</title>
+<meta name="description" content="Run a tabletop train by the harbour or through the hills. Choose a paint scheme and board size, then download your illustrated track plan.">
+<meta name="theme-color" content="#a4e1fc">
+<meta property="og:title" content="Switchyard · A little world in motion">
+<meta property="og:description" content="A miniature railway you can run, paint and take home on paper.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/share.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="assets/share.webp">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="assets/manifest.webmanifest">
+<link rel="preload" href="assets/board.webp" as="image">
+<link rel="stylesheet" href="assets/yard.css">
+<script src="assets/workshop.js" defer></script>
+<script src="assets/rail.js" defer></script>
+<noscript><style>.requires-js{display:none!important}.navigation nav{display:flex;flex-wrap:wrap}.navigation{flex-wrap:wrap}.still-plan{max-width:100%;height:auto}.scenery .board{position:relative}</style></noscript>
+</head>
+<body id="top"><div data-page-scrollbar aria-hidden="true"><i></i></div>
+<svg class="defs" aria-hidden="true" width="0" height="0"><defs>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-8-8 8 8 8-8"/></symbol>
+<symbol id="get" viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M3 16v5h18v-5"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M3 12h17M12 4l8 8-8 8"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 21V4m-8 8 8-8 8 8"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M4.5 3H10v18H4.5zM14 3h5.5v18H14z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="run" viewBox="0 0 24 24"><path d="M6 3l15 9-15 9Z" fill="currentColor" stroke="none"/></symbol>
+</defs></svg>
+<a class="skip" href="#railway">Skip to railway</a>
+<header>
+<div class="wrap navigation">
+<a href="#top" class="brand"><img src="assets/mark.svg" width="124" height="44" alt="">Switchyard</a>
+<nav id="menu" aria-label="Main"><a href="#builder">Workshop</a><a href="#lines">The routes</a><a href="#notes">Field notes</a></nav>
+<a href="#take" class="cta head-cta">Get the plan <svg aria-hidden="true"><use href="#down"/></svg></a>
+<button class="nav-trigger requires-js" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+</div>
+</header>
+<main>
+<section data-hero-short id="railway" class="opening" aria-labelledby="headline">
+<div class="wrap hero">
+<div class="intro">
+<h1 id="headline">A little <br>world in<br><span>motion.</span></h1>
+<p>Run a miniature train, try a new paint job and take the track plan home.</p>
+<a class="cta start" href="#builder">Build your railway <svg aria-hidden="true"><use href="#down"/></svg></a>
+</div>
+<div class="scenery" data-ask="train">
+<div class="board">
+<img width="1683" height="935" id="harbour-art" src="assets/board.webp" fetchpriority="high" alt="A painted harbour model with a lighthouse, sailboats and a railway along the quay.">
+<img width="1683" height="935" id="hill-art" src="assets/highland.webp" alt="A miniature mountain pass with pine trees, a cable car and a stone railway viaduct." hidden>
+<canvas id="rail" width="1683" height="935" aria-hidden="true"></canvas>
+</div>
+<div class="drive requires-js">
+<div class="switch" data-ask="routes" role="group" aria-label="Scenic route"><button id="route-harbour" data-route="harbour" aria-pressed="true">Harbour</button><button id="route-hill" data-route="hill" aria-pressed="false">Hillside</button></div>
+<button id="play" class="play" aria-label="Pause train" title="Pause train"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+</div>
+</div>
+<a class="cta narrow-start" href="#builder">Build your railway <svg aria-hidden="true"><use href="#down"/></svg></a>
+</div>
+</section>
+<section id="builder" class="paper" aria-labelledby="work-title">
+<div class="wrap workshop">
+<div class="tools">
+<h2 id="work-title">Set the line.</h2>
+<p>Pick a finish for your railcar and a board that fits your table.</p>
+<div class="requires-js">
+<div class="form-part" data-ask="engine" role="group" aria-labelledby="paint-title">
+<h3 id="paint-title">Engine paint <span id="paint-name">Vermilion</span></h3>
+<div class="paints"><button data-paint="red" id="engine-red" aria-pressed="true" aria-label="Vermilion" title="Vermilion"></button><button data-paint="green" id="engine-green" aria-pressed="false" aria-label="Pine" title="Pine"></button><button data-paint="blue" id="engine-blue" aria-pressed="false" aria-label="Cobalt" title="Cobalt"></button><button data-paint="gold" id="engine-gold" aria-pressed="false" aria-label="Sunflower" title="Sunflower"></button></div>
+</div>
+<div class="form-part" data-ask="board" role="group" aria-labelledby="board-title">
+<h3 id="board-title">Board size <span>cm</span></h3>
+<div class="sizes"><button id="board-compact" data-size="96" aria-pressed="false">96 × 60</button><button id="board-classic" data-size="128" aria-pressed="true">128 × 80</button><button id="board-wide" data-size="160" aria-pressed="false">160 × 100</button></div>
+</div></div></div>
+<div class="engine requires-js">
+<div id="engine-view" role="img" aria-label="Vermilion railcar side elevation"></div>
+<div class="throttle">
+<button class="miniplay play" aria-label="Pause train" title="Pause train"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+<label for="pace">Pace</label><input id="pace" type="range" min="0.5" max="2" step="0.25" value="1"><output id="multiplier" for="pace">1×</output>
+</div>
+<div class="specs"><div>Track length<strong id="length"></strong></div><div>One lap<strong id="lap"></strong></div><div>Plan scale<strong>1:10</strong></div></div>
+</div>
+<div class="layout" data-ask="plan">
+<div class="rail-select requires-js" role="group" aria-label="Plan route"><button data-route="harbour" aria-pressed="true">Harbour</button><button data-route="hill" aria-pressed="false">Hillside</button></div>
+<div id="plan" data-moment></div>
+<div class="plan-row requires-js"><span id="size-name">128 × 80 cm</span><button id="inspect">View plan <svg aria-hidden="true"><use href="#next"/></svg></button></div>
+<noscript><img class="still-plan" src="assets/harbour-plan.svg" width="800" height="630" alt="The Harbour track plan at 1:10."></noscript>
+</div>
+</div>
+</section>
+<section class="stories" id="lines" aria-labelledby="routes-title">
+<div class="wrap story-grid">
+<div class="story-intro">
+<h2 id="routes-title">Along <br>the line.</h2>
+<p>Two routes, two different rides. Follow the sea wall or cross the valley on a stone viaduct.</p>
+<a href="#railway" class="link requires-js">Watch the train <svg aria-hidden="true"><use href="#up"/></svg></a>
+</div>
+<div class="route-cards">
+<button class="route-card" data-route="harbour" aria-pressed="true"><img src="assets/harbour.webp" loading="lazy" width="920" height="613" alt="An orange-roofed quayside warehouse beside the lighthouse."><span class="caption"><strong>Harbour</strong><span>Past the sailboats, over the inlet and into the lighthouse tunnel.</span></span></button>
+<button class="route-card" data-route="hill" aria-pressed="false"><img src="assets/hill.webp" loading="lazy" width="920" height="613" alt="A chalet beside tracks running through an alpine meadow."><span class="caption"><strong>Hillside</strong><span>A long run across the arches, with the cable cars high above.</span></span></button>
+</div>
+</div>
+</section>
+<section class="notes paper" id="notes" data-ask="guide" aria-labelledby="field-title">
+<div class="wrap notes-grid">
+<div><h2 id="field-title">Field notes.</h2><p>A few things to know before you put pencil to plywood.</p></div>
+<div class="guide">
+<details><summary>What’s in the download?</summary><p>One editable SVG with a top view of your track, the board dimensions, a scale bar and a side view of the railcar in your paint colour. You can open it in a browser or a vector editor.</p></details>
+<details><summary>How do I print it at scale?</summary><p>Print the SVG at 100% in landscape, with “fit to page” off. The scale bar marked 10 cm should measure 1 cm on paper. If it doesn’t, adjust the print size before measuring the layout.</p></details>
+<details><summary>Where does the track length come from?</summary><p>We measure a full lap down the centre of your chosen line, including the return behind the scenery. Changing the board size scales the entire drawing. The illustration shows the scenic stretch, not a measured view.</p></details>
+<details><summary>Can I build straight from the drawing?</summary><p>Use it to plan your space, not to cut track. Before building, check the turning radius, clearances and gauge of your model against the parts you own.</p></details>
+<details><summary>Can I slow down the train?</summary><p>Yes. The pace slider in the <a href="#builder">workshop</a> changes the preview from half speed to double speed. You can pause on either view. If your device asks for reduced motion, the train starts parked.</p></details>
+</div>
+</div>
+</section>
+<section class="farewell" id="take" aria-labelledby="download-title">
+<img src="assets/footer.webp" loading="lazy" width="2061" height="763" alt="A vintage railcar passes a tiny crossing below the mountains.">
+<div class="wrap goodbye">
+<h2 id="download-title">Take your<br>railway home.</h2>
+<p><strong id="route-name">Harbour</strong> <span id="take-colour">in Vermilion</span><br><span id="take-size">128 × 80 cm</span> board, drawn at 1:10.</p>
+<a class="cta" id="download" href="assets/harbour-plan.svg" data-ask="download" download="switchyard-harbour-128-red.svg">Download SVG <svg aria-hidden="true"><use href="#get"/></svg></a>
+<p role="status" id="download-note"></p>
+</div>
+</section>
+</main>
+<footer><div class="wrap end">
+<a class="brand" href="#top"><img src="assets/mark.svg" width="124" height="44" alt="">Switchyard</a>
+<span>Miniature Railway Studio</span><a class="link" href="#top">Back to top <svg aria-hidden="true"><use href="#up"/></svg></a>
+</div></footer>
+<dialog id="detail" aria-labelledby="detail-title">
+<div class="detail-bar"><h2 id="detail-title">Your track plan</h2><button class="close" aria-label="Close plan"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div>
+<div id="sheet"></div>
+<div class="detail-action"><a class="link" href="#builder" id="back">Keep editing</a><a id="sheet-save" class="cta" download>Download SVG <svg aria-hidden="true"><use href="#get"/></svg></a></div>
+</dialog>
+<div id="announce" class="screen" role="status"></div>
+</body>
+</html>
