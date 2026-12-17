@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffd8d4">
+  <title>Sinter · Arc 100 architectural tiles</title>
+  <meta name="description" content="Turn the Arc 100 tile, try four glazes and choose a grout. Save your own Sinter sample board.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sinter · Arc 100 architectural tiles">
+  <meta property="og:description" content="One tile, four glazes and a quarter turn. Make your own sample board.">
+  <meta property="og:image" content="brand/sinter.jpg">
+  <meta property="og:image:alt" content="Sinter in red beside a wall of glazed Oxide tiles.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="brand/sinter.jpg">
+  <link rel="icon" href="brand/favicon.ico" sizes="any">
+  <link rel="icon" href="brand/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+  <link rel="manifest" href="brand/site.webmanifest">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="sinter.css">
+  <script defer src="art/clay.js"></script>
+  <script defer src="light.js"></script>
+  <script defer src="sinter.js"></script>
+  <noscript><style>.interactive{display:none!important}.wall{height:auto;min-height:0}.elevation{min-height:48vh}nav a[href="#board"],.skip{display:none}nav a[href="#notes"]{display:flex}</style></noscript>
+</head>
+<body>
+  <a class="skip" href="#board">Skip to sample board</a>
+  <header id="top">
+    <a class="home" href="#top" aria-label="Sinter home"><img src="art/mark.svg" width="36" height="36" alt=""><span>Arc 100</span></a>
+    <nav aria-label="Main"><a href="#top" class="wide">Wall</a><a href="#board">Sample board</a><a href="#notes" class="wide">Glaze notes</a></nav>
+    <button class="save-link interactive" data-save disabled>Save PNG<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></button>
+  </header>
+  <main>
+    <section class="wall" aria-labelledby="name">
+      <div class="title">
+        <h1 id="name"><picture><source media="(max-width:799px)" srcset="art/signature.svg" width="555" height="100"><img src="art/signature-square.svg" alt="Sinter" width="300" height="213"></picture></h1>
+        <p>Architectural tiles</p>
+        <p class="intro">One tile. A quarter turn changes the pattern.</p>
+      </div>
+      <figure class="elevation">
+        <img src="art/wall.jpg" width="1024" height="820" alt="A wall of red circles on pale stoneware in angled sunlight." fetchpriority="high">
+        <canvas id="wall" width="1024" height="820" role="img" aria-label="Arc 100 in Oxide, Bloom pattern with Chalk grout."></canvas>
+      </figure>
+      <div class="choices interactive">
+        <fieldset data-ask="glaze" id="glaze">
+          <legend>Glaze <span id="glaze-name">Oxide</span></legend>
+          <div class="swatches">
+            <button type="button" aria-label="Oxide" title="Oxide" aria-pressed="true"><canvas width="170" height="170"></canvas></button>
+            <button type="button" aria-label="Fjord" title="Fjord" aria-pressed="false"><canvas width="170" height="170"></canvas></button>
+            <button type="button" aria-label="Pine" title="Pine" aria-pressed="false"><canvas width="170" height="170"></canvas></button>
+            <button type="button" aria-label="Honey" title="Honey" aria-pressed="false"><canvas width="170" height="170"></canvas></button>
+          </div>
+        </fieldset>
+        <fieldset data-ask="pattern" id="pattern">
+          <legend>Pattern <span id="pattern-name">Bloom</span></legend>
+          <div class="swatches">
+            <button type="button" aria-label="Bloom" title="Bloom" aria-pressed="true"><canvas width="170" height="170"></canvas></button>
+            <button type="button" aria-label="Wave" title="Wave" aria-pressed="false"><canvas width="170" height="170"></canvas></button>
+            <button type="button" aria-label="Arch" title="Arch" aria-pressed="false"><canvas width="170" height="170"></canvas></button>
+            <button type="button" aria-label="Orbit" title="Orbit" aria-pressed="false"><canvas width="170" height="170"></canvas></button>
+          </div>
+        </fieldset>
+        <a class="action" href="#board">Make a sample board<svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+      </div>
+      <noscript><p>Arc 100, Oxide glaze. Enable JavaScript to turn tiles, set the grout and save a sample board.</p></noscript>
+    </section>
+    <section id="board" class="bench interactive" aria-labelledby="work">
+      <div class="heading">
+        <h2 id="work">Turn any tile.</h2>
+        <p>Tap a tile to turn it 90°. The wall repeats your changes.</p>
+      </div>
+      <div class="sample">
+        <div class="drawing">
+          <canvas width="832" height="832" id="key" aria-hidden="true"></canvas>
+          <div id="cells" role="group" aria-label="Turn a tile clockwise" data-ask="turn"></div>
+        </div>
+        <div class="caption"><span>4 × 4 tiles</span><span id="size">409 × 409 mm</span></div>
+      </div>
+      <div class="layout" data-ask="grout">
+        <div class="links"><a href="#top">View wall <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22V2m-7 7 7-7 7 7"/></svg></a><button type="button" id="undo" disabled>Undo turn</button></div>
+        <fieldset id="grout">
+          <legend>Grout <span id="grout-name">Chalk</span></legend>
+          <div class="swatches">
+            <button type="button" aria-label="Chalk" title="Chalk" aria-pressed="true"></button>
+            <button type="button" aria-label="Sand" title="Sand" aria-pressed="false"></button>
+            <button type="button" aria-label="Coal" title="Coal" aria-pressed="false"></button>
+          </div>
+        </fieldset>
+        <div class="spacing">
+          <label for="width">Joint <output id="measure" for="width">3 mm</output></label>
+          <input id="width" type="range" min="2" value="3" max="6" step="1">
+          <div class="ends"><span>2 mm</span><span>6 mm</span></div>
+        </div>
+        <button class="action" id="save" data-save data-ask="save" disabled>Save board <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></button>
+        <p id="file-info">PNG · 1800 × 2200 px</p>
+      </div>
+    </section>
+    <section id="notes" aria-labelledby="arc">
+      <div class="intro-note">
+        <div><h2 id="arc">Arc 100</h2><p>100 × 100 mm stoneware</p></div>
+        <p>A quarter circle of coloured slip sits under a clear glaze. Look for tiny iron specks in the clay and a darker pool along each edge.</p>
+      </div>
+      <div class="strip interactive" aria-label="Glaze notes">
+        <figure><canvas width="480" height="480" aria-hidden="true"></canvas><figcaption><a href="#top" data-use="Oxide">Use Oxide<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></figcaption></figure>
+        <figure><canvas width="480" height="480" aria-hidden="true"></canvas><figcaption><a href="#top" data-use="Fjord">Use Fjord<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></figcaption></figure>
+        <figure><canvas width="480" height="480" aria-hidden="true"></canvas><figcaption><a href="#top" data-use="Pine">Use Pine<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></figcaption></figure>
+        <figure><canvas width="480" height="480" aria-hidden="true"></canvas><figcaption><a href="#top" data-use="Honey">Use Honey<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></figcaption></figure>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <img width="555" height="100" alt="Sinter" src="art/signature.svg">
+    <p>Screen sample only. Colours vary with light.</p>
+    <a href="#top">Back to wall <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22V2m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  <div data-page-scrollbar aria-hidden="true"></div>
+  <div id="status" role="status" aria-live="polite"></div>
+</body>
+</html>
