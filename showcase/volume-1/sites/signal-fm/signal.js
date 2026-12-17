@@ -377,4 +377,3 @@ $('#save').onclick=()=>{
  d.download='Signal-FM-16-Bar-Club-'+edition()+'.png';d.click()
 }
 initRail({skin:'flyer-wall',header:false})
-

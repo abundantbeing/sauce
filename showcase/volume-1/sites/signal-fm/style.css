@@ -222,7 +222,7 @@ dialog[open]{animation:insert .32s var(--out)}
  #wave{height:24px}
 }
 @media(max-width:370px){
- 
+
  #dock{gap:0 3px;padding-inline:8px}
  .controls{gap:0}
  .cue p{gap:0 8px}

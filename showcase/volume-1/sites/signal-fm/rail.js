@@ -172,4 +172,3 @@ function initRail(o = {}) {
     },
   };
 }
-

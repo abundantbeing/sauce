@@ -35,7 +35,7 @@ const FormaChair=(()=>{
    function add(y,f,h){
      const u=y/width
      const scoop=lift*(u**2+.16*u**4)
-     
+
      const v=h*radi+scoop
      row.push([x-dz*v+dx*push,y,z+dx*v+dz*push,s,y/width,h])
    }
