@@ -20,7 +20,7 @@
   <a href="#credits"><img src="https://img.shields.io/badge/by-Jon_Komet-f2a541?style=flat" alt="By Jon Komet"></a>
 </p>
 
-<p align="center"><sub><a href="#install">Install</a> · <a href="#use-it">Use it</a> · <a href="#no-two-alike">No two alike</a> · <a href="#how-it-works">How it works</a> · <a href="#styles">Styles</a> · <a href="#scrollbars">Scrollbars</a> · <a href="#reduce">Reduce</a> · <a href="#apps-and-dashboards">Apps</a> · <a href="#skills">Skills</a> · <a href="#questions">Questions</a> · <a href="#contributing">Contributing</a> · <a href="#credits">Credits</a></sub></p>
+<p align="center"><sub><a href="#install">Install</a> · <a href="#sites-made-with-one-shot">Volume 1</a> · <a href="#use-it">Use it</a> · <a href="#no-two-alike">No two alike</a> · <a href="#how-it-works">How it works</a> · <a href="#styles">Styles</a> · <a href="#scrollbars">Scrollbars</a> · <a href="#reduce">Reduce</a> · <a href="#apps-and-dashboards">Apps</a> · <a href="#skills">Skills</a> · <a href="#questions">Questions</a> · <a href="#contributing">Contributing</a> · <a href="#credits">Credits</a></sub></p>
 
 ---
 
@@ -118,9 +118,32 @@ Twenty-four house rules hold on every page. A few of them: only one thing is hug
 
 Already have a screen? `sauce-reduce` starts from what exists instead of a brief. Have a reference to match? `sauce-recipe` tastes it into a style. Building the product itself? `sauce-app` carries the style inside. Finished? `sauce-reel` films it.
 
+## Sites Made With One Shot
+
+**[Enter Volume 1](https://abundantbeing.github.io/sauce/)** · [Browse all ten source folders](showcase/volume-1/sites/)
+
+Ten briefs, ten interactive websites made with Sauce. Fold a chair, separate an image into two ink plates, or send a miniature train around a tabletop. Open a site and try the part that makes it different.
+
+<p align="center">
+  <a href="https://abundantbeing.github.io/sauce/"><img src="showcase/volume-1/ink/share.webp" width="900" height="473" alt="Volume 1: a black-and-amber ASCII cover and previews of the one-shot sites"></a>
+</p>
+
+| Site | Try it |
+| --- | --- |
+| [Second Set](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/second-set/) | Mark a board. Save its repair slip. |
+| [Signal FM](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/signal-fm/) | Reorder a set. Press your own sleeve. |
+| [Forma / Sella](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/forma/) | Fold the chair. Save its spec. |
+| [Pigment](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/pigment/) | Turn an image into two printable ink plates. |
+| [Tide](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/tide/) | Shape the beam. Take its spec with you. |
+| [Sinter](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/sinter/) | Turn one tile into a wall. Save the layout as a sample board. |
+| [Fieldcase](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/fieldcase/) | Pack a gear case and save your measured foam layout. |
+| [Margin Post](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/margin-post/) | Pick a destination and print a foldable card. |
+| [Threadform](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/threadform/) | Weave a check, change the yarns and save a seamless tile. |
+| [Switchyard](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/switchyard/) | Run a tabletop train, repaint the engine and save your track plan. |
+
 ## Demos
 
-Three sites built with Sauce, each from its own dealt hand. The clients are fictional.
+Three earlier studio studies built with Sauce, each from its own dealt hand. The clients are fictional.
 
 <p align="center">
   <img src="docs/readme/demos.webp" width="2400" height="490" alt="The first screens of three Sauce demos: Nachtronde's night criterium with its lap clock, Skarv Arkitektur's darkroom print of a cabin, and Andorinha's spinnable printed coffee tin">
@@ -247,7 +270,7 @@ A site is read once; an app is used for hours. `sauce-app` keeps the chrome quie
 
 ## Previews
 
-Every page below is live at [abundantbeing.github.io/sauce/](https://abundantbeing.github.io/sauce/), served from this repository by GitHub Pages. To run them yourself, serve the repository root (`python -m http.server 8770`) and open `http://127.0.0.1:8770/`:
+Every page below is linked from the [preview library](https://abundantbeing.github.io/sauce/#previews), served from this repository by GitHub Pages. To run them yourself, serve the repository root (`python -m http.server 8770`) and open `http://127.0.0.1:8770/`:
 
 | Page | Shows |
 |---|---|
