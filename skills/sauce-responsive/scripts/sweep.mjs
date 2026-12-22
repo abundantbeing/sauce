@@ -380,6 +380,7 @@ async function main() {
     await cdp.send('Page.setFontSizes', { fontSizes: { standard: 16, fixed: 13 } }, s).catch(() => {});
     tell('larger browser text', [...lines(whenLarger(looks, seen)), ...notes]);
   }
+
   async function takeSilhouette(theme) {
     const { SCREENS, advice, collect, keep, lookAlike, plan, silhouette } = await import('./silhouette.mjs');
     const layouts = {};

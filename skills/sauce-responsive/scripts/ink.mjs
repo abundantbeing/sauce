@@ -63,9 +63,9 @@ const part = (list, at) => list[Math.min(list.length - 1, Math.floor(list.length
 function where(weak, all) {
   const [xs, ys] = ['x', 'y'].map((axis) => { const v = all.map((p) => p[axis]); return [Math.min(...v), Math.max(...v)]; });
   const share = (axis, [from, to], a, b) => weak.filter((p) => { const t = (p[axis] - from) / Math.max(1, to - from); return t >= a && t <= b; }).length / weak.length;
-  const names = [['x', xs, 0, 1 / 3, 'at the left end'], ['x', xs, 2 / 3, 1, 'at the right end'], ['x', xs, 1 / 3, 2 / 3, 'in the middle'], ['y', ys, 0, 1 / 3, 'along the top'], ['y', ys, 2 / 3, 1, 'along the bottom']];
-  const [best] = names.map(([axis, span, a, b, name]) => ({ name, share: share(axis, span, a, b) })).sort((a, b) => b.share - a.share);
-  return best.share >= 0.7 ? best.name : null;
+  const most = (names, least) => names.map(([axis, span, a, b, name]) => ({ name, share: share(axis, span, a, b) })).filter((n) => n.share >= least).sort((a, b) => b.share - a.share)[0]?.name;
+  return most([['x', xs, 0, 1 / 3, 'at the left end'], ['x', xs, 2 / 3, 1, 'at the right end'], ['x', xs, 1 / 3, 2 / 3, 'in the middle'], ['y', ys, 0, 1 / 3, 'along the top'], ['y', ys, 2 / 3, 1, 'along the bottom']], 0.7)
+    || most([['x', xs, 0, 0.5, 'in the left half'], ['x', xs, 0.5, 1, 'in the right half']], 0.8) || null;
 }
 
 const passes = (pixels, ink, need, veil, tone) => pixels.filter((p) => contrast(ink, p.ground.map((v) => clamp(v * (1 - veil) + tone * veil))) >= need).length / pixels.length;
@@ -101,5 +101,5 @@ export function say(text, found) {
     found.swap && `set the words ${found.pale ? 'dark, which clears' : 'white, which clears'} ${found.limit} to 1 over all of them`,
     'move the words to a calmer part of the picture',
   ].filter(Boolean);
-  return `${share}% of the letters of "${text.text}" fall under ${found.limit} to 1 against the picture behind them${found.side ? `, mostly ${found.side}` : ''} (the worst read ${found.worst.toFixed(1)} to 1). Fix: ${how.length > 1 ? `${how.slice(0, -1).join(', or ')}, or ${how[how.length - 1]}` : how[0]}.`;
+  return `${share}% of the letters of "${text.text}" fall under ${found.limit} to 1 against the picture behind them${found.side ? `, mostly ${found.side}` : ''} (the worst reads ${found.worst.toFixed(1)} to 1). Fix: ${how.length > 1 ? `${how.slice(0, -1).join(', or ')}, or ${how[how.length - 1]}` : how[0]}.`;
 }

@@ -65,10 +65,12 @@ test('a bright patch behind part of the words is told as a share, a side and a f
   assert.equal(Math.round(found.share * 100), 30);
   assert.equal(found.side, 'at the right end');
   assert.equal(found.swap, false, 'dark words would be lost on the night');
+  assert.equal(judge(shoot({ ground: (x) => (x < 60 ? [236, 226, 205] : NIGHT), ink: WHITE, cover: bars }), title).side, 'in the left half');
+  assert.equal(judge(shoot({ ground: () => [236, 226, 205], ink: WHITE, cover: bars }), title).side, null, 'weak all over is not weak at one end');
   assert.ok(found.veil >= 30 && found.veil <= 60, String(found.veil));
   const veiled = shoot({ ground: (x, y) => ground(x, y).map((v) => v * (1 - found.veil / 100)), ink: WHITE, cover: bars });
   assert.equal(judge(veiled, title).level, null, 'the veil it asks for is enough');
-  assert.match(say(title, found), /^30% of the letters of "Cove 38" fall under 3 to 1 against the picture behind them, mostly at the right end \(the worst read 1\.\d to 1\)\. Fix: darken the picture under the words by \d+%/);
+  assert.match(say(title, found), /^30% of the letters of "Cove 38" fall under 3 to 1 against the picture behind them, mostly at the right end \(the worst reads 1\.\d to 1\)\. Fix: darken the picture under the words by \d+%/);
 });
 
 test('words in the wrong ink altogether are told to change ink', () => {
