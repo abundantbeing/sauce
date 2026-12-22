@@ -44,7 +44,7 @@ Skins live in `skills/sauce-scrollbar/kit/skins.css` (the rail) and `kit/types.c
 
 ## The rules
 
-- **Original work only.** No code, copy or art taken from other skill packs, templates, UI kits or websites. Inspiration is fine; copying is not.
+- **Original work only.** No code, copy or art taken from other skill packs, templates, UI kits or websites. Inspiration is fine; copying is not. The check refuses a link to another person's repository and a line that credits one. To keep names out of your own work too, list them one a line in a private file and set `SAUCE_OUTSIDE_NAMES` to its path; the file stays yours.
 - **The house rules hold** (`skills/sauce/SKILL.md`): one idea, only one thing huge, decoration does a job, no decorative numbering, no category template, real assets, declared image sizes, accessible motion.
 - **No em dashes in page copy**, and plain words over jargon in the skills.
 
