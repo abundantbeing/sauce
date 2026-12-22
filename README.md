@@ -20,7 +20,7 @@
   <a href="#credits"><img src="https://img.shields.io/badge/by-Jon_Komet-f2a541?style=flat" alt="By Jon Komet"></a>
 </p>
 
-<p align="center"><sub><a href="#install">Install</a> · <a href="#use-it">Use it</a> · <a href="#sites-made-with-one-shot">Sites</a> · <a href="#dashboards-that-start-with-a-question">Volume 2</a> · <a href="#styles">Styles</a> · <a href="#scrollbars">Scrollbars</a> · <a href="#reduce">Reduce</a> · <a href="#apps-and-dashboards">Dashboards</a> · <a href="#skills">Skills</a> · <a href="#questions">Questions</a> · <a href="#contributing">Contributing</a> · <a href="#credits">Credits</a></sub></p>
+<p align="center"><sub><a href="#install">Install</a> · <a href="#use-it">Use it</a> · <a href="#sites-made-with-one-shot">Sites</a> · <a href="#apps-and-dashboards">Dashboards</a> · <a href="#styles">Styles</a> · <a href="#scrollbars">Scrollbars</a> · <a href="#reduce">Reduce</a> · <a href="#skills">Skills</a> · <a href="#questions">Questions</a> · <a href="#contributing">Contributing</a> · <a href="#credits">Credits</a></sub></p>
 
 ---
 
@@ -74,26 +74,21 @@ And three longer studies: [Nachtronde](https://abundantbeing.github.io/sauce/sho
   <img src="docs/readme/demos.webp" width="2400" height="490" alt="The first screens of three Sauce demos: Nachtronde's night criterium with its lap clock, Skarv Arkitektur's darkroom print of a cabin, and Andorinha's spinnable printed coffee tin">
 </p>
 
-## Dashboards that start with a question
+## Apps and dashboards
 
-**[Enter Volume 2](https://abundantbeing.github.io/sauce/showcase/volume-2/)** · [Browse the source folders](showcase/volume-2/sites/)
-
-Nobody opens a dashboard to look at a dashboard. They open it to find something out, so `sauce-app` starts there: the dealer knows nineteen questions a working day begins with, and the question decides what the screen looks like. No row of number cards over two charts and a sidebar. Eight of them are here, all working, all invented.
+Nobody opens a dashboard to look at a dashboard. They open it to find something out, so `sauce-app` starts from that question and lets it decide the screen. **[Enter Volume 2](https://abundantbeing.github.io/sauce/showcase/volume-2/)**
 
 <p align="center">
   <a href="https://abundantbeing.github.io/sauce/showcase/volume-2/"><img src="showcase/volume-2/share.jpg" width="1200" height="630" alt="Volume 2: the words Eight dashboards, eight first questions, above small pictures of all eight"></a>
 </p>
 
-| Dashboard | It answers | Try it |
-| --- | --- | --- |
-| [Fable Street](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/pass/) | What needs me now? | A block of flats with a light on for everyone who waits. Press 1, 2 or 3. |
-| [Fifth Sack](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/larder/) | What will run out first? | A stockroom counted in days. Drag the delivery line. |
-| [M/S Sula](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/deck/) | Where does it all stand? | A ferry from above. Move a lorry and she levels. |
-| [Dog-Ear](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/tasting/) | What changed, and why? | A week as one sentence. Leave a shop out and it is written again. |
-| [Grotta Fonda](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/probe/) | Is anything out of its range? | Five cheese caves. Only what leaves its band has colour. |
-| [Petal Post](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/round/) | Who will be late? | Flowers by bicycle, time against town, the better order one press away. |
-| [Kelp Lane](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/lineup/) | Who needs a hand? | A squad in its own pool, each against their own usual. |
-| [Vimmel](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/inspection/) | Would we pass today? | One word and a big wheel, a check in every cabin. |
+<sub>[Fable Street](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/pass/), what needs me now? · [Fifth Sack](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/larder/), what will run out first? · [M/S Sula](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/deck/), where does it all stand? · [Dog-Ear](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/tasting/), what changed, and why? · [Grotta Fonda](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/probe/), is anything out of its range? · [Petal Post](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/round/), who will be late? · [Kelp Lane](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/lineup/), who needs a hand? · [Vimmel](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/inspection/), would we pass today?</sub>
+
+The product takes its colours and type from any Sauce style, so the inside matches the site outside: [one console in four worlds, and the kit](docs/apps.md).
+
+<p align="center">
+  <img src="docs/readme/app-styles.webp" width="1452" height="912" alt="The same studio console in four Sauce worlds: the house ember on graphite, datasheet, ledger and field-guide at night">
+</p>
 
 ## Styles
 
@@ -167,16 +162,6 @@ node skills/sauce-reduce/scripts/reduce.mjs film before.html after.html --name "
 ```
 
 The check is relative to a style: a heavy display weight or tracked capitals pass when the style uses them on purpose, and a page can declare its own choices with `<meta name="sauce-allow">`. It outlines each tell in red on a copy of the screenshot. The film plays the reduction on the page itself, from any before and after: the tells marked, boiled off, and an ember line sweeping down the screen while every word that survives glides into its new place, in wide, square or tall. Every Sauce build runs the same check before it is called done (house rule 20).
-
-## Apps and dashboards
-
-A site is read once; an app is used for hours. `sauce-app` starts from the person who opens it: what do they need to find out first, at what hour, and what do they do about it? That question picks one of [nineteen openings](skills/sauce-app/references/openings.md), and the opening decides the screen, so a stockroom is counted in days, a ferry is seen from above, and a week can be one sentence. Then the chrome goes quiet and the data leads: one thing clearly the biggest, drawings chosen by the question they answer, figures that line up, every empty, loading and error state designed, and one signature mark from the product's world.
-
-Its kit (`app.css`, `chart.js`, `forms.js` and `aside.js`, no dependencies) takes its colours and type from any Sauce style, so the product inside matches the site outside. See [eight drawings that each make a point](https://abundantbeing.github.io/sauce/skills/sauce-app/examples/forms.html), and [the eight dashboards of Volume 2](https://abundantbeing.github.io/sauce/showcase/volume-2/).
-
-<p align="center">
-  <img src="docs/readme/app-styles.webp" width="1452" height="912" alt="The same studio console in four Sauce worlds: the house ember on graphite, datasheet, ledger and field-guide at night">
-</p>
 
 ## Skills
 
