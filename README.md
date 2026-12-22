@@ -282,7 +282,7 @@ Its kit (`app.css`, `chart.js`, `forms.js` and `aside.js`, no dependencies) take
 
 | Skill | What it does |
 |---|---|
-| [`sauce`](skills/sauce/SKILL.md) | The front door: the run from brief to verified page, the dealer, finding the idea, the copy voices, the house rules and the finish gate. Start here. |
+| [`sauce`](skills/sauce/SKILL.md) | The front door, on one page: the run from brief to verified page, the dealer, finding the idea, the copy voices, the house rules and the finish gate. Start here. |
 | [`sauce-styles`](skills/sauce-styles/SKILL.md) | Fifteen styles by industry with tokens, prompt blocks, samples and a kit of parts each; `recolor.py` (brand colours or a generated palette on any ground), `contrast.py`, a shared `base.css`, a specimen page and a template for new styles. |
 | [`sauce-recipe`](skills/sauce-recipe/SKILL.md) | A reference turned into a Sauce style, never a copy: `recipe.mjs` tastes a site, a saved page or a picture at desktop and phone (grounds by area, inks and faces by the text they set, corners, lines, spacing, motion), proposes the roles, checks the finished style against the library's bar and draws a tasting board of reference beside style. |
 | [`sauce-imagegen`](skills/sauce-imagegen/SKILL.md) | Image generation through whichever provider you have set up: sketch comps Sauce judges before any code, and every asset a site needs (plates, spots, icons, textures, share cards, logos, turnarounds). With none, honest public-domain pictures, coded sketches and drawn stand-ins, named in the report. Post-processing for real transparency, sizes and a dimensions file. |
