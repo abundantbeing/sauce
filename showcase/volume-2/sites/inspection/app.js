@@ -10,7 +10,7 @@ let picked = null, answer = 'Not today';
 
 const dateOf = (n) => { const d = new Date(today); d.setDate(d.getDate() + n); return d; };
 const long = (n) => dateOf(n).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '');
-const short = (n) => dateOf(n).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+const short = (n) => dateOf(n).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', ...(n > 300 && { year: 'numeric' }) });
 const ago = (n) => (n === 1 ? 'yesterday' : n === 2 ? 'two days ago' : `${n} days ago`);
 const at = () => +slider.value;
 const isOut = (c) => c.days == null || c.days < at();
@@ -77,7 +77,7 @@ function say(text) {
 function render() {
   const missing = checks.filter(isOut).sort((a, b) => (a.days ?? -999) - (b.days ?? -999)), yes = !missing.length, now = at() === 0;
   const next = checks.filter((c) => !isOut(c)).sort((a, b) => a.days - b.days)[0];
-  say(yes ? (now ? 'Yes, today' : 'Still yes') : now ? 'Not today' : 'Not then');
+  say(yes ? (now ? 'Yes today' : 'Still yes') : now ? 'Not today' : 'Not then');
   document.body.classList.toggle('is-yes', yes);
   $('#ask').textContent = `Would the big wheel pass if they came ${now ? 'today' : `on ${short(at())}`}?`;
   $('#date').textContent = `${long(at())}${now ? ', today' : ''}`;
@@ -85,7 +85,7 @@ function render() {
   $('#coming').textContent = next ? `Next to run out: ${next.name.toLowerCase()}, ${short(next.days)}` : 'Every proof has run out by then';
   const how = `${COUNT[missing.length] ?? missing.length} ${missing.length === 1 ? 'cabin' : 'cabins'}`;
   $('#because').textContent = yes ? 'All 24 cabins are lit, so the wheel turns.' : now ? `${how} ${missing.length === 1 ? 'is' : 'are'} dark, so the wheel stands still.` : `${how} would be dark by then.`;
-  $('#fix').replaceChildren(...missing.slice(0, 3).map((c) => {
+  $('#fix').replaceChildren(...(yes && next ? [next] : missing.slice(0, 3)).map((c) => {
     const li = document.createElement('li'), p = document.createElement('p'), b = document.createElement('b');
     b.textContent = c.name;
     p.append(b, ` ${why(c)}`);
