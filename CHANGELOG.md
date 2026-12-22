@@ -34,6 +34,14 @@ Every build is now dealt from the trade it is for, dashboards start from a quest
 - **Tried cold:** two agents who had never seen the pack built a plumber's site and a baker's dashboard with it, and about twenty-five places where a guide was unclear, or pointed at something that had moved, are put right.
 - **Commands that run:** the docs say `python3`, and the dealer prints the name your machine uses.
 
+### Harder to fool
+
+- **Words (sauce-critique):** the scan knows the second wave of machine copy (clipped pairs, lists of three, lines that say what a thing is not) and warns on the second use with what to write instead. It knows every shape of decorative number and leaves a real address, date or score alone.
+- **Screens (sauce-responsive):** a quick pass steps a page through twenty-four widths and tells each break as a range with a fix. It raises the browser's own text size, reads every word over a picture against the real pixels behind it, and catches a lonely last word, a label that wraps badly and a comma that came loose from its button.
+- **The shape of a page:** the sweep keeps a silhouette of the first screen, and the finish gate holds a build that looks like the last ones.
+- **The finish gate by hand:** `finish-gate.mjs --check <folder>` says what is open without the plugin. On a machine with no browser, a check nobody could see is marked `[?]`, named in the hand-over, and never passed off as done.
+- **The smallest text:** 12px for a label, 13px for anything read and 16px in a field, everywhere in the kits and the examples.
+
 ## 1.0.0
 
 The first public release. Everything below was built in private from October to December 2026 and ships together.
