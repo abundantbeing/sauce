@@ -31,6 +31,21 @@ export function openRepo() {
   };
 }
 
+const FIELD = '\x1f';
+const RECORD = '\x1e';
+
+export function commits(root = ROOT) {
+  try {
+    const log = execFileSync('git', ['log', 'HEAD', `--format=%h${FIELD}%an <%ae>${FIELD}%cn <%ce>${FIELD}%B${RECORD}`], { cwd: root, encoding: 'utf8', maxBuffer: 64 << 20 });
+    return log.split(RECORD).map((entry) => entry.trim()).filter(Boolean).map((entry) => {
+      const [hash, author, committer, message = ''] = entry.split(FIELD);
+      return { hash, author, committer, message };
+    });
+  } catch {
+    return [];
+  }
+}
+
 export function lineOf(text, index) {
   let line = 1;
   for (let at = text.indexOf('\n'); at !== -1 && at < index; at = text.indexOf('\n', at + 1)) line += 1;
