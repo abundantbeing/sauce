@@ -7,7 +7,7 @@ description: Use when a site or brand has a name but no supplied logo, and the n
 
 The name is the biggest brand moment on most pages, and a typed name is the same name on every site that owns the font. This skill draws it. Two things make it the client's own: the **hand** (width, waist, bowls, openings, slant, stress, the shape of the R, the g and the &, all dealt from the client's seed) and the **tool** that makes the strokes, taken from the client's trade. Two bakeries that both pick icing still get two alphabets.
 
-**Never redraw a supplied logo.** A client with a wordmark gives it and it goes on as given. Draw only the name, never a headline or running text.
+**Never redraw a supplied logo.** A client with a wordmark gives it and it goes on as given. Draw only the name: headlines and running text stay type (`examples/names.html`, a page about lettering, is the one exception). It shows all twenty-one tools on twenty-one invented shops, and six clients in one tool.
 
 ## Run it
 
