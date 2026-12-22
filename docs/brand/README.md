@@ -44,5 +44,5 @@ Keep the S in sauce and the rest in ink or paper. Black is the ground the brand 
 
 ```bash
 pip install fonttools brotli uharfbuzz
-python docs/brand/src/logo.py skills/sauce-reduce/examples/fonts/bricolage-grotesque.woff2 docs/brand
+python3 docs/brand/src/logo.py skills/sauce-reduce/examples/fonts/bricolage-grotesque.woff2 docs/brand
 ```

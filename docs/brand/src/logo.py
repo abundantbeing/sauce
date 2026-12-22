@@ -4,7 +4,7 @@ sauce-readme-ascii-still.svg, carried to 1280 x 640). The letters are Bricolage 
 outlined to paths, so the SVGs need no font.
 
     pip install fonttools brotli uharfbuzz
-    python docs/brand/src/logo.py skills/sauce-reduce/examples/fonts/bricolage-grotesque.woff2 docs/brand
+    python3 docs/brand/src/logo.py skills/sauce-reduce/examples/fonts/bricolage-grotesque.woff2 docs/brand
 """
 import json, math, os, re, sys
 from outline import outline

@@ -11,7 +11,7 @@ The most useful issue is a report from a real build: what you asked for, which s
 Serve the repository root and check your change in the previews:
 
 ```bash
-python -m http.server 8770
+python3 -m http.server 8770
 # then open http://127.0.0.1:8770/
 ```
 
@@ -19,7 +19,7 @@ Run the checks that apply:
 
 ```bash
 node scripts/check/check.mjs                                     # every repo rule, comments and credits included
-python skills/sauce-styles/scripts/contrast.py skills/sauce-styles/styles/<id>/tokens.css   # zero failing pairs
+python3 skills/sauce-styles/scripts/contrast.py skills/sauce-styles/styles/<id>/tokens.css   # zero failing pairs
 node skills/sauce-responsive/scripts/sweep.mjs <url> --widths 1440,390   # zero FAIL
 node skills/sauce-reduce/scripts/reduce.mjs check <url>                   # zero FAIL tells
 node skills/sauce-critique/scripts/slop.mjs <site folder>        # zero FAIL on a site you build
