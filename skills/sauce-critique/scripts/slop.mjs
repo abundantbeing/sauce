@@ -208,7 +208,7 @@ function bentoTest(text) {
 function tiltTest(text) {
   const out = [];
   for (const b of blocks(text)) {
-    if (/rotate\(|rotateZ\(/.test(b.body) && /pill|badge|tag|sticker|chip|label|eyebrow|h[1-6]/i.test(b.selector)) {
+    if (/rotate\(|rotateZ\(/.test(b.body) && /(?<![a-z])(?:pill|badge|tag|sticker|chip|label|eyebrow|h[1-6])/i.test(b.selector)) {
       out.push({ index: b.index, text: b.selector.slice(0, 60) });
     }
   }

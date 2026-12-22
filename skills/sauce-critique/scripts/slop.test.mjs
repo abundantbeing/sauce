@@ -438,3 +438,16 @@ test('the block reader gives the innermost rules with their selectors, and skips
   assert.deepEqual(blocks('@media (min-width: 40rem) { .a { color: red } /* x */ .b, .c { color: blue } }').map((b) => [b.selector, b.body.trim()]), [['.a', 'color: red'], ['.b, .c', 'color: blue']]);
   assert.deepEqual(blocks('/* note */\n.y { outline: none }').map((b) => [b.selector, b.index]), [['.y', 11]]);
 });
+
+test('a tilted label is a WARN; a turning stage is not a tag', () => {
+  const tilted = (css) => has(scan({ 'a.css': css }, ['--only', 'pill-tilt']), 'pill-tilt');
+  assert.ok(tilted('.tag { transform: rotate(-3deg) }'));
+  assert.ok(tilted('.price-badge { transform: rotate(4deg) }'));
+  assert.equal(tilted('.stage { transform: rotate(20deg) }'), false);
+});
+
+test('a note beside a form label is not a bracketed section tag', () => {
+  const tagged = (html) => has(scan({ 'a.html': html }, ['--only', 'bracket-label']), 'bracket-label');
+  assert.equal(tagged('<label>Board name <small>(optional)</small></label>'), false);
+  assert.ok(tagged('<small>[ Work ]</small>'));
+});
