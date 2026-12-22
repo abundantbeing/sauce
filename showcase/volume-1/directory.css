@@ -5,7 +5,8 @@
 .door h2 { margin: 1.15rem 0 clamp(1.6rem, 3vw, 2.8rem); font-size: clamp(2.5rem, 6vw, 5.8rem); line-height: .96; letter-spacing: -.025em; text-wrap: balance; }
 .door h2 a { display: inline; }
 .door h2 a:hover { color: var(--amber); }
-.door h2 .arrow { width: .62em; height: .62em; margin-inline-start: .18em; color: var(--amber); }
+.door h2 span { white-space: nowrap; }
+.door h2 .arrow { display: inline-block; width: .62em; height: .62em; margin-inline-start: .18em; color: var(--amber); }
 .door ul { list-style: none; margin: 0; padding: 0; }
 .door li { background: var(--g); color: var(--i); }
 .door li a { display: flex; align-items: center; min-height: clamp(3.2rem, 5vw, 4.4rem); font-size: clamp(1.2rem, 2.1vw, 1.9rem); font-weight: 700; letter-spacing: -.02em; color: inherit; transition: padding .3s cubic-bezier(.22, 1, .36, 1); }
