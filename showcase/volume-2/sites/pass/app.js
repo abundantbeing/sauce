@@ -117,7 +117,7 @@ function answer(i) {
   $('#mended').alt = request.mended;
   $('#soon').textContent = request.answers[i][2];
   showHouse();
-  $('#undo span').textContent = `${request.where.replace(/, .*/, '')}: ${request.answers[i][0].toLowerCase()}`;
+  $('#undo span').textContent = `${request.where.replace(/, .*/, '')}: ${request.answers[i][0].replace(/^./, (first) => first.toLowerCase())}`;
   $('#undo').hidden = false;
   clearTimeout(forget);
   forget = setTimeout(() => { $('#undo').hidden = true; last = null; }, 10000);
