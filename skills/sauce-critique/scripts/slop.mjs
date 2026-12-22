@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { fit } from './brief.mjs';
 import { readMarkup, passages } from './markup.mjs';
 import { numbered, doubtful, counters, counterStyles, attributeNumbers } from './numbering.mjs';
+import { DEVICES, device } from './wording.mjs';
 import { settle, blocks, cssBlocks, blankComments, lineStarts, lineOf } from './source.mjs';
 
 const STYLE_INDEX = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'sauce-styles', 'styles', 'index.json');
@@ -89,6 +90,7 @@ const PAGE_RULES = [
   ['numbering', 'FAIL', 'Decorative index number: 01, 01 / Work, No. 1, Step 2, Phase 03, F/01, (01), in the words, split across tags or drawn by the stylesheet (house rule 3). Cut it; the heading can stand alone.', (page) => [...numbered(page), ...counterStyles(page)]],
   ['numbering-doubt', 'WARN', 'A number that may be ornament: a trailing "/ 05", "Step 2: ...", numbered headings, a short list padded with zeros. Keep it only where it is the item\'s real position or a real count.', doubtful],
   ['numbering-slash', 'WARN', 'Counter such as "01 / 04" with no control beside it. Keep it only if the sequence carries real information.', counters],
+  ...DEVICES.map((rule) => [rule[0], 'WARN', `${rule[1]} ${rule[2]}`, (page) => (page.markup ? device(rule, page) : [])]),
 ];
 
 const MARKUP = /\.(html?|vue|svelte|astro|jsx|tsx)$/i;
