@@ -84,7 +84,7 @@ A real client's build never uses this mode.
 
 Ask of each line whether another company could print it unchanged. If so, sharpen it or cut it. `sauce-critique/scripts/slop.mjs` flags most of what follows.
 
-**Never:** genre words (unlock, seamless, elevate, empower, next-gen, world-class, effortless); labels that pretend to be editorial ("Field notes", "Our philosophy"); furniture (established dates, coordinates, local time, version stamps, "Scroll", words strung on middle dots); captions that narrate the design; "Learn more" and "Get started"; em dashes.
+**Never:** genre words (unlock, seamless, elevate, empower, next-gen, world-class, effortless); labels that pretend to be editorial ("Field notes", "Our philosophy"); furniture (established dates, coordinates, a ticking local time, version stamps, "Scroll", words strung on middle dots); captions that narrate the design; "Learn more" and "Get started"; em dashes.
 
 **Once a page.** The next set sounds well written, which is why it slips through. Each is a good move the first time. The second time the reader hears the machine, because a person with something to say does not reach for the same trick twice. The scan warns on the second use.
 
