@@ -32,7 +32,7 @@ The markup contract. Class names are free; the data attributes are what the kit 
 
 ### `initTheme({ button, key = 'theme', modes = ['light', 'dark'], transition })`
 
-Toggles `data-theme` on `<html>`, stores the choice, keeps `aria-pressed` and the label right, and follows the system until the visitor chooses. `transition(apply)` may wrap the change in a View Transition (the riso halftone reprint, the almanac terminator sweep). The pre-paint line in SKILL.md, under "The theme control", goes in `<head>` so the theme never flashes.
+Toggles `data-theme` on `<html>`, stores the choice, keeps `aria-pressed` and the label right, and follows the system until the visitor chooses. `transition(apply)` may wrap the change in a View Transition (the riso halftone reprint, the almanac terminator sweep). The pre-paint line in `../references/header.md`, "The theme control", goes in `<head>` so the theme never flashes.
 
 ### `fitText(el, { min, max })`
 
