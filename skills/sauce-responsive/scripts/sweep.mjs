@@ -16,14 +16,19 @@ packages to install. Talks to Chrome over the DevTools protocol directly.
 
   node sweep.mjs <url> [--widths 1920,1440,1024,768,390,360,320] [--themes light,dark]
                        [--out .sauce/sweep] [--full] [--journey] [--landscape] [--short] [--reduce]
-                       [--quick] [--all] [--chrome PATH] [--chrome-arg FLAG] [--wait 1200] [--wait-for EXPR]
+                       [--quick] [--silhouette] [--all] [--chrome PATH] [--chrome-arg FLAG]
+                       [--wait 1200] [--wait-for EXPR]
 
-  --quick      the fast pass alone, for while you build: loads once each as a desktop, a tablet and a
-               phone, steps through 24 widths from 320 to 1920 with only the layout checks, closes in on
-               where each break starts and ends, and tells it as a range ("from 744 to 818") with a fix;
-               then the same at 390 and 320 with the browser's own text size set to 20px and 24px
+  --quick      the fast pass, for while you build (add --widths to run both): loads once each as a
+               desktop, a tablet and a phone, steps through 24 widths from 320 to 1920 with only the
+               layout checks, closes in on where each break starts and ends, and tells it as a range
+               ("from 744 to 818") with a fix; then the same at 390 and 320 with the browser's own
+               text size set to 20px and 24px
+  --silhouette keep the first screen's layout at 1440 and 390 as a coarse grid of words, subject, action,
+               menu and empty ground (.sauce/silhouette.json, and beside this build in the dealer's
+               history), and warn when it is laid out like the last builds (look-alike)
   --all        the last check before a page is called done: the seven widths, then --quick, --journey,
-               --landscape and --short
+               --landscape, --short and --silhouette
   --full       full-page screenshots (default: the first screen and one per screen down the page)
   --journey    also load narrow then widen, and load wide then narrow (catches measure-once bugs)
   --landscape  also a phone on its side (844x390)
@@ -52,7 +57,7 @@ function args() {
   const a = process.argv.slice(2), o = { widths: [1920, 1440, 1024, 768, 390, 360, 320], themes: ['light', 'dark'], out: '.sauce/sweep', wait: 1200 };
   for (let i = 0; i < a.length; i++) {
     const k = a[i];
-    if (k === '--widths') o.widths = a[++i].split(',').map(Number);
+    if (k === '--widths') Object.assign(o, { widths: a[++i].split(',').map(Number), asked: true });
     else if (k === '--themes') o.themes = a[++i].split(',');
     else if (k === '--out') o.out = a[++i];
     else if (k === '--chrome') o.chrome = a[++i];
@@ -65,11 +70,12 @@ function args() {
     else if (k === '--short') o.short = true;
     else if (k === '--reduce') o.reduce = true;
     else if (k === '--quick') o.quick = true;
+    else if (k === '--silhouette') o.silhouette = true;
     else if (k === '--all') o.all = true;
     else if (k === '-h' || k === '--help') { console.log(HELP); process.exit(0); }
     else o.url = k;
   }
-  if (o.all) Object.assign(o, { journey: true, landscape: true, short: true });
+  if (o.all) Object.assign(o, { journey: true, landscape: true, short: true, silhouette: true });
   if (!o.url) { console.error('usage: node sweep.mjs <url> [options]   (--help for more)'); process.exit(2); }
   return o;
 }
@@ -375,10 +381,26 @@ async function main() {
     await cdp.send('Page.setFontSizes', { fontSizes: { standard: 16, fixed: 13 } }, s).catch(() => {});
     tell('larger browser text', [...lines(whenLarger(looks, seen)), ...notes]);
   }
+  async function takeSilhouette(theme) {
+    const { SCREENS, advice, collect, keep, lookAlike, plan, silhouette } = await import('./silhouette.mjs');
+    const layouts = {};
+    for (const [name, { width, height }] of Object.entries(SCREENS)) {
+      await size(width, height);
+      await load(theme);
+      layouts[name] = await evaluate(`(${collect})()`);
+    }
+    const grids = silhouette(layouts);
+    keep(grids);
+    const found = lookAlike();
+    console.log(`     first screen: ${plan(grids.wide)}`);
+    tell('silhouette', found ? [{ level: 'WARN', rule: 'look-alike', msg: advice(found) }] : []);
+  }
+
   const sizes = o.widths.map(w => [w, HEIGHTS[w] || Math.round(w * 0.625)]);
   if (o.landscape) sizes.push([844, 390]);
   if (o.short) sizes.push([375, 667], [1440, 720]);
-  for (const theme of o.quick ? [] : o.themes) {
+  const full = o.all || o.asked || !(o.quick || o.silhouette);
+  for (const theme of full ? o.themes : []) {
     await media(theme);
     for (const [w, h] of sizes) {
       await size(w, h);
@@ -424,6 +446,11 @@ async function main() {
     await withLargerText(o.themes[0], await stepThrough(o.themes[0]));
   }
 
+  if (o.silhouette) {
+    await media(o.themes[0]);
+    await takeSilhouette(o.themes[0]);
+  }
+
   const written = [`# Responsive sweep`, '', `URL: ${o.url}`, `Date: ${new Date().toISOString()}`, '', '| Run | FAIL | WARN |', '|---|---|---|',
     ...runs.map(r => `| ${r.name} | ${r.report.fails.length} | ${r.report.warns.length} |`), ''];
   for (const r of runs) {
@@ -440,7 +467,7 @@ async function main() {
   await fs.writeFile(path.join(out, 'report.md'), written.join('\n'));
   await fs.writeFile(path.join(out, 'report.json'), JSON.stringify(runs.map(r => ({ name: r.name, ...r.report, shots: r.shots.map(f => path.basename(f)) })), null, 1));
   const failing = runs.filter(r => r.report.fails.length).length;
-  console.log(`\n${runs.length} runs, ${failing} with FAIL. Report: ${path.join(out, 'report.md')}`);
+  console.log(`\n${runs.length} ${runs.length === 1 ? 'run' : 'runs'}, ${failing} with FAIL. Report: ${path.join(out, 'report.md')}`);
   try { await cdp.send('Browser.close'); } catch (e) {}
   ws.close(); proc.kill();
   await sleep(300);
