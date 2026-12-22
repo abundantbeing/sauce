@@ -1,6 +1,6 @@
 ---
 name: sauce-imagegen
-description: Use when a website needs custom art or a visual direction - hero plates, spot illustrations, icons, textures, share cards, logos, object or product renders, turnaround sheets for a 3D object, motion plates (a short camera move made from the hero still), or design comps Sauce sketches and judges before any code is written. Also use when generated art shows a white or black box on iPhone or in dark mode, when art pops in without reserved space, when image generation hangs, saves nothing or hits its usage limit, or when no image generator is set up and the site still needs pictures.
+description: Use when a website needs custom art or a direction - hero pictures, spot illustrations, textures, renders, comps sketched and judged before code - or real pictures found and credited. Also when art shows a white box on iPhone or in dark mode, a generator hangs or hits its limit, or there is no generator at all.
 ---
 
 # Sauce image generation
@@ -67,24 +67,9 @@ Every command updates `dimensions.json` and prints an `<img>` with `width`, `hei
 
 Generate two or three compositions, each a desktop hero and a mobile hero, read them on the review page (`sheet.py DIR --html review.html --group`) and keep the one that serves the subject best, saying why in a line of the plan. Then freeze it: generate the remaining sections with the kept comps attached as `refs`. The person never has to choose; when they ask to see options, show the review page and build their choice. The full workflow is in `references/directions.md`.
 
-## Motion plates
-
-When a video generator is connected (a tool of the agent's own or a connected server) and the page has a scene a camera move would tell better than a still, make a motion plate from the kept hero still. It is never stock footage and never a clip for a page that has no still of its own.
-
-- **The still is the first frame.** Attach the processed hero still as the start frame, and the next state as the end frame when the clip should arrive somewhere (the other face of the product, the room the next section is about); the same still at both ends makes a loop.
-- **Write one camera move.** "Slow push in toward the bike, eased at both ends, 6 seconds, the light and the paints unchanged, nothing new enters the frame, no text, no people." Name the lens and the light from the still's own brief, so the clip keeps its look.
-- **Make the phone its own.** Use the portrait still as the start frame for a second clip, or let the phone keep the still.
-- **Look before you use.** Check the first frame against the still, then every second for melting shapes, new objects, letters and a change of light; regenerate any clip that drifts.
-
-The clip then goes to `sauce-motion/references/video.md`: encoding, a poster from its first frame, showing it without a flash, a loop with no seam, and scrubbing it by scroll.
-
 ## Any provider
 
-`sauce_gen.py` uses whatever is set up, in this order, and `check` says which: the Codex CLI's built-in tool, then an `OPENAI_API_KEY`, `GEMINI_API_KEY` (or `GOOGLE_API_KEY`), `REPLICATE_API_TOKEN` or `FAL_KEY`. `--provider` (or `SAUCE_IMAGE_PROVIDER`) picks one; `SAUCE_OPENAI_MODEL`, `SAUCE_GEMINI_MODEL`, `SAUCE_REPLICATE_MODEL` and `SAUCE_FAL_MODEL` change the model. Codex, OpenAI and Gemini take reference images; Replicate and fal leave them out and say so. The post-processing is the same for all of them.
-
-- **An image tool of the agent's own** (a built-in tool or a connected server): `--provider prompt` writes each job's prompt to `_prompts/<name>.txt`. Give it to the tool, save the result as the printed name, then run `sauce_art.py`.
-- **Codex as the agent:** call the built-in image tool directly with the same prompts, then copy the file out of `~/.codex/generated_images/` and run `sauce_art.py`.
-- **Nothing at all:** the run exits 4 and says what to do. Tell the person, then use their pictures and public-domain pictures of the subject's world (`references/sourcing.md`), draw what is left (`references/drawn.md`), and code the directions instead of generating them (`references/directions.md`). The dealer deals a hero that needs no art (`deal.mjs --no-art`).
+`sauce_gen.py check` says which of Codex, OpenAI, Gemini, Replicate or fal will run. An image tool of the agent's own: `--provider prompt` writes the prompts, and `sauce_art.py` finishes what the tool made. Nothing at all: the client's pictures and public-domain ones (`references/sourcing.md`), the rest drawn (`references/drawn.md`), and a hero that needs no art (`deal.mjs --no-art`). `references/providers.md`.
 
 ## References
 
@@ -96,4 +81,6 @@ The clip then goes to `sauce-motion/references/video.md`: encoding, a poster fro
 | `references/sourcing.md` | Finding real pictures in open collections, reading licences, crediting, and the honest-use test |
 | `references/drawn.md` | No generator and no honest picture: drawing the subject well enough that nobody misses the photograph |
 | `references/prompting.md` | Writing subjects, keeping a set consistent, text in comps |
+| `references/motion-plates.md` | A short camera move made from the hero still, with a connected video tool |
+| `references/providers.md` | Keys, models, the agent's own tool, or none |
 | `references/troubleshooting.md` | Codex hangs, no file, usage limit, wrong model, odd output |
