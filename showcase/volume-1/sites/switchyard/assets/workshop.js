@@ -134,6 +134,18 @@ function syncPlayback(){
     btn.querySelector("use").setAttribute("href",state.running?"#pause":"#run")
   })
 }
+const scenes={harbour:select("#harbour-art"),hill:select("#hill-art")}
+const fetchScene=route=>{scenes[route].loading="eager"}
+function showScene(){
+  const route=state.route
+  const next=scenes[route]
+  const reveal=()=>{
+    if(state.route===route)for(const scene of Object.values(scenes))scene.hidden=scene!==next
+  }
+  fetchScene(route)
+  if(next.complete&&next.naturalWidth)reveal()
+  else next.decode().then(reveal,reveal)
+}
 function update(){
   const name=routes[state.route].title
   const paint=paints[state.paint][0]
@@ -147,8 +159,7 @@ function update(){
   select("#take-colour").textContent="in "+paint
   select("#engine-view").innerHTML=railcar(state.paint,"work")
   select("#engine-view").setAttribute("aria-label",paint+" railcar side elevation")
-  select("#harbour-art").hidden=state.route!=="harbour"
-  select("#hill-art").hidden=state.route!=="hill"
+  showScene()
   select("#plan").innerHTML=mapArt("diagram",true)
   track=select("#track-ui")
   distance=track.getTotalLength()
@@ -173,6 +184,9 @@ each("button[data-route]",btn=>btn.addEventListener("click",()=>{
   state.route=btn.dataset.route
   update()
 }))
+each("button[data-route]",btn=>{
+  for(const intent of ["pointerenter","pointerdown","focus"])btn.addEventListener(intent,()=>fetchScene(btn.dataset.route),{passive:true})
+})
 each("button[data-paint]",btn=>btn.addEventListener("click",()=>{state.paint=btn.dataset.paint;update()}))
 each("button[data-size]",btn=>btn.addEventListener("click",()=>{state.width=Number(btn.dataset.size);update()}))
 select("#pace").addEventListener("input",e=>{state.pace=Number(e.target.value);updatePace()})
