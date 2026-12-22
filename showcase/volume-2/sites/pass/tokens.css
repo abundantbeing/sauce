@@ -1,6 +1,13 @@
 :root {
   color-scheme: light;
-  --sky: #ffb9c6; --ink: #35102f; --soft: #6a2f56; --lit: #ffdb4d; --paper: #fff7f2; --blush: #ffe3e2; --red: #c21f3a; --street: linear-gradient(90deg, #ffa2b5, #ff9cb0 55%, #ec899b); --on-street: #35102f; --gutter: clamp(1rem, 3.2vw, 3rem);
-  scrollbar-color: var(--ink) transparent; scrollbar-width: thin;
+  --sky: #ffb9c6; --ink: #35102f; --soft: #6a2f56; --lit: #ffdb4d; --paper: #fff7f2; --blush: #ffe3e2; --red: #c21f3a; --street: linear-gradient(90deg, #ffa2b5, #ff9cb0 55%, #ec899b); --on-street: #35102f; --bar: #fff7f2; --on-bar: #35102f; --gutter: clamp(1rem, 3.2vw, 3rem);
 }
 .is-done { --sky: #2a1240; --ink: #ffe9e4; --soft: #d9b3d2; --paper: #3b1d55; --blush: #532b70; --street: linear-gradient(90deg, #2e143d, #2b1138 50%, #1e0b2c); --on-street: #ffe9e4; color-scheme: dark; }
+:root:has(.is-done) { --bar: #3b1d55; --on-bar: #ffe9e4; }
+
+@supports not selector(::-webkit-scrollbar) { :root { scrollbar-color: var(--on-bar) var(--bar); scrollbar-width: thin; } }
+@media (forced-colors: none) {
+  ::-webkit-scrollbar { width: 12px; height: 12px; }
+  ::-webkit-scrollbar-track { background: var(--bar); }
+  ::-webkit-scrollbar-thumb { background: var(--on-bar); border: 3px solid var(--bar); border-radius: 99px; }
+}
