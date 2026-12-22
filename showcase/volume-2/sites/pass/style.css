@@ -55,7 +55,7 @@ h1 { font: 640 clamp(2.15rem, 3.7vw, 3.9rem)/1.02 "Hepta Slab", Georgia, serif; 
 
 .job { grid-area: job; position: relative; z-index: 4; display: flex; flex-direction: column; background: var(--paper); margin: -3.9rem calc(-1 * var(--gutter)) -3.6rem 0; transition: background-color 1.6s; }
 .job:focus { outline: none; }
-.look { position: relative; flex: 1 1 19rem; min-height: 13rem; max-height: 48svh; overflow: hidden; background: #ffd0d8; }
+.look { position: relative; flex: 1 1 13rem; min-height: 13rem; max-height: 48svh; overflow: hidden; background: #ffd0d8; }
 .look img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .look[data-id="4D"] img { object-position: 0 50%; }
 .look, .words { transition: opacity .17s; }
