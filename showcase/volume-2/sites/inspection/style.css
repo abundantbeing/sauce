@@ -74,9 +74,11 @@ footer a { color: var(--ink); font-weight: 800; text-underline-offset: .2em; whi
   .why { max-width: none; min-height: 0; padding: .8rem 0 1.6rem; }
 }
 @media (min-width: 641px) and (max-width: 1000px) {
-  .answer { z-index: 1; }
-  .word { font-size: clamp(7rem, 19vw, 11rem); }
-  .wheel { margin-top: -2.4rem; }
+  main { grid-template: "answer why" auto "wheel wheel" auto "when when" auto / minmax(0, 1fr) 15rem; column-gap: 1.6rem; }
+  .word { font-size: clamp(6.6rem, 17.6vw, 10.6rem); }
+  .why { align-self: center; padding: 1.4rem 0 0; }
+  .fix li { grid-template-columns: minmax(0, 1fr); gap: .5rem; justify-items: start; }
+  .wheel { margin-top: -1rem; }
 }
 @media (max-width: 640px) {
   .top p span, .top .tally { display: none; }
