@@ -7,6 +7,7 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { tally } from './tally.mjs';
 import { BROWSER_TEXT_SIZE, CHEAP, DEVICES, LARGER, PAGE_TEXT_SIZE, flatten, ignoresSetting, lines, ranges, scaleRoot, walk, whenLarger } from './between.mjs';
+import { findBrowser } from './browser.mjs';
 import { decode } from './png.mjs';
 import { judge, pickMarker, say } from './ink.mjs';
 
@@ -80,26 +81,11 @@ function args() {
 }
 
 function findChrome(given) {
-  const home = os.homedir();
-  const cached = [path.join(home, '.cache', 'puppeteer'), path.join(home, '.cache', 'ms-playwright')].flatMap((root) => browsersUnder(root));
-  const c = [given, process.env.CHROME_PATH,
-    'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
-    'C:/Program Files/Microsoft/Edge/Application/msedge.exe', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-    '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser', ...cached].filter(Boolean);
-  const hit = c.find(p => fss.existsSync(p));
+  const hit = findBrowser(given);
   if (!hit) { console.error('Chrome, Edge or Chromium not found; pass --chrome PATH or set CHROME_PATH'); process.exit(2); }
   return hit;
 }
 
-function browsersUnder(root, depth = 4) {
-  if (depth < 0 || !fss.existsSync(root)) return [];
-  const names = new Set(['chrome', 'chrome-headless-shell', 'chromium', 'chrome.exe', 'chrome-headless-shell.exe']);
-  return fss.readdirSync(root, { withFileTypes: true }).flatMap((entry) => {
-    const full = path.join(root, entry.name);
-    if (entry.isDirectory()) return browsersUnder(full, depth - 1);
-    return names.has(entry.name) ? [full] : [];
-  });
-}
 
 function insideContainer() {
   return process.getuid?.() === 0 || fss.existsSync('/.dockerenv') || fss.existsSync('/run/.containerenv') || Boolean(process.env.CI);
