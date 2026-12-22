@@ -135,7 +135,7 @@ export function meet(p, d, q, e) {
   return add(p, d, cross(sub(q, p), e) / c);
 }
 
-export function trimSide(points, line, atEnd, reach) {
+export function trimSide(points, line, atEnd, reach, grow = reach) {
   const pts = atEnd ? [...points].reverse() : [...points];
   const [q, e] = line, side = (o) => cross(sub(o.p, q), e);
   if (Math.abs(side(pts[0])) < 0.01) return points;
@@ -146,7 +146,7 @@ export function trimSide(points, line, atEnd, reach) {
     if (a * b <= 0) { out = [{ p: mid(pts[i - 1].p, pts[i].p, a / (a - b)), d: pts[i].d, i: pts[i - 1].i }, ...pts.slice(i)]; break; }
     run += far(pts[i - 1].p, pts[i].p);
   }
-  out ||= ahead < reach * 0.34 ? [{ p: hit, d: pts[0].d, i: pts[0].i }, ...pts] : pts;
+  out ||= ahead < grow ? [{ p: hit, d: pts[0].d, i: pts[0].i }, ...pts] : pts;
   return atEnd ? out.reverse() : out;
 }
 
@@ -299,7 +299,8 @@ export function strip(segs, width, { closed = false, start = null, end = null, s
   const cutEnd = (side, how, isEnd) => {
     const o = isEnd ? side.dots.at(-1) : side.dots[0], line = how && how(o.p, o.d);
     if (!line) return;
-    side.l = trimSide(side.l, line, isEnd, side.width * 5); side.r = trimSide(side.r, line, isEnd, side.width * 5);
+    const back = Math.max(side.width * 5, side.total * 0.8);
+    side.l = trimSide(side.l, line, isEnd, back, side.width * 1.7); side.r = trimSide(side.r, line, isEnd, back, side.width * 1.7);
   };
   if (!closed && sides.length) { cutEnd(sides[0], start, false); cutEnd(sides.at(-1), end, true); }
   if (!closed && sides.length === 1 && start && end) pinch(sides[0], start, end);
