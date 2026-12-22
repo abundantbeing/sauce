@@ -50,7 +50,7 @@
 
 `sauce-reduce/scripts/reduce.mjs check` measures the common tells (gradient text, glows, emoji as icons, filler, decorative numbering, shadows behind boxes, loops that are not live, a pile of buttons, a grid of icon cards); `sauce-reduce/references/tells.md` lists them all. These need eyes:
 
-- A headline over three lines on desktop, or a second huge line competing with the first.
+- A headline over two lines on a desktop or three on a phone, or a second huge line competing with the first.
 - Any label above a heading that only repeats the section name.
 - Numbers that number sections.
 - The em dash anywhere in page copy.
