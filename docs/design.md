@@ -11,7 +11,9 @@ A design skills pack for Claude Code, Codex and Hermes. It makes agents design w
 1. **Rules are relative to a style.** A thin rule, a mono label or a violet ink is slop when it is decoration and correct when the style uses it to do a job (a broadsheet's rules are its structure). The only universal ban is ornament that does no job.
 2. **Image generation is part of design, not a finishing step.** Sauce sketches compositions as generated comps before code and keeps the strongest itself; art is commissioned from a style's prompt block.
 3. **Everything ships checked.** Scripts check what can be measured (overflow, tap targets, image dimensions, transparency, and the tells of unmade design, relative to the style); people judge the rest from screenshots.
-4. **Skills are small and composable.** Each one triggers on its own, so Codex or Hermes can load only what they need.
+4. **Skills are small and composable.** Each one triggers on its own, so Codex or Hermes can load only what they need. A skill opens as one card of 7 KB at most; the detail lives in `references/` and is opened when the card says so (`scripts/check/rules/lean.mjs`).
+5. **The first choice is dealt, never the agent's habit.** The dealer reads what is being made and for which trade, then deals what usually repeats: the style, the ground, the hero and its layout, the second screen, the first line, the ending, the header, the pace and the voice. What a person asks for is fixed first and the rest is dealt round it.
+6. **A dashboard starts with a question.** What does the person who opens it need to find out first? The answer decides the screen, and the library of openings is a list of questions, not of layouts.
 
 ## Skills
 
