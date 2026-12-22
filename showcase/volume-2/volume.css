@@ -29,10 +29,10 @@ ul, ol { list-style: none; padding: 0; }
 .top nav { display: flex; gap: clamp(1rem, 2.4vw, 2.2rem); }
 .top nav a, footer a { text-decoration: none; min-height: 2.75rem; display: inline-flex; align-items: center; color: var(--quiet); font-weight: 570; }
 .top nav a:hover, footer a:hover { color: var(--amber); }
-.say { padding: clamp(2rem, 6vw, 5.5rem) var(--edge) clamp(2.4rem, 5vw, 4.5rem); }
-h1 { font-size: clamp(2.7rem, 8vw, 8.6rem); font-weight: 780; line-height: .92; letter-spacing: -.035em; text-wrap: balance; }
+.say { padding: clamp(1.6rem, 3vw, 3.4rem) var(--edge) clamp(2.2rem, 3.6vw, 4rem); }
+h1 { font-size: clamp(2.7rem, 10.6vw, 13rem); font-weight: 780; line-height: .92; letter-spacing: -.035em; text-wrap: balance; }
 .say p { margin-top: 1.4rem; max-width: 58ch; font-size: clamp(1.0625rem, 1.4vw, 1.3rem); color: var(--quiet); text-wrap: pretty; }
-.band { --lift: 0; background: var(--g); color: var(--i); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 46vw); gap: clamp(1.5rem, 4vw, 4rem); height: clamp(17rem, 25vw, 26rem); overflow: hidden; }
+.band { --lift: 0; background: var(--g); color: var(--i); display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 46vw); gap: clamp(1.5rem, 4vw, 4rem); height: clamp(17rem, 25vw, 26rem); overflow: hidden; }
 .band ::selection { background: var(--i); color: var(--g); }
 .band :focus-visible { outline-color: currentColor; }
 .words { padding: clamp(1.3rem, 2.4vw, 2.4rem) 0 clamp(1.2rem, 2vw, 2rem) var(--edge); display: flex; flex-direction: column; min-width: 0; }
@@ -66,7 +66,7 @@ dialog p button:hover, dialog p a:hover { color: var(--amber); }
 
 @media (max-width: 760px) {
   .top nav { gap: 1rem; font-size: .9375rem; }
-  .band { grid-template-columns: minmax(0, 1fr); height: auto; gap: .4rem; }
+  .band { grid-template: auto auto / minmax(0, 1fr); height: auto; gap: .4rem; }
   .words { padding-right: var(--edge); }
   .band h2 { font-size: clamp(2.3rem, 11vw, 3.6rem); }
   .peek { margin: .6rem 0 0 var(--edge); }
