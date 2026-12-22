@@ -36,7 +36,7 @@ nav{display:flex;align-items:center;gap:clamp(24px,3.8vw,78px)}
 nav a,.link,.rail-select button,.plan-row button,.end>span{display:inline-flex;justify-content:center;align-items:center;min-height:44px;font-weight:760;font-size:clamp(15px,1.18vw,21px)}
 nav a:hover,.link:hover,.plan-row button:hover{text-decoration:underline;text-underline-offset:.26em}
 .link,.plan-row button{gap:9px}
-.nav-trigger{display:none}
+.nav-trigger,nav a.take{display:none}
 a.cta{display:inline-flex;min-height:54px;gap:1em;padding:.75em 1.24em;border-radius:6px;align-items:center;justify-content:center;background:var(--ocean);color:var(--paper);font-weight:780;line-height:1.2;font-size:clamp(17px,1.38vw,26px);white-space:nowrap}
 a.cta:hover{background:#a7270d;color:#fff}
 .cta:hover svg{transform:translateY(2px)}
@@ -266,6 +266,7 @@ summary{font-size:17px}
 }
 @media(max-width:540px){
 a.head-cta{display:none}
+nav a.take{display:inline-flex}
 .route-cards{grid-template-columns:1fr;gap:31px}
 .caption>span{font-size:16px}
 .story-grid{gap:21px}
