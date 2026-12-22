@@ -55,7 +55,7 @@ One colour is enough; the rest is derived and solved for contrast. With no brand
 
 ## Applying one
 
-1. Start from `styles/<id>/tokens.css`, then its fonts or the ones this brief calls for (self-hosted), then `base.css`, then `bridge.css` for anatomy figures or a 3D stage.
+1. Start from `styles/<id>/tokens.css`, then its fonts or the ones this brief calls for (self-hosted, `references/type.md`), then `base.css`, then `bridge.css` for anatomy figures or a 3D stage.
 2. Read `STYLE.md` whole once, and the part you are building again before you build it.
 3. Recolour. Set the type (`references/type.md`).
 4. Draw the header, menu, footer and scrollbar from this site's idea, with the style's sections as a lead.

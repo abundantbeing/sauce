@@ -60,3 +60,13 @@ A style deals its faces, weights and a size scale. This file is how to set them,
 - A hero followed by section headings almost as large. One size must dominate each screen.
 - Everything bold. When every line is emphasised, none of them is.
 - Light text on dark set at the weight it had on light.
+
+## Hosting the files
+
+A font from somebody else's server is a request nobody needs and a face that may not come. Keep the files in the site:
+
+1. `npm pack @fontsource-variable/<name>` (or `@fontsource/<name>` for a face with no variable cut) fetches the open licence and the woff2 files, and installs nothing. Unpack it, take the subset and the weight the page uses, put them in `fonts/`.
+2. Declare each with `@font-face`, `font-display: swap`, and the real range for `font-weight` and `font-stretch`. Preload the one in the first headline.
+3. Set `size-adjust` and `ascent-override` on a local fallback when the swap moves a line.
+
+A client's own licensed faces come as files from the client. No network? Set the page in the fallback, and say which files are missing.
