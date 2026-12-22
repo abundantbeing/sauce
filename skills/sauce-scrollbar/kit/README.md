@@ -25,7 +25,12 @@ follow   'ease' (the thumb glides to the scroll position), 'spring' (it lags and
 parts    extra child elements the skin needs, as class names (e.g. ['rail-cable'])
 ```
 
-The rail also takes `marker`, `roll`, `tint` and `phone`; SKILL.md, under "Use", says what each does.
+And, for the page's rail:
+
+- `marker`: SVG markup you write (never a visitor's input), drawn in `currentColor` and centred in its box. The site's own small object; it turns to the accent under the hand.
+- `roll`: the marker turns as it travels, like a bean, a coin or a wheel rolling down the track.
+- `tint`: on by default. The rail takes the colours of the section beside it, so a dark band gets a light rail. `false` keeps the page's colours.
+- `phone`: `'marker'` (the default when there is one) keeps the marker on the phone line; `'line'` shows the line and its head only.
 
 On touch screens and below 761px the rail draws its phone form instead of the skin: `.rail-line` (a 1px track with a 3px progress line on `::after`) and `.rail-head` in the thumb, or the marker riding the line. Style it per site with:
 
