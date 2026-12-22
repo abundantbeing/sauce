@@ -136,7 +136,7 @@ export function lines(found) {
     if (n > LINES) continue;
     const says = SAYS[f.rule] ? SAYS[f.rule](f) : f.msg;
     const fix = fixFor(f);
-    out.push({ level: f.level, rule: f.rule, at: f.at, spans: f.spans, msg: `${f.where}: ${says}${f.more ? `, and ${f.more} more like it` : ''}.${fix ? ` Fix: ${fix}.` : ''}` });
+    out.push({ level: f.level, rule: f.rule, el: f.at, spans: f.spans, msg: `${f.where}: ${says}${f.more ? `, and ${f.more} more like it` : ''}.${fix ? ` Fix: ${fix}.` : ''}` });
   }
   for (const [rule, n] of told) if (n > LINES) out.push({ level: 'WARN', rule, msg: `${n - LINES} more ${rule} ${n - LINES === 1 ? 'place' : 'places'} not listed; fix these first and run it again.` });
   return out;

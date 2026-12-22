@@ -6,6 +6,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { tally } from './tally.mjs';
+import { CHEAP, DEVICES, flatten, lines, ranges, walk } from './between.mjs';
 
 const HELP = `sauce-responsive sweep: load a page at every width and theme in headless Chrome, run the
 audit, and save screenshots and a report. Node 22+ (it uses the built-in WebSocket); no
@@ -13,8 +14,13 @@ packages to install. Talks to Chrome over the DevTools protocol directly.
 
   node sweep.mjs <url> [--widths 1920,1440,1024,768,390,360,320] [--themes light,dark]
                        [--out .sauce/sweep] [--full] [--journey] [--landscape] [--short] [--reduce]
-                       [--chrome PATH] [--chrome-arg FLAG] [--wait 1200] [--wait-for EXPR]
+                       [--quick] [--all] [--chrome PATH] [--chrome-arg FLAG] [--wait 1200] [--wait-for EXPR]
 
+  --quick      the fast pass alone, for while you build: loads once each as a desktop, a tablet and a
+               phone, steps through 24 widths from 320 to 1920 with only the layout checks, closes in on
+               where each break starts and ends, and tells it as a range ("from 744 to 818") with a fix
+  --all        the last check before a page is called done: the seven widths, then --quick, --journey,
+               --landscape and --short
   --full       full-page screenshots (default: the first screen and one per screen down the page)
   --journey    also load narrow then widen, and load wide then narrow (catches measure-once bugs)
   --landscape  also a phone on its side (844x390)
@@ -51,9 +57,12 @@ function args() {
     else if (k === '--landscape') o.landscape = true;
     else if (k === '--short') o.short = true;
     else if (k === '--reduce') o.reduce = true;
+    else if (k === '--quick') o.quick = true;
+    else if (k === '--all') o.all = true;
     else if (k === '-h' || k === '--help') { console.log(HELP); process.exit(0); }
     else o.url = k;
   }
+  if (o.all) Object.assign(o, { journey: true, landscape: true, short: true });
   if (!o.url) { console.error('usage: node sweep.mjs <url> [options]   (--help for more)'); process.exit(2); }
   return o;
 }
@@ -276,10 +285,39 @@ async function main() {
 
   const runs = [];
   let deskLinks;
+
+  async function cheapAudit() {
+    await evaluate('new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 120))))');
+    const report = await evaluate(`sauceAudit(${JSON.stringify({ only: CHEAP, deskLinks })})`);
+    if (!report) throw new Error('the page gave no answer to the layout checks; run the sweep without --quick to see its errors');
+    if (report.width > 1024 && report.links.length > (deskLinks?.length ?? 0)) deskLinks = report.links;
+    return flatten(report);
+  }
+
+  function tell(name, found) {
+    const report = { fails: found.filter(f => f.level === 'FAIL'), warns: found.filter(f => f.level !== 'FAIL') };
+    runs.push({ name, report, shots: [] });
+    console.log(`${report.fails.length ? 'FAIL' : 'ok  '} ${name}: ${report.fails.length} FAIL, ${report.warns.length} WARN`);
+    for (const f of [...report.fails, ...report.warns]) console.log(`  ${f.level} ${f.rule}  ${f.msg}`);
+  }
+
+  async function stepThrough(theme) {
+    const seen = new Map();
+    for (const { widths, height } of DEVICES) {
+      await size(widths[widths.length - 1], height);
+      await load(theme);
+      await evaluate(auditSrc);
+      const look = async (w) => { await size(w, height); return cheapAudit(); };
+      for (const [w, found] of await walk(widths, look)) seen.set(w, found);
+    }
+    tell('between the widths', lines(ranges(seen)));
+    return seen;
+  }
+
   const sizes = o.widths.map(w => [w, HEIGHTS[w] || Math.round(w * 0.625)]);
   if (o.landscape) sizes.push([844, 390]);
   if (o.short) sizes.push([375, 667], [1440, 720]);
-  for (const theme of o.themes) {
+  for (const theme of o.quick ? [] : o.themes) {
     await media(theme);
     for (const [w, h] of sizes) {
       await size(w, h);
@@ -298,9 +336,9 @@ async function main() {
         }
       }
       await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: Math.round(w / 2), y: Math.round(h / 2) }, s);
-      report.summary = report.summary.replace(/\d+ FAIL/, `${report.fails.length} FAIL`);
       const name = `${w}x${h}-${theme}`;
       const shots = await shoot(name);
+      report.summary = report.summary.replace(/\d+ FAIL/, `${report.fails.length} FAIL`).replace(/\d+ WARN/, `${report.warns.length} WARN`);
       runs.push({ name, report, shots });
       console.log(`${report.fails.length ? 'FAIL' : 'ok  '} ${report.summary}${tally(report.fails)}`);
     }
@@ -319,20 +357,25 @@ async function main() {
     }
   }
 
-  const lines = [`# Responsive sweep`, '', `URL: ${o.url}`, `Date: ${new Date().toISOString()}`, '', '| Run | FAIL | WARN |', '|---|---|---|',
+  if (o.quick || o.all) {
+    await media(o.themes[0]);
+    await stepThrough(o.themes[0]);
+  }
+
+  const written = [`# Responsive sweep`, '', `URL: ${o.url}`, `Date: ${new Date().toISOString()}`, '', '| Run | FAIL | WARN |', '|---|---|---|',
     ...runs.map(r => `| ${r.name} | ${r.report.fails.length} | ${r.report.warns.length} |`), ''];
   for (const r of runs) {
     if (!r.report.fails.length && !r.report.warns.length) continue;
-    lines.push(`## ${r.name}`, '');
+    written.push(`## ${r.name}`, '');
     for (const [k, list] of [['FAIL', r.report.fails], ['WARN', r.report.warns]]) {
       for (const f of list) {
-        lines.push(`- **${k}** \`${f.rule}\` ${f.msg}${f.at ? ` (\`${f.at}\`)` : ''}`);
-        for (const c of (f.culprits || f.items || []).slice(0, 6)) lines.push(`  - \`${c.at}\` ${c.over != null ? `+${c.over}px` : c.size || ''}`);
+        written.push(`- **${k}** \`${f.rule}\` ${f.msg}${f.at ? ` (\`${f.at}\`)` : ''}`);
+        for (const c of (f.culprits || f.items || []).slice(0, 6)) written.push(`  - \`${c.at}\` ${c.over != null ? `+${c.over}px` : c.size || ''}`);
       }
     }
-    lines.push('', 'Screenshots: ' + r.shots.map(f => path.basename(f)).join(', '), '');
+    written.push('', ...(r.shots.length ? ['Screenshots: ' + r.shots.map(f => path.basename(f)).join(', '), ''] : []));
   }
-  await fs.writeFile(path.join(out, 'report.md'), lines.join('\n'));
+  await fs.writeFile(path.join(out, 'report.md'), written.join('\n'));
   await fs.writeFile(path.join(out, 'report.json'), JSON.stringify(runs.map(r => ({ name: r.name, ...r.report, shots: r.shots.map(f => path.basename(f)) })), null, 1));
   const failing = runs.filter(r => r.report.fails.length).length;
   console.log(`\n${runs.length} runs, ${failing} with FAIL. Report: ${path.join(out, 'report.md')}`);
