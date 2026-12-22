@@ -201,31 +201,6 @@ Its kit (`app.css`, `chart.js`, `forms.js` and `aside.js`, no dependencies) take
 | [`sauce-critique`](skills/sauce-critique/SKILL.md) | Judging the finished page: a zero-dependency source scan for house rules and generated-page tells (`slop.mjs`, with its own tests) that also holds the page to every ask in the brief, a juror's sixteen passes with weighted scores and caps, the fix loop, and a polish checklist with three steering moves: more heat, less heat and boil down. |
 | [`sauce-speed`](skills/sauce-speed/SKILL.md) | Fast loads and smooth frames without changing the look: first screen first, nothing running where nobody can see it, loops on the compositor, 3D ready before it shows. `frames.mjs` measures load and every-frame costs in headless Chrome, names each animation that misses the compositor and why, and compares two builds run by run. |
 
-## Previews
-
-Every page below is linked from the [preview library](https://abundantbeing.github.io/sauce/#previews), served from this repository by GitHub Pages. To run them yourself, serve the repository root (`python3 -m http.server 8770`) and open `http://127.0.0.1:8770/`:
-
-| Page | Shows |
-|---|---|
-| `/` | The front page, linking every preview |
-| `/showcase/nachtronde/` | Nachtronde, a six-page site for a night bike race |
-| `/showcase/skarv/` | Skarv Arkitektur, a timber architect's site with a darkroom hero |
-| `/showcase/andorinha/` | Andorinha, a coffee roaster's site with a 3D tin |
-| `/skills/sauce-styles/board.html` | All fifteen styles side by side, light and dark, each with its rail |
-| `/skills/sauce-styles/specimen.html` | One style at a time, with live recolour into any brand's colours |
-| `/skills/sauce-scrollbar/examples/gallery.html` | Every scrollbar type in the style that picks it; open one to scroll it for real |
-| `/skills/sauce-stage/examples/keyswitch/index.html` | The 3D stage with a designed header, phone menu and footer |
-| `/skills/sauce-motion/examples/lab.html` | Every motion recipe, with `?reduce=1` for the reduced version |
-| `/skills/sauce-reduce/examples/before.html` and `after.html` | A vibecoded studio dashboard and its reduction, from 134 tells to none |
-| `/skills/sauce-recipe/examples/kiln-log/board.html` | A tasting board: the reduced studio dashboard beside the style written from its recipe, role by role |
-| `/skills/sauce-lettering/examples/names.html` | A street of twenty-one signs, each name drawn with a tool from its trade; press one to see the strokes under it |
-| `/showcase/volume-2/` | Volume 2: eight dashboards, each opening with a question |
-| `/skills/sauce-app/examples/forms.html` | Eight drawings that each make a point, for a shoe repair shop; add `?style=ledger` or any style |
-| `/skills/sauce-app/examples/moments.html` | A landing page for a phone-answering product, its features played as product moments on lit stages |
-| `/skills/sauce-app/examples/console.html` | An app screen built with the kit; add `?style=datasheet` (any style id) and `&theme=dark` |
-| `/skills/sauce-sections/examples/stack.html` | A section with one job: layers and rows that open in place, in any style, with `?nojs` for the page without its script |
-| `/skills/sauce-dither-print/examples/stack.html` | Rule cards that stack, each with a friend printed in dither that forms as its card rises and smiles as it lands, then figures that print in |
-
 ## Questions
 
 **Will my site look like every other Sauce site?** No. The dealer hands each build its own style, ground, hero, navigation, pace and voice, away from the last builds, and flags a near repeat. The idea comes from your subject, the colours from your brand, and the art is made for you. Two bakeries in the menu-card style should share a craft, not a page.
