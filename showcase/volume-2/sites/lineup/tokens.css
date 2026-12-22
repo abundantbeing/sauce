@@ -1,5 +1,11 @@
 :root {
   color-scheme: light;
   --water: #23c0d4; --shallow: #7fe3ea; --deep: #0d93a8; --ink: #04232c; --soft: #0b4350; --tile: #f3fbfa; --rope: #ff4a36; --cap: #ffe23d; --slow: #ff4a36; --quick: #ffffff; --gutter: clamp(1rem, 3.2vw, 3.2rem);
-  scrollbar-color: var(--ink) var(--water); scrollbar-width: thin;
+}
+
+@supports not selector(::-webkit-scrollbar) { :root { scrollbar-color: var(--ink) var(--water); scrollbar-width: thin; } }
+@media (forced-colors: none) {
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--deep); }
+  ::-webkit-scrollbar-thumb { background: repeating-linear-gradient(var(--rope) 0 14px, var(--tile) 14px 28px); border: 0px solid var(--deep); border-radius: 99px; }
 }
