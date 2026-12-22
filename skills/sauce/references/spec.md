@@ -29,7 +29,7 @@ Write these, in this order, for every build.
 11. **The scroll.** For each scroll scene: the track's length, its named windows of progress, what each window drives, and the state the scene hands over in.
 12. **Phones and tablets.** Each a composition of its own, written out: what moves, what stacks, what is cropped, what the first screen still shows.
 13. **Reduced motion.** The still page described: which frame each scene rests on, what cross-fades, what is hidden that would otherwise move in.
-14. **Acceptance.** Eight to fifteen checks you can measure, written as unticked boxes (`- [ ] ...`) and ticked only once you have seen them hold in the browser. They are this build's own checks, the ones the general audit cannot know: "at 1440 x 900 the subject covers the lower third of the word and never its first letter", "the change between colourways takes 1,400ms and the word does not move", "no text under 12px from 320 x 568 to 2560 x 1440", "with reduced motion the third scene rests on the open lid".
+14. **Acceptance.** Eight to fifteen checks you can measure, written as unticked boxes (`- [ ] ...`) and ticked only once you have seen them hold in the browser. With no browser on the machine, mark a check `[?]`: the gate lets it through there, names it, and it goes into the hand-over as never seen. They are this build's own checks, the ones the general audit cannot know: "at 1440 x 900 the subject covers the lower third of the word and never its first letter", "the change between colourways takes 1,400ms and the word does not move", "no text under 12px from 320 x 568 to 2560 x 1440", "with reduced motion the third scene rests on the open lid".
 
 ## For an app or a dashboard
 
