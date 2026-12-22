@@ -23,7 +23,7 @@ Or one step at a time, with `--run <id>` naming the run:
 
 Runs and the eval home live in `../sauce-evals` by default (`--root` moves them). Each build runs in a fresh empty folder, and the agents get a short list of environment variables with no keys or tokens in it (`--pass-env NAME,NAME` adds one on purpose, such as an image API key). Codex builds in its `workspace-write` sandbox with the network on, so it can fetch pictures and generate art; Codex has that sandbox on macOS and Linux but not on Windows, where a sandboxed build is read-only, so on Windows the script asks for `--trust`. Claude Code may edit files and run commands and use no other tool, which is not a sandbox, and its isolation from your own skills is not yet tested. `--trust` turns the sandboxes and approvals off (`--dangerously-bypass-approvals-and-sandbox`, `--dangerously-skip-permissions`) for when a sandbox stops image generation or the browser checks: run that only on a machine you can spare, since a page an agent reads could steer it.
 
-**Publishing a result.** Put the run's table and one pair from `compare.html` in the README, link the full `report.md`, and say which agent and model built the pages and how many people voted. A model juror is a check, not a verdict: the votes of people who do not know which site is which are the evidence that counts.
+**Publishing a result.** Give the run a page in `docs/` with its table, one pair from `compare.html` and the full `report.md`, link it from the README in one line, and say which agent and model built the pages and how many people voted. A model juror is a check, not a verdict: the votes of people who do not know which site is which are the evidence that counts.
 
 ## The briefs
 
