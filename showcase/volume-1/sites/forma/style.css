@@ -29,7 +29,6 @@ header nav{display:flex;gap:clamp(24px,3vw,72px);font-weight:500}
 .line[aria-current]::after,.line:focus-visible::after{transform:none}
 .configure{justify-self:end;gap:12px;font-weight:530;letter-spacing:-.012em}
 .sample{width:20px;height:20px;background:var(--finish);border:1px solid rgba(255,255,255,.82);border-radius:50%;box-shadow:inset 2px 3px 4px #ffffff57}
-.diagonal{rotate:-45deg}
 .down{rotate:90deg}
 #menu{justify-self:end;gap:12px;display:none}
 #drawer{padding:0 var(--edge) 32px;width:100%;margin:0;border:none;max-width:none;max-height:100dvh;background:var(--night);color:var(--milk)}
@@ -61,7 +60,7 @@ h1{font-size:min(17vw,26svh);line-height:1;letter-spacing:-.042em;font-weight:42
 @media (hover:hover) and (pointer:fine){
 .line:hover::after{transform:none}
 .logo:hover svg{rotate:180deg}
-.configure:hover svg{translate:3px -3px}
+.configure:hover .sample{scale:1.18}
 .tab:hover{background:#0b37e8}
 .tab:hover .down{translate:0 4px}
 }
@@ -117,11 +116,11 @@ h1{font-size:min(32vw,15svh)}
 .copy .line,.under{margin-top:32px}
 .copy .line::after,.closing .line::after{transform:none;bottom:0}
 .copy .line:active,.copy .line:hover,.copy .line:focus-visible{gap:20px}
-.copy .line:hover svg{translate:0 4px}
 .fold{background:var(--accent);color:var(--milk);padding-block:clamp(48px,5vw,120px);min-height:min(65vw,calc(100svh - var(--head)))}
 .tab::selection,.fold ::selection,footer ::selection{color:var(--accent);background:white}
 .under{border-bottom:2px solid currentColor}
-.under:hover svg{translate:5px 0}
+.copy .line:hover::after,.closing .line:hover::after{border-bottom-width:4px}
+.under:hover{border-bottom-width:4px}
 .sectionView{width:100%;max-width:1000px;justify-self:center}
 #ribbon{display:block;width:100%;max-height:min(720px,61svh)}
 .sectionView figcaption{display:flex;align-items:center;gap:20px;margin:12px auto 0;width:min(100%,560px);font-size:clamp(16px,1.3vw,24px)}
@@ -172,10 +171,8 @@ footer{padding:clamp(48px,7vw,160px) var(--edge) 32px;background:var(--night);co
 .closing,.colophon{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .closing>svg{width:clamp(68px,9vw,144px);height:auto;color:#6b82ff}
 .closing .line{font-size:clamp(22px,3vw,66px);letter-spacing:-.03em;padding-bottom:8px}
-.closing .line:hover svg{translate:3px -3px}
 .endmark{width:100%;justify-content:space-between;letter-spacing:-.063em;font-weight:550;font-size:27.5vw;line-height:1;margin:4vw 0 5vw}
 .endmark svg{height:.76em;width:.8em;margin-top:.11em}
-.up{rotate:-90deg}
 .colophon{border-top:1px solid #fff4;padding-top:16px}
 small,.colophon .line{font-size:clamp(15px,1.2vw,22px)}
 .colophon .line{gap:8px;white-space:nowrap}
