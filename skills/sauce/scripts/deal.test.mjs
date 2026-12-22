@@ -14,7 +14,7 @@ function sandbox() {
 test('the same seed and the same history give the same hand', () => {
   const a = deal({ ...sandbox(), seed: 'same', dry: true });
   const b = deal({ ...sandbox(), seed: 'same', dry: true });
-  assert.deepEqual([a.style, a.ground, a.mood, a.hero, a.nav, a.tempo, a.lenses], [b.style, b.ground, b.mood, b.hero, b.nav, b.tempo, b.lenses]);
+  assert.deepEqual([a.style, a.ground, a.mood, a.hero, a.plating, a.nav, a.tempo, a.bite, a.aftertaste, a.lenses], [b.style, b.ground, b.mood, b.hero, b.plating, b.nav, b.tempo, b.bite, b.aftertaste, b.lenses]);
 });
 
 test('a style that lists its moods is only ever dealt one of them', () => {
@@ -96,6 +96,49 @@ test('a brief word every style shares does not outweigh the words that fit', () 
   const brief = 'A night criterium cycling race series on closed city streets, with rider entries and spectator passes';
   for (let i = 0; i < 20; i++) if (deal({ ...sandbox(), seed: `race-${i}`, dry: true, brief }).style === 'floodlit') floodlit++;
   assert.ok(floodlit >= 12, `floodlit dealt ${floodlit} of 20 times for a night race series`);
+});
+
+test('a plumber is never dealt a festival poster, and a hospice never a joke', () => {
+  for (let i = 0; i < 60; i++) {
+    const plumber = deal({ ...sandbox(), seed: `plumb-${i}`, dry: true, brief: 'an emergency plumber in Leeds' });
+    assert.ok(!['flyer-wall', 'window-seat', 'gallery', 'darkroom', 'almanac'].includes(plumber.style), plumber.style);
+    const hospice = deal({ ...sandbox(), seed: `calm-${i}`, dry: true, brief: "a children's hospice" });
+    assert.notEqual(hospice.voice, 'dry');
+    assert.notEqual(hospice.tempo, 'sprung');
+    assert.ok(!['stamp'].includes(hospice.aftertaste) && hospice.bite !== 'refusal');
+  }
+});
+
+test('ten builds in a row never share a layout, whatever they are for', () => {
+  const briefs = ['a bakery', 'a law firm', 'an API for sending email', 'a jazz club', 'a ferry line', 'a hot sauce brand', 'a clinic', 'an architect', 'a marathon', 'a museum'];
+  for (let run = 0; run < 6; run++) for (const plan of [briefs, briefs.map(() => briefs[run])]) {
+    const box = sandbox();
+    const fronts = plan.map((brief, i) => deal({ ...box, seed: `front-${run}-${i}`, brief })).map((h) => `${h.hero}/${h.plating}`);
+    assert.equal(new Set(fronts).size, fronts.length, fronts.join(', '));
+  }
+});
+
+test('words left and subject right is one plating of many', () => {
+  let beside = 0;
+  for (let i = 0; i < 200; i++) if (deal({ ...sandbox(), seed: `side-${i}`, dry: true }).plating === 'side-by-side') beside++;
+  assert.ok(beside < 24, `${beside} of 200`);
+});
+
+test('a site gets a layout, an opening move and an ending; a screen gets a station instead', () => {
+  const site = deal({ ...sandbox(), seed: 'front', dry: true, brief: 'a bakery' });
+  for (const k of ['hero', 'plating', 'bite', 'aftertaste']) assert.ok(site[k], k);
+  assert.equal(site.station, null);
+  assert.ok(site.detail.then && site.detail.start);
+  assert.ok(site.detail.plating.heroes.includes(site.hero));
+  const screen = deal({ ...sandbox(), seed: 'back', dry: true, kind: 'dashboard', brief: 'a dashboard for a bakery' });
+  assert.ok(screen.station && screen.detail.beside.id !== screen.station);
+  for (const k of ['hero', 'plating', 'bite', 'aftertaste']) assert.equal(screen[k], null);
+});
+
+test('dashboards in a row open at different stations', () => {
+  const box = sandbox();
+  const seen = Array.from({ length: 6 }, (_, i) => deal({ ...box, seed: `station-${i}`, kind: 'dashboard', brief: 'a dashboard for a restaurant' }).station);
+  assert.ok(new Set(seen).size >= 4, seen.join(', '));
 });
 
 test('one word that names the trade is enough to lead the deal', () => {
