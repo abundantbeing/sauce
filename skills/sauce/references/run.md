@@ -19,7 +19,7 @@ An idea that makes the page read as another category fails, however beautiful: a
 
 ## 5. Set the style
 
-- Put it in the brand's colours (`sauce-styles/scripts/recolor.py`), or the dealt mood when the brand has none. The palette has to suit the client: when a mood fights the trade, `--set mood=<one that fits>` and say why.
+- Put it in the brand's colours (`sauce-styles/scripts/recolor.py`), or the dealt mood when the brand has none. The palette has to suit the client: when a mood fights the trade, `deal.mjs --set mood=<one that fits>` changes that one part, keeps the rest of the hand, and is worth a line on why.
 - Borrow a move from a second style when the idea wants it, as long as one idea still leads.
 - One theme, unless rule 11 gives a reason for two.
 
@@ -43,6 +43,10 @@ Read the style's `STYLE.md` sections for the part you are building. Each section
 | `sauce-speed/scripts/frames.mjs <url> --phone` | what drops frames, by name |
 
 The finish gate (`scripts/finish-gate.mjs`, a Stop hook in the plugin) runs the source scan, `deal.mjs check` and the spec's checks on any project with a `.sauce/build.json`. The build cannot stop with no spec, an open FAIL, or a WARN that is neither fixed nor waived in `.sauce/waivers.json` (`[{ "id", "file", "reason" }]`, the reason a sentence the client would accept). After three rounds it lets go, and the hand-over says what is open. `SAUCE_GATE=off` is the person's switch, never the agent's.
+
+Without the plugin, run it by hand before you hand over: `node scripts/finish-gate.mjs --check <project folder>` prints what is open and ends with an error while anything is. A waiver for an acceptance check names it (`"id": "spec-open", "check": "<its first words>"`).
+
+**No browser on this machine?** The source scan, the gate, `pages.mjs` and `contrast.py` still run. Mark the checks only a browser can settle `[?]`, read your own markup at 390 and 1440 for what could break, and say in the first lines of the hand-over that nobody has seen the page yet.
 
 ## 10. Hand over
 
