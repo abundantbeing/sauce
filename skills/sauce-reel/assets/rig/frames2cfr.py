@@ -3,7 +3,7 @@ exactly what the page showed at i/60 s: output frame i is the last captured fram
 The frames are hard-linked into a numbered sequence (no copies) and encoded as an image sequence, so no
 demuxer timing is involved (tools/frames2mp4.py's concat durations drifted by up to 1.3 s).
 
-    python tools/frames2cfr.py <captureDir> <out.mp4> [crf]
+    python3 tools/frames2cfr.py <captureDir> <out.mp4> [crf]
 """
 import json
 import os

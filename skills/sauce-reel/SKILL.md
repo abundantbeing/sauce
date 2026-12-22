@@ -32,7 +32,7 @@ CHROME=/path/to/chrome bash assets/rig/launch.sh &
 node assets/rig/cdp.mjs open "http://127.0.0.1:8770/" > out/target.txt
 node assets/rig/take.mjs hero              # --dry rehearses without recording
 VIEW=phone node assets/rig/take.mjs phone
-python assets/rig/frames2cfr.py out/rec/hero public/scenes/hero.mp4
+python3 assets/rig/frames2cfr.py out/rec/hero public/scenes/hero.mp4
 ```
 
 ## The takes a site reel needs
