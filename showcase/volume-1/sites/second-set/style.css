@@ -102,8 +102,7 @@ fieldset input:focus-visible+span{outline:3px solid var(--pen);outline-offset:3p
 .select:after{content:"";width:10px;height:10px;border-right:2px solid;border-bottom:2px solid;position:absolute;right:16px;top:calc(50% - 7px);transform:rotate(45deg);pointer-events:none}
 select{cursor:pointer;padding-right:2em}
 textarea{resize:vertical;min-height:84px;max-height:240px}
-.fields .tape{width:100%;margin-top:1em;font-size:clamp(20px,1.55vw,28px)}
-.fields .tape svg{rotate:45deg}
+.fields .tape{justify-content:center;width:100%;margin-top:1em;font-size:clamp(20px,1.55vw,28px)}
 #status{margin-top:1em;font-size:clamp(14px,1vw,17px);max-width:46ch}
 #status.invalid{color:var(--accent-ink);font-weight:700}
 #file-link{display:inline-flex;align-items:center}
@@ -210,7 +209,6 @@ footer nav{display:flex;gap:1.65vw}
 }
 .signature,#menu{min-height:48px;min-width:48px}
 #menu{justify-content:flex-end}
-.back svg{width:20px;height:20px;transform:rotate(-135deg);margin-left:8px}
 .brief-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #carried{display:inline-flex;align-items:center;gap:14px;font-size:clamp(16px,1.3vw,20px)}
 #carried u{text-underline-offset:.2em}
@@ -229,7 +227,6 @@ footer{padding-top:0;padding-bottom:1.75vw;gap:1.7vw 2.5vw}
 .wake{position:relative;margin-inline:calc(-1 * var(--gutter));width:100vw;flex-shrink:0;isolation:isolate;--focus:var(--bg)}
 .wake img{width:100%;height:auto}
 .wake .tape{position:absolute;top:50%;left:var(--gutter);translate:0 -50%}
-.wake .tape svg{rotate:180deg}
 .poster{width:100%;height:17vw;object-fit:fill;padding-block:.3vw}
 .signature svg{width:1.9em}
 @media(max-width:759px){
@@ -242,7 +239,6 @@ footer{padding-top:0;padding-bottom:1.75vw;gap:1.7vw 2.5vw}
 }
 @media print{footer{display:none!important}}
 .back{white-space:nowrap;min-width:max-content;justify-self:end}
-.back svg{flex-shrink:0}
 @media(max-width:759px){footer{grid-template-columns:1fr max-content}.signature{justify-self:start}}
 footer .invented{display:block;flex:1;max-width:27em;font-weight:500;line-height:1.35}
 @media(max-width:759px){footer .invented{grid-row:5;grid-column:1/-1;max-width:none;font-size:15px}}
