@@ -291,6 +291,24 @@ test('a left border with a bottom border is a corner, not a side stripe; a left 
   assert.equal(hits[0].line, 2);
 });
 
+test('a stripe down the side of a card fails however it is drawn, and a perforation, a rail or a full edge does not', () => {
+  const css = [
+    '.card { border-left: 4px solid red }',
+    '.note { box-shadow: inset 3px 0 0 red }',
+    '.row::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: red }',
+    '.pick::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: red }',
+    '.ticket { border-left: 2px dashed #222 }',
+    '.rail-track::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: red }',
+    '.frame { border: 3px solid red }',
+    '.sweep::before { content: ""; position: absolute; inset: 0; background: red }',
+  ].join('\n');
+  const r = scan({ 'a.css': css, 'b.html': '<div class="p-4 border-l-4 border-red-500">x</div><div class="border border-black">y</div>' });
+  const hits = r.findings.filter((f) => f.id === 'side-stripe');
+  assert.deepEqual(hits.filter((f) => f.file.endsWith('a.css')).map((f) => f.line).sort(), [1, 2, 3, 4], JSON.stringify(hits));
+  assert.equal(hits.filter((f) => f.file.endsWith('b.html')).length, 1);
+  assert.ok(hits.every((f) => f.level === 'FAIL'));
+});
+
 test('an inset shadow with a computed offset is a fill, not a hard edge; a fixed one still is', () => {
   const r = scan({ 'a.css': '.thumb { box-shadow: inset calc((1 - var(--p)) * 18px) 0 0 0 var(--bg) }\n.card { box-shadow: inset 3px 0 0 red }\n' });
   const hits = r.findings.filter((f) => f.id === 'shadow-inset-hard');

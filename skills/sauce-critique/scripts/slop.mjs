@@ -65,7 +65,7 @@ const LINE_RULES = [
   ['heading-decoration', 'WARN', 'Text decoration on a heading (underline, marker, wave). Keep headings plain.', headingDecoTest],
   ['edge-gap', 'WARN', 'A hairline drawn on ::before or ::after that stops short of the box\'s corners. It reads as a border that does not connect. Draw the edge all the way round: a border, an inset ring on a pseudo-element with inset: 0 and border-radius: inherit, or a gradient border masked to its padding.', edgeGapTest],
   ['edge-mix', 'WARN', 'A see-through border over the box\'s own gradient or picture. It vanishes where the background is bright and shows where it is dark, so the edge looks broken. Mix the border with the ground instead of transparent, or clip the background to padding-box.', edgeMixTest],
-  ['side-stripe', 'WARN', 'Coloured side stripe on a card or callout. Use space, a tone step or a full frame.', sideStripeTest],
+  ['side-stripe', 'FAIL', 'Coloured stripe down the side of a card, a row or a callout. It marks a page as made by nobody. Use the ground, a sign, the weight of the words, or a full frame.', sideStripeTest],
   ['gradient-text', 'FAIL', 'Gradient or clipped text. Emphasis comes from size and weight, in one solid ink.', /background-clip\s*:\s*text|-webkit-background-clip\s*:\s*text|\bbg-clip-text\b/gi],
   ['gradient-fill', 'WARN', 'Gradient fill. Flat colour, or a real picture. The exceptions: a neutral scrim over a photograph, and the light on a product moment stage, declared in a property named for it (--stage-light).', gradientFillTest],
   ['shadow-hard', 'FAIL', 'Hard offset shadow: no blur, an offset, a solid colour, on a box or on type (the extruded sticker headline). Never allowed.', shadowTest.bind(null, 'hard')],
@@ -384,12 +384,21 @@ function edgeMixTest(text) {
 
 function sideStripeTest(text) {
   const out = [];
-  const re = /border-(left|right|inline-start|inline-end)\s*:\s*(\d+(?:\.\d+)?)px\s+(solid|dashed|dotted|double|groove|ridge)?/gi;
-  let m;
-  while ((m = re.exec(text))) {
+  const add = (match) => out.push({ index: match.index, text: match[0].trim().slice(0, 80) });
+  for (const m of text.matchAll(/border-(left|right|inline-start|inline-end)\s*:\s*(\d+(?:\.\d+)?)px\s+(solid|dashed|dotted|double|groove|ridge)?/gi)) {
     const body = text.slice(text.lastIndexOf('{', m.index) + 1, text.indexOf('}', m.index));
     if (/border-(top|bottom|block-start|block-end)\s*:\s*\d/i.test(body)) continue;
-    if (parseFloat(m[2]) >= 2) out.push({ index: m.index, text: m[0] });
+    if (parseFloat(m[2]) >= 2 && !/dashed|dotted/i.test(m[3] || '')) add(m);
+  }
+  for (const m of text.matchAll(/box-shadow\s*:\s*inset\s+-?[2-9]px\s+0(?:px)?\s+0(?:px)?\s+[^;}]+/gi)) add(m);
+  for (const m of text.matchAll(/class(?:Name)?\s*=\s*["'][^"']*\bborder-[lrse]-(?:[248]|\[\d+px\])[^"']*["']/g)) if (!/\bborder-[tb]\b/.test(m[0])) add(m);
+  for (const m of text.matchAll(/::?(?:before|after)\s*\{([^{}]{0,1200})\}/gi)) {
+    const body = m[1], start = Math.max(text.lastIndexOf('}', m.index), text.lastIndexOf('{', m.index), m.index - 200) + 1;
+    if (/rail|scroll|track|thumb|line|spine|axis|cable|wire/i.test(text.slice(start, m.index))) continue;
+    if (!/\b(?:left|right|inset-inline-start|inset-inline-end)\s*:\s*0/i.test(body) && !/inset\s*:\s*0(?:px)?\s+(?:auto\s+0(?:px)?\s+-?\d|-?\d[\d.a-z]*\s+0(?:px)?\s+auto)/i.test(body)) continue;
+    const full = /inset\s*:/i.test(body) || (/\btop\s*:\s*0/i.test(body) && /\bbottom\s*:\s*0/i.test(body)) || /\bheight\s*:\s*100%/i.test(body);
+    const width = body.match(/\bwidth\s*:\s*(\d+(?:\.\d+)?)px/i);
+    if (full && width && +width[1] >= 2 && +width[1] <= 8 && /background(?:-color)?\s*:\s*(?!none|transparent)/i.test(body)) add(m);
   }
   return out;
 }

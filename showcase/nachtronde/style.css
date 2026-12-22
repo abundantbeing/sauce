@@ -695,11 +695,11 @@ h3 { font-family: var(--f-display); text-transform: uppercase; font-weight: 700;
 .evening__title { margin: 0 0 16px; color: var(--ink-2); }
 .evening__track { position: relative; height: 150px; border-bottom: 2px solid var(--ink); }
 .evening__race { position: absolute; left: 0; right: 0; top: calc(10px + var(--r) * 32px); height: 26px; }
-.evening__bar { position: absolute; top: 0; bottom: 0; left: calc(var(--a) / 330 * 100%); width: calc((var(--b) - var(--a)) / 330 * 100%); background: var(--bg-3); border-left: 3px solid var(--ink); }
+.evening__bar { position: absolute; top: 0; bottom: 0; left: calc(var(--a) / 330 * 100%); width: calc((var(--b) - var(--a)) / 330 * 100%); background: var(--bg-3); }
 .evening__name { position: absolute; top: 0; bottom: 0; left: calc(var(--a) / 330 * 100% + 11px); display: flex; align-items: center; font: 700 1rem/1 var(--f-display); text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; }
 .evening__race.is-now .evening__bar { background: var(--ink); }
 .evening__race.is-now .evening__name { color: var(--bg); }
-.evening__race--elite .evening__bar { border-left-color: var(--accent); }
+.evening__race--elite .evening__bar { background: color-mix(in oklab, var(--accent) 34%, var(--bg-3)); }
 .evening__race--elite.is-now .evening__bar { background: var(--accent); }
 .evening__race--elite.is-now .evening__name { color: var(--on-accent); }
 .evening__sun { position: absolute; top: 0; bottom: 0; left: calc(var(--a) / 330 * 100%); border-left: 2px dashed var(--ink-3); }
