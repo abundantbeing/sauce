@@ -199,7 +199,7 @@
         }
         const top = culprits.filter(c => !culprits.some(o => o !== c && o.el.contains(c.el) && o.over >= c.over)).sort((a, b) => b.over - a.over).slice(0, 8);
         add(fails, 'overflow', `Page scrolls sideways: content is ${sw}px wide in a ${W}px viewport.`, null,
-          { culprits: top.map(c => ({ at: path(c.el), over: c.over, width: c.width })) });
+          { culprits: top.map(c => ({ at: path(c.el), over: c.over, width: c.width, text: plain(c.el.textContent).slice(0, 40) })) });
       }
     }
 
@@ -215,9 +215,10 @@
         const [cx, cy] = centre(r);
         const spaced = live.every(o => o.el === el || o.el.contains(el) || el.contains(o.el) ||
           Math.hypot(Math.max(o.r.left - cx, 0, cx - o.r.right), Math.max(o.r.top - cy, 0, cy - o.r.bottom)) >= 24);
-        if ((r.width < 24 || r.height < 24) && spaced) { small++; if (smallList.length < 12) smallList.push({ at: path(el), size: `${Math.round(r.width)}x${Math.round(r.height)} (spaced)` }); continue; }
-        if (r.width < 24 || r.height < 24) { tiny++; if (smallList.length < 12) smallList.push({ at: path(el), size: `${Math.round(r.width)}x${Math.round(r.height)}`, hard: true }); }
-        else if (r.width < 43.5 || r.height < 43.5) { small++; if (smallList.length < 12) smallList.push({ at: path(el), size: `${Math.round(r.width)}x${Math.round(r.height)}` }); }
+        const tell = extra => { if (smallList.length < 12) smallList.push({ at: path(el), size: `${Math.round(r.width)}x${Math.round(r.height)}${extra.spaced ? ' (spaced)' : ''}`, text: nameOf(el).slice(0, 40), ...(extra.hard && { hard: true }) }); };
+        if ((r.width < 24 || r.height < 24) && spaced) { small++; tell({ spaced: true }); }
+        else if (r.width < 24 || r.height < 24) { tiny++; tell({ hard: true }); }
+        else if (r.width < 43.5 || r.height < 43.5) { small++; tell({}); }
       }
       if (tiny) add(fails, 'tap-target', `${tiny} control(s) smaller than 24x24 px (the WCAG minimum).`, null, { items: smallList.filter(s => s.hard) });
       if (small) add(phone ? fails : warns, 'tap-target', `${small} control(s) smaller than 44x44 px${phone ? ' on a phone' : ''}.`, null, { items: smallList.filter(s => !s.hard) });
@@ -293,16 +294,19 @@
           const range = document.createRange();
           range.setStart(n, m.index); range.setEnd(n, m.index + m[0].length);
           const rows = [...range.getClientRects()].filter(r => r.width > 1);
-          if (rows.some(r => Math.abs(r.top - rows[0].top) > r.height * 0.5)) { split = m[0]; break; }
+          if (rows.some(r => Math.abs(r.top - rows[0].top) > r.height * 0.5)) { split = { word: m[0], wide: rows.reduce((sum, r) => sum + r.width, 0), size: parseFloat(getComputedStyle(n.parentElement).fontSize) }; break; }
         }
       }
-      if (split) add(fails, 'word-split', `"${split}" breaks across two lines in this ${el.tagName.toLowerCase()} at ${W}px. A heading never splits a word: size it so its longest word fits the column at every width (clamp it to the container, or let it shrink with cqi), and keep hyphens out of display type.`, el, { text: el.textContent.trim().slice(0, 60) });
+      if (split) {
+        const fit = Math.floor(split.size / split.wide * 990) / 10;
+        add(fails, 'word-split', `"${split.word}" breaks across two lines in this ${el.tagName.toLowerCase()} at ${W}px. A heading never splits a word: size it so its longest word fits the column at every width (clamp it to the container, or let it shrink with cqi), and keep hyphens out of display type.`, el, { text: plain(el.textContent).slice(0, 60), word: split.word, now: Math.round(split.size), fit });
+      }
     }
 
     if (on('lonely-word')) for (const el of document.querySelectorAll('h1, h2, h3')) {
       if (!visible(el)) continue;
       const word = judge.lonely(judge.rows(wordsOf(el)));
-      if (word) add(warns, 'lonely-word', `This ${el.tagName.toLowerCase()} leaves "${word}" alone on its last line at ${W}px. Balance the lines (text-wrap: balance), bind the last two words with a no-break space, or break the line by hand where the phrase breaks.`, el, { text: plain(el.textContent).slice(0, 60), word });
+      if (word) add(warns, 'lonely-word', `This ${el.tagName.toLowerCase()} leaves "${word}" alone on its last line at ${W}px. Balance the lines (text-wrap: balance), bind the last two words with a no-break space, or break the line by hand where the phrase breaks.`, el, { text: plain(el.textContent).slice(0, 60), word, balanced: /balance/.test(getComputedStyle(el).textWrap || getComputedStyle(el).textWrapStyle || '') });
     }
 
     if (on('label-wrap')) for (const el of document.querySelectorAll('button, [role="button"], summary, a[href]')) {
@@ -321,7 +325,7 @@
       const report = (what, el) => {
         if (seen.has(el)) return;
         seen.add(el);
-        add(fails, 'breaks-apart', `"${plain(what).slice(0, 40)}" breaks across two lines at ${W}px. A name, a price, a time and a button's word stay whole: give the column room, set the text smaller here, or hold the parts together with a no-break space.`, el, { text: plain(what).slice(0, 60) });
+        add(fails, 'breaks-apart', `"${plain(what).slice(0, 40)}" breaks across two lines at ${W}px. A name, a price, a time and a button's word stay whole: give the column room, set the text smaller here, or hold the parts together with a no-break space.`, el, { text: plain(what).slice(0, 60), alone: plain(el.textContent) === plain(what) });
       };
       for (const el of document.querySelectorAll('a[href], button, [role="button"], [role="tab"], summary, label, h4, h5, h6, dt, th, td, strong, figcaption, [data-name]')) {
         if (!visible(el) || el.querySelector('p, li, a, button') || (getComputedStyle(el).hyphens === 'auto' && el.closest('p'))) continue;
@@ -516,7 +520,7 @@
       if (!visible(el) || !el.textContent.trim()) continue;
       const cs = getComputedStyle(el);
       if ((cs.overflowX === 'hidden' || cs.overflow === 'hidden' || cs.overflowX === 'clip') && el.scrollWidth > el.clientWidth + 2 && cs.textOverflow !== 'ellipsis') {
-        add(warns, 'clipped', 'Text is cut off by overflow: hidden.', el, { text: el.textContent.trim().slice(0, 60) });
+        add(warns, 'clipped', 'Text is cut off by overflow: hidden.', el, { text: plain(el.textContent).slice(0, 60), over: el.scrollWidth - el.clientWidth });
       }
     }
 
@@ -578,7 +582,7 @@
           if (by > tol) {
             seenEl.add(p);
             const side = `${Math.round(by)}px ${where}`;
-            add(fails, 'ink-clipped', `Letters are cut off, ${side} (${Math.round(fs)}px text, line-height ${cs.lineHeight}, clipped by ${b.el.tagName.toLowerCase()}${b.el.className && typeof b.el.className === 'string' ? '.' + b.el.className.trim().split(/\s+/)[0] : ''}). Give the clipping box room (padding, a taller line-height, a size that fits its column at every width), or add data-bleed if the bleed is deliberate.`, p, { text: text.slice(0, 60) });
+            add(fails, 'ink-clipped', `Letters are cut off, ${side} (${Math.round(fs)}px text, line-height ${cs.lineHeight}, clipped by ${b.el.tagName.toLowerCase()}${b.el.className && typeof b.el.className === 'string' ? '.' + b.el.className.trim().split(/\s+/)[0] : ''}). Give the clipping box room (padding, a taller line-height, a size that fits its column at every width), or add data-bleed if the bleed is deliberate.`, p, { text: text.slice(0, 60), over: Math.round(by), side: where, clip: path(b.el) });
             break;
           }
         }
@@ -616,7 +620,7 @@
         const over = Math.max(0, ...[...range.getClientRects()].filter(r => r.width > 1).map(r => Math.max(f.left - r.left, r.right - f.right)));
         if (over > 1.5) {
           seen.add(p); seen.add(f.el);
-          add(fails, 'text-spill', `Words run ${Math.round(over)}px past the border of their box. Let them wrap (min-width: 0 on the grid or flex item, overflow-wrap: anywhere for an address or a code), give the box room, or set the text smaller at this width.`, p, { text: t.data.trim().slice(0, 60) });
+          add(fails, 'text-spill', `Words run ${Math.round(over)}px past the border of their box. Let them wrap (min-width: 0 on the grid or flex item, overflow-wrap: anywhere for an address or a code), give the box room, or set the text smaller at this width.`, p, { text: plain(t.data).slice(0, 60), over: Math.round(over), nowrap: getComputedStyle(p).whiteSpace === 'nowrap' });
         }
       }
     }
@@ -661,7 +665,7 @@
         const over = a.inkBottom - b.inkTop, fs = Math.max(a.fs, b.fs);
         if (over > Math.max(2, fs * 0.06)) {
           hit.add(a.block);
-          add(fails, 'ink-overlap', `Lines of large type collide: the letters of one line run ${Math.round(over)}px into the next (${Math.round(fs)}px text, line-height ${a.cs.lineHeight}). Open the line-height (capitals need about .9 or more once they wrap), or add data-bleed if the overlap is deliberate.`, a.block, { text: (a.text + ' / ' + b.text).slice(0, 80) });
+          add(fails, 'ink-overlap', `Lines of large type collide: the letters of one line run ${Math.round(over)}px into the next (${Math.round(fs)}px text, line-height ${a.cs.lineHeight}). Open the line-height (capitals need about .9 or more once they wrap), or add data-bleed if the overlap is deliberate.`, a.block, { text: (a.text + ' / ' + b.text).slice(0, 80), over: Math.round(over), leading: Math.ceil((b.top - a.top + over + 2) / fs * 100) / 100 });
         }
       }
     }
