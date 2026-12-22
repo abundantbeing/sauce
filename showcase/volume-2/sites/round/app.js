@@ -1,6 +1,6 @@
 const NS = 'http://www.w3.org/2000/svg', $ = (q) => document.querySelector(q);
 const TOWN = ['Harbour', 'Old town', 'Station', 'University', 'Hillside', 'Westpark'];
-const OPENS = 9 * 60, SHUTS = 17 * 60, DROP = 4;
+const OPENS = 10 * 60, SHUTS = 16.5 * 60, DROP = 4;
 const map = $('#map'), upright = matchMedia('(max-width: 760px)');
 const time = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(Math.round(m) % 60).padStart(2, '0')}`;
 const ride = (a, b) => 6 + Math.abs(a - b) * 7;
@@ -11,18 +11,21 @@ const riders = [
     { id: 'uni', at: 3, by: at(14, 40), what: 'A farewell bunch', to: 'the reading room', short: 'the university' },
     { id: 'wedding', at: 4, by: at(14, 20), what: 'Bouquet and nine buttonholes', to: 'a wedding', short: 'the wedding' },
     { id: 'thanks', at: 5, by: at(15, 20), what: 'Dahlias, no card', to: 'a third floor', short: 'the dahlias' }] },
-  { id: 'tarek', name: 'Tarek', free: at(13, 26), done: [[at(9, 25), 5], [at(10, 40), 4], [at(11, 25), 5], [at(12, 30), 3], [at(13, 22), 4]], next: [
+  { id: 'tarek', name: 'Tarek', free: at(13, 32), done: [[at(9, 25), 5], [at(10, 40), 4], [at(11, 25), 5], [at(12, 30), 3], [at(13, 28), 4]], next: [
     { id: 'clinic', at: 3, by: at(14, 5), what: 'Ranunculus', to: 'a waiting room', short: 'the clinic' },
     { id: 'hotel', at: 2, by: at(14, 35), what: 'Six vases', to: 'the station hotel', short: 'the hotel' },
-    { id: 'birthday', at: 1, by: at(15, 30), what: 'Sweet peas', to: 'somebody turning ninety', short: 'the birthday' }] },
+    { id: 'birthday', at: 1, by: at(15, 30), what: 'Sweet peas', to: 'somebody turning ninety', short: 'the birthday' },
+    { id: 'choir', at: 5, by: at(15, 40), what: 'One very large vase', to: 'the choir', short: 'the choir' }] },
   { id: 'wen', name: 'Wen', free: at(13, 31), done: [[at(9, 40), 0], [at(10, 30), 2], [at(11, 50), 3], [at(12, 55), 2], [at(13, 27), 1]], next: [
     { id: 'office', at: 0, by: at(14, 10), what: 'The Tuesday order', to: 'the harbour office', short: 'the harbour office' },
     { id: 'cafe', at: 2, by: at(14, 45), what: 'Two buckets of tulips', to: 'the kiosk', short: 'the kiosk' },
-    { id: 'school', at: 4, by: at(15, 25), what: 'Sunflowers', to: 'the school play', short: 'the school' }] },
+    { id: 'school', at: 4, by: at(15, 25), what: 'Sunflowers', to: 'the school play', short: 'the school' },
+    { id: 'library', at: 1, by: at(15, 45), what: 'Eucalyptus', to: 'the library desk', short: 'the library' }] },
   { id: 'odile', name: 'Odile', free: at(13, 39), done: [[at(10, 15), 3], [at(11, 5), 4], [at(12, 20), 3], [at(13, 35), 4]], next: [
     { id: 'studio', at: 5, by: at(14, 0), what: 'Branches, tall ones', to: 'a photo studio', short: 'the studio' },
     { id: 'market', at: 2, by: at(15, 0), what: 'What the market did not sell', to: 'the soup kitchen', short: 'the kitchen' },
-    { id: 'boat', at: 0, by: at(15, 40), what: 'A wreath', to: 'a boat', short: 'the boat' }] },
+    { id: 'boat', at: 0, by: at(15, 40), what: 'A wreath', to: 'a boat', short: 'the boat' },
+    { id: 'ward', at: 3, by: at(16, 0), what: 'Something yellow', to: 'ward six', short: 'the ward' }] },
 ];
 let now = at(13, 40), picked = null, told = new Set(), flat = false;
 
@@ -56,9 +59,9 @@ const el = (tag, attrs, parent = map, words) => { const node = document.createEl
 function draw() {
   const tall = upright.matches, W = map.clientWidth, H = map.clientHeight;
   const names = tall ? 0 : 92, head = tall ? 34 : 6, foot = tall ? 6 : 26, clocks = tall ? 46 : 0;
-  const from = tall ? at(11, 30) : OPENS, to = tall ? at(16, 0) : SHUTS - 30;
+  const from = tall ? at(11, 30) : OPENS, to = tall ? at(16, 0) : SHUTS;
   const t = (m) => (tall ? head + ((m - from) / (to - from)) * (H - head - foot) : names + ((m - from) / (to - from)) * (W - names - 12));
-  const p = (place, r = 1.5) => (tall ? clocks + 14 + (place / 5) * (W - clocks - 34) + (r - 1.5) * 5 : head + 16 + (place / 5) * (H - head - foot - 34) + (r - 1.5) * 9);
+  const p = (place, r = 1.5) => (tall ? clocks + 14 + (place / 5) * (W - clocks - 34) + (r - 1.5) * 5 : head + 16 + (place / 5) * (H - head - foot - 34) + (r - 1.5) * 10);
   const xy = (m, place, r) => (tall ? [p(place, r), t(m)] : [t(m), p(place, r)]);
   map.setAttribute('viewBox', `0 0 ${W} ${H}`);
   map.replaceChildren();
@@ -124,13 +127,14 @@ function render() {
   $('#tell').hidden = !bad;
   if (bad) $('#tell').textContent = `Tell them ${time(bad.leg.arrive)}`;
   $('#riders').innerHTML = riders.map((r) => { const leg = plan(r)[0]; return `<li><span class="line" style="background:var(--${r.id})"></span><b>${r.name}</b><span>${leg ? `${leg.stop.what} for ${leg.stop.to}` : 'Back to the shop, round finished'}</span><em>${leg ? time(leg.arrive) : ''}</em></li>`; }).join('');
-  const rider = riders.find((r) => r.next.some((s) => s.id === picked)), i = rider ? rider.next.findIndex((s) => s.id === picked) : -1;
+  const shown = riders.some((r) => r.next.some((s) => s.id === picked)) ? picked : bad?.leg.stop.id;
+  const rider = riders.find((r) => r.next.some((s) => s.id === shown)), i = rider ? rider.next.findIndex((s) => s.id === shown) : -1;
+  if (shown !== picked) picked = null;
   if (rider) {
     const leg = plan(rider)[i], stop = leg.stop, room = Math.round(stop.by - leg.arrive);
     $('#what').textContent = `${stop.what}, for ${stop.to}`;
     $('#who').textContent = `${rider.name} is there at ${time(leg.arrive)}. The promise was ${time(stop.by)}, so ${told.has(stop.id) ? 'they know the new time' : room >= 0 ? `there ${room === 1 ? 'is 1 minute' : `are ${room} minutes`} to spare` : `that is ${-room} minutes late`}.`;
   } else {
-    picked = null;
     $('#what').textContent = 'Pick a stop on any line';
     $('#who').textContent = 'Its order, its promise and what moving it would do.';
   }
@@ -145,7 +149,8 @@ function tightest() {
 }
 
 function shift(by) {
-  const rider = riders.find((r) => r.next.some((s) => s.id === picked)), i = rider.next.findIndex((s) => s.id === picked);
+  const id = picked || worst().leg.stop.id, rider = riders.find((r) => r.next.some((s) => s.id === id)), i = rider.next.findIndex((s) => s.id === id);
+  picked = id;
   [rider.next[i], rider.next[i + by]] = [rider.next[i + by], rider.next[i]];
   render();
 }
