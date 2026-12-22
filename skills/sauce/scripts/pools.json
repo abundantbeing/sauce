@@ -68,5 +68,20 @@
   {"id": "address", "says": "Where it is, said the way a local would say it."}
  ],
  "starts": ["the cheapest real case, not the middle one", "the busiest hour of the week", "the odd one out, the one people ask about", "the visitor's own hour or season", "the newest, dated", "the one regulars pick", "the smallest one there is", "the hardest case they take"],
+ "aftertastes": [
+  {"id": "seat", "says": "A seat kept: a date, a table, a bed or a place held, printed back with the hour and what to bring."},
+  {"id": "call-back", "says": "A call back: they pick the hour, see who will ring, and the number stands there for people who would rather ring first."},
+  {"id": "place", "says": "A place in line: where they stand, what is ahead of them and when their turn is likely to come."},
+  {"id": "mark", "says": "A mark left on a shared wall, board or map, beside the marks of others; kept on this device until the site has somewhere to keep it, and said so."},
+  {"id": "sound", "says": "Something to hear: thirty seconds of the thing itself, started by hand, never on its own."},
+  {"id": "stamp", "says": "A card that filled as they read: each part they used left its stamp, and the last one is the reason to come."},
+  {"id": "parcel", "says": "Something in the post: a sample, a card, a catalogue or seeds, with the form as the label on the parcel."},
+  {"id": "straight-answer", "says": "A straight answer: two or three taps, then a price or a yes, with what it covers and what would change it."},
+  {"id": "keepsake", "says": "Something to keep: a file worth saving (the date for a calendar, a print, the plan), named as itself."},
+  {"id": "route", "says": "The way there: the door, the walk from the nearest stop, and when to leave to be there on time."},
+  {"id": "hand-over", "says": "Something for somebody else: an invitation or a card made here with a friend's name on it, ready to send."},
+  {"id": "last-look", "says": "The first screen again, changed by the visit: later in the day, closed, eaten, built or switched off."},
+  {"id": "open-door", "says": "The door as it is now: open or shut, until when, who is in, and the next time it opens."}
+ ],
  "lenses": ["the place", "an object of its world", "a printed thing", "a ritual or an hour", "a tool of the trade", "its constraint", "a neighbouring craft", "its output", "its shape", "its name", "its opposite"]
 }
