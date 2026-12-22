@@ -27,6 +27,13 @@ Every build is now dealt from the trade it is for, dashboards start from a quest
 
 - **A new skill (sauce-lettering):** a client's name is drawn, not typed. `letters.mjs` deals an alphabet for that client, makes its strokes with one of twenty-one tools from the trade (neon, brick, stitch, folded ribbon, enamel, cut sheet), adds one cut with a reason, and checks every letter against the rest at full size and in a header. A proof with a scrambled line has to be read back before the name ships.
 
+### A lighter pack
+
+- **One card for each skill:** every `SKILL.md` fits in 7 KB and says when to open the guide beside it. All eighteen came down from 173 KB to 93 KB, and the front door from 20 KB to 6 KB. Nothing was thrown away: the detail moved into `references/`.
+- **One story:** the places where two guides disagreed are settled, among them whether an offer may open a page, how long a pinned scene may hold, which pictures come first and how a footer may end.
+- **Tried cold:** two agents who had never seen the pack built a plumber's site and a baker's dashboard with it, and about twenty-five places where a guide was unclear, or pointed at something that had moved, are put right.
+- **Commands that run:** the docs say `python3`, and the dealer prints the name your machine uses.
+
 ## 1.0.0
 
 The first public release. Everything below was built in private from October to December 2026 and ships together.
