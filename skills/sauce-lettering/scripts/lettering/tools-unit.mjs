@@ -3,7 +3,18 @@ import { endCut, isStraight, meetings, solid, widthOf } from './setting.mjs';
 import { spansAt } from './raster.mjs';
 import { area, besides, face, filled, inward, line, spots, partsAt, plainLayers, rotate, splitCrossings, whole } from './strokes.mjs';
 
-const tucked = (g) => { const joins = (s) => (s.role === 'dot' ? -1 : Number(s.start === 'join') + Number(s.end === 'join')); return [...g.strokes].sort((a, b) => joins(b) - joins(a)); };
+function tucked(g) {
+  const { strokes, list } = meetings(g), out = [], seen = new Set();
+  const lay = (s) => {
+    if (seen.has(s)) return;
+    seen.add(s);
+    for (const m of list) if (strokes[m.host] === s && strokes[m.stroke] !== s && strokes[m.stroke][m.end] === 'join') lay(strokes[m.stroke]);
+    out.push(s);
+  };
+  strokes.forEach(lay);
+  return [...out, ...g.strokes.filter((s) => !out.includes(s))];
+}
+
 const thick = (width, o, total) => { const w = width(o.d, o.s, total); return Array.isArray(w) ? Math.hypot(o.d[1] * w[0], o.d[0] * w[1]) : w; };
 const silhouette = (g, p) => whole(g, p).map((c) => flat(c, 12));
 
@@ -247,12 +258,15 @@ function inlay(glyphs, ctx) {
       layers.push(filled('ink', solid(s, g, p).map((c, i) => (s.closed && s.role !== 'dot' && i ? reversePath(same(c)) : same(c)))));
       const cells = { accent: [], third: [], fourth: [] };
       if (s.role === 'dot') { layers.push(area(names[turn++ % 3], [oval(...s.at, Math.max(s.r - wall, s.r * 0.4))])); continue; }
+      if (g.w * (s.fine || 1) < wall * 3.4) continue;
       const width = widthOf(s, g, p), total = pathLength(s.segs), inner = (dir, at, long) => { const w = width(dir, at, long); return Array.isArray(w) ? w.map((v) => Math.max(v - wall * 2, v * 0.3)) : Math.max(w - wall * 2, w * 0.3); };
       const long = g.w * d.between(1.15, 1.7), n = Math.max(1, Math.round(total / long)), stops = Array.from({ length: n + 1 }, (_, i) => (i / n) * total);
       for (let i = 0; i < n; i++) {
         const segs = cutPath(s.segs, stops[i], stops[i + 1]), a = trace(segs, 10)[0], b = trace(segs, 10).at(-1);
         const edge = (end, o, sign) => {
           if ((end === 'start' ? i > 0 : i < n - 1) || s.closed) return () => [add(o.p, o.d, (sign * wall) / 2), left(o.d)];
+          const own = list.find((m) => m.stroke === strokes.indexOf(s) && m.end === end);
+          if (s[end] === 'join' && own && own.host !== own.stroke) return null;
           const how = hostCut(g, strokes, list, s, end, wall * 0.55, p);
           if (s[end] === 'join' && how) return how;
           const line2 = how ? how(o.p, o.d) : [o.p, left(o.d)];
@@ -270,7 +284,7 @@ function engrave(glyphs, ctx) {
   const { p } = ctx, pitch = p.H * ctx.pitch, bands = [[], [], []], rim = [];
   for (const g of glyphs) {
     const polys = silhouette(g, p), ys = polys.flat().map((q) => q[1]), y0 = Math.min(...ys), y1 = Math.max(...ys);
-    for (let y = Math.ceil(y0 / pitch) * pitch; y < y1; y += pitch) {
+    for (let y = Math.ceil(y0 / pitch) * pitch; y < y1 - pitch * 0.2; y += pitch) {
       const share = clamp((y + p.H) / p.H, 0, 1), band = share < 0.34 ? 0 : share < 0.68 ? 1 : 2;
       for (const [a, b] of spansAt(polys, y)) if (b - a > pitch * 0.5) bands[band].push([[[a, y], [b, y]]]);
     }
@@ -329,6 +343,7 @@ export const UNITS = {
     does: 'small tiles set along the stroke, wedge shaped where it turns, with the grout showing between them',
     trades: ['tile', 'bath', 'pool', 'swim', 'spa', 'mosaic', 'hammam', 'metro', 'kitchen', 'trattoria', 'ceramic', 'laundry'],
     weight: [0.18, 0.24], hand: { contrast: [0, 0.12], round: [0.7, 1], width: [0.9, 1.24], full: [0, 0.05] },
+    forms: { mouth: ['mouth'] },
     cases: ['upper', 'typed'], track: 1,
     draw: (glyphs, ctx) => tesserae(glyphs, { ...ctx, tile: glyphs[0].w / 2.6 }),
     small: (glyphs, ctx) => tesserae(glyphs, { ...ctx, tile: glyphs[0].w, plain: true }),
@@ -373,7 +388,7 @@ export const UNITS = {
     does: 'ruled lines only, no outline: the letter is where the lines are, and they swell toward the foot',
     trades: ['bank', 'finance', 'insurance', 'account', 'legal', 'stamp', 'mint', 'bond', 'invest', 'audit', 'archive', 'university', 'weather', 'ocean'],
     weight: [0.21, 0.28], hand: { contrast: [0.05, 0.34], stress: [0.3, 1], round: [0.8, 1], width: [0.88, 1.2], full: [0, 0.05] },
-    cases: ['upper', 'typed'], track: 0.86, draw: (glyphs, ctx) => engrave(glyphs, { ...ctx, pitch: 0.04 }),
+    cases: ['upper', 'typed'], track: 1, draw: (glyphs, ctx) => engrave(glyphs, { ...ctx, pitch: 0.04 }),
     small: (glyphs, ctx) => engrave(glyphs, { ...ctx, pitch: 0.11 }).map((l) => ({ ...l, stroke: ctx.p.H * 0.082 })),
   },
   tape: {
