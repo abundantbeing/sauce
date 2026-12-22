@@ -10,11 +10,12 @@ A website is read once. An app is used for hours, by the same person, to get wor
 ## The run
 
 1. **Name the work.** One line for each screen: who opens it, the first thing they want to know, what they do next.
-2. **Deal the opening.** `node ../sauce/scripts/deal.mjs --brief "<one line>"` (add `--kind dashboard` or `app` when the line does not say so) gives a ground, a style, a voice and one of eighteen openings, each a question a working day starts with, weighted by the trade. The question decides the screen. Read [references/openings.md](references/openings.md) before you draw a dashboard.
+2. **Deal the opening.** `node ../sauce/scripts/deal.mjs --brief "<one line>"` (add `--kind dashboard` or `app` when the line does not say so) gives a ground, a style, a voice and one of nineteen openings, each a question a working day starts with, weighted by the trade. The question decides the screen. Read [references/openings.md](references/openings.md) before you draw a dashboard.
 3. **Inventory the data.** The real objects, units, ranges, what changes live, what can be empty, what can fail. Never `123,456`.
 4. **Draw the lead from the trade.** The subject's own picture carries the answer: a shelf that empties, a ship that leans, a house with its lights on. Say the lead and the signature in a line, and keep building.
-5. **Plan it** in `.sauce/spec.md` (`sauce/references/spec.md`, "For an app or a dashboard"), then build the shell, the lead, the rest.
-6. **Design every state,** then check.
+5. **Leave out what a tool has no use for:** a footer, a share card, a page rail, a second screen. Its scrolling panes still get the inner scrollbars, its tab still gets a mark, and every other house rule holds.
+6. **Plan it** in `.sauce/spec.md` (`sauce/references/spec.md`, "For an app or a dashboard"), then build the shell, the lead, the rest.
+7. **Design every state,** then check.
 
 ## Rules
 
@@ -47,11 +48,11 @@ No dependencies, coloured by the page's tokens (`--bg`, `--ink`, `--accent`, `--
 
 | Read | When |
 |---|---|
-| [references/openings.md](references/openings.md) | any dashboard: the eighteen openings, what makes one work, how to draw the lead |
+| [references/openings.md](references/openings.md) | any dashboard: the nineteen openings, what makes one work, how to draw the lead |
 | [references/patterns.md](references/patterns.md) | shell sizes, the chart chooser, tables, forms, feedback, motion, the states checklist |
 | [references/moments.md](references/moments.md) | the site sells software (house rule 24) |
 
-An existing screen that should stop looking generic starts with `sauce-reduce`. Eight finished dashboards to learn from are in `showcase/volume-2`.
+An existing screen that should stop looking generic starts with `sauce-reduce`. Eight finished dashboards to learn from are in [Volume 2](https://abundantbeing.github.io/sauce/showcase/volume-2/).
 
 ## Check
 

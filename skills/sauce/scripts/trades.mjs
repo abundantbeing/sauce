@@ -81,8 +81,9 @@ export function readTrade(brief, { trade: named, kind = 'site' } = {}) {
   return { trade: first.entry, words: first.words, next: second && second.score >= first.score * 0.5 ? second.entry : null };
 }
 
-export function styleWeights({ trade, next }, ids) {
+export function styleWeights({ trade, next }, ids, screens = null) {
   if (!trade) return null;
+  if (screens) return Object.fromEntries(ids.map((id) => [id, Math.sqrt(Math.max(trade.never?.includes(id) ? 0.25 : 0.35, trade.styles[id] || 0)) * (screens[id] ?? 0.5) ** 1.6]));
   const floor = 0.02;
   return Object.fromEntries(ids.map((id) => {
     if (trade.never?.includes(id)) return [id, 0];

@@ -2,7 +2,7 @@
 
 Nobody opens a dashboard to look at a dashboard. They open it to find something out. An opening is that first question, and it decides what leads, what the phone shows first and what can be done on the spot.
 
-`deal.mjs stations` prints all eighteen in full: the lead, the desktop and phone compositions, the first act, the drawings that suit it, the states nobody draws and what sits well beside it. `deal.mjs --kind dashboard --brief "..."` deals one, weighted by the trade, and `--set station=<id>` fixes one.
+`deal.mjs stations` lists the nineteen and `deal.mjs stations <id>` prints one in full: the lead, the desktop and phone compositions, the first act, the drawings that suit it, the states nobody draws and what sits well beside it. `deal.mjs --kind dashboard --brief "..."` deals one, weighted by the trade, `--set station=<id>` changes it and keeps the rest of the hand, and `--set station=own` is for an opening that comes from the work itself.
 
 | Opening | The question | Think of |
 |---|---|---|
@@ -24,6 +24,7 @@ Nobody opens a dashboard to look at a dashboard. They open it to find something 
 | `blind` | Which one is better? | experiments, suppliers, drafts |
 | `stockpot` | Does it last? | retention, memberships, repairs that hold |
 | `inspection` | Would we pass if they came today? | safety, audits, hygiene, access |
+| `portion` | How much should we make, or order? | bakeries, kitchens, print runs, seasonal stock |
 
 A product with several screens gives each its own opening, from this list or from the work. Two screens never open the same way.
 
@@ -57,7 +58,7 @@ A product with several screens gives each its own opening, from this list or fro
 - A ring, a gauge or a sparkline that repeats the number beside it.
 - Filters nobody has asked for yet. Start with the view that is right for this person today.
 - A coloured stripe on the side of a card, a coloured dot with no word, a badge on everything.
-- A sidebar for three places. They fit in a line.
+- A sidebar for three places. They fit in a line. One screen needs no menu at all.
 
 ## Eight to look at
 

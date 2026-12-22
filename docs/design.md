@@ -19,7 +19,7 @@ A design skills pack for Claude Code, Codex and Hermes. It makes agents design w
 
 | Skill | Job |
 |---|---|
-| `sauce` | Front door. The run from brief to verified page, the dealer (fifty-four trades, thirteen hero layouts, eighteen dashboard openings), the house rules, finding the idea, the verify pass. |
+| `sauce` | Front door. The run from brief to verified page, the dealer (fifty-four trades, thirteen hero layouts, nineteen dashboard openings), the house rules, finding the idea, the verify pass. |
 | `sauce-imagegen` | Codex CLI image generation. Assets (hero plates, spots, icons, textures, share cards, logos) and sketch boards (whole-section comps Sauce judges and keeps the strongest of). Post-processing for real transparency on light or dark stock. |
 | `sauce-styles` | The style library. Each style: concept, fit, category clichés, palette (light and dark), type, layout, components, motion language, signature interaction, art prompt block, default art set, starter tokens. |
 | `sauce-recipe` | a reference (a client's site, a saved page, a picture) turned into a Sauce style: `recipe.mjs` tastes it at desktop and phone, proposes the roles, checks the style written from it against the library's bar, and draws a tasting board of reference beside style. |
@@ -35,7 +35,7 @@ A design skills pack for Claude Code, Codex and Hermes. It makes agents design w
 | `sauce-dither-print` | pictures printed in two-colour Bayer dither that come together as you scroll: dots fly home as a card rises, figures print half inked and settle solid; a dependency-free kit with a React wrapper, recipes and a demo. |
 | `sauce-speed` | fast loads and smooth frames without changing the look; `frames.mjs` measures load and every-frame costs and names what to fix. |
 | `sauce-reduce` | reducing a screen that already exists instead of starting over: the style-aware tells check and inventory test (`tells.js`), `reduce.mjs` to check, save a live page and plate the before and after, four depths and nine passes. |
-| `sauce-app` | the inside of the product: eighteen ways a dashboard can open, app shells, figures, tables, forms, states, charts and eight drawings that make a point, with quiet chrome and data that leads; a kit that takes any style's tokens. |
+| `sauce-app` | the inside of the product: nineteen ways a dashboard can open, app shells, figures, tables, forms, states, charts and eight drawings that make a point, with quiet chrome and data that leads; a kit that takes any style's tokens. |
 | `sauce-critique` | judging the finished page: a zero-dependency source scan for house rules and tells (`slop.mjs`, with tests), a juror's passes with weights and caps, the fix loop, and polish with steering moves (more heat, less heat, boil down). |
 
 ## How image generation plugs in

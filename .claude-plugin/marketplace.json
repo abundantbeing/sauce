@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "sauce",
-      "description": "Website, app and dashboard design with a point of view: a dealer that reads the trade and gives every build its own style, layout, first line and ending, away from the last builds; eighteen ways a dashboard can open, each a question; a style library with kits of parts; a recipe taster that turns a reference into a checked style; image generation with any provider, or drawn art without one; drawn names, favicons and share cards; cinematic 3D heroes; designed headers, footers and scrollbars; physical motion; a style-aware check for the tells of AI-made design; a juror's critique with a finish gate; a responsive audit; speed without changing the look; and a showcase film of the finished site.",
+      "description": "Website, app and dashboard design with a point of view: a dealer that reads the trade and gives every build its own style, layout, first line and ending, away from the last builds; nineteen ways a dashboard can open, each a question; a style library with kits of parts; a recipe taster that turns a reference into a checked style; image generation with any provider, or drawn art without one; drawn names, favicons and share cards; cinematic 3D heroes; designed headers, footers and scrollbars; physical motion; a style-aware check for the tells of AI-made design; a juror's critique with a finish gate; a responsive audit; speed without changing the look; and a showcase film of the finished site.",
       "version": "1.0.0",
       "source": "./",
       "skills": [

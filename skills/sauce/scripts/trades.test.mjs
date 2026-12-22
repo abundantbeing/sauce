@@ -85,6 +85,7 @@ test('what a dashboard is asked for leads its station', () => {
   const lead = (brief, trade) => { const w = stationWeights(brief, TRADES.find((t) => t.id === trade)); return [...STATIONS].sort((a, b) => w(b) - w(a))[0].id; };
   assert.equal(lead('a dashboard for a bakery chain that wastes too much bread', 'bakery-cafe'), 'recipe');
   assert.equal(lead('see which stock runs out first', 'restaurant'), 'larder');
+  assert.equal(lead('She decides how much to bake for each shop, from sales and leftovers', 'bakery-cafe'), 'portion');
   assert.equal(lead('a support inbox with tickets', 'software'), 'pass');
   assert.equal(lead('sensor readings and alerts for a greenhouse', 'gardens'), 'probe');
   assert.equal(lead('retention and churn by cohort', 'software'), 'stockpot');
