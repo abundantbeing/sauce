@@ -15,3 +15,4 @@ document.querySelector('#shut').addEventListener('click', () => phone.close());
 phone.addEventListener('click', (event) => { if (event.target === phone) phone.close(); });
 phone.addEventListener('close', () => { frame.src = 'about:blank'; });
 addEventListener('resize', fit);
+frame.addEventListener('load', () => { frame.contentDocument.documentElement.style.scrollbarWidth = 'none'; });
