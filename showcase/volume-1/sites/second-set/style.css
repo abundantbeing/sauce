@@ -242,3 +242,4 @@ footer{padding-top:0;padding-bottom:1.75vw;gap:1.7vw 2.5vw}
 @media(max-width:759px){footer{grid-template-columns:1fr max-content}.signature{justify-self:start}}
 footer .invented{display:block;flex:1;max-width:27em;font-weight:500;line-height:1.35}
 @media(max-width:759px){footer .invented{grid-row:5;grid-column:1/-1;max-width:none;font-size:15px}}
+@media(max-width:759px) and (prefers-reduced-motion:no-preference){.ready header nav.open{animation:wipe .36s var(--change)}}
