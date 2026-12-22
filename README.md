@@ -100,7 +100,23 @@ $ node skills/sauce/scripts/deal.mjs --brief "a harbour ferry timetable"
   not this   a stock photo of smiling people, a blue banner and icon cards for services
 ```
 
-- **A hand, not a theme.** Style, ground (paper, light, dark, a saturated colour, or a photograph), a generated palette, one of nine hero forms, a navigation pattern, a motion tempo, a voice for the copy, and the style's own parts.
+Ask for a dashboard and the same dealer deals a working day instead of a hero:
+
+```text
+$ node skills/sauce/scripts/deal.mjs --brief "a dashboard for a ferry harbour master"
+  making     dashboard       read from "dashboard"; if that is wrong, deal again with --kind site
+  person     write one line first: who opens this, at what hour, and what they decide with it
+  station    rail            The docket rail: Where is every job?
+  leads with Every job as a slip on one rail, placed by its stage and leaning by how long it has stood there.
+  on phones  One stage at a time with the pile-up shown as a number on the next.
+  first act  Move the slowest slip on, or say what it waits for.
+  beside it  clock           What happens next, and what is running late?
+```
+
+- **It knows the trade.** Fifty-four trades, each with the question its visitors arrive with, what proves the answer, the styles that suit it and the ones that never do. An emergency plumber is not dealt a perfume counter.
+- **A hand, not a theme.** Style, ground (paper, light, dark, a saturated colour, or a photograph), a generated palette, one of nine hero forms and one of thirteen ways to lay it out, the second screen, a navigation pattern, a motion tempo, a voice for the copy, and the style's own parts.
+- **How it starts and how it ends.** Twelve ways to open the first line and thirteen things a visitor can leave with, so the pages do not all begin with a claim and close on a big button.
+- **The middle is laid out too.** `deal.mjs courses` takes what proves each claim, in order (a picture, a comparison, a list, something to try, a place, a price), and gives each its own layout, never the same one twice.
 - **Away from the last builds.** History lives in `~/.sauce/history.json` and the project's `.sauce/`. A build too close to a recent one is flagged. `--no-history` or `SAUCE_HISTORY=off` switches it off; `deal.mjs reset` forgets.
 - **Toward your taste.** `deal.mjs like gallery` and `dislike candy` move the odds, never the rules.
 - **The idea is rolled too.** Three candidate ideas from three lenses, and the dealer picks one, so the agent cannot keep the safe one.
