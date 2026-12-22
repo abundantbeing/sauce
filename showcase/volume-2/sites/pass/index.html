@@ -3,55 +3,96 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Fable Street, the repairs desk</title>
-  <meta name="description" content="A triage dashboard for one block of flats. The house stands on the left with a light on for everyone who is waiting; the most urgent one is open.">
+  <title>Fable Street, six repairs are waiting</title>
+  <meta name="description" content="A repairs desk for one house, seen with its front cut away. Open a room to see what is wrong, choose how to fix it, and watch it happen.">
   <meta name="theme-color" content="#ffb9c6">
   <link rel="canonical" href="https://abundantbeing.github.io/sauce/showcase/volume-2/sites/pass/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://abundantbeing.github.io/sauce/showcase/volume-2/sites/pass/">
-  <meta property="og:title" content="Fable Street, the repairs desk">
-  <meta property="og:description" content="A triage dashboard for one block of flats. The house stands on the left with a light on for everyone who is waiting; the most urgent one is open.">
+  <meta property="og:title" content="Fable Street, six repairs are waiting">
+  <meta property="og:description" content="A repairs desk for one house, seen with its front cut away. Open a room to see what is wrong, choose how to fix it, and watch it happen.">
   <meta property="og:image" content="https://abundantbeing.github.io/sauce/showcase/volume-2/sites/pass/share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="An aubergine block of flats on a pink sky, seven windows lit yellow, beside a large message about water coming through a ceiling.">
+  <meta property="og:image:alt" content="A miniature house with its front cut away on a pink sky, water pouring through the ceiling of one kitchen.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://abundantbeing.github.io/sauce/showcase/volume-2/sites/pass/share.jpg">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="house/day.webp" type="image/webp">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
-<a class="skip" href="#open">Skip to what is waiting</a>
+<a class="skip" href="#open">Skip to the repair that is open</a>
 <header class="top">
   <svg class="mark" viewBox="0 0 40 40" role="img" aria-label="Fable Street"><path d="M6 38V14L20 3l14 11v24z"/><rect class="lit" x="16" y="19" width="8" height="11" rx="4"/></svg>
   <p><b>Fable Street</b> the repairs desk</p>
-  <p class="count"><b id="left">7</b> <span id="lefts">waiting</span></p>
+  <p class="when">Tuesday 22 December, 12:04</p>
 </header>
 <main>
-  <figure class="house">
-    <svg viewBox="0 0 440 560" role="group" aria-label="The house, a light on for everyone who is waiting">
-      <path class="wall" d="M18 560V66L220 14l202 52v494z"/><path class="line" d="M18 66L220 14l202 52"/><g><g class="win" data-flat="5A"><rect class="pane" x="44" y="92" width="38" height="52" rx="19"/><path class="cross" d="M63 92v52M44 114h38"/><path class="sill" d="M40 147h46"/></g><g class="win" data-flat="5B"><rect class="pane" x="106" y="92" width="38" height="52" rx="3"/><path class="cross" d="M125 92v52M106 114h38"/><path class="sill" d="M102 147h46"/></g><g class="win" data-flat="5C"><rect class="pane" x="168" y="92" width="38" height="52" rx="3"/><path class="cross" d="M187 92v52M168 114h38"/><path class="sill" d="M164 147h46"/></g><g class="win" data-flat="5D"><rect class="pane" x="230" y="92" width="38" height="52" rx="19"/><path class="cross" d="M249 92v52M230 114h38"/><path class="sill" d="M226 147h46"/></g><g class="win" data-flat="5E"><rect class="pane" x="292" y="92" width="38" height="52" rx="3"/><path class="cross" d="M311 92v52M292 114h38"/><path class="sill" d="M288 147h46"/></g><g class="win" data-flat="5F"><rect class="pane" x="354" y="92" width="38" height="52" rx="3"/><path class="cross" d="M373 92v52M354 114h38"/><path class="sill" d="M350 147h46"/></g><g class="win" data-flat="4A"><rect class="pane" x="44" y="170" width="38" height="52" rx="3"/><path class="cross" d="M63 170v52M44 192h38"/><path class="sill" d="M40 225h46"/></g><g class="win" data-flat="4B"><rect class="pane" x="106" y="170" width="38" height="52" rx="3"/><path class="cross" d="M125 170v52M106 192h38"/><path class="sill" d="M102 225h46"/></g><g class="win" data-flat="4C"><rect class="pane" x="168" y="170" width="38" height="52" rx="19"/><path class="cross" d="M187 170v52M168 192h38"/><path class="sill" d="M164 225h46"/></g><g class="win" data-flat="4D"><rect class="pane" x="230" y="170" width="38" height="52" rx="3"/><path class="cross" d="M249 170v52M230 192h38"/><path class="sill" d="M226 225h46"/></g><g class="win" data-flat="4E"><rect class="pane" x="292" y="170" width="38" height="52" rx="3"/><path class="cross" d="M311 170v52M292 192h38"/><path class="sill" d="M288 225h46"/></g><g class="win" data-flat="4F"><rect class="pane" x="354" y="170" width="38" height="52" rx="19"/><path class="cross" d="M373 170v52M354 192h38"/><path class="sill" d="M350 225h46"/></g><g class="win" data-flat="3A"><rect class="pane" x="44" y="248" width="38" height="52" rx="3"/><path class="cross" d="M63 248v52M44 270h38"/><path class="sill" d="M40 303h46"/></g><g class="win" data-flat="3B"><rect class="pane" x="106" y="248" width="38" height="52" rx="19"/><path class="cross" d="M125 248v52M106 270h38"/><path class="sill" d="M102 303h46"/></g><g class="win" data-flat="3C"><rect class="pane" x="168" y="248" width="38" height="52" rx="3"/><path class="cross" d="M187 248v52M168 270h38"/><path class="sill" d="M164 303h46"/></g><g class="win" data-flat="3D"><rect class="pane" x="230" y="248" width="38" height="52" rx="3"/><path class="cross" d="M249 248v52M230 270h38"/><path class="sill" d="M226 303h46"/></g><g class="win" data-flat="3E"><rect class="pane" x="292" y="248" width="38" height="52" rx="19"/><path class="cross" d="M311 248v52M292 270h38"/><path class="sill" d="M288 303h46"/></g><g class="win" data-flat="3F"><rect class="pane" x="354" y="248" width="38" height="52" rx="3"/><path class="cross" d="M373 248v52M354 270h38"/><path class="sill" d="M350 303h46"/></g><g class="win" data-flat="2A"><rect class="pane" x="44" y="326" width="38" height="52" rx="19"/><path class="cross" d="M63 326v52M44 348h38"/><path class="sill" d="M40 381h46"/></g><g class="win" data-flat="2B"><rect class="pane" x="106" y="326" width="38" height="52" rx="3"/><path class="cross" d="M125 326v52M106 348h38"/><path class="sill" d="M102 381h46"/></g><g class="win" data-flat="2C"><rect class="pane" x="168" y="326" width="38" height="52" rx="3"/><path class="cross" d="M187 326v52M168 348h38"/><path class="sill" d="M164 381h46"/></g><g class="win" data-flat="2D"><rect class="pane" x="230" y="326" width="38" height="52" rx="19"/><path class="cross" d="M249 326v52M230 348h38"/><path class="sill" d="M226 381h46"/></g><g class="win" data-flat="2E"><rect class="pane" x="292" y="326" width="38" height="52" rx="3"/><path class="cross" d="M311 326v52M292 348h38"/><path class="sill" d="M288 381h46"/></g><g class="win" data-flat="2F"><rect class="pane" x="354" y="326" width="38" height="52" rx="3"/><path class="cross" d="M373 326v52M354 348h38"/><path class="sill" d="M350 381h46"/></g><g class="win" data-flat="1A"><rect class="pane" x="44" y="404" width="38" height="52" rx="3"/><path class="cross" d="M63 404v52M44 426h38"/><path class="sill" d="M40 459h46"/></g><g class="win" data-flat="1B"><rect class="pane" x="106" y="404" width="38" height="52" rx="3"/><path class="cross" d="M125 404v52M106 426h38"/><path class="sill" d="M102 459h46"/></g><g class="win" data-flat="1C"><rect class="pane" x="168" y="404" width="38" height="52" rx="19"/><path class="cross" d="M187 404v52M168 426h38"/><path class="sill" d="M164 459h46"/></g><g class="win" data-flat="1D"><rect class="pane" x="230" y="404" width="38" height="52" rx="3"/><path class="cross" d="M249 404v52M230 426h38"/><path class="sill" d="M226 459h46"/></g><g class="win" data-flat="1E"><rect class="pane" x="292" y="404" width="38" height="52" rx="3"/><path class="cross" d="M311 404v52M292 426h38"/><path class="sill" d="M288 459h46"/></g><g class="win" data-flat="1F"><rect class="pane" x="354" y="404" width="38" height="52" rx="19"/><path class="cross" d="M373 404v52M354 426h38"/><path class="sill" d="M350 459h46"/></g></g>
-      <path class="door" d="M196 560v-58q0-24 24-24t24 24v58z"/><circle class="lamp" cx="220" cy="462" r="5"/>
-    </svg>
-  </figure>
-  <section class="open" id="open" tabindex="-1" aria-live="polite">
-    <p class="flat" id="flat">Flat 3B, 12 minutes ago</p>
-    <h1 id="what">Water is coming through the ceiling</h1>
-    <blockquote id="words">It started above the cooker and now it is running down the light. I have put the big pan under it.</blockquote>
-    <p class="facts" id="facts">Flat 4B above is away until Sunday. You hold their key.</p>
-    <div class="answers" id="answers"><button type="button"><b>Shut the riser and go in with the key</b><span>Water off for six flats, about an hour</span></button><button type="button"><b>Send the plumber on call</b><span>There in 40 minutes, €180</span></button><button type="button"><b>Ring 4B first</b><span>Nothing is shut until they pick up</span></button></div>
-    <p class="news" id="news" hidden><button type="button" id="jump">Something worse came in: the lift</button></p>
+  <img class="cloud" src="house/cloud.webp" width="700" height="350" alt=""><img class="cloud is-far" src="house/cloud.webp" width="700" height="350" alt="">
+  <section class="lead" aria-live="polite">
+    <h1 id="lead">Six repairs are waiting</h1>
+    <p id="how">Worst first. Open a room to see what is wrong, then choose how to fix it.</p>
+    <button type="button" id="again" class="again" hidden>Start the day again</button>
   </section>
-  <aside class="next" aria-labelledby="nh">
-    <h2 id="nh">After that, by what breaks first</h2>
-    <ol id="queue"><li>4F, no heating</li><li>1A, the street door will not lock</li><li>2D, the fridge is off</li></ol>
-  </aside>
+  <div class="stage">
+  <div class="scene">
+    <img class="day" src="house/day.webp" srcset="house/day-1400.webp 1400w, house/day.webp 2800w" sizes="(max-width: 720px) 204vw, (max-width: 1080px) 190vw, 125vw" width="2800" height="1350" alt="A house of sixteen flats with its front cut away, so every room can be seen.">
+    <img class="tile" data-room="3B" src="house/3b.webp" width="249" height="172" alt="" style="left:15.143%;top:44.593%;width:8.893%">
+    <img class="tile" data-room="4B" src="house/4b.webp" width="252" height="174" alt="" style="left:15.000%;top:31.852%;width:9.000%">
+    <img class="tile" data-room="2D" src="house/2d.webp" width="232" height="165" alt="" style="left:41.500%;top:55.630%;width:8.286%">
+    <img class="tile" data-room="3C" src="house/3c.webp" width="238" height="168" alt="" style="left:33.179%;top:43.926%;width:8.500%">
+    <img class="tile" data-room="1S" src="house/1s.webp" width="285" height="209" alt="" style="left:20.464%;top:68.815%;width:10.179%">
+    <img class="tile" data-room="4D" src="house/4d.webp" width="137" height="135" alt="" style="left:50.071%;top:35.407%;width:4.893%">
+    <img class="tile" data-room="2S" src="house/2s.webp" width="169" height="168" alt="" style="left:24.107%;top:44.370%;width:6.036%">
+    <img class="tile" data-room="shaft" src="house/shaft.webp" width="90" height="659" alt="" style="left:30.000%;top:31.704%;width:3.214%">
+    <svg class="over" viewBox="0 0 2800 1350" aria-hidden="true">
+      <g class="pour"><path d="M570 597V729"/><path d="M584 595V727"/><path d="M554 598V730"/><path d="M596 597V749"/><path d="M563 595V726"/></g>
+      <polygon class="room" data-id="3B" points="431,770 670,764 669,605 427,610"/>
+      <polygon class="room" data-id="2D" points="1165,912 1385,905 1391,754 1169,760"/>
+      <polygon class="room" data-id="1S" points="578,1134 854,1122 840,932 576,1006"/>
+      <polygon class="room" data-id="3C" points="933,757 1160,751 1164,596 934,600"/>
+      <polygon class="room" data-id="4D" points="1405,609 1530,607 1535,482 1410,483"/>
+      <polygon class="room" data-id="2S" points="679,764 840,760 840,602 678,605"/>
+      <polygon class="room" data-id="lift" points="844,1084 921,1080 926,431 846,432"/>
+    </svg>
+    <button type="button" class="pin" data-id="3B" style="left:15.26%;top:44.84%" aria-label="Flat 3B, water through the ceiling">20 min</button>
+    <button type="button" class="pin" data-id="2D" style="left:41.62%;top:55.88%" aria-label="Flat 2D, no heating and a small baby">3 hours</button>
+    <button type="button" class="pin" data-id="1S" style="left:25.00%;top:71.20%" aria-label="The street door will not lock">by dark</button>
+    <button type="button" class="pin" data-id="3C" style="left:33.32%;top:44.17%" aria-label="Flat 3C, dark kitchen and a warm fridge">10 hours</button>
+    <button type="button" class="pin" data-id="4D" style="left:50.56%;top:33.19%" aria-label="Flat 4D, a pigeon in the geranium">2 days</button>
+    <button type="button" class="pin" data-id="2S" style="left:24.22%;top:44.61%" aria-label="The stairs, the light goes out">3 days</button>
+    <button type="button" class="pin" data-id="lift" style="left:30.14%;top:56.60%" aria-label="The lift, two people inside">now</button>
+  </div>
+  </div>
+  <section class="job" id="open" tabindex="-1" aria-labelledby="what">
+    <div class="look" data-id="3B">
+      <img id="look" src="look/3b.webp" width="1200" height="750" alt="A kitchen with water pouring from the ceiling into a red tub, and someone with both arms up.">
+      <img id="mended" src="look/3b-mended.webp" width="1200" height="750" alt="">
+      <svg class="splash" viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="fall"><path d="M652 112L652 525"/><path d="M691 115L689 521"/><path d="M607 109L607 529"/><path d="M737 110L734 588"/><path d="M627 117L626 518"/></g><g class="rings"><ellipse cx="652" cy="529" rx="34" ry="8"/><ellipse cx="689" cy="525" rx="34" ry="8"/><ellipse cx="607" cy="533" rx="34" ry="8"/></g></svg>
+      <svg class="glow" viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="398" cy="569" r="150"/></svg>
+      <p class="soon" id="soon" role="status">Worse in 20 minutes</p>
+    </div>
+    <div class="words">
+      <p class="where" id="where">Flat 3B, 12 minutes ago</p>
+      <h2 id="what">Water is coming through the ceiling</h2>
+      <blockquote id="words">It started above the cooker and now it is running down the light. I have put the big tub under it.</blockquote>
+      <p class="facts" id="facts">The bath above, in 4B, is running over. They are away until Sunday and you hold their key.</p>
+      <p class="ask">What do you want to do?</p>
+      <div class="answers" id="answers"><button type="button"><b>Shut the water and go in with the key</b><span>Four flats without water for an hour</span></button><button type="button"><b>Send the plumber on call</b><span>There in 40 minutes, €180</span></button><button type="button"><b>Ring 4B first</b><span>Nothing is shut until they pick up</span></button></div>
+    </div>
+    <p class="news" id="news" hidden><button type="button" id="jump">Something worse came in: two people in the lift</button></p>
+  </section>
+  <section class="next" aria-labelledby="nh">
+    <h2 id="nh">After that</h2>
+    <ol id="next"><li>Flat 2D, no heating</li><li>The street door will not lock</li><li>Flat 3C, dark kitchen</li><li>Flat 4D, a pigeon</li><li>The stair light</li></ol>
+  </section>
   <p class="undo" id="undo" role="status" hidden><span></span> <button type="button">Take it back</button></p>
 </main>
 <footer>
-  <p>Fable Street is imaginary, and so is everyone behind its windows.</p>
+  <p>Fable Street is imaginary, and so is everyone who lives in it.</p>
   <p><a href="../../">Volume 2</a></p>
 </footer>
 </body>

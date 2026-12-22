@@ -1,95 +1,147 @@
+import { waiting, lift } from './requests.js';
+
 const $ = (q) => document.querySelector(q);
-const waiting = [
-  { flat: '3B', harm: 20, since: '12 minutes ago', what: 'Water is coming through the ceiling', short: 'water through the ceiling', words: 'It started above the cooker and now it is running down the light. I have put the big pan under it.', facts: 'Flat 4B above is away until Sunday. You hold their key.', answers: [['Shut the riser and go in with the key', 'Water off for six flats, about an hour'], ['Send the plumber on call', 'There in 40 minutes, \u20ac180'], ['Ring 4B first', 'Nothing is shut until they pick up']] },
-  { flat: '4F', harm: 240, since: 'since seven this morning', what: 'No heating, and a baby of three weeks', short: 'no heating, a small baby', words: 'The radiators are cold in every room. We have one fan heater and we are all living in the bedroom.', facts: 'The boiler serves 4E and 4F. 4E has not written.', answers: [['Bring two heaters up now, engineer at four', 'Both heaters are in the cellar'], ['Engineer now, at the call-out price', 'There in an hour, \u20ac240'], ['Ask 4E whether theirs is cold too', 'Tells you if it is the boiler']] },
-  { flat: '1A', harm: 420, since: 'an hour ago', what: 'The street door will not lock', short: 'the street door will not lock', words: 'The key turns all the way round and nothing happens. I noticed because it was open when I got home.', facts: 'It has to lock before dark, which is at 15:38.', answers: [['Locksmith before three', '\u20ac95, new cylinder, 30 keys to hand out'], ['Fit the spare cylinder yourself', 'It is in the drawer; the old keys still work'], ['Put a note on the door tonight', 'The house stays open']] },
-  { flat: '2D', harm: 600, since: 'an hour and a half ago', what: 'The sockets in the kitchen are dead', short: 'dead sockets, a warm fridge', words: 'Lights are fine. The fridge is off and it is full, we have people coming on Wednesday.', facts: 'The kitchen ring has its own fuse in the hall.', answers: [['Talk them through the fuse by phone', 'Five minutes, works two times in three'], ['Send the electrician today', '\u20ac110'], ['Lend them the cellar fridge', 'Buys a day']] },
-  { flat: '5C', harm: 2900, since: 'yesterday', what: 'A pigeon has moved in on the balcony', short: 'a pigeon on the balcony', words: 'She is sitting on two eggs in my geranium. I do not mind, but the neighbour does.', facts: 'Nobody may move a nest with eggs in it.', answers: [['Leave her, and tell the neighbour why', 'About four weeks'], ['Put a tray under the pot', 'Keeps 4C dry and quiet'], ['Ask the bird rescue', 'They answer on weekdays']] },
-  { flat: '2A', harm: 4300, since: 'yesterday', what: 'The hall light goes off too soon', short: 'the hall light', words: 'I get as far as the second landing and then I am standing in the dark with the shopping.', facts: 'The timer is set to 60 seconds.', answers: [['Set it to three minutes', 'A dial in the meter cupboard'], ['Fit a sensor on each landing', '\u20ac320 for five'], ['Do both', 'The dial today, the sensors in spring']] },
-  { flat: '5F', harm: 9000, since: 'on Friday', what: 'Could the bicycle room have a hook?', short: 'a hook for a bicycle', words: 'Only one, for a small bike. I can put it up myself if you say where.', facts: 'The left wall is brick, the right one is not.', answers: [['Yes, left wall, and thank you', 'Costs nothing'], ['Put up six while you are at it', '\u20ac42'], ['Ask at the house meeting', 'In February']] },
-];
-const LIFT = { flat: '3E', harm: 5, since: 'just now', what: 'The lift has stopped with two people in it', short: 'two people in the lift', words: 'We are between two and three. We are fine, but one of us has a train.', facts: 'Released by hand from the top floor in about four minutes.', answers: [['Go up and release them', 'You know how; the crank is behind the door'], ['Call the lift company', 'There in 25 minutes, free'], ['Talk to them while somebody else goes', 'The intercom works']] };
-let open = waiting[0], answered = 0, last = null, timer = 0, arrived = false;
+const COUNT = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven'];
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const queue = [...waiting], log = [];
+let open = queue[0], last = null, forget = 0, turning = 0, arrived = false;
 
-const soon = (m) => (m < 60 ? `breaks more in ${m} minutes` : m < 1500 ? `can wait ${Math.round(m / 60)} hours` : `can wait ${Math.round(m / 1440)} days`);
-const sorted = () => [...waiting].sort((a, b) => a.harm - b.harm);
+function bringNight() {
+  if ($('.night')) return;
+  const night = Object.assign(new Image(2800, 1350), { alt: '', className: 'night', src: 'house/night.webp' });
+  $('.over').before(night);
+}
 
-function render() {
-  const rest = sorted().filter((r) => r !== open), panel = $('#open');
-  document.body.classList.toggle('is-done', !open);
-  $('meta[name="theme-color"]').content = open ? '#ffb9c6' : '#2a1240';
-  $('#left').textContent = waiting.length;
-  $('#lefts').textContent = 'waiting';
-  $('#flat').textContent = open ? `Flat ${open.flat}, ${open.since}` : `${answered} answered since noon`;
-  $('#what').textContent = open ? open.what : 'Nobody is waiting';
-  $('#words').textContent = open ? open.words : 'The house was last this quiet on the third of November. Leave the phone on.';
-  $('#facts').textContent = open ? open.facts : '';
-  $('#answers').replaceChildren(...(open ? open.answers : []).map(([label, note], i) => {
-    const button = document.createElement('button'), b = document.createElement('b'), span = document.createElement('span');
+const sorted = () => [...queue].sort((a, b) => a.harm - b.harm);
+const rooms = (r) => [r.room, ...(r.also ?? [])];
+const make = (tag, text, name) => { const node = document.createElement(tag); if (text) node.textContent = text; if (name) node.className = name; return node; };
+const picture = (id, mended) => `look/${id.toLowerCase()}${mended ? '-mended' : ''}.webp`;
+
+const pins = new Map([...document.querySelectorAll('.pin')].map((pin) => [pin.dataset.id, pin]));
+const outlines = new Map([...document.querySelectorAll('.room')].map((room) => [room.dataset.id, room]));
+
+function showHouse() {
+  for (const r of [...waiting, lift]) {
+    const here = queue.includes(r), pin = pins.get(r.id), outline = outlines.get(r.id);
+    pin.hidden = !here;
+    pin.classList.toggle('is-open', r === open);
+    pin.setAttribute('aria-current', r === open);
+    outline.classList.toggle('is-waiting', here);
+    outline.classList.toggle('is-open', r === open);
+    for (const room of rooms(r)) document.querySelector(`.tile[data-room="${room}"]`)?.classList.toggle('is-on', r === lift ? here : !here);
+  }
+  $('.pour').classList.toggle('is-dry', !queue.includes(waiting[0]));
+}
+
+function showLook() {
+  $('#look').src = picture(open.id);
+  $('#look').alt = open.picture;
+  $('#mended').src = picture(open.id, true);
+  $('#mended').alt = '';
+  $('.look').classList.remove('is-mended');
+  $('.look').dataset.id = open.id;
+  $('#soon').textContent = open.soon;
+}
+
+function showJob() {
+  $('#where').textContent = `${open.where}, ${open.since}`;
+  $('#what').textContent = open.what;
+  $('#words').textContent = open.words;
+  $('#facts').textContent = open.facts;
+  $('#answers').replaceChildren(...open.answers.map(([label, note], i) => {
+    const button = make('button'), key = make('kbd', String(i + 1));
     button.type = 'button';
-    b.textContent = label;
-    span.textContent = note;
-    button.append(b, span);
+    key.setAttribute('aria-hidden', 'true');
+    button.append(key, make('b', label), make('span', note));
     button.addEventListener('click', () => answer(i));
     return button;
   }));
-  $('#nh').textContent = rest.length ? 'After that, by what breaks first' : open ? 'Nothing after that' : '';
-  $('#queue').replaceChildren(...rest.slice(0, 4).map((r) => {
-    const li = document.createElement('li'), button = document.createElement('button'), small = document.createElement('small');
+}
+
+function showNext() {
+  const rest = sorted().filter((r) => r !== open);
+  $('#nh').textContent = !open ? 'What you settled' : rest.length ? 'After that' : 'Nothing after that';
+  $('#next').replaceChildren(...(open ? rest.map((r) => {
+    const li = make('li'), button = make('button');
     button.type = 'button';
-    button.textContent = `${r.flat}, ${r.short}`;
-    small.textContent = soon(r.harm);
+    button.append(make('b', r.left), make('span', r.short));
     button.addEventListener('click', () => turnTo(r));
-    li.append(button, small);
+    li.append(button);
     return li;
-  }));
-  const worse = open && rest[0] && rest[0].harm < open.harm && rest[0] === LIFT;
-  $('#news').hidden = !worse;
-  for (const win of document.querySelectorAll('.win')) {
-    const r = waiting.find((x) => x.flat === win.dataset.flat);
-    win.classList.toggle('is-lit', Boolean(r));
-    win.classList.toggle('is-open', Boolean(r) && r === open);
-    if (r) { win.setAttribute('tabindex', 0); win.setAttribute('role', 'button'); win.setAttribute('aria-label', `Flat ${r.flat}, ${r.short}`); } else for (const name of ['tabindex', 'role', 'aria-label']) win.removeAttribute(name);
-  }
-  panel.classList.remove('is-leaving');
+  }) : log.map(({ request, i }) => {
+    const li = make('li');
+    li.append(make('b', request.where.replace(/, .*/, '')), make('span', request.answers[i][0]));
+    return li;
+  })));
+}
+
+function render() {
+  const n = queue.length, done = !open;
+  document.body.classList.toggle('is-done', done);
+  document.body.classList.remove('is-settling');
+  $('meta[name="theme-color"]').content = done ? '#2a1240' : '#ffb9c6';
+  $('#lead').textContent = done ? 'Nobody is waiting' : `${COUNT[n]} ${n === 1 ? 'repair is' : 'repairs are'} waiting`;
+  $('#how').textContent = done ? `${log.length} settled since noon, and every light is on because somebody is home.` : 'Worst first. Open a room to see what is wrong, then choose how to fix it.';
+  $('#open').hidden = done;
+  $('#again').hidden = !done;
+  $('#news').hidden = !(open && open !== lift && queue.includes(lift));
+  showHouse();
+  showNext();
+  if (done) return;
+  showLook();
+  showJob();
 }
 
 function turnTo(next) {
+  clearTimeout(turning);
   open = next;
   $('#open').classList.add('is-leaving');
-  setTimeout(render, 160);
+  turning = setTimeout(() => {
+    render();
+    $('#open').classList.remove('is-leaving');
+    if (next && matchMedia('(max-width: 1080px)').matches) $('#open').scrollIntoView({ block: 'start', behavior: calm.matches ? 'instant' : 'smooth' });
+  }, 170);
 }
 
 function answer(i) {
-  if (!open || $('#open').classList.contains('is-leaving')) return;
-  last = { request: open, label: open.answers[i][0] };
-  waiting.splice(waiting.indexOf(open), 1);
-  answered += 1;
-  $('#undo span').textContent = `${last.request.flat}: ${last.label}`;
+  if (!open || document.body.classList.contains('is-settling')) return;
+  const request = open;
+  last = { request, i };
+  queue.splice(queue.indexOf(request), 1);
+  log.push(last);
+  bringNight();
+  document.body.classList.add('is-settling');
+  $('.look').classList.add('is-mended');
+  $('#look').alt = '';
+  $('#mended').alt = request.mended;
+  $('#soon').textContent = request.answers[i][2];
+  showHouse();
+  $('#undo span').textContent = `${request.where.replace(/, .*/, '')}: ${request.answers[i][0].toLowerCase()}`;
   $('#undo').hidden = false;
-  clearTimeout(timer);
-  timer = setTimeout(() => { $('#undo').hidden = true; last = null; }, 10000);
-  turnTo(sorted()[0] || null);
-  if (answered === 2 && !arrived) setTimeout(() => { arrived = true; waiting.push(LIFT); render(); }, 4000);
+  clearTimeout(forget);
+  forget = setTimeout(() => { $('#undo').hidden = true; last = null; }, 10000);
+  clearTimeout(turning);
+  turning = setTimeout(() => turnTo(sorted()[0] ?? null), 2400);
+  if (log.length === 2 && !arrived) setTimeout(() => { arrived = true; if (!open) return; queue.push(lift); if (document.body.classList.contains('is-settling')) showHouse(); else render(); }, 6000);
 }
 
-$('#undo button').addEventListener('click', () => {
+function takeBack() {
   if (!last) return;
-  waiting.push(last.request);
-  answered -= 1;
+  queue.push(last.request);
+  log.splice(log.indexOf(last), 1);
   $('#undo').hidden = true;
+  document.body.classList.remove('is-settling');
   turnTo(last.request);
   last = null;
-});
-$('#jump').addEventListener('click', () => turnTo(LIFT));
-for (const win of document.querySelectorAll('.win')) {
-  const go = () => { const r = waiting.find((x) => x.flat === win.dataset.flat); if (r) turnTo(r); };
-  win.addEventListener('click', go);
-  win.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); go(); } });
 }
+
+for (const r of [...waiting, lift]) for (const node of [pins.get(r.id), outlines.get(r.id)]) node.addEventListener('click', () => { if (queue.includes(r) && r !== open) turnTo(r); });
+$('#undo button').addEventListener('click', takeBack);
+$('#jump').addEventListener('click', () => turnTo(lift));
+$('#again').addEventListener('click', () => { queue.splice(0, queue.length, ...waiting); log.length = 0; arrived = false; turnTo(queue[0]); });
 addEventListener('keydown', (event) => {
-  if (event.target.closest('input, textarea') || event.metaKey || event.ctrlKey || event.altKey) return;
+  if (event.metaKey || event.ctrlKey || event.altKey) return;
   if (['1', '2', '3'].includes(event.key)) answer(+event.key - 1);
-  if (event.key.toLowerCase() === 'z' && last) $('#undo button').click();
+  if (event.key.toLowerCase() === 'z') takeBack();
 });
 render();

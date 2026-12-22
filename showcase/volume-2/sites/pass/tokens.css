@@ -1,5 +1,6 @@
 :root {
   color-scheme: light;
-  --sky: #ffb9c6; --ink: #35102f; --soft: #6a2f56; --wall: #35102f; --dark: #57234c; --lit: #ffdb4d; --paper: #fff3f0; --red: #c21f3a; --gutter: clamp(1rem, 3.6vw, 3.6rem);
+  --sky: #ffb9c6; --ink: #35102f; --soft: #6a2f56; --lit: #ffdb4d; --paper: #fff7f2; --blush: #ffe3e2; --red: #c21f3a; --street: linear-gradient(90deg, #ffa2b5, #ff9cb0 55%, #ec899b); --on-street: #35102f; --gutter: clamp(1rem, 3.2vw, 3rem);
   scrollbar-color: var(--ink) transparent; scrollbar-width: thin;
 }
+.is-done { --sky: #2a1240; --ink: #ffe9e4; --soft: #d9b3d2; --paper: #3b1d55; --blush: #532b70; --street: linear-gradient(90deg, #2e143d, #2b1138 50%, #1e0b2c); --on-street: #ffe9e4; color-scheme: dark; }
