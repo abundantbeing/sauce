@@ -7,6 +7,8 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { tally } from './tally.mjs';
 import { BROWSER_TEXT_SIZE, CHEAP, DEVICES, LARGER, PAGE_TEXT_SIZE, flatten, ignoresSetting, lines, ranges, scaleRoot, walk, whenLarger } from './between.mjs';
+import { decode } from './png.mjs';
+import { judge, pickMarker, say } from './ink.mjs';
 
 const HELP = `sauce-responsive sweep: load a page at every width and theme in headless Chrome, run the
 audit, and save screenshots and a report. Node 22+ (it uses the built-in WebSocket); no
@@ -31,6 +33,9 @@ packages to install. Talks to Chrome over the DevTools protocol directly.
   --wait-for   a script expression to wait for (up to 30s) before the page is scrolled and shot,
                for a hero that plays out on load: --wait-for "document.body.dataset.ready"
 
+Words over a photograph, a film, a canvas or a gradient are read against the real pixels behind them
+(picture-contrast): the share of the letters that falls under 3 to 1, where, and what would fix it.
+
 Every run also reports what blocks a render: a script that throws (page-error) and a file that fails
 to load, a 404 included (request-failed), as FAIL; an error written to the console as WARN.
 
@@ -40,6 +45,7 @@ at 1024px and below it gets a finger (pointer: coarse, hover: none).
 Exit code 1 when any FAIL is found.`;
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
+const INK_STOPS = 8;
 const HEIGHTS = { 1920: 1080, 1440: 900, 1280: 800, 1024: 768, 834: 1112, 768: 1024, 430: 932, 414: 896, 390: 844, 375: 812, 360: 780, 320: 640 };
 
 function args() {
@@ -152,6 +158,7 @@ async function main() {
   const o = args();
   const auditSrc = await fs.readFile(path.join(HERE, 'audit.js'), 'utf8');
   const marksSrc = await fs.readFile(path.join(HERE, 'marks.js'), 'utf8');
+  const inkSrc = await fs.readFile(path.join(HERE, 'ink-page.js'), 'utf8');
   const out = path.resolve(o.out);
   await fs.mkdir(out, { recursive: true });
   const { cdp, proc, dir, ws } = await launch(findChrome(o.chrome), o.chromeArgs);
@@ -284,6 +291,35 @@ async function main() {
     return files;
   }
 
+  const picture = async () => decode(Buffer.from((await cdp.send('Page.captureScreenshot', { format: 'png' }, s)).data, 'base64'));
+
+  async function overPictures(report) {
+    await evaluate(inkSrc);
+    const worst = new Map();
+    for (const y of await evaluate(`__sauceInk.stops(${INK_STOPS})`) || []) {
+      const texts = await evaluate(`__sauceInk.hold(${y})`) || [];
+      try {
+        if (!texts.length) continue;
+        const shown = await picture();
+        await evaluate("__sauceInk.paint('transparent')");
+        const hidden = await picture();
+        const scale = hidden.width / report.width;
+        const marker = pickMarker(hidden, texts.flatMap(t => t.rects), scale);
+        await evaluate(`__sauceInk.paint('rgb(${marker.join(', ')})')`);
+        const shots = { shown, hidden, marked: await picture(), marker };
+        for (const text of texts) {
+          const found = judge(shots, text, { scale });
+          const key = `${text.at}|${text.text}`;
+          if (found?.level && found.share > (worst.get(key)?.found.share ?? 0)) worst.set(key, { text, found });
+        }
+      } finally { await evaluate('__sauceInk.release()'); }
+    }
+    for (const { text, found } of worst.values()) {
+      (found.level === 'FAIL' ? report.fails : report.warns).push({ rule: 'picture-contrast', msg: say(text, found), at: text.at, share: found.share, worst: found.worst });
+    }
+    await evaluate("scrollTo({ top: 0, behavior: 'instant' }); new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))");
+  }
+
   const runs = [];
   let deskLinks;
 
@@ -363,6 +399,7 @@ async function main() {
       await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: Math.round(w / 2), y: Math.round(h / 2) }, s);
       const name = `${w}x${h}-${theme}`;
       const shots = await shoot(name);
+      await overPictures(report);
       report.summary = report.summary.replace(/\d+ FAIL/, `${report.fails.length} FAIL`).replace(/\d+ WARN/, `${report.warns.length} WARN`);
       runs.push({ name, report, shots });
       console.log(`${report.fails.length ? 'FAIL' : 'ok  '} ${report.summary}${tally(report.fails)}`);
