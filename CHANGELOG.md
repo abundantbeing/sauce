@@ -2,7 +2,6 @@
 
 ## Unreleased
 
-- **Drawn bars that show (sauce-scrollbar):** the kit's own plain bar was switched off in Chrome and Edge by a line meant for Firefox, so people saw the system bar with its arrows. It shows now, in panels and code blocks too, all eight Volume 2 dashboards have one of their own, and a check (`scrollbar-wins`) keeps it that way.
 - **Words under a panel (sauce-responsive):** the sweep fails a line whose end runs under the piece beside it (`half-hidden`), and says which piece and by how much.
 
 ## 1.5.0
@@ -54,6 +53,7 @@ Every build is now dealt from the trade it is for, dashboards start from a quest
 - A page with pictures embedded in it used to hang the scan. It now takes a blink.
 - Every dealt palette carries its own words at 4.5 to 1, mid-tone grounds included. Some reds and oranges used to turn the ink white and fall short.
 - The installers say what they linked, name the closest match for a mistyped skill, and end with an error when nothing was linked. They run on the bash a Mac ships with.
+- The scrollbar kit's own plain bar shows in Chrome and Edge. A line meant for Firefox switched it off there, so people saw the system bar with its arrows.
 - Fieldcase, Tide, Sinter and Saltbox open a phone menu, and Switchyard's plan is in its own. Every demo keeps every link of its header in reach on a phone.
 - Fieldcase drops its numbered labels and small capitals.
 - Links to every gallery site show a picture when they are shared.
