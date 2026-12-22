@@ -52,8 +52,10 @@ select{max-width:46%;border:1px solid #758068;padding:3px 8px;background:#2c382a
 .part button:not(:disabled):hover,.move button:not(:disabled):hover{background:#414d38}
 .part button[aria-pressed=true]{background:var(--positive);color:var(--read)}
 .part button[aria-pressed=true]:hover{background:#f0f3cb}
-.part .select-part{display:flex;align-items:center;justify-content:space-between;gap:9px;font-size:14px;font-weight:720}
-.part .inline-size{font-size:13px;font-weight:530;white-space:nowrap}
+.part .select-part{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:720}
+.swatch{flex:none;width:16px;height:13px;border:1px solid var(--read);border-radius:3px}
+.swatch[data-round]{width:14px;height:14px;margin-inline:1px;border-radius:50%}
+.part .inline-size{margin-left:auto;font-size:13px;font-weight:530;white-space:nowrap}
 .part .toggle-part{text-align:center;border-left:1px solid var(--rule);color:var(--muted);font-size:13px;font-weight:660}
 .work-actions{padding:14px 15px 17px;margin-top:auto}
 .action-description{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}

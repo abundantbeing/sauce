@@ -44,7 +44,11 @@
     row.className='part'
     const main=document.createElement('button')
     main.className='select-part';main.type='button';main.dataset.id=id
-    main.append(partIndex[id].name)
+    const swatch=document.createElement('i')
+    swatch.className='swatch'
+    swatch.style.backgroundColor=partIndex[id].color
+    swatch.toggleAttribute('data-round',partIndex[id].profile==='lens')
+    main.append(swatch,partIndex[id].name)
     const w=document.createElement('span')
     w.className='inline-size';w.textContent=partIndex[id].w+' × '+partIndex[id].h
     main.append(w)
@@ -80,7 +84,13 @@
     host.append(tag)
     return tag
   }
-  const color={line:'#6d7f63',plate:'#2a3829',mat:'#1a261b',dashes:'#869577',text:'#ced6b8',ink:'#182116',selected:'#e2eaac',error:'#ff9870'}
+  const smallestType=13
+  const typeSize=(preferred)=>Math.max(preferred,smallestType*svg.viewBox.baseVal.width/(svg.clientWidth||svg.viewBox.baseVal.width))
+  const color={line:'#6d7f63',plate:'#2a3829',board:'#202c22',mat:'#1a261b',dashes:'#869577',text:'#ced6b8',ink:'#182116',selected:'#e2eaac',error:'#ff9870'}
+  const symbols={
+    battery:'M3 -11L-7 2H0L-3 11L7 -2H0Z',
+    media:'M-8 -11H4L9 -6V11H-8ZM-3 -11V-5M2 -11V-6'
+  }
   function plateLayer(){
     svg.replaceChildren()
     const defs=add(svg,'defs',{})
@@ -89,15 +99,20 @@
     add(svg,'rect',{x:0,y:0,width:420,height:280,rx:11,fill:color.mat,stroke:color.line,'stroke-width':1.2})
     add(svg,'rect',{x:12,y:12,width:396,height:256,rx:4,fill:'url(#rule-grid)',stroke:color.dashes,'stroke-width':1,'stroke-dasharray':'4 4'})
     line(svg,color.line,.7,'M0 -7V-14H420V-7M423 0H432V280H423')
-    add(svg,'text',{x:210,y:-4,'text-anchor':'middle',fill:color.text,'font-size':9},'420 mm')
-    add(svg,'text',{x:435,y:140,transform:'rotate(90 435 140)','text-anchor':'middle',fill:color.text,'font-size':9},'280 mm')
-    add(svg,'text',{x:12,y:292,fill:color.text,'font-size':8,'font-weight':640},'0,0 AT TRAY TOP LEFT')
+    const note=typeSize(9)
+    const onLine={'text-anchor':'middle',fill:color.text,'font-size':note,'paint-order':'stroke',stroke:color.board,'stroke-width':note*.8}
+    add(svg,'text',{x:210,y:note*.35-14,...onLine},'420 mm')
+    add(svg,'text',{x:432,y:140,transform:'rotate(90 432 140) translate(0 '+note*.35+')',...onLine},'280 mm')
+    add(svg,'text',{x:12,y:291+note*.35,fill:color.text,'font-size':note,'font-weight':640},'0,0 at top left')
     line(svg,color.text,.8,'M360 291H410M360 288V294M410 288V294')
-    add(svg,'text',{x:352,y:294,'text-anchor':'end',fill:color.text,'font-size':8},'50 mm')
-    if(!pieces.length)add(svg,'text',{x:210,y:144,'text-anchor':'middle',fill:color.text,'font-size':14},'Add a piece from Equipment.')
+    add(svg,'text',{x:352,y:291+note*.35,'text-anchor':'end',fill:color.text,'font-size':note},'50 mm')
+    if(!pieces.length)add(svg,'text',{x:210,y:144,'text-anchor':'middle',fill:color.text,'font-size':typeSize(14)},'Add a piece from Equipment.')
   }
   function drawPart(host,p,mode={}){
     const g=partIndex[p.id], [w,h]=boxSize(p)
+    const name=g.profile==='recorder'&&w<85?'Audio':g.profile[0].toUpperCase()+g.profile.slice(1)
+    const labelSize=typeSize(11)
+    const named=name.length*labelSize*.6<=w-12
     const fill=mode.invalid?color.error : mode.mark ? color.selected : g.color
     const node=add(host,'g',{transform:'translate('+p.x+' '+p.y+')','data-part':p.id})
     add(node,'rect',{x:0,y:0,width:w,height:h,rx:g.r,fill,stroke:mode.mark?'#fff5ce':color.line,'stroke-width':mode.mark?1.8:1})
@@ -108,12 +123,12 @@
       add(node,'circle',{cx:w/2,cy:h/2,r:Math.min(w,h)*.31,stroke:color.ink,'stroke-width':.85,'stroke-opacity':.64,fill:'none'})
       add(node,'circle',{cx:w/2,cy:h/2,r:Math.min(w,h)*.36,stroke:color.ink,'stroke-width':.85,'stroke-opacity':.64,fill:'none'})
       line(node,color.ink,.75,p.turn?'M13 21H21V25H29V21H37':'M12 14H23V10H32V14H39')
-    }else{
+    }else if(named){
       const little=Math.round(w*.27), base=(w-little)/2
       line(node,color.ink,.8,'M'+base+' 10h'+little)
     }
-    const labelSize=Math.min(11,Math.floor(w/6))
-    add(node,'text',{x:w/2,y:h/2+labelSize*.33,'text-anchor':'middle',fill:color.ink,'font-size':labelSize,'font-weight':800,'paint-order':'stroke',stroke:fill,'stroke-width':4},g.code+' / '+(g.profile==='recorder'&&w<85?'AUDIO':g.profile.toUpperCase()))
+    if(named)add(node,'text',{x:w/2,y:h/2+labelSize*.35,'text-anchor':'middle',fill:color.ink,'font-size':labelSize,'font-weight':760,'paint-order':'stroke',stroke:fill,'stroke-width':4},name)
+    else if(symbols[g.profile])add(node,'path',{d:symbols[g.profile],transform:'translate('+w/2+' '+h/2+')',fill:'none',stroke:color.ink,'stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round'})
     return node
   }
   function board(){
@@ -306,6 +321,7 @@
   addEventListener('resize',scrollMark,{passive:true})
   new ResizeObserver(scrollMark).observe(document.body)
   document.documentElement.dataset.enabled=''
+  new ResizeObserver(board).observe(svg)
   update()
   state(pieces.length?'Layout ready. Select a piece to move it.':'Empty case. Add equipment to begin.')
 })()
