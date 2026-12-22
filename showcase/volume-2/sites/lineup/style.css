@@ -26,7 +26,7 @@ h1 { font-size: clamp(1.9rem, 4.1vw, 3.9rem); font-weight: 880; font-stretch: 11
 .lane + .lane::before, .lane:last-child::after { content: ""; position: absolute; left: 0; right: 0; height: 7px; background: radial-gradient(circle at 7px 50%, var(--rope) 0 5px, transparent 5.6px) 0 0 / 14px 7px, var(--water); top: -3px; z-index: 2; pointer-events: none; }
 .lane:nth-child(odd)::before { background: radial-gradient(circle at 7px 50%, var(--tile) 0 5px, transparent 5.6px) 0 0 / 14px 7px, var(--water); }
 .lane:last-child::after { display: none; }
-.water { width: 100%; display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) 9.5rem; align-items: center; padding: 0 var(--gutter); height: clamp(3.3rem, 7.1vh, 4.4rem); }
+.water { width: 100%; display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) 9.5rem; align-items: center; padding: 0 var(--gutter); height: clamp(3.3rem, 8.4vh, 5.6rem); }
 .water:hover .who { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: .1em; }
 .water:focus-visible { outline-offset: -6px; }
 .who { font-weight: 800; font-stretch: 112%; font-size: 1.1875rem; letter-spacing: -.01em; }
