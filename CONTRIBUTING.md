@@ -35,12 +35,16 @@ Write code with no comments: names say what it does, usage goes in a script's `-
 2. Take the idea from a physical world that fits an industry, and name the category template it replaces.
 3. Give it a light and a dark palette, both passing `contrast.py`.
 4. Write its header, phone menu, footer, rail skin (in `skills/sauce-scrollbar/kit/skins.css`) and second scrollbar type.
-5. Generate its sample with the pack's own pipeline (`sauce_gen.py`, then `sauce_art.py`), and run `scripts/index.py` to add it to the library.
+5. Generate its sample with the pack's own pipeline (`sauce_gen.py`, then `sauce_art.py`), run `scripts/index.py` to add it to the library, and add its row to `docs/styles.md`.
 6. Check it in the specimen and the board at 1440 and 390.
 
 ## Adding a scrollbar skin or type
 
-Skins live in `skills/sauce-scrollbar/kit/skins.css` (the rail) and `kit/types.css` (the other types); new types go in `kit/types.js`. Native scrolling stays in charge, the bar never runs under the header, grab areas are 44px, reduced motion gets no easing, and high-contrast mode gets the system bar back. Add it to the gallery at `skills/sauce-scrollbar/examples/gallery.html`.
+Skins live in `skills/sauce-scrollbar/kit/skins.css` (the rail) and `kit/types.css` (the other types); new types go in `kit/types.js`. Native scrolling stays in charge, the bar never runs under the header, grab areas are 44px, reduced motion gets no easing, and high-contrast mode gets the system bar back. Add it to the gallery at `skills/sauce-scrollbar/examples/gallery.html` and a new type to the table in `docs/scrollbars.md`.
+
+## Changing the docs
+
+The README is the short tour: the pictures, one line for each thing, and links. Detail goes on its page in `docs/`, in one place only. `readme-short` in the check holds it to that.
 
 ## The rules
 
