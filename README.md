@@ -169,7 +169,7 @@ Ten briefs, ten interactive websites made with Sauce. Fold a chair, separate an 
 Nobody opens a dashboard to look at a dashboard. They open it to find something out, so `sauce-app` starts there: the dealer knows nineteen questions a working day begins with, and the question decides what the screen looks like. No row of number cards over two charts and a sidebar. Eight of them are here, all working, all invented.
 
 <p align="center">
-  <a href="https://abundantbeing.github.io/sauce/showcase/volume-2/"><img src="showcase/volume-2/share.jpg" width="1200" height="630" alt="Volume 2: bands of colour, each asking one question in its own lettering beside the dashboard that answers it"></a>
+  <a href="https://abundantbeing.github.io/sauce/showcase/volume-2/"><img src="showcase/volume-2/share.jpg" width="1200" height="630" alt="Volume 2: the words Eight dashboards, eight first questions, above small pictures of all eight"></a>
 </p>
 
 | Dashboard | It answers | Try it |
