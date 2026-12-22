@@ -1,6 +1,6 @@
 ---
 name: sauce-dither-print
-description: Use when a character, mascot, face, logo, product shot or big figure should feel printed and alive on a web page - cards that stack as you scroll, stat tiles, a call-to-action ticket, team or founder cards, a "portrait developing" moment. The picture is printed in two colours as an 8 by 8 Bayer dither, starts as a cloud of loose dots, flies together as its card scrolls into place, then turns over dot by dot to a second picture (a happy face, a solid ink) with a little hop. Also use when someone asks for "dithered cards", "pixel faces that form", "a face that assembles as you scroll", "make the friend smile when the card lands" or "numbers that print in".
+description: Use when a character, face, logo, product or big figure should feel printed and alive - cards that stack on scroll, stat tiles, a ticket, team cards. The picture is an 8 by 8 Bayer dither that starts as loose dots, comes together as its card lands, and turns over to a second picture. Also for "dithered cards" or "pixel faces that form".
 ---
 
 # Sauce dither print
@@ -52,13 +52,9 @@ Not for: body copy, anything that has to be read while it moves, logos that must
 </script>
 ```
 
-`ditherPrint(frame, options)` puts a canvas inside the frame and returns `{ set(p), smile(on), hop(), destroy() }`. Options: `calm` and `happy` (a URL, an image, a canvas, or a function `(ctx, w, h)` that draws into the grid), or `text` for words; `ink`; `light`; `zoom` (look into the middle of a still that has room around it, 1.3 for a sun with rays); `seed` (each print scatters differently, the same way every time); `cell`; `lazy`. The frame's `data-dp` reads `forming`, `whole` or `happy`, which the caption's CSS follows. `scrollProgress(el, { end, onProgress })` is a library-free scroll reading; with GSAP use a ScrollTrigger from `'top bottom'` to the sticky top instead (`references/recipes.md`).
+It returns `{ set(p), smile(on), hop(), destroy() }`; the options, the scroll reading and what makes a picture print well are in `references/kit.md`, GSAP and a check of the still in `references/recipes.md`.
 
 Demo: serve the repository root and open `/skills/sauce-dither-print/examples/stack.html`: three rule cards that stack, a bear, a cat and a ghost drawn in code that form and smile, then three figures that print in.
-
-## Pictures that print well
-
-A character with a pale body, a darker outline and solid dark eyes prints best: the body becomes a light texture or nothing, the outline a dotted edge, the eyes solid with their glints left as holes. For the second picture, closed or curved eyes (`^ ^`) read at 80 dots; small details (a mouth, freckles) vanish. Render both states from the same camera so the outline does not move. A transparent background is required (the alpha is the shape). Check the print at its real size before choosing: `references/recipes.md` has a ten-line Python check.
 
 ## Check
 
