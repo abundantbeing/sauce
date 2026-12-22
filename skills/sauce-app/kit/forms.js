@@ -141,26 +141,27 @@ function lanes(spec, W, H) {
       const late = Math.max(0, run.to - (run.due ?? run.to)), solid = run.to - late;
       shapes.push({ tag: 'rect', class: `sf-run${run.to <= now ? ' is-done' : run.from <= now ? ' is-on' : ''}`, x: round(x(run.from)) + 1, y: round(top), width: round(Math.max(3, x(solid) - x(run.from) - 2)), height: round(tall), rx: 3 });
       if (late) shapes.push({ tag: 'rect', class: 'sf-late', x: round(x(solid)) - 1, y: round(top), width: round(x(run.to) - x(solid)), height: round(tall), rx: 3 });
-      if (x(solid) - x(run.from) > (run.name || '').length * 7 + 14) shapes.push(text(x(run.from) + 9, top + tall / 2 + 4.5, run.name || '', run.from <= now && run.to > now ? 'in is-on' : 'in'));
+      const wide = (run.name || '').length * 7, starts = x(run.from) + 9, crossed = now != null && x(now) > starts - 6 && x(now) < starts + wide + 4, at = crossed ? x(now) + 8 : starts;
+      if (x(solid) - at > wide + 5) shapes.push(text(at, top + tall / 2 + 4.5, run.name || '', run.from <= now && run.to > now ? 'in is-on' : 'in'));
     }
   });
   const step = spec.step || (to - from) / 6;
   for (let t = from; t <= to + 1e-9; t += step) shapes.push(text(x(t), H - 6, spec.xFormat ? spec.xFormat(t) : String(t), 'axis', t === from ? 'start' : t >= to - 1e-9 ? 'end' : 'middle'));
   if (now != null) shapes.push({ tag: 'line', class: 'sf-now', x1: round(x(now)), x2: round(x(now)), y1: 0, y2: H - B });
   const show = (t) => (spec.xFormat ? spec.xFormat(t) : t);
-  return { shapes, table: { head: ['Lane', 'What', 'From', 'To', 'Late by'], rows: spec.lanes.flatMap((l) => l.runs.map((r) => [l.name, r.name || '', show(r.from), show(r.to), Math.max(0, r.to - (r.due ?? r.to)) || ''])) } };
+  return { shapes, table: { head: ['Lane', 'What', 'From', 'To', 'Late by'], rows: spec.lanes.flatMap((l) => l.runs.map((r) => [l.name, r.name || '', show(r.from), show(r.to), round(Math.max(0, r.to - (r.due ?? r.to))) || ''])) } };
 }
 
 function days(spec, W, H) {
   const { days: all, startsOn = 0 } = spec, columns = Math.ceil((all.length + startsOn) / 7), top = 20, left = 34;
-  const cell = Math.min((W - left) / columns, (H - top) / 7), inner = cell - 3;
+  const cell = Math.min((W - left) / columns, (H - top) / 7), inner = cell - 3, across = Math.min((W - left) / columns, cell * 2.4), wide = across - 3;
   const gapAt = all.findIndex((d) => !d.shut && d.full < (spec.gapUnder ?? 0.5));
   const shapes = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].flatMap((d, i) => (i % 2 ? [] : [text(0, top + i * cell + inner * 0.7, spec.weekdays?.[i] || d, 'axis')]));
   all.forEach((day, i) => {
-    const slot = i + startsOn, x = left + Math.floor(slot / 7) * cell, y = top + (slot % 7) * cell, fill = inner * clamp(day.full, 0, 1);
-    shapes.push({ tag: 'rect', class: `sf-day${day.shut ? ' is-shut' : ''}`, x: round(x), y: round(y), width: round(inner), height: round(inner), title: `${day.name}: ${day.shut ? 'closed' : `${Math.round(day.full * 100)}% full`}` });
-    if (fill && !day.shut) shapes.push({ tag: 'rect', class: `sf-full${day.full > 1 ? ' is-over' : day.full >= 0.98 ? ' is-full' : ''}`, x: round(x), y: round(y + inner - fill), width: round(inner), height: round(fill) });
-    if (i === gapAt) shapes.push({ tag: 'rect', class: 'sf-gap', x: round(x) - 2, y: round(y) - 2, width: round(inner) + 4, height: round(inner) + 4 });
+    const slot = i + startsOn, x = left + Math.floor(slot / 7) * across, y = top + (slot % 7) * cell, fill = inner * clamp(day.full, 0, 1);
+    shapes.push({ tag: 'rect', class: `sf-day${day.shut ? ' is-shut' : ''}`, x: round(x), y: round(y), width: round(wide), height: round(inner), title: `${day.name}: ${day.shut ? 'closed' : `${Math.round(day.full * 100)}% full`}` });
+    if (fill && !day.shut) shapes.push({ tag: 'rect', class: `sf-full${day.full > 1 ? ' is-over' : day.full >= 0.98 ? ' is-full' : ''}`, x: round(x), y: round(y + inner - fill), width: round(wide), height: round(fill) });
+    if (i === gapAt) shapes.push({ tag: 'rect', class: 'sf-gap', x: round(x) - 2, y: round(y) - 2, width: round(wide) + 4, height: round(inner) + 4 });
     if (day.month) shapes.push(text(x, 12, day.month, 'axis'));
   });
   return { shapes, gap: all[gapAt], table: { head: ['Day', 'Full'], rows: all.map((d) => [d.name, d.shut ? 'closed' : `${Math.round(d.full * 100)}%`]) } };

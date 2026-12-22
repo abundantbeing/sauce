@@ -61,3 +61,22 @@ test('the book names the next real gap and skips a day that is shut', () => {
 test('the causes add up to where the figure is now', () => {
   assert.ok(FORMS.causes(SPECS.causes, 600, 240).shapes.some((s) => s.text === '82'));
 });
+
+test('a name in a lane never sits under the line for now', () => {
+  const lane = (now) => FORMS.lanes({ from: 8, to: 18, now, lanes: [{ name: 'Press', runs: [{ from: 13, to: 17, name: 'soles' }] }] }, 700, 200).shapes;
+  const name = (shapes) => shapes.find((s) => s.text === 'soles').x, line = (shapes) => shapes.find((s) => s.class === 'sf-now').x1;
+  const crossed = lane(13.4), clear = lane(16);
+  assert.ok(name(crossed) > line(crossed));
+  assert.ok(name(clear) + 35 < line(clear));
+});
+
+test('lateness reads as a round figure in the table', () => {
+  const { table } = FORMS.lanes({ from: 8, to: 18, lanes: [{ name: 'Stitcher', runs: [{ from: 8, to: 14.6, due: 12.5, name: 'six pairs' }] }] }, 700, 200);
+  assert.equal(table.rows[0][4], 2.1);
+});
+
+test('a few weeks spread across the drawing instead of huddling in a corner', () => {
+  const widest = (weeks, W) => Math.max(...FORMS.days({ days: Array.from({ length: weeks * 7 }, (_, i) => ({ name: `day ${i}`, full: 0.7 })) }, W, 200).shapes.filter((s) => s.tag === 'rect').map((s) => s.x + s.width));
+  assert.ok(widest(4, 520) > 260);
+  for (const weeks of [2, 4, 9, 30]) assert.ok(widest(weeks, 340) <= 342, `${weeks}`);
+});
