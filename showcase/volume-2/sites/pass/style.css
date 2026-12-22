@@ -124,6 +124,14 @@ footer a { color: inherit; font-weight: 700; text-underline-offset: .2em; white-
   @keyframes drift { from { transform: translateX(0); } to { transform: translateX(7vw); } }
 }
 
+@media (min-width: 1081px) and (max-width: 1240px) {
+  .scene { bottom: 2.6rem; }
+  .stage::before, .stage::after { content: ""; position: absolute; inset: auto 0 0; height: 2.7rem; background: linear-gradient(90deg, #2e143d, #2b1138 50%, #1e0b2c); }
+  .stage::after { background: linear-gradient(90deg, #ffa2b5, #ff9cb0 55%, #ec899b); transition: opacity 2.2s .2s; }
+  .is-done .stage::after { opacity: 0; }
+  .cloud { width: 7rem; right: calc(var(--panel) + 2vw); }
+  body:not(.is-done) .next li:nth-child(n + 5) { display: none; }
+}
 @media (max-width: 1080px) {
   body { --panel: 0rem; }
   body:not(.is-done) { --street: linear-gradient(90deg, #ffa3b6, #ff9cb1); }
