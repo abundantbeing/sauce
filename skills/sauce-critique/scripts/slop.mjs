@@ -173,7 +173,7 @@ function tastefulFontTest(text) {
 }
 
 function warmPaperTest(text) {
-  if (/--f-display\s*:/.test(text)) return [];
+  if (/--f-display\s*:|--mat-1\s*:/.test(text)) return [];
   const out = [];
   const seen = new Set();
   for (const m of text.matchAll(/(?:--(?:bg|paper|background|ground|cream|canvas)|(?:html|body|:root)\s*\{[^}]*?background(?:-color)?)\s*:\s*(#[0-9a-f]{6}\b|#[0-9a-f]{3}\b)/gi)) {
