@@ -32,7 +32,7 @@ Nobody opens a dashboard to look at a dashboard. They open it to find something 
 | [Grotta Fonda](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/probe/) | Is anything out of its range? | Five cheese caves. Only what leaves its band has colour. |
 | [Petal Post](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/round/) | Who will be late? | Flowers by bicycle, time against town, the better order one press away. |
 | [Kelp Lane](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/lineup/) | Who needs a hand? | A squad in its own pool, each against their own usual. |
-| [Vimmel](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/inspection/) | Would we pass today? | A big wheel with a check in every cabin. Slide to any later day. |
+| [Vimmel](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/inspection/) | Would we pass today? | A model of a big wheel, a check in every cabin. A dark cabin is not proved. Slide to any later day and watch the dark climb. |
 
 ## Three studio studies
 
