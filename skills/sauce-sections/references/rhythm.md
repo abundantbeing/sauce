@@ -1,5 +1,16 @@
 # Rhythm and the frame
 
+## The middle of the page
+
+A page is a meal, not a stack of trays. Before any section is drawn, its claims are in order and each has its proof (`sauce/references/copy.md`), and `deal.mjs courses --claims ...` has dealt each a composition. Then read the run as a whole:
+
+- **No two neighbours share a shape.** Not the same columns, not the same side for the picture, not the same count of things. Alternating picture left, picture right is one shape done twice.
+- **Scale leaps.** Somewhere in the middle one thing is suddenly four or five times larger than what came before it, and one is suddenly small and alone. The dealer marks where. Without a leap the page hums on one note.
+- **The densest section follows the emptiest.** A table, a timetable or a list of forty things lands after a screen with one picture on it.
+- **One still stretch** where nothing moves and something is read.
+- **The second screen belongs to the hero.** It carries the same thing on (`sauce/references/hero.md`), so the middle starts at the third.
+- **The last section before the footer asks,** and the footer ends. They are two jobs.
+
 The grid is felt through alignment, not drawn. A composed page has one frame, two or three anchor lines, sections that differ from their neighbours, and no holes.
 
 ## The frame
