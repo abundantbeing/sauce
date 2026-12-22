@@ -5,3 +5,7 @@ if grep -qiE "^co-authored-by:.*${ai}|generated (with|by) .*${ai}|claude\.(ai|co
   echo "commit-msg: commits are credited to their human author only. Remove the AI co-author, the session link or the 'generated with' line." >&2
   exit 1
 fi
+if grep -qiE "(^|[^a-z])(inspired by|(ported|adapted|forked) from|(a|an|our|direct) port of|credits? (goes? |go )?to)([^a-z]|$)" "$message_file"; then
+  echo "commit-msg: Sauce is its own work. Say what the change does, not where an idea came from." >&2
+  exit 1
+fi
