@@ -35,6 +35,7 @@ The larger text is the browser's own setting, so it reaches everything sized in 
 - `ink-overlap`: the letters of one line run into the next, compared character by character within a block, from 28px up. `data-bleed` again.
 - `word-split`: a word in an `h1`, `h2` or `h3` on two lines. Hyphens, dashes and slashes are places to break.
 - `lonely-word`: one word on a heading's last line, less than half as wide as the widest line. A line broken by hand is left alone.
+- `loose-stop`: a line that starts with a comma, a full stop or a closing bracket, because the mark came loose from the button or link before it. Common where a sentence has live figures in it.
 - `label-wrap`: a button's label on three lines, on two when it is 24 letters or fewer, or with one word dropped. A card that is a button is not judged as a label.
 - `breaks-apart`: a price or a time over two lines anywhere, or a word cut in two inside a button, a link, a table cell or a name. Addresses and codes are left out.
 - `heading-lines`: more than two lines, three on a phone.

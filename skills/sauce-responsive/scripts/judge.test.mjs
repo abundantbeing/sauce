@@ -22,6 +22,14 @@ test('words are read back into the lines they were set on, tight leading include
   assert.equal(judge.rows(tight).length, 2);
 });
 
+test('a line that starts with a comma or a full stop has lost it, and one that starts with a quote or a figure has not', () => {
+  assert.equal(judge.loose(rows(['Last week we sold 1,307 books', ', 10% fewer than the week before'])), ',');
+  assert.equal(judge.loose(rows(['All of it is Quayside', '.'])), '.');
+  assert.equal(judge.loose(rows(['Last week we sold 1,307 books,', '10% fewer than the week before'])), null);
+  assert.equal(judge.loose(rows(['It started above the cooker', '“and now it runs down the light”'])), null);
+  assert.equal(judge.loose(rows(['Sent at', '.5 of the usual'], { forced: [1] })), null);
+});
+
 test('one short word left on the last line is lonely, and a long one, a pair or an authored break is not', () => {
   assert.equal(judge.lonely(rows(['A case that fits what you', 'carry'])), 'carry');
   assert.equal(judge.lonely(rows(['Made in', 'Lisbon'])), null);

@@ -70,6 +70,10 @@
       const widest = Math.max(...above.map(r => r.right - r.left));
       return last.right - last.left < widest * 0.5 ? last.words[0].text : null;
     },
+    loose(rows) {
+      const row = rows.find((r, i) => i && !r.forced && /^[,.;:!?)\]…](?!\d)/.test(r.words[0].text));
+      return row ? row.words[0].text : null;
+    },
     label(rows) {
       const text = rows.flatMap(r => r.words.map(w => w.text)).join(' ');
       if (rows.length < 2 || rows.slice(1).every(r => r.forced) || text.length > 60) return null;
@@ -317,6 +321,12 @@
       if (!visible(el)) continue;
       const word = judge.lonely(judge.rows(wordsOf(el)));
       if (word) add(warns, 'lonely-word', `This ${el.tagName.toLowerCase()} leaves "${word}" alone on its last line at ${W}px. Balance the lines (text-wrap: balance), bind the last two words with a no-break space, or break the line by hand where the phrase breaks.`, el, { text: plain(el.textContent).slice(0, 60), word, balanced: /balance/.test(getComputedStyle(el).textWrap || getComputedStyle(el).textWrapStyle || '') });
+    }
+
+    if (on('loose-stop')) for (const el of document.querySelectorAll('h1, h2, h3, p, li, dd, blockquote, figcaption')) {
+      if (!visible(el) || !el.firstElementChild) continue;
+      const mark = judge.loose(judge.rows(wordsOf(el)));
+      if (mark) add(fails, 'loose-stop', `A line of this ${el.tagName.toLowerCase()} starts with "${mark}" at ${W}px: the mark came loose from the button or link before it. Wrap the two in one element with white-space: nowrap, or keep the mark inside the control.`, el, { text: plain(el.textContent).slice(0, 60), mark });
     }
 
     if (on('label-wrap')) for (const el of document.querySelectorAll('button, [role="button"], summary, a[href]')) {

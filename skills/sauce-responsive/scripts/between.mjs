@@ -5,7 +5,7 @@ export const DEVICES = [
 ];
 export const LARGER = { widths: [390, 320], sizes: [20, 24] };
 
-export const CHEAP = ['overflow', 'clipped', 'ink-clipped', 'ink-overlap', 'text-spill', 'label-wrap', 'lonely-word', 'word-split', 'breaks-apart', 'tap-target', 'nav-lost'];
+export const CHEAP = ['overflow', 'clipped', 'ink-clipped', 'ink-overlap', 'text-spill', 'label-wrap', 'lonely-word', 'loose-stop', 'word-split', 'breaks-apart', 'tap-target', 'nav-lost'];
 export const HOLDS_WHEN_LARGER = ['overflow', 'clipped', 'ink-clipped', 'ink-overlap', 'text-spill', 'word-split', 'breaks-apart', 'nav-lost'];
 
 const TOUCH_TO = 1024;
@@ -80,6 +80,7 @@ const SAYS = {
   'text-spill': (f) => `${called(f)} runs ${f.over}px past the border of its box`,
   'label-wrap': (f) => `the label ${called(f)} wraps to ${f.lines} lines`,
   'lonely-word': (f) => `${called(f)} leaves "${f.word}" alone on its last line`,
+  'loose-stop': (f) => `a line of ${called(f)} starts with "${f.mark}"`,
   'word-split': (f) => `${called(f)} splits "${f.word}" across two lines`,
   'breaks-apart': (f) => `${called(f)} breaks across two lines`,
   'tap-target': (f) => `${called(f)} is ${f.size} to a thumb, under 44x44`,
@@ -97,6 +98,7 @@ const FIXES = {
   'label-wrap': (f) => `${f.at} { white-space: nowrap; }`,
   'lonely-word': (f) => (f.balanced ? null : `${f.at} { text-wrap: balance; }`),
   'word-split': (f) => (f.fit ? `${f.at} { font-size: min(${f.now}px, ${f.fit}cqi); }` : null),
+  'loose-stop': () => null,
   'breaks-apart': (f) => (f.alone ? `${f.at} { white-space: nowrap; }` : /\s/.test(f.text) ? f.text.replace(/\s+/g, '&nbsp;') : null),
   'tap-target': (f) => `${f.at} { min-width: 44px; min-height: 44px; display: inline-grid; place-items: center; }`,
 };
@@ -106,6 +108,7 @@ const ALSO = {
   'word-split': 'with container-type: inline-size on the column',
   'nav-lost': 'give the bar a menu button (aria-expanded, aria-controls) and a sheet that holds every link: sauce-nav-footer',
   'lonely-word': 'or tie the last two words together with a no-break space',
+  'loose-stop': 'wrap the control and the mark after it in one element with white-space: nowrap',
   'breaks-apart': 'and give the column room, or set the text smaller here',
 };
 
