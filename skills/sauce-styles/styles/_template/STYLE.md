@@ -23,7 +23,7 @@ The category's template, named concretely (the stock hero, the stock palette, th
 | `--ink` | | | text |
 | `--accent` | | | what the accent is in the style's world, and where it may appear |
 
-Run `python scripts/contrast.py styles/<id>/tokens.css` until it reports 0 failing pairs.
+Run `python3 scripts/contrast.py styles/<id>/tokens.css` until it reports 0 failing pairs.
 
 ## Type
 

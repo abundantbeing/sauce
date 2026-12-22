@@ -258,7 +258,7 @@ document.querySelectorAll('[data-scroll="strip"]').forEach(initStrip);   // hori
   Object.values(swatch).forEach(i => i.addEventListener('input', recolor));
   $('#cReset').onclick = () => { seedPicks(); paint(); };
   $('#cCopy').onclick = async () => {
-    const cmd = `python skills/sauce-styles/scripts/recolor.py ${$('#pick').value} --paper "${swatch.paper.value}" --ink "${swatch.ink.value}" --accent "${swatch.accent.value}" --out brand.css --art-dir art`;
+    const cmd = `python3 skills/sauce-styles/scripts/recolor.py ${$('#pick').value} --paper "${swatch.paper.value}" --ink "${swatch.ink.value}" --accent "${swatch.accent.value}" --out brand.css --art-dir art`;
     try { await navigator.clipboard.writeText(cmd); $('#cCopy').textContent = 'Copied'; setTimeout(() => $('#cCopy').textContent = 'Copy recolor command', 1500); } catch (e) { prompt('Recolor command', cmd); }
   };
 

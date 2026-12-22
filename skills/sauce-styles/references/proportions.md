@@ -5,9 +5,9 @@
 A style is its idea, its material, its type, layout, components, motion, header, footer and scrollbar, and every one of those is a reference to draw from, not a set to copy. A site built from a style can take its idea and leave its fonts, set its own scrollbar from its own world, and lay its pages out for what this client has to say. What the brief asks for wins over what the style happens to do. The palette is the plainest case, a starting point and never a rule: riso-broadsheet works in forest green and amber, darkroom in navy, flyer-wall in a client's two brand colours. Put any style in any brand's colours in seconds:
 
 ```bash
-python scripts/recolor.py <style> --paper "#F3EEE4" --ink "#0F3B2E" --accent "#E8A33D" --out brand.css --art-dir art
-python scripts/recolor.py <style> --brand "#2E5BFF" --out brand.css   # one colour: paper, ink and accent are derived
-python scripts/recolor.py <style> --generate --mood ocean --ground colour --seed 7f3a --out brand.css
+python3 scripts/recolor.py <style> --paper "#F3EEE4" --ink "#0F3B2E" --accent "#E8A33D" --out brand.css --art-dir art
+python3 scripts/recolor.py <style> --brand "#2E5BFF" --out brand.css   # one colour: paper, ink and accent are derived
+python3 scripts/recolor.py <style> --generate --mood ocean --ground colour --seed 7f3a --out brand.css
 ```
 
 It writes a brand override (load it after the style's `tokens.css`) with every role in light and dark, mixed in OKLab and pushed until every text pair passes 4.5:1, and, with `--art-dir`, the style's art and comp prompt blocks rewritten in the brand's inks so generated art matches. In the specimen, the Paper, Ink and Accent pickers re-skin any style live and copy the exact command. Keep the style's proportions (one ground, one ink, one accent used where the style uses it); change the colours freely.

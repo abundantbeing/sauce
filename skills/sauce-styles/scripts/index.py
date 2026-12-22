@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rebuild styles/index.json, the machine-readable catalogue of the style library.
 
-  python scripts/index.py
+  python3 scripts/index.py
 
 For each folder in styles/ (except _template) it records the id, the first line of the
 concept, the "Fits" paragraph, the fonts URL ("fonts" in kit.json), the ground (paper, light,

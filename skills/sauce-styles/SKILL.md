@@ -39,7 +39,7 @@ Each folder in `styles/` holds:
 | `kit.json` | The style as a kit: the hero forms that suit it, pools of parts the dealer picks one from per slot, its cliché (the look it is mistaken for) and its recognition signals |
 | `sample.webp` (+ `-dark`) | A real generated sample, post-processed with real transparency |
 
-`styles/index.json` is the machine-readable catalogue (`python scripts/index.py` rebuilds it).
+`styles/index.json` is the machine-readable catalogue (`python3 scripts/index.py` rebuilds it).
 
 ## Any style, any colours
 

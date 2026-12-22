@@ -2,14 +2,14 @@
 """Put any style in any colours. A style is its idea, material, type, layout and motion; its
 palette is only a starting point.
 
-  python recolor.py <style> --paper "#F6F1E8" --ink "#1B2A4A" --accent "#E4572E" --out brand.css [--art-dir art]
-  python recolor.py <style> --brand "#1B2A4A" --out brand.css            # one brand colour: the ink, paper and accent are derived
-  python recolor.py <style> --theme light --out brand.css                # no colours: the style's own palette, light only
-  python recolor.py <style> --brand "#1B2A4A" --theme both --out brand.css
-  python recolor.py flyer-wall --brand "#1B2A4A" --set stock-2="#0F6B5C" --out brand.css
-  python recolor.py flyer-wall --roles                    # the style's own extra colours, by name
-  python recolor.py darkroom --generate --mood ocean --ground colour --seed 7f3a --out brand.css
-  python recolor.py ledger --generate --out brand.css    # mood, ground and seed rolled: run it again for another
+  python3 recolor.py <style> --paper "#F6F1E8" --ink "#1B2A4A" --accent "#E4572E" --out brand.css [--art-dir art]
+  python3 recolor.py <style> --brand "#1B2A4A" --out brand.css            # one brand colour: the ink, paper and accent are derived
+  python3 recolor.py <style> --theme light --out brand.css                # no colours: the style's own palette, light only
+  python3 recolor.py <style> --brand "#1B2A4A" --theme both --out brand.css
+  python3 recolor.py flyer-wall --brand "#1B2A4A" --set stock-2="#0F6B5C" --out brand.css
+  python3 recolor.py flyer-wall --roles                    # the style's own extra colours, by name
+  python3 recolor.py darkroom --generate --mood ocean --ground colour --seed 7f3a --out brand.css
+  python3 recolor.py ledger --generate --out brand.css    # mood, ground and seed rolled: run it again for another
 
 --theme: most sites ship one theme. The default is the style's own (light, or dark for a
 dark-first style), pinned so the page stays in it whatever the visitor's system setting. Give

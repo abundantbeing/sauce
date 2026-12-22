@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Check a style's colour pairs against WCAG 2 contrast, in both themes.
 
-  python contrast.py styles/riso-broadsheet/tokens.css [more tokens.css ...]
-  python contrast.py styles/*/tokens.css
+  python3 contrast.py styles/riso-broadsheet/tokens.css [more tokens.css ...]
+  python3 contrast.py styles/*/tokens.css
 
 Reads the light block (the first `:root{` that sets --bg) and the dark block
 (`:root[data-theme="dark"]{`); for a dark-by-default style, the plain `:root{` is dark and
