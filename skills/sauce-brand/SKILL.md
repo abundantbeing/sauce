@@ -12,6 +12,8 @@ The tab icon and the link preview are the two smallest places a site is judged, 
 
 Both come from `scripts/sauce_brand.mjs`, which draws them with real type in headless Chrome. An image model is never used for the letters: it cannot be trusted to spell, and a share card with a misspelt name is worse than none.
 
+No browser on this machine? Ship the mark as `favicon.svg`, link it in the head, and list the PNG icons, the manifest and the share card as not made. Never pass a stand-in off as one of them.
+
 ## Run it
 
 Node 22 and Chrome, Edge or Chromium. Nothing to install. Put a `brand.json` next to the site and run it once the style, colours and hero picture are final:
@@ -57,7 +59,7 @@ Open `brand/marks/sheet.html`, take the one that says the name or the job at 16 
 
 ## Icons inside the page
 
-Never stock, never drawn by hand. `scripts/icons.mjs` ranks four open sets for this site's vibe, and writes the ones the page uses into one local sprite. One set, one look a site. `references/interface-icons.md`.
+Never stock, and never improvised one at a time. `scripts/icons.mjs` ranks four open sets for this site's vibe, and writes the ones the page uses into one local sprite. One set, one look a site. `references/interface-icons.md`.
 
 ```bash
 node scripts/icons.mjs pick --vibe "a calm architecture studio in Porto" --style gallery
