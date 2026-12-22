@@ -50,7 +50,11 @@ Every build, whatever the brief:
 - The first screen names the thing and offers the action in a real button, and a stranger can say what it is in five seconds.
 - The page has one idea, which you can state in one sentence and which survives the pricing or the menu, the FAQ and the footer.
 
-Briefs 1 to 5 also need substance made for the subject on every screen: a picture, drawn art, a working thing or real data. The number of pictures is not a measure.
+Briefs 1 to 5 and 7 also need substance made for the subject on every screen: a picture, drawn art, a working thing or real data. The number of pictures is not a measure.
+
+Brief 8 is an app screen, so three more things count: one thing on it is clearly the biggest and answers the question she opens it with, there is something to do about it on the same screen, and a day with no data, a late delivery and a shop that is shut each have a drawn state.
+
+Across the set, the pages must not repeat each other: no two of the eight share a hero layout, an ending and a first line's shape. `deal.mjs history` lists what was dealt.
 
 ## How to judge
 
