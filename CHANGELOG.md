@@ -53,6 +53,12 @@ Every build is now dealt from the trade it is for, dashboards start from a quest
 - Every demo says in its own words that its business is invented.
 - The gallery publishes as plain files, and the repository has no hosted workflow left to fail. Every check and test runs before a commit instead.
 
+### For contributors
+
+- Sixteen new checks hold all of this, sixty-nine in all: one card for each skill, a header in reach on a phone, tabular figures only on numbers, a grid that cannot cut its last line, a pointer to a heading that exists, an icon that stays beside its last word, and ten more.
+- The checks and the tests run side by side, and the slow ones were rewritten, so a commit takes about half a minute.
+- `docs/evals.md` has a dashboard brief, and a rule that no two pages of a run may share a layout, an ending and a first line.
+
 ## 1.0.0
 
 The first public release. Everything below was built in private from October to December 2026 and ships together.
