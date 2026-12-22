@@ -20,7 +20,7 @@
   <a href="#credits"><img src="https://img.shields.io/badge/by-Jon_Komet-f2a541?style=flat" alt="By Jon Komet"></a>
 </p>
 
-<p align="center"><sub><a href="#install">Install</a> · <a href="#use-it">Use it</a> · <a href="#sites-made-with-one-shot">Volume 1</a> · <a href="#dashboards-that-start-with-a-question">Volume 2</a> · <a href="#styles">Styles</a> · <a href="#scrollbars">Scrollbars</a> · <a href="#reduce">Reduce</a> · <a href="#apps-and-dashboards">Dashboards</a> · <a href="#skills">Skills</a> · <a href="#questions">Questions</a> · <a href="#contributing">Contributing</a> · <a href="#credits">Credits</a></sub></p>
+<p align="center"><sub><a href="#install">Install</a> · <a href="#use-it">Use it</a> · <a href="#sites-made-with-one-shot">Sites</a> · <a href="#dashboards-that-start-with-a-question">Volume 2</a> · <a href="#styles">Styles</a> · <a href="#scrollbars">Scrollbars</a> · <a href="#reduce">Reduce</a> · <a href="#apps-and-dashboards">Dashboards</a> · <a href="#skills">Skills</a> · <a href="#questions">Questions</a> · <a href="#contributing">Contributing</a> · <a href="#credits">Credits</a></sub></p>
 
 ---
 
@@ -58,28 +58,21 @@ Brief your agent the way you would brief a studio:
 
 The `sauce` skill is the front door: it runs the whole job and calls the other skills when it needs them. Each skill also works on its own.
 
-## Sites Made With One Shot
+## Sites made with one shot
 
-**[Enter Volume 1](https://abundantbeing.github.io/sauce/)** · [Browse all ten source folders](showcase/volume-1/sites/)
-
-Ten briefs, ten interactive websites made with Sauce. Fold a chair, separate an image into two ink plates, or send a miniature train around a tabletop. Open a site and try the part that makes it different.
+Ten briefs, ten interactive sites. Fold a chair, print two ink plates, run a train round a tabletop. **[Enter Volume 1](https://abundantbeing.github.io/sauce/)**
 
 <p align="center">
   <a href="https://abundantbeing.github.io/sauce/"><img src="showcase/volume-1/ink/share.webp" width="900" height="473" alt="Volume 1: a black-and-amber ASCII cover and previews of the one-shot sites"></a>
 </p>
 
-| Site | Try it |
-| --- | --- |
-| [Second Set](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/second-set/) | Circle the ding on your board and leave with its repair slip. |
-| [Signal FM](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/signal-fm/) | Put the night in your own order and press its sleeve. |
-| [Forma / Sella](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/forma/) | Fold the chair. Save its spec. |
-| [Pigment](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/pigment/) | Turn an image into two printable ink plates. |
-| [Tide](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/tide/) | Shape the beam. Take its spec with you. |
-| [Sinter](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/sinter/) | Turn one tile into a wall. Save the layout as a sample board. |
-| [Fieldcase](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/fieldcase/) | Pack a gear case and save your measured foam layout. |
-| [Margin Post](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/margin-post/) | Pick a destination and print a foldable card. |
-| [Threadform](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/threadform/) | Weave a check of your own and keep it as a repeating tile. |
-| [Switchyard](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/switchyard/) | Run a train round the tabletop, then take the track plan home. |
+<sub>[Second Set](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/second-set/) · [Signal FM](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/signal-fm/) · [Forma](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/forma/) · [Pigment](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/pigment/) · [Tide](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/tide/) · [Sinter](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/sinter/) · [Fieldcase](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/fieldcase/) · [Margin Post](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/margin-post/) · [Threadform](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/threadform/) · [Switchyard](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/switchyard/)</sub>
+
+And three longer studies: [Nachtronde](https://abundantbeing.github.io/sauce/showcase/nachtronde/), six Friday-night bike races. [Skarv Arkitektur](https://abundantbeing.github.io/sauce/showcase/skarv/), timber houses developed in a darkroom tray. [Andorinha](https://abundantbeing.github.io/sauce/showcase/andorinha/), coffee tins to spin in 3D.
+
+<p align="center">
+  <img src="docs/readme/demos.webp" width="2400" height="490" alt="The first screens of three Sauce demos: Nachtronde's night criterium with its lap clock, Skarv Arkitektur's darkroom print of a cabin, and Andorinha's spinnable printed coffee tin">
+</p>
 
 ## Dashboards that start with a question
 
@@ -101,18 +94,6 @@ Nobody opens a dashboard to look at a dashboard. They open it to find something 
 | [Petal Post](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/round/) | Who will be late? | Flowers by bicycle, time against town, the better order one press away. |
 | [Kelp Lane](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/lineup/) | Who needs a hand? | A squad in its own pool, each against their own usual. |
 | [Vimmel](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/inspection/) | Would we pass today? | One word and a big wheel, a check in every cabin. |
-
-## Demos
-
-Three earlier studio studies built with Sauce, each from its own dealt hand. The clients are fictional.
-
-<p align="center">
-  <img src="docs/readme/demos.webp" width="2400" height="490" alt="The first screens of three Sauce demos: Nachtronde's night criterium with its lap clock, Skarv Arkitektur's darkroom print of a cabin, and Andorinha's spinnable printed coffee tin">
-</p>
-
-- **[Nachtronde](https://abundantbeing.github.io/sauce/showcase/nachtronde/)** ([source](showcase/nachtronde/)): six Friday-night bike races on closed Rotterdam streets, over six pages. A lap clock runs in the hero, the evening plays out on the course clock as you scroll, and the ticket tears off.
-- **[Skarv Arkitektur](https://abundantbeing.github.io/sauce/showcase/skarv/)** ([source](showcase/skarv/)): timber houses on the Hardangerfjord. The hero develops a print in a darkroom tray, and the scrollbar is a strip of film.
-- **[Andorinha](https://abundantbeing.github.io/sauce/showcase/andorinha/)** ([source](showcase/andorinha/)): a Lisbon coffee roaster. Each origin has its own printed steel tin to spin in 3D, and the scrollbar is a coffee bean.
 
 ## Styles
 
