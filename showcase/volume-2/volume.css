@@ -12,7 +12,12 @@
   color-scheme: dark;
   --black: #000000; --white: #f3efe7; --amber: #f2a541; --quiet: #c4c0bb; --rule: #32312f; --caption: #a7a5a1; --edge: clamp(18px, 4vw, 80px);
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace; --out: cubic-bezier(.16, .86, .28, 1);
-  scrollbar-color: var(--amber) var(--black); scrollbar-width: thin;
+}
+@supports not selector(::-webkit-scrollbar) { :root { scrollbar-color: var(--amber) var(--black); scrollbar-width: thin; } }
+@media (forced-colors: none) {
+  ::-webkit-scrollbar { width: 11px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--amber); border: 3px solid var(--black); }
 }
 * { box-sizing: border-box; margin: 0; }
 html { background: var(--black); -webkit-text-size-adjust: 100%; }
@@ -73,7 +78,7 @@ h1 em { font-style: normal; color: var(--amber); }
 .rest small { color: var(--quiet); font-size: .9375rem; font-weight: 460; white-space: nowrap; }
 .rest li a { text-decoration-color: var(--amber); text-underline-offset: .25em; }
 .rest li a:hover { color: var(--amber); }
-.closing { position: relative; isolation: isolate; height: clamp(190px, 24vw, 420px); }
+.closing { position: relative; isolation: isolate; height: clamp(250px, 24vw, 420px); }
 footer { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; padding-block: clamp(26px, 3vw, 54px); color: var(--quiet); }
 footer > p { margin-inline: auto; max-width: 26ch; font-size: .9375rem; color: var(--caption); text-wrap: balance; }
 footer small { display: block; margin-top: .5rem; color: var(--caption); font-size: .85em; }
