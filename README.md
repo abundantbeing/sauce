@@ -28,33 +28,18 @@ Ask an AI agent for a website and you usually get the same page. Sauce gives you
 
 ## Install
 
-**Any agent, with the skills CLI:**
-
 ```bash
 npx skills add abundantbeing/sauce --skill '*' -g
 ```
 
-Add `-a claude-code`, `-a codex` or `-a hermes-agent` to choose agents.
-
-**Claude Code plugin** (this one also installs the finish gate):
+That works for any agent that reads [Agent Skills](https://agentskills.io): Claude Code, Codex, Hermes and others. In Claude Code the plugin also adds the finish gate:
 
 ```
 /plugin marketplace add abundantbeing/sauce
 /plugin install sauce@sauce
 ```
 
-**Clone and link** (a `git pull` then updates every agent at once):
-
-```bash
-git clone https://github.com/abundantbeing/sauce.git
-cd sauce
-./install.sh            # macOS and Linux
-./install.ps1           # Windows PowerShell
-```
-
-The installers link the skills into `~/.claude/skills`, `~/.codex/skills` and `~/.hermes/skills` (whichever exist, and following `CLAUDE_CONFIG_DIR`, `CODEX_HOME` and `HERMES_HOME` when they are set). `--targets agents` adds the shared `~/.agents/skills`, which Gemini CLI and others read. Options: `--targets` (`claude`, `codex`, `hermes`, `agents`), `--only` (a comma list of skills), `--dest` (any folder), `--list`, `--uninstall`, `--help`; on Windows the same names with one dash (`-Targets`, `-Help`). They never overwrite a folder that is already there. They say what they linked and where, make the folder of an agent you name with `--targets`, and end with an error when nothing was linked.
-
-Start a new agent session afterwards so the skills load.
+Or clone it and run `./install.sh` (`./install.ps1` on Windows), and a `git pull` updates every agent at once. Start a new session afterwards. [Options and what each part needs](docs/install.md).
 
 ## Use it
 
@@ -234,18 +219,6 @@ Its kit (`app.css`, `chart.js`, `forms.js` and `aside.js`, no dependencies) take
 | [`sauce-dither-print`](skills/sauce-dither-print/SKILL.md) | Pictures printed in two-colour Bayer dither that come together as you scroll: a character's dots fly home as its card rises into a stack, then turn over to a happy face with a hop as it lands; figures print half inked and settle solid; a ticket's stub says hi. A dependency-free kit with a React wrapper, recipes and a demo. |
 | [`sauce-critique`](skills/sauce-critique/SKILL.md) | Judging the finished page: a zero-dependency source scan for house rules and generated-page tells (`slop.mjs`, with its own tests) that also holds the page to every ask in the brief, a juror's sixteen passes with weighted scores and caps, the fix loop, and a polish checklist with three steering moves: more heat, less heat and boil down. |
 | [`sauce-speed`](skills/sauce-speed/SKILL.md) | Fast loads and smooth frames without changing the look: first screen first, nothing running where nobody can see it, loops on the compositor, 3D ready before it shows. `frames.mjs` measures load and every-frame costs in headless Chrome, names each animation that misses the compositor and why, and compares two builds run by run. |
-
-## What it needs
-
-| For | Needs |
-|---|---|
-| Image generation | Any one of: the Codex CLI with image generation on, or a key for OpenAI, Gemini, Replicate or fal (`python3 skills/sauce-imagegen/scripts/sauce_gen.py check` lists what it found). With none, the prompts are written to files for any tool, and Sauce says which pictures are stand-ins. Python 3.9+ with Pillow and NumPy for post-processing. On Windows the command is `python`, not `python3`. |
-| The dealer, the finish gate, the source scan | Node 20+. Nothing to install from npm. |
-| The responsive sweep, the speed measure, the tells check, 3D posters | Node 22+ and Chrome, Edge or Chromium. Nothing to install from npm. |
-| The reduction film | ffmpeg (the stills and the strip need nothing more). |
-| Recolour, contrast, style index | Python 3.9+ (Pillow for the index). |
-| Showcase reel | Node 22+, Chrome for Testing and Remotion 4 (`npm i remotion @remotion/cli`); Python 3.9+ with Pillow and ffmpeg for the frames. |
-| Everything else | A browser. |
 
 ## Previews
 
