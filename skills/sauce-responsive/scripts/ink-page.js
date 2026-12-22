@@ -42,12 +42,14 @@
     return null;
   }
 
+  const decoration = (el) => { const quiet = el.closest('[aria-hidden="true"]'); return Boolean(quiet && !quiet.closest('[aria-label]')); };
+
   function texts() {
     const out = new Map(), range = document.createRange();
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let t = walker.nextNode(); t && out.size < 1500; t = walker.nextNode()) {
       const p = t.parentElement;
-      if (!t.data.trim() || p.closest('script, style, noscript, svg, template') || !seen(p)) continue;
+      if (!t.data.trim() || p.closest('script, style, noscript, svg, template, :disabled, [aria-disabled="true"]') || decoration(p) || !seen(p)) continue;
       const cs = getComputedStyle(p);
       if (/text/.test(cs.webkitBackgroundClip || cs.backgroundClip || '') || alphaOf(cs.webkitTextFillColor || cs.color) < 0.05) continue;
       range.selectNodeContents(t);
