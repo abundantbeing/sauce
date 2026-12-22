@@ -289,8 +289,8 @@ async function main() {
       for (const y of [12, 40]) {
         await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: w - 4, y }, s);
         await sleep(450);
-        const edge = await evaluate(auditSrc + '\n;sauceAudit()');
-        for (const f of edge.fails.filter(f => f.rule === 'over-nav')) {
+        const edge = await evaluate(auditSrc + "\n;sauceAudit({ only: ['over-nav'] })");
+        for (const f of edge.fails) {
           const seen = { ...f, msg: `${f.msg} (with the pointer on the right edge)` };
           if (!report.fails.some(g => g.msg === f.msg || g.msg === seen.msg)) report.fails.push(seen);
         }

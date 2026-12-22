@@ -51,60 +51,69 @@
     const W = document.documentElement.clientWidth, H = innerHeight;
     const phone = W <= 480;
     const fails = [], warns = [];
+    const on = (...rules) => !opts.only || rules.some(r => opts.only.includes(r));
     const add = (list, rule, msg, el, extra) => list.push({ rule, msg, at: el ? path(el) : undefined, ...extra });
 
-    const vp = document.querySelector('meta[name="viewport"]');
-    if (!vp) add(fails, 'viewport', 'No <meta name="viewport">: phones will render a zoomed-out desktop page.');
-    else {
-      const c = vp.content.replace(/\s/g, '');
-      if (!/width=device-width/.test(c)) add(fails, 'viewport', 'Viewport meta lacks width=device-width.');
-      if (/user-scalable=(no|0)|maximum-scale=1(\.0)?(,|$)/.test(c)) add(fails, 'viewport', 'Viewport meta blocks zoom (user-scalable=no or maximum-scale=1). People must be able to zoom.');
-    }
-
-    if (!document.querySelector('link[rel~="icon"]')) add(warns, 'brand', 'No favicon <link rel="icon">: run sauce-brand and paste its brand-head.html into <head>.');
-    else if (!document.querySelector('link[rel="apple-touch-icon"]')) add(warns, 'brand', 'No apple-touch-icon: iPhones show a blank home-screen icon (sauce-brand writes it).');
-    const og = document.querySelector('meta[property="og:image"]');
-    if (!og || !document.querySelector('meta[name="twitter:card"]')) add(warns, 'brand', 'No share card: add og:image and twitter:card (sauce-brand writes the card and the tags).');
-    else if (!/^https?:\/\//.test(og.content) && !location.hostname.match(/^(localhost|127\.0\.0\.1|\[::1\])$/) && location.protocol !== 'file:') add(warns, 'brand', 'og:image is not an absolute URL: chats and feeds ignore a relative one.');
-    if (!document.querySelector('meta[name="description"]')) add(warns, 'brand', 'No <meta name="description">.');
-    if (!document.querySelector('meta[name="theme-color"]')) add(warns, 'brand', 'No <meta name="theme-color">: phone browser chrome will not match the page.');
-
-    const sw = document.documentElement.scrollWidth;
-    if (sw > W + 1) {
-      const culprits = [];
-      for (const el of document.body.querySelectorAll('*')) {
-        if (!visible(el)) continue;
-        const r = el.getBoundingClientRect();
-        if (r.right > W + 1 || r.left < -1) {
-          if (clippedBy(el)) continue;
-          if (getComputedStyle(el).position === 'fixed' && (r.left >= W || r.right <= 0)) continue;
-          culprits.push({ el, over: Math.round(Math.max(r.right - W, -r.left)), width: Math.round(r.width) });
-        }
+    if (on('viewport')) {
+      const vp = document.querySelector('meta[name="viewport"]');
+      if (!vp) add(fails, 'viewport', 'No <meta name="viewport">: phones will render a zoomed-out desktop page.');
+      else {
+        const c = vp.content.replace(/\s/g, '');
+        if (!/width=device-width/.test(c)) add(fails, 'viewport', 'Viewport meta lacks width=device-width.');
+        if (/user-scalable=(no|0)|maximum-scale=1(\.0)?(,|$)/.test(c)) add(fails, 'viewport', 'Viewport meta blocks zoom (user-scalable=no or maximum-scale=1). People must be able to zoom.');
       }
-      const top = culprits.filter(c => !culprits.some(o => o !== c && o.el.contains(c.el) && o.over >= c.over)).sort((a, b) => b.over - a.over).slice(0, 8);
-      add(fails, 'overflow', `Page scrolls sideways: content is ${sw}px wide in a ${W}px viewport.`, null,
-        { culprits: top.map(c => ({ at: path(c.el), over: c.over, width: c.width })) });
     }
 
-    const targets = document.querySelectorAll('a[href], button, input:not([type="hidden"]), select, textarea, summary, [role="button"], [role="link"], [role="tab"], [tabindex]:not([tabindex="-1"])');
-    let small = 0, tiny = 0;
-    const smallList = [];
-    const live = [...targets].filter(visible).map(el => ({ el, r: el.getBoundingClientRect() }));
-    const centre = r => [r.left + r.width / 2, r.top + r.height / 2];
-    for (const { el, r } of live) {
-      const inline = el.tagName === 'A' && getComputedStyle(el).display === 'inline' && el.closest('p, li, td, dd, blockquote, figcaption');
-      if (inline) continue;
-      const [cx, cy] = centre(r);
-      const spaced = live.every(o => o.el === el || o.el.contains(el) || el.contains(o.el) ||
-        Math.hypot(Math.max(o.r.left - cx, 0, cx - o.r.right), Math.max(o.r.top - cy, 0, cy - o.r.bottom)) >= 24);
-      if ((r.width < 24 || r.height < 24) && spaced) { small++; if (smallList.length < 12) smallList.push({ at: path(el), size: `${Math.round(r.width)}x${Math.round(r.height)} (spaced)` }); continue; }
-      if (r.width < 24 || r.height < 24) { tiny++; if (smallList.length < 12) smallList.push({ at: path(el), size: `${Math.round(r.width)}x${Math.round(r.height)}`, hard: true }); }
-      else if (r.width < 43.5 || r.height < 43.5) { small++; if (smallList.length < 12) smallList.push({ at: path(el), size: `${Math.round(r.width)}x${Math.round(r.height)}` }); }
+    if (on('brand')) {
+      if (!document.querySelector('link[rel~="icon"]')) add(warns, 'brand', 'No favicon <link rel="icon">: run sauce-brand and paste its brand-head.html into <head>.');
+      else if (!document.querySelector('link[rel="apple-touch-icon"]')) add(warns, 'brand', 'No apple-touch-icon: iPhones show a blank home-screen icon (sauce-brand writes it).');
+      const og = document.querySelector('meta[property="og:image"]');
+      if (!og || !document.querySelector('meta[name="twitter:card"]')) add(warns, 'brand', 'No share card: add og:image and twitter:card (sauce-brand writes the card and the tags).');
+      else if (!/^https?:\/\//.test(og.content) && !location.hostname.match(/^(localhost|127\.0\.0\.1|\[::1\])$/) && location.protocol !== 'file:') add(warns, 'brand', 'og:image is not an absolute URL: chats and feeds ignore a relative one.');
+      if (!document.querySelector('meta[name="description"]')) add(warns, 'brand', 'No <meta name="description">.');
+      if (!document.querySelector('meta[name="theme-color"]')) add(warns, 'brand', 'No <meta name="theme-color">: phone browser chrome will not match the page.');
     }
-    if (tiny) add(fails, 'tap-target', `${tiny} control(s) smaller than 24x24 px (the WCAG minimum).`, null, { items: smallList.filter(s => s.hard) });
-    if (small) add(phone ? fails : warns, 'tap-target', `${small} control(s) smaller than 44x44 px${phone ? ' on a phone' : ''}.`, null, { items: smallList.filter(s => !s.hard) });
 
-    for (const img of document.images) {
+    if (on('overflow')) {
+      const sw = document.documentElement.scrollWidth;
+      if (sw > W + 1) {
+        const culprits = [];
+        for (const el of document.body.querySelectorAll('*')) {
+          if (!visible(el)) continue;
+          const r = el.getBoundingClientRect();
+          if (r.right > W + 1 || r.left < -1) {
+            if (clippedBy(el)) continue;
+            if (getComputedStyle(el).position === 'fixed' && (r.left >= W || r.right <= 0)) continue;
+            culprits.push({ el, over: Math.round(Math.max(r.right - W, -r.left)), width: Math.round(r.width) });
+          }
+        }
+        const top = culprits.filter(c => !culprits.some(o => o !== c && o.el.contains(c.el) && o.over >= c.over)).sort((a, b) => b.over - a.over).slice(0, 8);
+        add(fails, 'overflow', `Page scrolls sideways: content is ${sw}px wide in a ${W}px viewport.`, null,
+          { culprits: top.map(c => ({ at: path(c.el), over: c.over, width: c.width })) });
+      }
+    }
+
+    if (on('tap-target')) {
+      const targets = document.querySelectorAll('a[href], button, input:not([type="hidden"]), select, textarea, summary, [role="button"], [role="link"], [role="tab"], [tabindex]:not([tabindex="-1"])');
+      let small = 0, tiny = 0;
+      const smallList = [];
+      const live = [...targets].filter(visible).map(el => ({ el, r: el.getBoundingClientRect() }));
+      const centre = r => [r.left + r.width / 2, r.top + r.height / 2];
+      for (const { el, r } of live) {
+        const inline = el.tagName === 'A' && getComputedStyle(el).display === 'inline' && el.closest('p, li, td, dd, blockquote, figcaption');
+        if (inline) continue;
+        const [cx, cy] = centre(r);
+        const spaced = live.every(o => o.el === el || o.el.contains(el) || el.contains(o.el) ||
+          Math.hypot(Math.max(o.r.left - cx, 0, cx - o.r.right), Math.max(o.r.top - cy, 0, cy - o.r.bottom)) >= 24);
+        if ((r.width < 24 || r.height < 24) && spaced) { small++; if (smallList.length < 12) smallList.push({ at: path(el), size: `${Math.round(r.width)}x${Math.round(r.height)} (spaced)` }); continue; }
+        if (r.width < 24 || r.height < 24) { tiny++; if (smallList.length < 12) smallList.push({ at: path(el), size: `${Math.round(r.width)}x${Math.round(r.height)}`, hard: true }); }
+        else if (r.width < 43.5 || r.height < 43.5) { small++; if (smallList.length < 12) smallList.push({ at: path(el), size: `${Math.round(r.width)}x${Math.round(r.height)}` }); }
+      }
+      if (tiny) add(fails, 'tap-target', `${tiny} control(s) smaller than 24x24 px (the WCAG minimum).`, null, { items: smallList.filter(s => s.hard) });
+      if (small) add(phone ? fails : warns, 'tap-target', `${small} control(s) smaller than 44x44 px${phone ? ' on a phone' : ''}.`, null, { items: smallList.filter(s => !s.hard) });
+    }
+
+    if (on('image-size', 'image-ratio', 'image-alt', 'image-res')) for (const img of document.images) {
       if (!visible(img) && img.loading !== 'lazy') continue;
       const hasAttrs = img.hasAttribute('width') && img.hasAttribute('height');
       const ics = getComputedStyle(img), ar = ics.aspectRatio;
@@ -132,7 +141,7 @@
       }
     }
 
-    for (const el of document.querySelectorAll('[data-zoom]')) {
+    if (on('zoom-res')) for (const el of document.querySelectorAll('[data-zoom]')) {
       const src = el.matches('img, canvas') ? el : el.querySelector('img, canvas');
       if (!src || !visible(src)) continue;
       const factor = parseFloat(el.dataset.zoom) || 2, r = src.getBoundingClientRect();
@@ -142,27 +151,29 @@
       if (!el.hasAttribute('data-zoom-live') && px < need * 0.9) add(fails, 'zoom-res', `A ${factor}x zoom over a ${Math.round(r.width)}px picture needs a source about ${Math.round(need)}px wide, and this one is ${px}px: the magnified view will look soft. Give the loupe its own large source (data-zoom-src), or draw it at the zoomed size when it opens and mark it data-zoom-live.`, src);
     }
 
-    let smallText = 0, longLines = 0;
-    for (const el of document.querySelectorAll('p, li, dd, td, blockquote, figcaption, label')) {
-      if (!visible(el) || !el.textContent.trim()) continue;
-      const cs = getComputedStyle(el), fs = parseFloat(cs.fontSize);
-      if (el.tagName === 'P' && phone && fs < 15.5 && el.textContent.length > 80) smallText++;
-      if (fs < 11.5) add(warns, 'text-size', `Text at ${fs}px is too small to read comfortably.`, el);
-      if (el.tagName === 'P' && el.textContent.length > 200) {
-        const chars = el.getBoundingClientRect().width / (fs * 0.5);
-        if (chars > 95) longLines++;
+    if (on('text-size', 'measure')) {
+      let smallText = 0, longLines = 0;
+      for (const el of document.querySelectorAll('p, li, dd, td, blockquote, figcaption, label')) {
+        if (!visible(el) || !el.textContent.trim()) continue;
+        const cs = getComputedStyle(el), fs = parseFloat(cs.fontSize);
+        if (el.tagName === 'P' && phone && fs < 15.5 && el.textContent.length > 80) smallText++;
+        if (fs < 11.5) add(warns, 'text-size', `Text at ${fs}px is too small to read comfortably.`, el);
+        if (el.tagName === 'P' && el.textContent.length > 200) {
+          const chars = el.getBoundingClientRect().width / (fs * 0.5);
+          if (chars > 95) longLines++;
+        }
       }
+      if (smallText) add(warns, 'text-size', `${smallText} paragraph(s) under 16px on a phone.`);
+      if (longLines) add(warns, 'measure', `${longLines} paragraph(s) run well past 75 characters a line; set a max-width in ch.`);
     }
-    if (smallText) add(warns, 'text-size', `${smallText} paragraph(s) under 16px on a phone.`);
-    if (longLines) add(warns, 'measure', `${longLines} paragraph(s) run well past 75 characters a line; set a max-width in ch.`);
 
-    for (const el of document.querySelectorAll('input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="color"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]), select, textarea')) {
+    if (on('input-zoom')) for (const el of document.querySelectorAll('input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="color"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]), select, textarea')) {
       if (!visible(el)) continue;
       const fs = parseFloat(getComputedStyle(el).fontSize);
       if (fs < 16) add(phone ? fails : warns, 'input-zoom', `Form field font-size is ${fs}px; under 16px iOS zooms the page when it is focused.`, el);
     }
 
-    for (const el of document.querySelectorAll('h1, h2, h3')) {
+    if (on('word-split')) for (const el of document.querySelectorAll('h1, h2, h3')) {
       if (!visible(el)) continue;
       const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
       let split = null;
@@ -178,7 +189,7 @@
       if (split) add(fails, 'word-split', `"${split}" breaks across two lines in this ${el.tagName.toLowerCase()} at ${W}px. A heading never splits a word: size it so its longest word fits the column at every width (clamp it to the container, or let it shrink with cqi), and keep hyphens out of display type.`, el, { text: el.textContent.trim().slice(0, 60) });
     }
 
-    if ((W <= 760 || matchMedia('(pointer: coarse)').matches) && document.documentElement.scrollHeight > H * 1.5) {
+    if (on('phone-scrollbar') && (W <= 760 || matchMedia('(pointer: coarse)').matches) && document.documentElement.scrollHeight > H * 1.5) {
       const bars = [...document.querySelectorAll('.rail, .sbar, [data-page-scrollbar]')].filter(el => getComputedStyle(el).display !== 'none' && getComputedStyle(el).position === 'fixed');
       if (getComputedStyle(document.documentElement).scrollbarWidth !== 'none' || !bars.length) {
         add(fails, 'phone-scrollbar', `At ${W}px on a touch screen the page scrolls with the browser's own bar. A phone or tablet gets the style's own slim line instead: the rail's phone form in sauce-scrollbar, never the system bar and never the desktop rail shrunk.`);
@@ -193,7 +204,7 @@
       }
     }
 
-    if (W <= 600) {
+    if (on('phone-bar') && W <= 600) {
       const bar = document.querySelector('[data-nav]') || [...document.querySelectorAll('header')].find(h => /fixed|sticky/.test(getComputedStyle(h).position));
       if (bar && /fixed|sticky/.test(getComputedStyle(bar).position)) {
         const br = bar.getBoundingClientRect();
@@ -206,7 +217,7 @@
       }
     }
 
-    for (const bar of document.querySelectorAll('.rail, .sbar, [data-page-scrollbar]')) {
+    if (on('thumb-centre')) for (const bar of document.querySelectorAll('.rail, .sbar, [data-page-scrollbar]')) {
       if (getComputedStyle(bar).display === 'none' || getComputedStyle(bar).position !== 'fixed') continue;
       const rr = bar.getBoundingClientRect();
       const across = rr.height >= rr.width;
@@ -239,7 +250,7 @@
       if (off > 1.5) add(fails, 'thumb-centre', `The scroll indicator's pieces sit ${off.toFixed(1)}px apart across the bar at ${W}px (${parts.map(p => p[0]).join(', ')}). The thumb, its drawing and the line it rides on share one centre line, and a drawn thumb turns about its own centre: place each piece from the bar's middle, not from a fixed edge offset that only holds at one width.`, bar);
     }
 
-    if (window.__sauceMarks) {
+    if (on('mark-off-screen') && window.__sauceMarks) {
       const off = window.__sauceMarks.labels().filter(l => {
         const cs = getComputedStyle(l.canvas);
         if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0) return false;
@@ -255,7 +266,7 @@
       }
     }
 
-    {
+    if (on('sticky-gap')) {
       const bar = document.querySelector('[data-nav]') || [...document.querySelectorAll('header')].find(h => /fixed|sticky/.test(getComputedStyle(h).position));
       if (bar && /fixed|sticky/.test(getComputedStyle(bar).position)) {
         const html = document.documentElement;
@@ -294,13 +305,13 @@
       }
     }
 
-    for (const el of document.querySelectorAll('h1, h2, h3')) {
+    if (on('heading-lines')) for (const el of document.querySelectorAll('h1, h2, h3')) {
       if (!visible(el)) continue;
       const n = lines(el), max = phone ? 3 : 2;
       if (n > max) add(warns, 'heading-lines', `${el.tagName.toLowerCase()} runs ${n} lines at ${W}px (the limit is ${max}).`, el, { text: el.textContent.trim().slice(0, 60) });
     }
 
-    if (W >= 900 && scrollY < 4) {
+    if (on('hero-framing', 'mark-covered') && W >= 900 && scrollY < 4) {
       const pics = [...document.querySelectorAll('img, picture, canvas, video, svg, [data-hero-subject]')].filter(el => !el.closest('header, nav, footer, [data-nav], button, a') && visible(el)).map(el => [el, el.getBoundingClientRect()]).filter(([el, r]) => (r.top < H * 0.6 || el.matches('[data-hero-subject]')) && r.bottom > 0 && r.width < W * 0.98);
       const marked = pics.find(([el]) => el.matches('[data-hero-subject]'));
       const [el, r] = marked || pics.sort((a, b) => b[1].width * b[1].height - a[1].width * a[1].height)[0] || [];
@@ -329,7 +340,7 @@
       }
     }
 
-    if (scrollY < 4 && H >= 500) {
+    if (on('hero-height') && scrollY < 4 && H >= 500) {
       const title = document.querySelector('h1');
       const hero = title && visible(title) && title.closest('[data-hero], section, [class*="hero"]');
       if (hero && !hero.closest('[data-hero-short]') && !hero.matches('[data-nav], [data-nav] *')) {
@@ -341,7 +352,7 @@
       }
     }
 
-    for (const el of document.querySelectorAll('h1, h2, h3, h4, p, a, button, li, span, td')) {
+    if (on('clipped')) for (const el of document.querySelectorAll('h1, h2, h3, h4, p, a, button, li, span, td')) {
       if (!visible(el) || !el.textContent.trim()) continue;
       const cs = getComputedStyle(el);
       if ((cs.overflowX === 'hidden' || cs.overflow === 'hidden' || cs.overflowX === 'clip') && el.scrollWidth > el.clientWidth + 2 && cs.textOverflow !== 'ellipsis') {
@@ -349,7 +360,7 @@
       }
     }
 
-    {
+    if (on('ink-clipped')) {
       const ctx = document.createElement('canvas').getContext('2d');
       const boxes = new Map();
       const clipBox = n => {
@@ -414,7 +425,7 @@
       }
     }
 
-    {
+    if (on('text-spill')) {
       const framed = new Map();
       const frameOf = el => {
         if (framed.has(el)) return framed.get(el);
@@ -450,7 +461,7 @@
       }
     }
 
-    {
+    if (on('ink-overlap')) {
       const ctx = document.createElement('canvas').getContext('2d');
       const lines = [];
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -495,7 +506,7 @@
       }
     }
 
-    {
+    if (on('selection-overlap', 'selection-ground')) {
       const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
       const rgba = c => {
         if (!c || c === 'transparent') return null;
@@ -543,17 +554,19 @@
       }
     }
 
-    let chrome = 0;
-    for (const el of document.body.querySelectorAll('*')) {
-      const cs = getComputedStyle(el);
-      if ((cs.position === 'fixed' || cs.position === 'sticky') && visible(el)) {
-        const r = el.getBoundingClientRect();
-        if (r.width > W * 0.6 && r.height < H * 0.5 && (r.top <= 1 || r.bottom >= H - 1) && cs.pointerEvents !== 'none') chrome += r.height;
+    if (on('fixed-chrome')) {
+      let chrome = 0;
+      for (const el of document.body.querySelectorAll('*')) {
+        const cs = getComputedStyle(el);
+        if ((cs.position === 'fixed' || cs.position === 'sticky') && visible(el)) {
+          const r = el.getBoundingClientRect();
+          if (r.width > W * 0.6 && r.height < H * 0.5 && (r.top <= 1 || r.bottom >= H - 1) && cs.pointerEvents !== 'none') chrome += r.height;
+        }
       }
+      if (phone && chrome > H * 0.2) add(warns, 'fixed-chrome', `Fixed or sticky bars cover ${Math.round(chrome)}px of a ${H}px screen (${Math.round(chrome / H * 100)}%).`);
     }
-    if (phone && chrome > H * 0.2) add(warns, 'fixed-chrome', `Fixed or sticky bars cover ${Math.round(chrome)}px of a ${H}px screen (${Math.round(chrome / H * 100)}%).`);
 
-    {
+    if (on('past-end')) {
       const html = document.documentElement;
       const layoutEnd = Math.max(innerHeight, html.getBoundingClientRect().bottom + scrollY + parseFloat(getComputedStyle(html).marginBottom));
       const extra = html.scrollHeight - layoutEnd;
@@ -568,14 +581,14 @@
       }
     }
 
-    {
+    if (on('bounce')) {
       const html = document.documentElement;
       if (html.scrollHeight > innerHeight + 2 && getComputedStyle(html).overscrollBehaviorY !== 'none') {
         add(warns, 'bounce', 'The page bounces past the footer on a trackpad or a phone, and inside an embed the wheel carries on into the host page. Set html { overscroll-behavior-y: none } (base.css does).');
       }
     }
 
-    {
+    if (on('under-rail')) {
       const rail = [...document.querySelectorAll('.rail')].find(el => getComputedStyle(el).position === 'fixed' && getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().width > 1);
       if (rail) {
         const box = rail.getBoundingClientRect();
@@ -594,12 +607,12 @@
       }
     }
 
-    for (const el of document.querySelectorAll('.rail-tag, .sbar-tag, [data-readout]')) {
+    if (on('bare-readout')) for (const el of document.querySelectorAll('.rail-tag, .sbar-tag, [data-readout]')) {
       if (!visible(el) || +getComputedStyle(el).opacity === 0) continue;
       if (!/\p{L}/u.test(el.textContent)) add(fails, 'bare-readout', `A floating readout shows only "${el.textContent.trim().slice(0, 12)}". Name what it counts (the section, the step) or hide it until it can.`, el);
     }
 
-    {
+    if (on('over-nav')) {
       const nav = document.querySelector('[data-nav]');
       const controls = nav ? [...nav.querySelectorAll('a, button, input, select, [role="button"]')].filter(visible).map(c => ({ c, r: c.getBoundingClientRect() })) : [];
       const floats = new Set();
@@ -630,7 +643,7 @@
     }
 
     let cls = null;
-    try {
+    if (on('cls')) try {
       cls = await new Promise(res => {
         let v = 0;
         const po = new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) v += e.value; });
@@ -641,7 +654,7 @@
       else if (cls > 0.05) add(warns, 'cls', `Cumulative layout shift is ${cls}.`);
     } catch (e) {}
 
-    if (opts.navContrast !== false) {
+    if (on('nav-contrast') && opts.navContrast !== false) {
       const nav = document.querySelector('[data-nav]');
       const pos = nav && getComputedStyle(nav).position;
       if (nav && (pos === 'fixed' || pos === 'sticky')) {
@@ -701,7 +714,7 @@
       }
     }
 
-    if (document.fonts) {
+    if (on('font-fallback') && document.fonts) {
       const bare = f => f.replace(/^['"]|['"]$/g, '').trim();
       const faces = [...document.fonts];
       const declared = new Set(faces.map(f => bare(f.family).toLowerCase()));
