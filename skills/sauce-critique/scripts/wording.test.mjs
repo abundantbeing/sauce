@@ -51,6 +51,9 @@ test('plain statements that hold a "not" are left alone', () => {
     <p>Concept fixture, not a photometric report.</p>
     <p>We do not open on Mondays but the phone is on.</p>
     <p>It isn\u2019t a cut file.</p>
+    <p>More than a hundred boats, and more than a decade of repairs.</p>
+    <p>The type of cloth you choose sets the price.</p>
+    <p>The type of thread you choose does not.</p>
     <p>Use it to plan your space, not to cut track.</p>
     <p>One sheet, printed on one side. Your text stays here.</p>`), []);
 });
@@ -59,6 +62,7 @@ test('opening hours, figures and interface messages are not clipped fragments', 
   assert.deepEqual(ids(`
     <p>Open daily. Closed in August.</p>
     <p>Two floors. 128 square metres.</p>
+    <h3>Dr. Birtles</h3><h3>Ida M. Low</h3><p>Harbour Co. Whitstable</p>
     <p hidden>Audio unavailable. Choose another cut.</p>
     <p role="status">Saved. Check your mail.</p>
     <div data-moment="call"><p>Eight kilos. Ten minutes ago.</p><p>Go home. Sleep well.</p></div>`), []);

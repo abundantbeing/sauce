@@ -48,7 +48,7 @@ const REAL = {
   'a date': '<p>01 May 2027</p><p>05 Oktober</p><p>01.05.2027</p><p>01/12/2026</p>',
   'a time': '<p>01:30</p><p>07.30</p><p>08:00 to 17:00</p><time>09</time>',
   'a price': '<p>01.50</p><p>£04.20</p>',
-  'a size': '<p>02 mm of felt</p><p>08 x 12</p><p>05 min</p>',
+  'a size or an amount': '<p>02 mm of felt</p><p>08 x 12</p><p>05 min</p><p>06 rooms over the water</p><p>09 Uhr</p>',
   'a telephone number': '<p>01 234 5678</p>',
   'an address': '<p>No. 4 Baker Street</p>',
   'a year or a count': '<h2>1066 and all that</h2><h2>100 days of rain</h2><p>Platform 4</p>',

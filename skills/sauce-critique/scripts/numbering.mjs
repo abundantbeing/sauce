@@ -1,14 +1,14 @@
 import { ancestor, attribute, inside } from './markup.mjs';
 
 const MONTH = /^(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec|januar[yi]?|februar[yi]?|march|april|june|july|august|september|october|november|december|m[aä]rz|mai|juni|juli|okto(?:ber|bre)|dezember|janvier|f[eé]vrier|mars|avril|juin|juillet|ao[uû]t|septembre|novembre|d[eé]cembre|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|gennaio|febbraio|aprile|maggio|giugno|luglio|settembre|ottobre|dicembre|janeiro|fevereiro|mar[cç]o|maio|junho|julho|setembro|outubro|novembro|dezembro|januari|februari|maart|mei|augustus|desember)\b/i;
-const UNIT = /^(?:mm|cm|m|km|in|ft|g|kg|ml|cl|l|oz|lb|lbs|h|hr|hrs|hours?|min|mins|minutes?|s|sec|secs|seconds?|am|pm|px|pt|bar|bpm|hz|khz|kb|mb|gb|v|w|kw|x|by|to|of|and|or|people|seats|days?|weeks?|months?|years?)\b/i;
+const UNIT = /^(?:mm|cm|m|km|in|ft|g|kg|ml|cl|l|oz|lb|lbs|h|hr|hrs|hours?|uhr|heures?|horas?|ore|min|mins|minutes?|s|sec|secs|seconds?|am|pm|px|pt|bar|bpm|hz|khz|kb|mb|gb|v|w|kw|x|by|to|of|and|or|people|seats|days?|weeks?|months?|years?)\b/i;
 const REAL_PLACE = ['ol', 'table', 'time', 'data', 'pre', 'code', 'title'];
 const LABEL_LENGTH = 60;
 
 const COUNTED = '(?:no\\.?|n[\u00B0\u00BA]|nr\\.?|\u2116)';
 const NAMED = '(?:step|phase|chapter|part|stage|section)';
 const ALONE = new RegExp(`^[[(/\\s]*(?:(?:#\\s*|${NAMED}\\s+|[a-z]{1,3}/)?0[1-9]|${COUNTED}\\s*\\d{1,2}|(?:step|phase|chapter)\\s+\\d{1,2})[\\])./:\\s]*$`, 'i');
-const LEADING = new RegExp(`^[[(]?(?:${COUNTED}\\s*|#\\s*|${NAMED}\\s+)?0[1-9][\\])]?\\s*(?:[./|:)\u00B7\u2022-]+|\\s)\\s*(?=[^\\d\\s./|:)\u00B7\u2022-])`, 'i');
+const LEADING = new RegExp(`^[[(]?(?:${COUNTED}\\s*|#\\s*|${NAMED}\\s+)?0[1-9][\\])]?(\\s*[./|:)\u00B7\u2022-]+\\s*|\\s+)(?=[^\\d\\s./|:)\u00B7\u2022-])`, 'i');
 const LEADING_CODE = /^[A-Z]{1,3}\/0[1-9]\b/;
 const TRAILING = /[A-Za-z\u00C0-\u024F)]\s*[/|\u00B7\u2022]\s*0[1-9]$/;
 const NAMED_STEP = new RegExp(`^${NAMED}\\s+\\d{1,2}\\s*[.:/|\u00B7-]\\s*[^\\d\\s]`, 'i');
@@ -24,7 +24,8 @@ function isDecorated(text) {
   const lead = text.match(LEADING);
   if (!lead) return false;
   const rest = text.slice(lead[0].length);
-  return !MONTH.test(rest) && !UNIT.test(rest);
+  const joined = /\S/.test(lead[1]) || /^[[(]|[\])]$/.test(lead[0].trim());
+  return !MONTH.test(rest) && !UNIT.test(rest) && (joined || /^\p{Lu}/u.test(rest));
 }
 
 function isOrnament({ text, element }) {

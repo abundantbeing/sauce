@@ -22,9 +22,11 @@ const BEAT = "[A-Z][\\w'\u2019-]*(?: [\\w'\u2019-]+){0,3}";
 const BEATS_IN_PROSE = new RegExp(`\\b(?:No|Zero|One|Every|Just|Only|Less|More|All|Same)\\b(?: [\\w'\u2019-]+){1,3}\\. (?:No|Zero|One|Every|Just|Only|None|More|Same)\\b(?: [\\w'\u2019-]+){0,3}\\.`, 'g');
 const BEATS_ALONE = new RegExp(`^${BEAT}\\. ${BEAT}(?:\\. ${BEAT})?\\.?$`);
 
+const SHORTENED = /\b(?:[A-Z]|Dr|Mr|Mrs|Ms|Mx|St|Prof|No|Nr|Fig|Vol|Ltd|Inc|Co|Corp|Ave|Rd|Sq|Jr|Sr|vs)\./;
+
 function twoBeat(page) {
   return prose(page).flatMap((p) => {
-    if (/\d/.test(p.text) || DAY.test(p.text)) return [];
+    if (/\d/.test(p.text) || DAY.test(p.text) || SHORTENED.test(p.text)) return [];
     if (BEATS_ALONE.test(p.text)) return [{ index: p.index, text: p.text }];
     return [...p.text.matchAll(BEATS_IN_PROSE)].map((m) => ({ index: p.index, text: m[0] }));
   });
@@ -39,7 +41,7 @@ const CORRECTIONS = [
   /\bno [\w' -]{2,30}[,;:] (?:just|only) [\w' -]{2,30}/gi,
   /\ball (?:of )?the [\w-]+[,.] none of the [\w-]+/gi,
   /\bnever [\w-]+(?: [\w-]+)?[,.] always [\w-]+/gi,
-  /\bmore than (?:just )?an? [\w-]+/gi,
+  /\bmore than (?:just )?an? (?!(?:hundred|thousand|million|dozen|couple|few|third|quarter|half|century|decade|generation|year|month|week|day|hour|minute|mile|met(?:re|er)|kilomet(?:re|er)|tonne?)s?\b)[\w-]+/gi,
   /\b(?:most|other) [\w-]+ [^.!?]{3,70}\. (?:we|ours|this one|not us|not here)\b/gi,
   /\byou (?:do not|don['\u2019]t) need [^.!?]{2,60}[.,;] you need\b/gi,
   /\b(?:built|made|designed|drawn|meant|crafted|written|grown|chosen|priced) (?:for|by|to|in|with|from) [^,.!?]{2,40}, not\b/gi,
@@ -64,7 +66,7 @@ const SOFT = [
   /\bhonest (?:materials|food|design|work|craft|ingredients|pricing)\b/gi,
 ];
 
-const KIND_OF = [/\b(?:the|that) (?:kind|sort|type) of [\w'\u2019-]+(?: [\w'\u2019-]+){0,3}? (?:that|you|who|where|which|we|only)\b|\bthe (?:kind|sort) (?:that|you)\b/gi];
+const KIND_OF = [/\b(?:the|that) (?:kind|sort) of [\w'\u2019-]+(?: [\w'\u2019-]+){0,3}? (?:that|you|who|where|which|we|only)\b|\bthe (?:kind|sort) (?:that|you)\b/gi];
 
 function dryTails(page) {
   const paragraphs = prose(page).filter((p) => !HEADING.test(p.element.tag)).map((p) => ({ index: p.index, parts: sentences(p.text) })).filter((p) => p.parts.length > 1);
