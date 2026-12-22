@@ -20,7 +20,7 @@
   <a href="#credits"><img src="https://img.shields.io/badge/by-Jon_Komet-f2a541?style=flat" alt="By Jon Komet"></a>
 </p>
 
-<p align="center"><sub><a href="#install">Install</a> · <a href="#sites-made-with-one-shot">Volume 1</a> · <a href="#use-it">Use it</a> · <a href="#no-two-alike">No two alike</a> · <a href="#how-it-works">How it works</a> · <a href="#styles">Styles</a> · <a href="#scrollbars">Scrollbars</a> · <a href="#reduce">Reduce</a> · <a href="#apps-and-dashboards">Apps</a> · <a href="#skills">Skills</a> · <a href="#questions">Questions</a> · <a href="#contributing">Contributing</a> · <a href="#credits">Credits</a></sub></p>
+<p align="center"><sub><a href="#install">Install</a> · <a href="#sites-made-with-one-shot">Volume 1</a> · <a href="#dashboards-that-start-with-a-question">Volume 2</a> · <a href="#use-it">Use it</a> · <a href="#no-two-alike">No two alike</a> · <a href="#how-it-works">How it works</a> · <a href="#styles">Styles</a> · <a href="#scrollbars">Scrollbars</a> · <a href="#reduce">Reduce</a> · <a href="#apps-and-dashboards">Apps</a> · <a href="#skills">Skills</a> · <a href="#questions">Questions</a> · <a href="#contributing">Contributing</a> · <a href="#credits">Credits</a></sub></p>
 
 ---
 
@@ -140,6 +140,27 @@ Ten briefs, ten interactive websites made with Sauce. Fold a chair, separate an 
 | [Margin Post](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/margin-post/) | Pick a destination and print a foldable card. |
 | [Threadform](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/threadform/) | Weave a check, change the yarns and save a seamless tile. |
 | [Switchyard](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/switchyard/) | Run a tabletop train, repaint the engine and save your track plan. |
+
+## Dashboards that start with a question
+
+**[Enter Volume 2](https://abundantbeing.github.io/sauce/showcase/volume-2/)** · [Browse the source folders](showcase/volume-2/sites/)
+
+Nobody opens a dashboard to look at a dashboard. They open it to find something out, so `sauce-app` starts there: the dealer knows eighteen questions a working day begins with, and the question decides what the screen looks like. No row of number cards over two charts and a sidebar. Eight of them are here, all working, all invented.
+
+<p align="center">
+  <a href="https://abundantbeing.github.io/sauce/showcase/volume-2/"><img src="showcase/volume-2/share.jpg" width="1200" height="630" alt="Volume 2: bands of colour, each asking one question in its own lettering beside the dashboard that answers it"></a>
+</p>
+
+| Dashboard | It answers | Try it |
+| --- | --- | --- |
+| [Fable Street](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/pass/) | What needs me now? | A block of flats with a light on for everyone who waits. Press 1, 2 or 3. |
+| [Fifth Sack](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/larder/) | What will run out first? | A stockroom counted in days. Drag the delivery line. |
+| [M/S Sula](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/deck/) | Where does it all stand? | A ferry from above. Move a lorry and she levels. |
+| [Dog-Ear](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/tasting/) | What changed, and why? | A week as one sentence. Leave a shop out and it is written again. |
+| [Grotta Fonda](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/probe/) | Is anything out of its range? | Five cheese caves. Only what leaves its band has colour. |
+| [Petal Post](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/round/) | Who will be late? | Flowers by bicycle, time against town, the better order one press away. |
+| [Kelp Lane](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/lineup/) | Who needs a hand? | A squad in its own pool, each against their own usual. |
+| [Vimmel](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/inspection/) | Would we pass today? | One word and a big wheel, a check in every cabin. |
 
 ## Demos
 
