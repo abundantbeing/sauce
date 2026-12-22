@@ -1,0 +1,5 @@
+:root {
+  color-scheme: light;
+  --sky: #ffb9c6; --ink: #35102f; --soft: #6a2f56; --wall: #35102f; --dark: #57234c; --lit: #ffdb4d; --paper: #fff3f0; --red: #c21f3a; --gutter: clamp(1rem, 3.6vw, 3.6rem);
+  scrollbar-color: var(--ink) transparent; scrollbar-width: thin;
+}
