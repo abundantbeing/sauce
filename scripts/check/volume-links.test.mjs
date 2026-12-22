@@ -8,7 +8,7 @@ function altered(file, change) {
   return { ...repo, read: path => path === file ? change(repo.read(path)) : repo.read(path) };
 }
 
-test('the ten-site gallery closes over its local Pages assets', () => {
+test('both galleries close over their local Pages assets', () => {
   assert.deepEqual(rule.run(openRepo()), []);
 });
 
@@ -19,5 +19,13 @@ test('a root-relative site link cannot escape the project Pages prefix', () => {
 
 test('a missing tile from the gallery still fails if its files exist', () => {
   const issues = rule.run(altered('index.html', page => page.replace('src="showcase/volume-1/previews/pigment.webp"', 'src="showcase/volume-1/previews/tide.webp"')));
-  assert.ok(issues.some(issue => issue.message.includes('missing Volume 1 entry or preview for pigment')));
+  assert.ok(issues.some(issue => issue.message.includes('missing the entry or the preview of pigment')));
+});
+
+test('a dashboard dropped from its gallery fails, and so does one in no list', () => {
+  const page = 'showcase/volume-2/index.html';
+  assert.ok(rule.run(altered(page, html => html.replaceAll('href="sites/deck/"', 'href="sites/pass/"'))).some(issue => issue.message.includes('the preview of deck')));
+  const repo = openRepo();
+  const extra = { ...repo, files: [...repo.files, 'showcase/volume-2/sites/attic/style.css'], read: path => path.endsWith('attic/style.css') ? '' : repo.read(path) };
+  assert.ok(rule.run(extra).some(issue => issue.message.includes('sites/attic is in no list')));
 });

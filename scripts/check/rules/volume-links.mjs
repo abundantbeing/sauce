@@ -1,8 +1,10 @@
 import { posix } from 'node:path';
 import { problem } from '../repo.mjs';
 
-const prefix = 'showcase/volume-1/';
-const names = ['second-set', 'signal-fm', 'forma', 'pigment', 'tide', 'sinter', 'fieldcase', 'margin-post', 'threadform', 'switchyard'];
+const VOLUMES = [
+  { prefix: 'showcase/volume-1/', page: 'index.html', names: ['second-set', 'signal-fm', 'forma', 'pigment', 'tide', 'sinter', 'fieldcase', 'margin-post', 'threadform', 'switchyard'], link: (site) => `href="${site}index.html"`, picture: (preview) => `src="${preview}"` },
+  { prefix: 'showcase/volume-2/', page: 'showcase/volume-2/index.html', names: ['pass', 'larder', 'deck', 'tasting', 'probe', 'round', 'lineup', 'inspection'], link: (site) => `href="${site.slice('showcase/volume-2/'.length)}"`, picture: (preview) => `src="${preview.slice('showcase/volume-2/'.length)}"` },
+];
 const urlBase = 'https://abundantbeing.github.io/sauce/';
 
 function localTarget(repo, source, value) {
@@ -28,18 +30,21 @@ function references(repo, file) {
 
 export default {
   id: 'volume-links',
-  about: 'Volume 1 keeps each source, preview and live link together under GitHub Pages.',
+  about: 'Both volumes keep each source, preview and live link together under GitHub Pages, and the front page and the README lead to every one.',
   run(repo) {
-    const homepage = repo.read('index.html');
     const readme = repo.read('README.md');
     const issues = [];
-    for (const name of names) {
-      const site = `${prefix}sites/${name}/`;
-      const preview = `${prefix}previews/${name}.webp`;
-      if (!homepage.includes(`href="${site}index.html"`) || !homepage.includes(`src="${preview}"`)) issues.push(problem('index.html', `missing Volume 1 entry or preview for ${name}`));
-      if (!readme.includes(`(${urlBase}${site})`)) issues.push(problem('README.md', `missing Pages link for ${name}`));
+    for (const { prefix, page, names, link, picture } of VOLUMES) {
+      const html = repo.read(page);
+      const folders = new Set(repo.files.filter((path) => path.startsWith(`${prefix}sites/`)).map((path) => path.slice(prefix.length).split('/')[1]));
+      for (const folder of folders) if (!names.includes(folder)) issues.push(problem(page, `${prefix}sites/${folder} is in no list, so nothing leads to it`));
+      for (const name of names) {
+        const site = `${prefix}sites/${name}/`, preview = `${prefix}previews/${name}.webp`;
+        if (!html.includes(link(site)) || !html.includes(picture(preview))) issues.push(problem(page, `missing the entry or the preview of ${name}`));
+        if (!readme.includes(`(${urlBase}${site})`)) issues.push(problem('README.md', `missing Pages link for ${name}`));
+      }
     }
-    for (const file of repo.files.filter(path => path === 'index.html' || path.startsWith(prefix))) {
+    for (const file of repo.files.filter((path) => path === 'index.html' || VOLUMES.some(({ prefix }) => path.startsWith(prefix)))) {
       if (!/\.(?:html|css|webmanifest)$/.test(file)) continue;
       for (const value of references(repo, file)) issues.push(...localTarget(repo, file, value));
     }
