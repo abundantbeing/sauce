@@ -4,6 +4,16 @@
 
 Every build is now dealt from the trade it is for, dashboards start from a question instead of a row of number cards, a client with no logo gets a name drawn for them, and the pack an agent has to read is little more than half the size it was.
 
+### The dealer reads the trade
+
+- **Fifty-four trades (sauce):** each one knows what its visitors ask first, what proves the answer, and which styles suit it or never do. The brief is read by its own words, so an emergency plumber no longer lands in a civic style because of a filler word. `deal.mjs trades` lists them and `--trade <id>` puts a wrong reading right.
+- **Change one part, keep the rest:** once a hand is dealt, `--set mood=ocean` changes the mood and nothing else. A part that cannot live with the new one gives way, and a wrong name lists the right ones.
+- **A site, an app or a dashboard:** the dealer reads that from the brief too. "A landing page for our dashboard" is a site, "a dashboard for job sites" is not.
+- **Where things stand:** thirteen platings say how the words and the subject share the first screen (in the middle, in four corners, off the edge, on a shelf), with the phone layout and where a picture has to stay calm.
+- **The second screen:** every hero form has three moves for what comes after it, so the first screen hands over to the next instead of stopping.
+- **The first line and the last thing:** twelve ways to open the first line, thirteen things a visitor can leave with, and eight answers to what a control shows before anyone touches it. Pages stop opening on a claim and ending in a saved file by habit.
+- **The middle of the page:** `deal.mjs courses --claims` takes what proves each claim, in order, and gives each its own layout from forty-eight. Neighbours differ, one is a leap in scale, and none comes twice.
+
 ## 1.0.0
 
 The first public release. Everything below was built in private from October to December 2026 and ships together.
