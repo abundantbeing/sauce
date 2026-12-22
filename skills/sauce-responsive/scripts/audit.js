@@ -47,6 +47,73 @@
     return Math.max(1, tops.length);
   }
 
+  const plain = text => text.replace(/\s+/g, ' ').trim();
+  const MONEY = '[€$£¥₹]\\s?\\d+(?:[.,\\u00a0\\u202f]\\d+)*|\\d+(?:[.,\\u00a0\\u202f]\\d+)*\\s?(?:[€£]|(?:kr|zł|CHF|USD|EUR|GBP|CAD|AUD)(?![\\p{L}]))';
+  const CLOCK = '\\d{1,2}[:.]\\d{2}\\s?(?:[ap]\\.?m\\b\\.?|uur\\b)|\\d{1,2}\\s?[ap]m\\b';
+  const VALUE = new RegExp(`${MONEY}|${CLOCK}`, 'giu');
+
+  const judge = {
+    rows(words) {
+      const rows = [];
+      for (const w of words) {
+        const row = rows[rows.length - 1];
+        const shared = row ? Math.min(row.bottom, w.bottom) - Math.max(row.top, w.top) : 0;
+        const beside = row && !w.forced && w.left >= row.right - 2 && shared > Math.min(row.bottom - row.top, w.bottom - w.top) * 0.5;
+        if (beside) { row.words.push(w); row.right = Math.max(row.right, w.right); row.top = Math.min(row.top, w.top); row.bottom = Math.max(row.bottom, w.bottom); }
+        else rows.push({ words: [w], left: w.left, right: w.right, top: w.top, bottom: w.bottom, forced: Boolean(w.forced) });
+      }
+      return rows;
+    },
+    lonely(rows) {
+      const last = rows[rows.length - 1], above = rows.slice(0, -1);
+      if (!above.length || last.forced || last.words.length !== 1 || above[above.length - 1].words.length < 2) return null;
+      const widest = Math.max(...above.map(r => r.right - r.left));
+      return last.right - last.left < widest * 0.5 ? last.words[0].text : null;
+    },
+    label(rows) {
+      const text = rows.flatMap(r => r.words.map(w => w.text)).join(' ');
+      if (rows.length < 2 || rows.slice(1).every(r => r.forced) || text.length > 60) return null;
+      if (rows.length > 2) return 'tall';
+      if (text.length <= 24) return 'short';
+      return judge.lonely(rows) ? 'lonely' : null;
+    },
+    values(text) {
+      return [...text.matchAll(VALUE)].map(m => ({ index: m.index, text: m[0] }));
+    },
+    whole(word) {
+      const bare = word.replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, '');
+      return bare.length > 1 && bare.length <= 24 && /^[\p{L}\d'’.&]+$/u.test(bare);
+    },
+  };
+
+  const blockOf = el => {
+    let n = el;
+    while (n.parentElement && /^(inline|contents)/.test(getComputedStyle(n).display)) n = n.parentElement;
+    return n;
+  };
+
+  function wordsOf(el) {
+    const out = [], range = document.createRange(), split = el.hasAttribute('aria-label');
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    let forced = false, block = null;
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      if (n.nodeType === 1) { if (n.tagName === 'BR') forced = true; continue; }
+      if (!n.data.trim() || !visible(n.parentElement) || (!split && n.parentElement.closest('[aria-hidden="true"]'))) continue;
+      const home = blockOf(n.parentElement);
+      if (block && home !== block && !split) forced = true;
+      block = home;
+      for (const m of n.data.matchAll(/\S+/g)) {
+        range.setStart(n, m.index); range.setEnd(n, m.index + m[0].length);
+        const pieces = [...range.getClientRects()].filter(r => r.width > 1);
+        if (!pieces.length) continue;
+        const [r] = pieces;
+        out.push({ text: m[0], left: r.left, right: r.right, top: r.top, bottom: r.bottom, forced, block, el: n.parentElement, broken: pieces.some(q => Math.abs(q.top - r.top) > q.height * 0.5) });
+        forced = false;
+      }
+    }
+    return out;
+  }
+
   async function sauceAudit(opts = {}) {
     const W = document.documentElement.clientWidth, H = innerHeight;
     const phone = W <= 480;
@@ -187,6 +254,47 @@
         }
       }
       if (split) add(fails, 'word-split', `"${split}" breaks across two lines in this ${el.tagName.toLowerCase()} at ${W}px. A heading never splits a word: size it so its longest word fits the column at every width (clamp it to the container, or let it shrink with cqi), and keep hyphens out of display type.`, el, { text: el.textContent.trim().slice(0, 60) });
+    }
+
+    if (on('lonely-word')) for (const el of document.querySelectorAll('h1, h2, h3')) {
+      if (!visible(el)) continue;
+      const word = judge.lonely(judge.rows(wordsOf(el)));
+      if (word) add(warns, 'lonely-word', `This ${el.tagName.toLowerCase()} leaves "${word}" alone on its last line at ${W}px. Balance the lines (text-wrap: balance), bind the last two words with a no-break space, or break the line by hand where the phrase breaks.`, el, { text: plain(el.textContent).slice(0, 60), word });
+    }
+
+    if (on('label-wrap')) for (const el of document.querySelectorAll('button, [role="button"], summary, a[href]')) {
+      if (!visible(el)) continue;
+      const cs = getComputedStyle(el);
+      const drawn = el.tagName !== 'A' || parseFloat(cs.borderTopWidth) > 0 || !/^(transparent|rgba\(0, 0, 0, 0\))$/.test(cs.backgroundColor);
+      if (!drawn) continue;
+      const words = wordsOf(el);
+      if (new Set(words.map(w => w.block)).size !== 1) continue;
+      const rows = judge.rows(words), how = judge.label(rows);
+      if (how) add(warns, 'label-wrap', `The label "${plain(el.textContent).slice(0, 40)}" ${how === 'lonely' ? 'drops one word to a second line' : `wraps to ${rows.length} lines`} at ${W}px. A button says its words on one line: keep it whole (white-space: nowrap) and let the row of buttons wrap or stack, or cut the label.`, el, { text: plain(el.textContent).slice(0, 60), lines: rows.length });
+    }
+
+    if (on('breaks-apart')) {
+      const seen = new Set();
+      const report = (what, el) => {
+        if (seen.has(el)) return;
+        seen.add(el);
+        add(fails, 'breaks-apart', `"${plain(what).slice(0, 40)}" breaks across two lines at ${W}px. A name, a price, a time and a button's word stay whole: give the column room, set the text smaller here, or hold the parts together with a no-break space.`, el, { text: plain(what).slice(0, 60) });
+      };
+      for (const el of document.querySelectorAll('a[href], button, [role="button"], [role="tab"], summary, label, h4, h5, h6, dt, th, td, strong, figcaption, [data-name]')) {
+        if (!visible(el) || el.querySelector('p, li, a, button') || (getComputedStyle(el).hyphens === 'auto' && el.closest('p'))) continue;
+        const cut = wordsOf(el).find(w => w.broken && judge.whole(w.text));
+        if (cut) report(cut.text, el);
+      }
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      const range = document.createRange();
+      for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+        if (!/\d/.test(t.data) || t.parentElement.closest('[aria-hidden="true"], script, style, noscript, svg')) continue;
+        for (const value of judge.values(t.data)) {
+          range.setStart(t, value.index); range.setEnd(t, value.index + value.text.length);
+          const rows = [...range.getClientRects()].filter(r => r.width > 1);
+          if (rows.length && rows.some(r => Math.abs(r.top - rows[0].top) > r.height * 0.5) && visible(t.parentElement)) report(value.text, t.parentElement);
+        }
+      }
     }
 
     if (on('phone-scrollbar') && (W <= 760 || matchMedia('(pointer: coarse)').matches) && document.documentElement.scrollHeight > H * 1.5) {
@@ -742,5 +850,6 @@
     return report;
   }
 
+  sauceAudit.judge = judge;
   root.sauceAudit = sauceAudit;
 })(typeof window !== 'undefined' ? window : globalThis);

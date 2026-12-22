@@ -1,0 +1,52 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+
+await import('./audit.js');
+const { judge } = globalThis.sauceAudit;
+
+const set = (lines, { size = 20, forced = [] } = {}) => lines.flatMap((line, row) => {
+  let left = 0;
+  return line.split(' ').map((text, i) => {
+    const word = { text, left, right: left + text.length * size / 2, top: row * size * 1.1, bottom: row * size * 1.1 + size * 1.2, forced: i === 0 && forced.includes(row) };
+    left = word.right + size / 4;
+    return word;
+  });
+});
+const rows = (...given) => judge.rows(set(...given));
+
+test('words are read back into the lines they were set on, tight leading included', () => {
+  assert.deepEqual(rows(['Start a free', 'month']).map((r) => r.words.map((w) => w.text).join(' ')), ['Start a free', 'month']);
+  const tight = set(['SIX SEATS', 'SET HOURS']).map((w) => (w.top ? { ...w, top: 15, bottom: 39 } : w));
+  assert.equal(judge.rows(tight).length, 2);
+});
+
+test('one short word left on the last line is lonely, and a long one, a pair or an authored break is not', () => {
+  assert.equal(judge.lonely(rows(['A case that fits what you', 'carry'])), 'carry');
+  assert.equal(judge.lonely(rows(['Made in', 'Lisbon'])), null);
+  assert.equal(judge.lonely(rows(['A case that fits what', 'you carry'])), null);
+  assert.equal(judge.lonely(rows(['A case that fits what you', 'carry'], { forced: [1] })), null);
+  assert.equal(judge.lonely(rows(['Holdline'])), null);
+});
+
+test('a short label on two lines, any label on three, or one word dropped is a bad wrap', () => {
+  assert.equal(judge.label(rows(['Start a', 'free month'])), 'short');
+  assert.equal(judge.label(rows(['Reserve a table', 'for the late', 'sitting tonight'])), 'tall');
+  assert.equal(judge.label(rows(['Reserve a table for the', 'night'])), 'lonely');
+  assert.equal(judge.label(rows(['Start a free month'])), null);
+  assert.equal(judge.label(rows(['Reserve a table for the', 'late sitting tonight'])), null);
+  assert.equal(judge.label(rows(['Open', 'fit deck'], { forced: [1] })), null);
+});
+
+test('prices and times are found whole, in the forms people write them', () => {
+  const found = (text) => judge.values(text).map((v) => v.text);
+  assert.deepEqual(found('Timor, € 13,50 a bag'), ['€ 13,50']);
+  assert.deepEqual(found('from $1,200 to 1.450 €'), ['$1,200', '1.450 €']);
+  assert.deepEqual(found('Doors 6:30 pm, kitchen till 11 pm'), ['6:30 pm', '11 pm']);
+  assert.deepEqual(found('245 kr per person'), ['245 kr']);
+  assert.deepEqual(found('Built in 2014 with 38 seats'), []);
+});
+
+test('a word a reader needs whole is told from an address or a hyphenated pair', () => {
+  for (const word of ['Mönchengladbach', '(Graça)', 'O’Donnell', 'SKU48213']) assert.ok(judge.whole(word), word);
+  for (const word of ['hello@forma.example', 'single-origin', 'https://a.example/b', 'a']) assert.equal(judge.whole(word), false, word);
+});
