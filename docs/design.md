@@ -23,6 +23,7 @@ A design skills pack for Claude Code, Codex and Hermes. It makes agents design w
 | `sauce-recipe` | a reference (a client's site, a saved page, a picture) turned into a Sauce style: `recipe.mjs` tastes it at desktop and phone, proposes the roles, checks the style written from it against the library's bar, and draws a tasting board of reference beside style. |
 | `sauce-reel` | A showcase film recorded from the real, finished page (slow-motion capture, 60 fps, a virtual camera in Remotion), never a mock-up or a choppy screen recording. |
 | `sauce-brand` | Favicon set, app icons, manifest and the social share card, drawn in the site's own style with real type (never an image model's lettering) and checked with the letter-level audit. |
+| `sauce-lettering` | The client's name drawn from an alphabet dealt for that client, its strokes made by a tool from the trade, with one reasoned cut, a check of every letter against the rest, a header version and a proof to read back. Only when no logo is supplied. |
 | `sauce-responsive` | Rules for every screen size and an in-page audit any browser tool can run. |
 | `sauce-motion` | Motion language, recipes, loading screens, transitions, physics, reduced motion, and a drop-in CSS/JS library. |
 | `sauce-stage` | a cinematic 3D hero (Three.js) with scroll-directed camera shots, exploded views, drag to look and tap to inspect, rendered as a coloured technical illustration in the style's palette. Replaces a fixed-angle isometric approach. |

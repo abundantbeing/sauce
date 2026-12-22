@@ -55,6 +55,8 @@ node scripts/marks.mjs --name "Holdline" --brief "an AI that answers the phone f
 
 Open `brand/marks/sheet.html`, pick the mark that says the name or the job at 16 pixels and beside the name (`--seed 2` draws a new set for the same client), and use that one file everywhere: inline before the name in the header and the footer (sized to the name's cap height, in the accent), and as `symbol` here, which writes `favicon.svg` and draws every icon from it. One mark, every surface.
 
+The name beside the mark is drawn too when no logo is supplied: `sauce-lettering`.
+
 When none of the candidates fits, draw another set with `--seed`, or name the ideas with `--only` (`--only water,heat`). The motif library in `sauce_brand.mjs` (a ticket, a seal, a frame, a block, with a letter in the style's display face) is for a client whose own logo is a letter, or who asks for a monogram: pick it with `motif` and `monogram`. The ground is the accent by default (`iconGround`: `accent`, `bg` or `ink`).
 
 A client with a real logo mark gives it as `symbol` (a transparent PNG or SVG) and the tool places it on the ground at the right size instead of drawing a motif. A site with no logo and a budget for one generates a bespoke symbol first (`references/icons.md`, "A designed symbol").

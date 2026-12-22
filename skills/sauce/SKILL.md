@@ -17,6 +17,7 @@ The front door of the Sauce pack. A Sauce page has one idea taken from its subje
 | A cinematic 3D object hero | `sauce-stage` |
 | Header, phone menu, footer, a theme control when there are two themes | `sauce-nav-footer` |
 | The sections between hero and footer: one job each, detail a tap away, clean hand-overs | `sauce-sections` |
+| The client's name drawn, not typed, when there is no supplied logo | `sauce-lettering` |
 | Branded scrollbars on every scroll surface | `sauce-scrollbar` |
 | Motion language and kit | `sauce-motion` |
 | Pictures printed in dither that come together on scroll | `sauce-dither-print` |
