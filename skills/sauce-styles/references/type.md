@@ -8,7 +8,7 @@ A style deals its faces, weights and a size scale. This file is how to set them,
 - On a desktop the display size is at least four times the body size. Nothing sits between the lead and the heading unless the design truly needs a sixth step.
 - Resist a subheading size for every card and label. If two sizes look almost the same, make them one size.
 - The display size belongs to the hero blueprint, written as a `clamp()` and bounded on phones and very wide screens. A headline that leads the page is big: about 7 to 10vw on a desktop and 12 to 20vw on a phone, where it takes most of the width. A timid hero headline at 4vw is the commonest way a page looks unfinished.
-- Small sizes keep a floor: write them as `max(11px, ...)` or a `clamp()` whose minimum is at least 11px, so no label shrinks out of reach on a small phone.
+- Small sizes keep a floor, at every width: 12px for a small label beside something else, 13px for anything that is read (a caption, a price, a line of help), 16px for form fields. Write them as `max(12px, ...)` or a `clamp()` whose minimum is the floor.
 
 ```css
 :root {
@@ -22,7 +22,7 @@ A style deals its faces, weights and a size scale. This file is how to set them,
 ## 2. Display type
 
 - **Leading** 0.9 to 1.05; tighter, down to about 0.82, for one or two words in capitals or a condensed face. A two-line serif headline wants 1 to 1.06. At two lines, check that no descender touches the line below.
-- **Tracking** follows the size: about -0.02 to -0.05em at display sizes, close to 0 at text sizes. Set it per step, not once for every heading. Capitals at display size take 0 to +0.03em. A small label in capitals, where the style sets labels that way, needs air: +0.08 to +0.16em at 11 to 14px, and only on a few labels, never every heading (the audit warns on `tracked-caps`).
+- **Tracking** follows the size: about -0.02 to -0.05em at display sizes, close to 0 at text sizes. Set it per step, not once for every heading. Capitals at display size take 0 to +0.03em. A small label in capitals, where the style sets labels that way, needs air: +0.08 to +0.16em at 12 to 14px, and only on a few labels, never every heading (the audit warns on `tracked-caps`).
 - **Optical edge.** Pull a large headline left by 0.04 to 0.06em when its first letter is round or diagonal (O, C, A, T, W), so it lines up with the text under it.
 - No text shadow, outline stroke or gradient fill on display type.
 - Type that must span the screen is fitted by measurement after its font loads, never sized by a guess for one face.
