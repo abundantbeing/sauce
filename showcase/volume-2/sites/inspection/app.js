@@ -83,8 +83,8 @@ function render() {
   $('#date').textContent = `${long(at())}${now ? ', today' : ''}`;
   $('#proved').textContent = 24 - missing.length;
   $('#coming').textContent = next ? `Next to run out: ${next.name.toLowerCase()}, ${short(next.days)}` : 'Every proof has run out by then';
-  const dark = `${COUNT[missing.length] ?? missing.length} ${missing.length === 1 ? 'cabin is' : 'cabins are'} dark`;
-  $('#because').textContent = yes ? 'All 24 cabins are lit, so the wheel turns.' : now ? `${dark}, so the wheel stands still.` : `${dark} by then, so the wheel would stand still.`;
+  const how = `${COUNT[missing.length] ?? missing.length} ${missing.length === 1 ? 'cabin' : 'cabins'}`;
+  $('#because').textContent = yes ? 'All 24 cabins are lit, so the wheel turns.' : now ? `${how} ${missing.length === 1 ? 'is' : 'are'} dark, so the wheel stands still.` : `${how} would be dark by then.`;
   $('#fix').replaceChildren(...missing.slice(0, 3).map((c) => {
     const li = document.createElement('li'), p = document.createElement('p'), b = document.createElement('b');
     b.textContent = c.name;
