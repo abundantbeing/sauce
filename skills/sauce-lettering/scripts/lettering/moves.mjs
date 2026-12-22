@@ -37,8 +37,8 @@ export const MOVES = {
   },
   'no-bar': { about: 'A without its crossbar: a peak, a tent, a roof', shape(g) { if (g.ch !== 'A') throw new Error('"no-bar" only reads on a capital A'); return swapBar(g, needBar(g, 'drop'), () => []); } },
   'high-bar': { about: 'the crossbar pushed up', shape: (g, p) => { const i = needBar(g, 'raise'), y = g.strokes[i].segs[0][0][1]; return reseat(g, i, Math.min(y + p.H * 0.16, p.H * 0.7)); } },
-  'low-bar': { about: 'the crossbar dropped toward the foot', shape: (g, p) => { const i = needBar(g, 'lower'), y = g.strokes[i].segs[0][0][1]; return reseat(g, i, Math.max(y - p.H * 0.18, p.H * 0.13)); } },
-  low: { about: 'one letter hangs below the line', lift: -0.17 },
+  'low-bar': { about: 'the crossbar dropped toward the foot', shape: (g, p) => { const i = needBar(g, 'lower'), y = g.strokes[i].segs[0][0][1]; return reseat(g, i, Math.max(y - p.H * 0.18, p.H * 0.13, g.h * 0.5 + p.H * 0.1)); } },
+  low: { about: 'one letter hangs below the line', lift: -0.2 },
   high: { about: 'one letter climbs above the line', lift: 0.17 },
   join: { about: 'shares its edge with the next letter', joins: true },
   sweep: { about: 'the leg of R, K, k or the tail of Q runs on under the next letters', sweeps: true },
@@ -52,7 +52,7 @@ export const MOVES = {
       return { ...g, strokes: [...strokes, ...Array.from({ length: n }, (_, i) => { const a = (i * 2 * Math.PI) / n + Math.PI / 2, q0 = at(a, 1.27), q1 = at(a, 1.62); return spoke(...q0, ...q1, { fine: 0.46 }); })] };
     },
   },
-  hands: { about: 'O with two clock hands', shape(g, p) { needRing(g, 'hands'); const H = heightOf(g, p), c = [g.W / 2, H / 2], r = Math.min(g.W, H) / 2 - g.w; return { ...g, strokes: [...g.strokes, spoke(c[0], c[1] - g.h * 0.2, c[0], c[1] + r * 0.78, { fine: 0.44 }), spoke(c[0] - g.w * 0.18, c[1], c[0] + r * 0.62, c[1], { fine: 0.44 })] }; } },
+  hands: { about: 'O with two clock hands', shape(g, p) { needRing(g, 'hands'); const H = heightOf(g, p), c = [g.W / 2, H / 2], tall = H / 2 - g.h, wide = g.W / 2 - g.w; return { ...g, strokes: [...g.strokes, spoke(c[0], c[1] - g.h * 0.2, c[0], c[1] + tall * 0.7, { fine: Math.min(0.44, 66 / g.w) }), spoke(c[0] - g.w * 0.14, c[1], c[0] + wide * 0.72, c[1], { fine: Math.min(0.44, 66 / g.w) })] }; } },
   spokes: {
     about: 'O as a wheel',
     shape(g, p) {
