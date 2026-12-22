@@ -48,13 +48,13 @@ The product shown working on a landing page: one real task of the product, in it
   <div class="sm-window__body">
     <ul class="sm-list">...</ul>
     <div class="sm-call">
-      <div class="sm-call__who"><span class="sm-face">PS</span><span><b>Priya Shah</b><small>07700 900 482</small></span><span class="sm-call__time">2:14</span></div>
+      <div class="sm-call__who"><span class="sm-face">CD</span><span><b>Carol Dyson</b><small>07700 900 482</small></span><span class="sm-call__time">2:14</span></div>
       <div class="sm-wave" data-bars="36" aria-hidden="true"></div>
       <ol class="sm-caps">
-        <li class="sm-cap" data-who="them" data-step="1"><small>Priya</small><span>Bella just ate half a bar of dark chocolate.</span></li>
-        <li class="sm-cap" data-who="us" data-step="2"><small>Holdline</small><span>Bring her in now. Dr Hale can see her at 4:30.</span></li>
+        <li class="sm-cap" data-who="them" data-step="1"><small>Carol</small><span>Bella just ate half a bar of dark chocolate.</span></li>
+        <li class="sm-cap" data-who="us" data-step="2"><small>Holdline</small><span>Bring her in now. Dr Birtles can see her at 4:30.</span></li>
       </ol>
-      <ul class="sm-did"><li data-step="3"><b>Booked</b><span>4:30, Dr Hale</span></li></ul>
+      <ul class="sm-did"><li data-step="3"><b>Booked</b><span>4:30, Dr Birtles</span></li></ul>
     </div>
   </div>
 </figure>
