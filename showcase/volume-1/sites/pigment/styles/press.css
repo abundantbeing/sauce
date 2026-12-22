@@ -184,7 +184,8 @@ dialog p{font-size:15px}
   .notes h2{margin-bottom:20px}
   summary{font-size:20px;gap:12px}
   footer{min-height:92px}
-  footer span{display:none}
+  footer{flex-wrap:wrap;justify-content:space-between;padding-block:16px;row-gap:4px}
+  footer span{order:3;flex:1 0 100%;font-size:15px}
   footer a:last-child{font-size:16px}
   footer img{width:34px}
   footer .footerName{width:92px}

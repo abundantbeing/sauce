@@ -87,7 +87,7 @@ dd{margin:0;font-weight:710}
 .checks b{color:var(--ink)}
 .checks svg{position:absolute;left:0;top:13px;width:26px;height:26px;color:var(--positive)}
 footer{display:flex;align-items:center;justify-content:space-between;min-height:99px;border-top:1px solid var(--rule);gap:12px}
-footer p{font-size:13px;color:var(--muted)}
+footer p{max-width:52ch;font-size:14px;line-height:1.45;color:var(--muted)}
 @media(max-width:1050px){
   h1{font-size:clamp(55px,7vw,72px)}
   .section{padding-block:67px}

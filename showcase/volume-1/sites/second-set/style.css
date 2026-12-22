@@ -244,3 +244,5 @@ footer{padding-top:0;padding-bottom:1.75vw;gap:1.7vw 2.5vw}
 .back{white-space:nowrap;min-width:max-content;justify-self:end}
 .back svg{flex-shrink:0}
 @media(max-width:759px){footer{grid-template-columns:1fr max-content}.signature{justify-self:start}}
+footer .invented{display:block;flex:1;max-width:27em;font-weight:500;line-height:1.35}
+@media(max-width:759px){footer .invented{grid-row:5;grid-column:1/-1;max-width:none;font-size:15px}}

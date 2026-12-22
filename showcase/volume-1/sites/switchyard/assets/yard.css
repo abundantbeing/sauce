@@ -143,7 +143,7 @@ summary:hover,details[open] summary{color:#ae330f}
 .goodbye p[role=status]{font-size:14px;position:absolute;bottom:1.5vw;margin:0}
 .end{justify-content:flex-start;gap:35px;min-height:105px}
 .end a.brand{font-size:clamp(26px,2vw,38px)}
-.end>span{font-size:16px;font-weight:520}
+.end>span{justify-content:flex-start;font-size:16px;font-weight:520;line-height:1.4}
 .end .link{margin-left:auto}
 dialog{background:var(--paper);color:var(--ocean);border:none;max-width:min(95vw,900px);max-height:95svh;padding:clamp(16px,2vw,32px);width:100%;border-radius:12px;scrollbar-color:var(--ocean) var(--paper);scrollbar-width:thin;overscroll-behavior:contain}
 dialog::backdrop{background:#071526bd}
@@ -208,7 +208,8 @@ nav a{font-size:19px;justify-content:flex-start;min-height:52px;border-top:1px s
 .intro p{max-width:14em}
 .farewell>img{object-position:46% center}
 .goodbye h2{font-size:44px}
-.end>span{display:none}
+.end{flex-wrap:wrap;padding-block:18px;row-gap:4px}
+.end>span{order:3;width:100%;font-size:15px}
 }
 @media(max-width:720px){
 :root{--pad:clamp(16px,5.25vw,30px)}
