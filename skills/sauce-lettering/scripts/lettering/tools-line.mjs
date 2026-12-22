@@ -35,7 +35,7 @@ function ribbon(glyphs, ctx) {
       const w = g.w * (s.fine || 1);
       if (s.role === 'dot') { const r = s.r * 0.92; out.push({ tone: 'accent', pts: [add(s.at, [-r, -r]), add(s.at, [r, -r]), add(s.at, [r, r]), add(s.at, [-r, r])] }); continue; }
       const pts = chords(s.segs);
-      if (s.closed) pts.pop();
+      if (s.closed) { pts.pop(); if (Math.abs(cross(unit(sub(pts[1], pts[0])), unit(sub(pts[0], pts.at(-1))))) < 0.01) pts.shift(); }
       const n = pts.length, sides = s.closed ? n : n - 1, dirs = Array.from({ length: sides }, (_, i) => unit(sub(pts[(i + 1) % n], pts[i])));
       const crease = (i) => { const a = dirs[(i - 1 + sides) % sides], b = dirs[i % sides], u = add(a, b); return [pts[i % n], Math.hypot(...u) < 0.05 ? left(b) : unit(u)]; };
       dirs.forEach((d, i) => {
@@ -181,18 +181,22 @@ function groove(glyphs, ctx) {
 }
 
 function circuit(glyphs, ctx) {
-  const w = glyphs[0].w, tracks = [], pads = [], vias = [];
+  const w = glyphs[0].w, tracks = [], pads = [], vias = [], ring = (e) => add(e.p, e.d, -w * 0.12);
   for (const g of glyphs) {
     const j = joints(g);
     for (const s of g.strokes) {
       if (s.role === 'dot') { pads.push(oval(...s.at, s.r)); continue; }
-      const mine = j.free.filter((e) => e.stroke === s), total = pathLength(s.segs), walk = trace(s.segs, 10);
-      const a = mine.some((e) => far(e.p, walk[0].p) < 1) ? w * 0.86 : 0, b = mine.some((e) => far(e.p, walk.at(-1).p) < 1) ? w * 0.86 : 0;
+      const total = pathLength(s.segs), walk = placeAlong(s.segs, Array.from({ length: Math.ceil(total / 5) + 1 }, (_, i) => Math.min(total, i * 5)));
+      const clear = (list, run) => {
+        const e = j.free.find((q) => q.stroke === s && far(q.p, list[0].p) < 1), at = e && ring(e);
+        return e ? run(list.find((o) => far(o.p, at) > w * 1.08) || list[0]) : 0;
+      };
+      const a = clear(walk, (o) => o.s), b = clear([...walk].reverse(), (o) => total - o.s);
       tracks.push(s.closed ? s : { ...s, segs: cutPath(s.segs, a, total - b) });
     }
-    for (const e of j.free) if (e.stroke.role !== 'accent') pads.push(oval(...add(e.p, e.d, -w * 0.12), w * 0.86));
+    for (const e of j.free) if (e.stroke.role !== 'accent') pads.push(oval(...ring(e), w * 0.86));
     for (const t of j.tees) vias.push(oval(...t.p, w * 0.92));
-    for (const c of j.corners) vias.push(oval(...c.p, w * 0.5));
+    for (const c of j.corners) if (!j.free.some((e) => far(ring(e), c.p) < w * 1.3)) vias.push(oval(...c.p, w * 0.5));
   }
   return [...strokesOut('ink', w, tracks), line('accent', w * 0.52, pads, { closed: true }), area('ink', vias)];
 }
@@ -259,7 +263,7 @@ export const LINES = {
     line: true, chamfer: true, weight: [0.062, 0.088],
     hand: { round: [0.36, 0.7], width: [0.84, 1.24], full: [0, 0], x: [0.7, 0.8] },
     forms: { A: ['arch', 'point', 'flat'], and: ['et'], G: ['bar', 'spur'], K: ['branch', 'high', 'crotch'], Y: ['cup', 'fork'] },
-    cases: ['upper', 'typed', 'lower'], track: 1.2,
+    cases: ['upper', 'typed', 'lower'], track: 1.42,
     draw: circuit, smallWeight: 0.095, small: (glyphs, ctx) => shod(glyphs, ctx, (e, w) => area('ink', [oval(...add(e.p, e.d, -w * 0.12), w * 0.84)])),
   },
 };
