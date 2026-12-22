@@ -64,7 +64,8 @@ export function crests(s) {
     if (level && from === null) from = i;
     if ((!level || i === walk.length - 1) && from !== null) {
       const a = walk[from], b = walk[level ? i : i - 1];
-      if ((s.closed || (a.s > 1 && b.s < total - 1))) found.push((a.s + b.s) / 2);
+      const later = a.s > 1, sooner = b.s < total - 1;
+      if (s.closed || (s.role === 'eye' ? later && sooner : later || sooner)) found.push((a.s + b.s) / 2);
       from = null;
     }
   });

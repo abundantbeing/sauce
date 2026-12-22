@@ -202,9 +202,9 @@ export const SOLID = {
   stencil: {
     does: 'fat letters cut from a plate: bridges hold the counters in, so every stroke is its own piece',
     trades: ['freight', 'crate', 'shipping', 'warehouse', 'brew', 'roast', 'coffee', 'spray', 'army', 'cargo', 'depot', 'gin', 'distill'],
-    weight: [0.21, 0.29],
-    hand: { contrast: [0.45, 0.74], stress: [0.7, 1], round: [0.8, 1], full: [0, 0.07], width: [0.86, 1.24] },
-    forms: { and: ['loop'], g: ['single', 'flat'], P: ['shut'] }, cases: ['upper', 'typed'], track: 0.86,
+    weight: [0.17, 0.29],
+    hand: { contrast: [0.2, 0.74], stress: [0.5, 1], round: [0.4, 1], full: [0, 0.09], width: [0.78, 1.36] },
+    forms: { and: ['loop'], g: ['single', 'flat'], P: ['shut'] }, cases: ['upper', 'typed'], track: 0.9,
     draw: stencil,
     small: stencil,
   },
