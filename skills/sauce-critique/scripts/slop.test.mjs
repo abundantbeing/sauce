@@ -421,7 +421,7 @@ test('a page carrying megabytes of embedded pictures is scanned in seconds, and 
 test('no rule slows down on one long line: minified code, runs of one character, tags that never close', () => {
   const fill = (piece) => piece.repeat(Math.ceil(300_000 / piece.length));
   const started = performance.now();
-  scan(Object.fromEntries(['abcdefghij', 'the lamp is on ', ' ', 'a:b,', 'ab-cd-', '<img ', '<script ', '> ', '1,', '/* ', 'url(a b ', 'font-family: a b ', 'background: ', 'body ', 'calc(', 'No. ', 'x=a?b:c;', '.a{color:red}'].map((piece, i) => [`line-${i}.html`, fill(piece)])));
+  scan(Object.fromEntries(['abcdefghij', 'the lamp is on ', ' ', 'a:b,', 'ab-cd-', '<img ', '<script ', '> ', '1,', '/* ', 'url(a b ', 'font-family: a b ', 'background: ', 'body ', 'calc(', 'No. ', 'x=a?b:c;', '.a{color:red}'].flatMap((piece, i) => [[`line-${i}.html`, fill(piece)], [`line-${i}.css`, fill(piece)], [`line-${i}.js`, fill(piece)]])));
   const took = performance.now() - started;
   assert.ok(took < 8000, `took ${Math.round(took)}ms`);
 });

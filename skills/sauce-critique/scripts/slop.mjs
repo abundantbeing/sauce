@@ -637,7 +637,7 @@ for (const r of roots) {
 }
 if (!files.length && !unscanned.length) { process.stderr.write('no source files found\n'); process.exit(2); }
 
-const GROUND_RULE = /(?:^|[}\s,;])((?:html|:root|body)\b[^{}]*)\{([^{}]*)\}/g;
+const GROUND_RULE = /(?:^|[}\s,;])((?:html|:root|body)\b[^{}]{0,400})\{([^{}]*)\}/g;
 
 function noteGrounds(css) {
   for (const [, selector, body] of css.matchAll(GROUND_RULE)) {
