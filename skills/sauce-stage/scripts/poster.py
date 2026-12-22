@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Capture a stage's poster frames (the no-WebGL and first-paint fallback) from the real render.
 
-  python poster.py http://127.0.0.1:8770/path/to/page.html --out path/to/folder
+  python3 poster.py http://127.0.0.1:8770/path/to/page.html --out path/to/folder
          [--at 0] [--size 1600x1000] [--themes light,dark] [--chrome PATH]
 
 Opens the page in headless Chrome with ?poster=<at>&theme=<theme>, which the page turns into

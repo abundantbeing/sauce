@@ -92,7 +92,7 @@ The stage's toon look draws each band as a set colour, so the object can sit on 
 The poster is the first paint, the no-WebGL fallback and the share image. The page supports a poster mode: with `?poster=<progress>&theme=<light|dark>` it adds `poster-mode` to `<html>`, hides everything except the stage, makes the page background transparent and calls `stage.setProgress()`. The demo's `<style>` and `<script>` show the few lines it takes. Then:
 
 ```bash
-python scripts/poster.py http://127.0.0.1:8770/path/page.html --out path/folder --at 0 --size 1600x1000
+python3 scripts/poster.py http://127.0.0.1:8770/path/page.html --out path/folder --at 0 --size 1600x1000
 ```
 
 Use `stage.snapshot({ shot, width, height })` in the browser for a quick PNG data URL of any shot.
