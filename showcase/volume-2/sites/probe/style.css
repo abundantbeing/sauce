@@ -20,7 +20,7 @@ main { flex: 1; display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); ga
 .caves em:not(:empty) { color: var(--bad); font-weight: 700; }
 .rind { fill: #8f7b62; }
 .paste { fill: #eadfc8; }
-.vein { fill: none; stroke: #41609f; stroke-width: 3; stroke-linecap: round; opacity: .85; }
+.vein { fill: #41609f; opacity: .85; }
 .caves button[aria-pressed="false"] svg { opacity: .5; }
 .caves button[aria-pressed="false"]:hover svg { opacity: 1; }
 .caves .is-out .rind { fill: var(--bad); }
