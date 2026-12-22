@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fifth Sack, the back room</title>
+  <meta name="description" content="A stock dashboard for a coffee roastery that counts in days and not in kilos. Drag the delivery line, see what falls short of it and order only that.">
+  <meta name="theme-color" content="#f3b52f">
+  <link rel="canonical" href="https://abundantbeing.github.io/sauce/showcase/volume-2/sites/larder/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abundantbeing.github.io/sauce/showcase/volume-2/sites/larder/">
+  <meta property="og:title" content="Fifth Sack, the back room">
+  <meta property="og:description" content="A stock dashboard for a coffee roastery that counts in days and not in kilos. Drag the delivery line, see what falls short of it and order only that.">
+  <meta property="og:image" content="https://abundantbeing.github.io/sauce/showcase/volume-2/sites/larder/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ten sacks, tins and bottles on a yellow ground, each filled to the days it has left, with a blue line where the next delivery comes.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://abundantbeing.github.io/sauce/showcase/volume-2/sites/larder/share.jpg">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="palette.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#shelf">Skip to the shelf</a>
+<header class="top">
+  <svg class="mark" viewBox="0 0 40 40" role="img" aria-label="Fifth Sack"><path d="M9 11c-3 9-3 17 0 25q11 4 22 0c3-8 3-16 0-25l3-7-8 3-6-4-6 4-8-3z"/><path class="cut" d="M15 17v13M20 17v13M25 17v13M12 28l16-9"/></svg>
+  <p><b>Fifth Sack</b> the back room</p>
+  <p class="when">Tuesday 14:20, counted at six this morning</p>
+</header>
+<main>
+  <div class="say">
+    <h1 id="headline" aria-live="polite">Three of these will not last until Friday</h1>
+    <p id="under">Friday at seven is the next delivery. Whatever stops short of the blue line runs out before it.</p>
+  </div>
+  <section class="room" aria-label="What is left, in days">
+    <ol class="days" aria-hidden="true"><li>Tue</li><li>Wed</li><li>Thu</li><li>Fri</li><li>Sat</li><li>Sun</li><li>Mon</li><li>Tue</li><li>Wed</li><li>Thu</li></ol>
+    <ul id="shelf" class="shelf" tabindex="-1">
+      <li id="huila" class="thing" style="--w:150;--days:2.52" data-left="78" data-use="31" data-unit="kg" data-pack="70" data-cost="322" data-packname="sack">
+        <div class="vessel">
+          <svg viewBox="0 0 150 440" aria-hidden="true" focusable="false">
+            <defs><clipPath id="in-huila"><path d="M24 34C3 40 15 70 6 110C-2 220 0 330 8 430Q75 444 142 430C150 330 152 220 144 110C135 70 147 40 126 34C135 22 129 8 111 2Q75 16 39 2C21 8 15 22 24 34Z"/></clipPath></defs>
+            <path class="glass" d="M24 34C3 40 15 70 6 110C-2 220 0 330 8 430Q75 444 142 430C150 330 152 220 144 110C135 70 147 40 126 34C135 22 129 8 111 2Q75 16 39 2C21 8 15 22 24 34Z"/>
+            <g clip-path="url(#in-huila)"><rect class="more" width="150" height="440"/><rect class="fill" width="150" height="440"/></g>
+            <path class="edge" d="M24 34C3 40 15 70 6 110C-2 220 0 330 8 430Q75 444 142 430C150 330 152 220 144 110C135 70 147 40 126 34C135 22 129 8 111 2Q75 16 39 2C21 8 15 22 24 34Z"/>
+          </svg>
+        </div>
+        <div class="tag">
+          <h3 style="--fit:150">Huila</h3>
+          <p><b>2.5 days</b> <span>78 kg, 31 a day</span></p>
+          <div class="order" hidden>
+            <button type="button" class="less" aria-label="One sack less of Huila"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+            <output>0</output>
+            <button type="button" class="plus" aria-label="One sack more of Huila"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button>
+          </div>
+        </div>
+      </li>
+      <li id="cerrado" class="thing" style="--w:168;--days:5.60" data-left="291" data-use="52" data-unit="kg" data-pack="60" data-cost="258" data-packname="sack">
+        <div class="vessel">
+          <svg viewBox="0 0 168 440" aria-hidden="true" focusable="false">
+            <defs><clipPath id="in-cerrado"><path d="M27 34C3 40 17 70 6 110C-2 220 0 330 8 430Q84 444 160 430C168 330 170 220 162 110C151 70 165 40 141 34C151 22 144 8 124 2Q84 16 44 2C24 8 17 22 27 34Z"/></clipPath></defs>
+            <path class="glass" d="M27 34C3 40 17 70 6 110C-2 220 0 330 8 430Q84 444 160 430C168 330 170 220 162 110C151 70 165 40 141 34C151 22 144 8 124 2Q84 16 44 2C24 8 17 22 27 34Z"/>
+            <g clip-path="url(#in-cerrado)"><rect class="more" width="168" height="440"/><rect class="fill" width="168" height="440"/></g>
+            <path class="edge" d="M27 34C3 40 17 70 6 110C-2 220 0 330 8 430Q84 444 160 430C168 330 170 220 162 110C151 70 165 40 141 34C151 22 144 8 124 2Q84 16 44 2C24 8 17 22 27 34Z"/>
+          </svg>
+        </div>
+        <div class="tag">
+          <h3 style="--fit:150">Cerrado</h3>
+          <p><b>5.6 days</b> <span>291 kg, 52 a day</span></p>
+          <div class="order" hidden>
+            <button type="button" class="less" aria-label="One sack less of Cerrado"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+            <output>0</output>
+            <button type="button" class="plus" aria-label="One sack more of Cerrado"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button>
+          </div>
+        </div>
+      </li>
+      <li id="sidama" class="thing" style="--w:136;--days:6.41" data-left="141" data-use="22" data-unit="kg" data-pack="60" data-cost="372" data-packname="sack">
+        <div class="vessel">
+          <svg viewBox="0 0 136 440" aria-hidden="true" focusable="false">
+            <defs><clipPath id="in-sidama"><path d="M22 34C3 40 14 70 6 110C-2 220 0 330 8 430Q68 444 128 430C136 330 138 220 130 110C122 70 133 40 114 34C122 22 117 8 101 2Q68 16 35 2C19 8 14 22 22 34Z"/></clipPath></defs>
+            <path class="glass" d="M22 34C3 40 14 70 6 110C-2 220 0 330 8 430Q68 444 128 430C136 330 138 220 130 110C122 70 133 40 114 34C122 22 117 8 101 2Q68 16 35 2C19 8 14 22 22 34Z"/>
+            <g clip-path="url(#in-sidama)"><rect class="more" width="136" height="440"/><rect class="fill" width="136" height="440"/></g>
+            <path class="edge" d="M22 34C3 40 14 70 6 110C-2 220 0 330 8 430Q68 444 128 430C136 330 138 220 130 110C122 70 133 40 114 34C122 22 117 8 101 2Q68 16 35 2C19 8 14 22 22 34Z"/>
+          </svg>
+        </div>
+        <div class="tag">
+          <h3 style="--fit:150">Sidama</h3>
+          <p><b>6.4 days</b> <span>141 kg, 22 a day</span></p>
+          <div class="order" hidden>
+            <button type="button" class="less" aria-label="One sack less of Sidama"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+            <output>0</output>
+            <button type="button" class="plus" aria-label="One sack more of Sidama"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button>
+          </div>
+        </div>
+      </li>
+      <li id="decaf" class="thing" style="--w:96;--days:2.25" data-left="18" data-use="8" data-unit="kg" data-pack="30" data-cost="204" data-packname="sack">
+        <div class="vessel">
+          <svg viewBox="0 0 96 440" aria-hidden="true" focusable="false">
+            <defs><clipPath id="in-decaf"><path d="M15 34C2 40 10 70 6 110C-2 220 0 330 8 430Q48 444 88 430C96 330 98 220 90 110C86 70 94 40 81 34C86 22 83 8 71 2Q48 16 25 2C13 8 10 22 15 34Z"/></clipPath></defs>
+            <path class="glass" d="M15 34C2 40 10 70 6 110C-2 220 0 330 8 430Q48 444 88 430C96 330 98 220 90 110C86 70 94 40 81 34C86 22 83 8 71 2Q48 16 25 2C13 8 10 22 15 34Z"/>
+            <g clip-path="url(#in-decaf)"><rect class="more" width="96" height="440"/><rect class="fill" width="96" height="440"/></g>
+            <path class="edge" d="M15 34C2 40 10 70 6 110C-2 220 0 330 8 430Q48 444 88 430C96 330 98 220 90 110C86 70 94 40 81 34C86 22 83 8 71 2Q48 16 25 2C13 8 10 22 15 34Z"/>
+          </svg>
+        </div>
+        <div class="tag">
+          <h3 style="--fit:137">Decaf</h3>
+          <p><b>2.2 days</b> <span>18 kg, 8 a day</span></p>
+          <div class="order" hidden>
+            <button type="button" class="less" aria-label="One sack less of Decaf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+            <output>0</output>
+            <button type="button" class="plus" aria-label="One sack more of Decaf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button>
+          </div>
+        </div>
+      </li>
+      <li id="bags" class="thing" style="--w:120;--days:8.42" data-left="2610" data-use="310" data-unit="bags" data-pack="1000" data-cost="190" data-packname="box">
+        <div class="vessel">
+          <svg viewBox="0 0 120 440" aria-hidden="true" focusable="false">
+            <defs><clipPath id="in-bags"><path d="M6 40L60 6L114 40V434Q114 440 108 440H12Q6 440 6 434Z"/></clipPath></defs>
+            <path class="glass" d="M6 40L60 6L114 40V434Q114 440 108 440H12Q6 440 6 434Z"/>
+            <g clip-path="url(#in-bags)"><rect class="more" width="120" height="440"/><rect class="fill" width="120" height="440"/></g>
+            <path class="edge" d="M6 40L60 6L114 40V434Q114 440 108 440H12Q6 440 6 434Z"/>
+          </svg>
+        </div>
+        <div class="tag">
+          <h3 style="--fit:150">Bags</h3>
+          <p><b>8.4 days</b> <span>2,610 bags, 310 a day</span></p>
+          <div class="order" hidden>
+            <button type="button" class="less" aria-label="One box less of Bags"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+            <output>0</output>
+            <button type="button" class="plus" aria-label="One box more of Bags"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button>
+          </div>
+        </div>
+      </li>
+      <li id="milk" class="thing" style="--w:104;--days:2.20" data-left="97" data-use="44" data-unit="litres" data-pack="60" data-cost="54" data-packname="crate">
+        <div class="vessel">
+          <svg viewBox="0 0 104 440" aria-hidden="true" focusable="false">
+            <defs><clipPath id="in-milk"><path d="M35 4H69V74C73 112 100 118 100 160V428Q100 440 88 440H16Q4 440 4 428V160C4 118 31 112 35 74Z"/></clipPath></defs>
+            <path class="glass" d="M35 4H69V74C73 112 100 118 100 160V428Q100 440 88 440H16Q4 440 4 428V160C4 118 31 112 35 74Z"/>
+            <g clip-path="url(#in-milk)"><rect class="more" width="104" height="440"/><rect class="fill" width="104" height="440"/></g>
+            <path class="edge" d="M35 4H69V74C73 112 100 118 100 160V428Q100 440 88 440H16Q4 440 4 428V160C4 118 31 112 35 74Z"/>
+          </svg>
+        </div>
+        <div class="tag">
+          <h3 style="--fit:150">Milk</h3>
+          <p><b>2.2 days</b> <span>97 litres, 44 a day</span></p>
+          <div class="order" hidden>
+            <button type="button" class="less" aria-label="One crate less of Milk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+            <output>0</output>
+            <button type="button" class="plus" aria-label="One crate more of Milk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button>
+          </div>
+        </div>
+      </li>
+      <li id="oat" class="thing" style="--w:88;--days:6.89" data-left="131" data-use="19" data-unit="litres" data-pack="48" data-cost="79" data-packname="case">
+        <div class="vessel">
+          <svg viewBox="0 0 88 440" aria-hidden="true" focusable="false">
+            <defs><clipPath id="in-oat"><path d="M6 40L44 6L82 40V434Q82 440 76 440H12Q6 440 6 434Z"/></clipPath></defs>
+            <path class="glass" d="M6 40L44 6L82 40V434Q82 440 76 440H12Q6 440 6 434Z"/>
+            <g clip-path="url(#in-oat)"><rect class="more" width="88" height="440"/><rect class="fill" width="88" height="440"/></g>
+            <path class="edge" d="M6 40L44 6L82 40V434Q82 440 76 440H12Q6 440 6 434Z"/>
+          </svg>
+        </div>
+        <div class="tag">
+          <h3 style="--fit:150">Oat</h3>
+          <p><b>6.9 days</b> <span>131 litres, 19 a day</span></p>
+          <div class="order" hidden>
+            <button type="button" class="less" aria-label="One case less of Oat"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+            <output>0</output>
+            <button type="button" class="plus" aria-label="One case more of Oat"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button>
+          </div>
+        </div>
+      </li>
+      <li id="cups" class="thing" style="--w:92;--days:3.09" data-left="1980" data-use="640" data-unit="cups" data-pack="2000" data-cost="118" data-packname="box">
+        <div class="vessel">
+          <svg viewBox="0 0 92 440" aria-hidden="true" focusable="false">
+            <defs><clipPath id="in-cups"><path d="M18 6H74L83 48H75L83 90H75L83 133H75L83 175H75L83 217H75L83 259H75L83 302H75L83 344H75L83 386H75L88 440H4L17 386H9L18 344H9L18 302H9L18 259H9L18 217H9L18 175H9L18 133H9L18 90H9L18 48H9L18 6Z"/></clipPath></defs>
+            <path class="glass" d="M18 6H74L83 48H75L83 90H75L83 133H75L83 175H75L83 217H75L83 259H75L83 302H75L83 344H75L83 386H75L88 440H4L17 386H9L18 344H9L18 302H9L18 259H9L18 217H9L18 175H9L18 133H9L18 90H9L18 48H9L18 6Z"/>
+            <g clip-path="url(#in-cups)"><rect class="more" width="92" height="440"/><rect class="fill" width="92" height="440"/></g>
+            <path class="edge" d="M18 6H74L83 48H75L83 90H75L83 133H75L83 175H75L83 217H75L83 259H75L83 302H75L83 344H75L83 386H75L88 440H4L17 386H9L18 344H9L18 302H9L18 259H9L18 217H9L18 175H9L18 133H9L18 90H9L18 48H9L18 6Z"/>
+          </svg>
+        </div>
+        <div class="tag">
+          <h3 style="--fit:150">Cups</h3>
+          <p><b>3.1 days</b> <span>1,980 cups, 640 a day</span></p>
+          <div class="order" hidden>
+            <button type="button" class="less" aria-label="One box less of Cups"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+            <output>0</output>
+            <button type="button" class="plus" aria-label="One box more of Cups"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button>
+          </div>
+        </div>
+      </li>
+      <li id="sugar" class="thing" style="--w:80;--days:6.88" data-left="11" data-use="1.6" data-unit="kg" data-pack="10" data-cost="19" data-packname="bag">
+        <div class="vessel">
+          <svg viewBox="0 0 80 440" aria-hidden="true" focusable="false">
+            <defs><clipPath id="in-sugar"><path d="M16 4H64V30Q77 44 77 78V426Q77 440 63 440H17Q3 440 3 426V78Q3 44 16 30Z"/></clipPath></defs>
+            <path class="glass" d="M16 4H64V30Q77 44 77 78V426Q77 440 63 440H17Q3 440 3 426V78Q3 44 16 30Z"/>
+            <g clip-path="url(#in-sugar)"><rect class="more" width="80" height="440"/><rect class="fill" width="80" height="440"/></g>
+            <path class="edge" d="M16 4H64V30Q77 44 77 78V426Q77 440 63 440H17Q3 440 3 426V78Q3 44 16 30Z"/>
+          </svg>
+        </div>
+        <div class="tag">
+          <h3 style="--fit:114">Sugar</h3>
+          <p><b>6.9 days</b> <span>11 kg, 1.6 a day</span></p>
+          <div class="order" hidden>
+            <button type="button" class="less" aria-label="One bag less of Sugar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+            <output>0</output>
+            <button type="button" class="plus" aria-label="One bag more of Sugar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button>
+          </div>
+        </div>
+      </li>
+      <li id="filters" class="thing" style="--w:96;--days:8.89" data-left="800" data-use="90" data-unit="papers" data-pack="1000" data-cost="31" data-packname="tin">
+        <div class="vessel">
+          <svg viewBox="0 0 96 440" aria-hidden="true" focusable="false">
+            <defs><clipPath id="in-filters"><path d="M4 26Q4 14 16 14H80Q92 14 92 26V430Q92 440 82 440H14Q4 440 4 430Z"/></clipPath></defs>
+            <path class="glass" d="M4 26Q4 14 16 14H80Q92 14 92 26V430Q92 440 82 440H14Q4 440 4 430Z"/>
+            <g clip-path="url(#in-filters)"><rect class="more" width="96" height="440"/><rect class="fill" width="96" height="440"/></g>
+            <path class="edge" d="M4 26Q4 14 16 14H80Q92 14 92 26V430Q92 440 82 440H14Q4 440 4 430Z"/>
+          </svg>
+        </div>
+        <div class="tag">
+          <h3 style="--fit:98">Filters</h3>
+          <p><b>8.9 days</b> <span>800 papers, 90 a day</span></p>
+          <div class="order" hidden>
+            <button type="button" class="less" aria-label="One tin less of Filters"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+            <output>0</output>
+            <button type="button" class="plus" aria-label="One tin more of Filters"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button>
+          </div>
+        </div>
+      </li>
+    </ul>
+    <div class="line" role="slider" tabindex="0" aria-label="Next delivery" aria-orientation="vertical" aria-valuemin="1" aria-valuemax="8" aria-valuenow="3" aria-valuetext="Friday" hidden>
+      <span class="grip"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 7l4-5 4 5M2 13l4 5 4-5"/></svg><b>Friday, 07:00</b></span>
+    </div>
+  </section>
+  <section class="foot" aria-label="Order">
+    <div class="busy">
+      <label for="busy">If the days until then are <output id="how">as busy as usual</output></label>
+      <input id="busy" type="range" min="-30" max="60" step="5" value="0">
+    </div>
+    <div class="bill">
+      <p id="list">Decaf, Milk and Huila fall short.</p>
+      <button id="send" type="button" class="send">Fill the gaps</button>
+      <button id="undo" type="button" class="undo" hidden>Take it back</button>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Fifth Sack roasts nothing: the shop, the stock and the prices were made up to show how a stockroom can be read in days.</p>
+  <p><a href="../../">Volume 2</a></p>
+</footer>
+</body>
+</html>
