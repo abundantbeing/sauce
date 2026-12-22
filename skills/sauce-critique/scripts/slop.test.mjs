@@ -469,3 +469,21 @@ test('a note beside a form label is not a bracketed section tag', () => {
   assert.equal(tagged('<label>Board name <small>(optional)</small></label>'), false);
   assert.ok(tagged('<small>[ Work ]</small>'));
 });
+
+test('a label may be 12px, what is read may not', () => {
+  const r = scan({ 'a.css': '.board th { font-size: 12px; } .card .axis{font-size:12px} .note { font-size: 12px; } td.tag { font-size: 11px; }' });
+  assert.deepEqual(r.findings.filter((f) => f.id === 'tiny-text').length, 2);
+});
+
+test('colours kept as named tokens are no second palette, colours written into rules are', () => {
+  const hexes = Array.from({ length: 12 }, (_, i) => `#1${i.toString(16)}2b3c`);
+  const named = scan({ 'brand.css': `:root{${hexes.map((h, i) => `--c-${i}: ${h};`).join('')}}` });
+  assert.ok(!has(named, 'many-colours'));
+  const loose = scan({ 'page.css': hexes.map((h, i) => `.a${i}{color:${h}}`).join('') });
+  assert.ok(has(loose, 'many-colours'));
+});
+
+test('a warm paper that was dealt is left alone', () => {
+  assert.ok(!has(scan({ 'brand.css': ':root{--bg:#F9F4E7;--mat-1:#8C65CA}' }), 'warm-paper'));
+  assert.ok(has(scan({ 'page.css': ':root{--bg:#F9F4E7}' }), 'warm-paper'));
+});
