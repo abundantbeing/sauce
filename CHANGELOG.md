@@ -14,6 +14,15 @@ Every build is now dealt from the trade it is for, dashboards start from a quest
 - **The first line and the last thing:** twelve ways to open the first line, thirteen things a visitor can leave with, and eight answers to what a control shows before anyone touches it. Pages stop opening on a claim and ending in a saved file by habit.
 - **The middle of the page:** `deal.mjs courses --claims` takes what proves each claim, in order, and gives each its own layout from forty-eight. Neighbours differ, one is a leap in scale, and none comes twice.
 
+### Dashboards that start with a question
+
+- **Nineteen openings (sauce-app):** what needs me now, what will run out first, how much should we make, what changed and why, would we pass today, and fourteen more. Each says what leads, what a phone shows first, the first thing to do, the drawings that suit it and the states nobody draws.
+- **Eight drawings that make a point:** `forms.js` adds strips, causes, a cone, a stream, lanes, days, ranges and cohorts, each with its table for screen readers.
+- **Dealt as a screen:** a dashboard gets styles that carry work, no shopfront parts, and mostly no menu when it is one screen. `--set station=own` is for a question of your own.
+- **Leave one out:** `aside.js` sets a shop, a day or a customer aside and works every figure on the screen out again without it.
+- **Volume 2:** eight working dashboards in one gallery, each in its own world and on its own question: a block of flats, a stockroom counted in days, a ferry from above, a week as one sentence, five cheese caves, flowers by bicycle, a swimming squad and a big wheel.
+- **No stripe down the side of a card:** a chosen row is marked by its ground and its weight, and the source scan fails a coloured stripe however it is drawn.
+
 ## 1.0.0
 
 The first public release. Everything below was built in private from October to December 2026 and ships together.
