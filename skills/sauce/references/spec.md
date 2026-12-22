@@ -17,7 +17,7 @@ The spec is the one source of truth for the build. Every later round of edits st
 Write these, in this order, for every build.
 
 1. **The idea and the signature.** The idea in one sentence (`references/idea.md`), and the signature interaction in one line: what the visitor does, what answers.
-2. **The frame.** The size the first screen is composed on (1440 x 900 is the usual desktop frame, 390 x 844 the phone) and the unit every size on that screen is a multiple of (`references/hero.md`, "One frame, one unit"). The aspect tiers the layout changes at, and the floor under small text.
+2. **The frame.** The size the first screen is composed on (1440 x 900 is the usual desktop frame, 390 x 844 the phone) and the unit every size on that screen is a multiple of (`hero-craft.md`, "One frame, one unit"). The aspect tiers the layout changes at, and the floor under small text.
 3. **The assets.** Each picture, clip, model or sheet: its file, its pixel size, one sentence on what it shows, where its calm space is, and the colour its edges fall to. Mark which are stand-ins for photographs still to come.
 4. **Type.** Each role (display, text, data, and any label face) with its family, weight, size at each tier written as a multiple of the unit or a `clamp()`, line height and tracking.
 5. **Colour.** Every token with its job in a few words. The one accent, and the two or three kinds of element it is allowed to mark. The ground, and the art whose edges must meet it. Any glass, grain, glow or fade, with the one job it does (`sauce-reduce/references/tells.md`, "Earned atmosphere").
@@ -25,7 +25,7 @@ Write these, in this order, for every build.
 7. **The layer order.** From the back: the ground, the art, any word set behind the subject, the subject, anything out of focus in front of it, then content, the header, the menu and any dialog, each with its stacking number.
 8. **Each section, in order.** Its job in one line, its layers, its exact copy, its phone and tablet arrangement, and what in it stays still.
 9. **The signature, as a procedure.** What drives it (time, scroll, the pointer, a drag), the one progress value from 0 to 1 that every moving property is read from, each property as a function of that value, where it ends, and what is released or stopped when it does.
-10. **The load.** A table, one row per element: element, from, to, delay, duration, easing. The total, the gate it waits for (`references/hero.md`, section 6) and the failsafe.
+10. **The load.** A table, one row per element: element, from, to, delay, duration, easing. The total, the gate it waits for (`hero-craft.md`, "The load") and the failsafe.
 11. **The scroll.** For each scroll scene: the track's length, its named windows of progress, what each window drives, and the state the scene hands over in.
 12. **Phones and tablets.** Each a composition of its own, written out: what moves, what stacks, what is cropped, what the first screen still shows.
 13. **Reduced motion.** The still page described: which frame each scene rests on, what cross-fades, what is hidden that would otherwise move in.

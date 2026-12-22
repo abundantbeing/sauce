@@ -38,7 +38,7 @@ ffmpeg -i hero-1920.mp4 -frames:v 1 -q:v 3 hero-poster.jpg
 - **Never set `currentTime` on scroll.** Seeking stalls and stutters, worst in Safari.
 - **Up to about 120 frames: an image sequence.** Export the clip to stills (`ffmpeg -i hero-1920.mp4 -vf fps=24,scale=1280:-2 frames/%03d.avif`), load them as the stage nears, and draw the frame for the progress on a canvas. Each frame is 30 to 60KB; the first frame is the poster.
 - **Longer clips: a frame cache.** Decode once with `VideoDecoder` (or play through muted and catch each frame with `requestVideoFrameCallback`) into `ImageBitmap`s, and keep only a window of 30 to 60 frames around the current one, fetched ahead in the direction of travel. Every frame held at 1280 by 720 is about 3.7MB, so a whole clip never sits in memory.
-- **Draw only on change.** Smooth the progress with `damp` (tau 0.12), round it to a frame index, and draw only when the index changes; the canvas is the box's size at a pixel density of 1.5 at most, cover-fit on the picture's focus point (`sauce/references/hero.md`, 5b).
+- **Draw only on change.** Smooth the progress with `damp` (tau 0.12), round it to a frame index, and draw only when the index changes; the canvas is the box's size at a pixel density of 1.5 at most, cover-fit on the picture's focus point (`sauce/references/hero-craft.md`, "One frame, one unit").
 - **The last frame is held** as the pin lets go, read from the raw progress (recipes, "Pinned stage").
 
 ## Checking it
