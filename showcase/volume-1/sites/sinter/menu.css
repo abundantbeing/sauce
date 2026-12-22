@@ -31,9 +31,9 @@ header .home span{white-space:nowrap}
 .tiles[open] .tile-face{animation:lay .44s var(--timing) calc(.16s + var(--turn)*.07s) backwards}
 .tiles[open] .tile-name{animation:show .2s linear calc(.38s + var(--turn)*.07s) backwards}
 .tiles[open] .tiles-board{animation:spread .36s var(--timing) .3s backwards}
-.tiles[data-state=closing] .tile-face{animation:lift .22s ease-in calc(var(--turn)*.03s) forwards}
+.tiles[data-state=closing] .tile-face{animation:lift .22s cubic-bezier(.5,0,.9,.5) calc(var(--turn)*.03s) forwards}
 .tiles[data-state=closing] :is(.tile-name,.tiles-board){animation:hide .1s linear forwards}
-.tiles[data-state=closing]::before{animation:roll-up .22s ease-in .16s forwards}
+.tiles[data-state=closing]::before{animation:roll-up .22s cubic-bezier(.5,0,.9,.5) .16s forwards}
 html:has(.tiles[open]){overflow:hidden}
 :is(header,section)[tabindex="-1"]:focus{outline:none}
 @keyframes spread{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}

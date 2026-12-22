@@ -24,7 +24,7 @@
 .room[data-state=closing] :is(.room-beam,.room-table,nav>*){animation:light-off .12s linear forwards}
 .room[data-state=closing] .room-lamp{animation:lamp-up .26s cubic-bezier(.5,0,.9,.5) .08s forwards}
 .room[data-state=closing] .room-lamp img{animation:none;filter:brightness(.3)}
-.room[data-state=closing]{animation:room-away .16s ease-in .22s forwards}
+.room[data-state=closing]{animation:room-away .16s cubic-bezier(.5,0,.9,.5) .22s forwards}
 html:has(.room[open]){overflow:hidden}
 section[tabindex="-1"]:focus{outline:none}
 @keyframes room-dark{from{opacity:0}}
