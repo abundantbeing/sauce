@@ -51,10 +51,10 @@ h1 em { font-style: normal; color: var(--amber); }
 .edition { display: flex; align-items: center; gap: 14px; font: 600 .85rem/1.2 var(--mono); letter-spacing: .07em; color: var(--white); white-space: nowrap; }
 .edition span { width: 45px; height: 16px; background: url("../volume-1/ink/print.svg") left center no-repeat; }
 .band::before, .rest::before { content: ""; position: absolute; inset: 0 0 auto; height: 30px; background: var(--p); mask: linear-gradient(#000 0 0) 0 0 / 100% 5px no-repeat, url("ink/seam.svg") repeat-x; z-index: 1; pointer-events: none; }
-.band { position: relative; scroll-margin-top: -1px; background: var(--g); color: var(--i); display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 46vw); gap: clamp(1.5rem, 4vw, 4rem); height: clamp(17rem, 25vw, 26rem); overflow: hidden; }
+.band { --tall: clamp(19rem, 26vw, 27rem); --head: max(2.6rem, 2.4vw); position: relative; scroll-margin-top: -1px; background: var(--g); color: var(--i); display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 46vw); gap: clamp(1.5rem, 4vw, 4rem); height: var(--tall); overflow: hidden; }
 .band ::selection { background: var(--i); color: var(--g); }
 .band :focus-visible { outline-color: currentColor; }
-.words { padding: clamp(1.3rem, 2.4vw, 2.4rem) 0 clamp(1.2rem, 2vw, 2rem) var(--edge); display: flex; flex-direction: column; min-width: 0; }
+.words { padding: var(--head) 0 clamp(1.2rem, 2vw, 2rem) var(--edge); display: flex; flex-direction: column; min-width: 0; }
 .band h2 { font-size: clamp(2.2rem, 4.5vw, 5rem); line-height: 1; text-wrap: balance; font-weight: inherit; }
 .band h2 a { text-decoration: none; display: inline-block; line-height: 1; }
 .band p { margin-top: auto; max-width: 46ch; padding-top: 1rem; }
@@ -62,9 +62,9 @@ h1 em { font-style: normal; color: var(--amber); }
 .ways { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin-top: 0 !important; padding-top: .5rem !important; }
 .ways a, .ways button { min-height: 2.75rem; display: inline-flex; align-items: center; background: none; border: 0; padding: 0; font-weight: 700; text-decoration: underline; text-decoration-thickness: .1em; text-underline-offset: .25em; }
 .ways a:hover, .ways button:hover { text-decoration-thickness: .2em; }
-.peek { display: block; position: relative; margin-top: clamp(1.3rem, 2.4vw, 2.4rem); overflow: hidden; border: 1px solid color-mix(in oklab, var(--i) 34%, var(--g)); border-width: 1px 0 0 1px; border-radius: .7rem 0 0 0; }
+.peek { display: block; position: relative; margin-top: var(--head); overflow: hidden; border: 1px solid color-mix(in oklab, var(--i) 34%, var(--g)); border-width: 1px 0 0 1px; border-radius: .7rem 0 0 0; }
 .peek img { display: block; width: 100%; height: auto; transition: transform .9s cubic-bezier(.22, 1, .36, 1); }
-@media (hover: hover) { .band:hover .peek img, .band:focus-within .peek img { transform: translateY(calc(-100% + clamp(17rem, 25vw, 26rem) - clamp(1.3rem, 2.4vw, 2.4rem))); } }
+@media (hover: hover) { .band:hover .peek img, .band:focus-within .peek img { transform: translateY(calc(-100% + var(--tall) - var(--head))); } }
 .rest { position: relative; padding: clamp(4rem, 8vw, 7rem) var(--edge) clamp(2rem, 5vw, 4rem); }
 .rest h2 { margin-top: 1.15rem; font-size: clamp(2.2rem, 5vw, 4.6rem); font-weight: 760; line-height: .95; letter-spacing: -.03em; }
 .rest > p { max-width: 60ch; margin-top: 1rem; color: var(--quiet); }
