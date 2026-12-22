@@ -2,5 +2,11 @@
   color-scheme: dark;
   --sea: #0a3a41; --swell: #11505a; --quay: #1c646c; --ink: #eef8ee; --soft: #a9d2cf; --hull: #eaf1e2; --plank: #c5d4c4; --under: #17333a;
   --first: #ff8a3c; --last: #a9dcff; --boxed: #ff5b52; --good: #7be0a0; --gutter: clamp(1rem, 3.4vw, 3.5rem);
-  scrollbar-color: var(--soft) var(--sea); scrollbar-width: thin;
+}
+
+@supports not selector(::-webkit-scrollbar) { :root { scrollbar-color: var(--soft) var(--sea); scrollbar-width: thin; } }
+@media (forced-colors: none) {
+  ::-webkit-scrollbar { width: 11px; height: 11px; }
+  ::-webkit-scrollbar-track { background: var(--sea); }
+  ::-webkit-scrollbar-thumb { background: var(--soft); border: 3px solid var(--sea); border-radius: 99px; }
 }
