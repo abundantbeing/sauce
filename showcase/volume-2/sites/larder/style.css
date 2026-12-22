@@ -93,10 +93,16 @@ footer a { color: var(--ink); font-weight: 700; text-underline-offset: .2em; whi
   .order { grid-template-columns: 1fr; border-radius: .7rem; justify-items: stretch; text-align: center; }
   .order button { height: 2.75rem; }
   .order .plus { order: -1; }
+  .order button:first-child { order: 1; }
   .foot { grid-template-columns: minmax(0, 1fr); }
   .bill { justify-content: space-between; flex-wrap: wrap; position: sticky; bottom: 0; }
   .bill p { text-align: left; flex: 1 1 12rem; }
   footer { flex-direction: column; gap: .4rem; }
+}
+@media (min-width: 620px) and (max-width: 900px) {
+  .tag { text-align: center; }
+  .order { grid-template-columns: 1fr auto 1fr; border-radius: 999px; }
+  .order .plus, .order button:first-child { order: 0; }
 }
 @media (min-width: 901px) and (max-width: 1180px) { .tag p span { display: none; } .tag h3 { font-size: 1.0625rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
