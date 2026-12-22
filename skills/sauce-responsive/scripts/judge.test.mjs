@@ -50,3 +50,10 @@ test('a word a reader needs whole is told from an address or a hyphenated pair',
   for (const word of ['Mönchengladbach', '(Graça)', 'O’Donnell', 'SKU48213']) assert.ok(judge.whole(word), word);
   for (const word of ['hello@forma.example', 'single-origin', 'https://a.example/b', 'a']) assert.equal(judge.whole(word), false, word);
 });
+
+test('a link seen in the desktop header is lost on a phone unless it shows or a button holds it', () => {
+  const desk = [{ text: 'The shell', href: '/#shell' }, { text: 'Cut notes', href: '/#notes' }, { text: 'The shell', href: '/#shell' }];
+  assert.deepEqual(judge.navLost(desk, ['/#top']).map((l) => l.text), ['The shell', 'Cut notes']);
+  assert.deepEqual(judge.navLost(desk, ['/#shell']).map((l) => l.text), ['Cut notes']);
+  assert.deepEqual(judge.navLost(desk, ['/#shell', '/#notes']), []);
+});

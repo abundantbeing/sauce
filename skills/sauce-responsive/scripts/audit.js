@@ -84,6 +84,11 @@
       const bare = word.replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, '');
       return bare.length > 1 && bare.length <= 24 && /^[\p{L}\d'’.&]+$/u.test(bare);
     },
+    navLost(desk, reach) {
+      const near = new Set(reach);
+      const lost = desk.filter(link => !near.has(link.href));
+      return lost.filter((link, i) => lost.findIndex(other => other.href === link.href) === i);
+    },
   };
 
   const blockOf = el => {
@@ -112,6 +117,44 @@
       }
     }
     return out;
+  }
+
+  const hrefOf = a => { try { const u = new URL(a.href, location.href); return u.pathname + u.search + u.hash; } catch (e) { return a.getAttribute('href'); } };
+  const nameOf = el => plain(el.textContent) || plain(el.getAttribute('aria-label') || '');
+  const headerBars = () => [...document.querySelectorAll('[data-nav], header, nav')]
+    .filter(el => !el.closest('footer, article, aside, dialog, [data-nav-sheet]') && (el.matches('[data-nav]') || el.getBoundingClientRect().top + scrollY < 200))
+    .filter((el, i, all) => !all.some(o => o !== el && o.contains(el)));
+  const headerLinks = () => headerBars().flatMap(bar => [...bar.querySelectorAll('a[href]')]).filter(a => !a.matches('[data-nav-skip]') && nameOf(a));
+
+  function linksInReach(bars) {
+    const near = [...document.querySelectorAll('a[href]')].filter(a => {
+      if (!visible(a)) return false;
+      const r = a.getBoundingClientRect();
+      return bars.some(bar => bar.contains(a)) || (r.top < innerHeight && r.bottom > 0);
+    });
+    const openers = [...document.querySelectorAll('button, summary, [role="button"], a[aria-controls]')].filter(visible);
+    const panels = openers.map(b => document.getElementById(b.getAttribute('aria-controls') || b.getAttribute('popovertarget') || b.getAttribute('commandfor') || '')
+      || (b.matches('[data-nav-open]') && document.querySelector('[data-nav-sheet]')) || (b.tagName === 'SUMMARY' && b.parentElement)).filter(Boolean);
+    return [...near, ...panels.flatMap(p => [...p.querySelectorAll('a[href]')])].map(hrefOf);
+  }
+
+  async function linksBehindButtons(bars) {
+    const menu = b => /menu|nav|burger/i.test(`${b.id} ${b.getAttribute('class')} ${nameOf(b)}`) || b.matches('[aria-expanded], [aria-haspopup]') || !nameOf(b);
+    const found = [];
+    for (const b of bars.flatMap(bar => [...bar.querySelectorAll('button, [role="button"]')]).filter(visible).filter(menu).slice(0, 3)) {
+      const before = document.querySelectorAll('a[href]').length;
+      const shown = () => [...document.querySelectorAll('a[href]')].filter(visible).map(hrefOf);
+      const was = shown().length;
+      b.click();
+      await new Promise(r => setTimeout(r, 600));
+      found.push(...shown());
+      if (shown().length !== was || document.querySelectorAll('a[href]').length !== before) {
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        await new Promise(r => setTimeout(r, 400));
+        if (shown().length !== was) { b.click(); await new Promise(r => setTimeout(r, 400)); }
+      }
+    }
+    return found;
   }
 
   async function sauceAudit(opts = {}) {
@@ -295,6 +338,15 @@
           if (rows.length && rows.some(r => Math.abs(r.top - rows[0].top) > r.height * 0.5) && visible(t.parentElement)) report(value.text, t.parentElement);
         }
       }
+    }
+
+    const links = headerLinks().filter(visible).map(a => ({ text: nameOf(a).slice(0, 40), href: hrefOf(a) }));
+    if (on('nav-lost') && W <= (opts.deskLinks ? 1024 : 760)) {
+      const bars = headerBars();
+      const folded = headerLinks().filter(a => !visible(a) && !a.closest('[hidden]')).map(a => ({ text: nameOf(a).slice(0, 40), href: hrefOf(a) }));
+      let lost = judge.navLost(opts.deskLinks || folded, linksInReach(bars));
+      if (lost.length) lost = judge.navLost(lost, await linksBehindButtons(bars));
+      if (lost.length) add(fails, 'nav-lost', `${lost.length === 1 ? 'A header link is' : `${lost.length} header links are`} gone at ${W}px, with no button that brings ${lost.length === 1 ? 'it' : 'them'} back: ${lost.slice(0, 6).map(l => `"${l.text}"`).join(', ')}. Hiding a link is fine only when a menu button opens it: give the bar a button (aria-expanded, aria-controls) and an animated sheet that holds every link (sauce-nav-footer).`, bars[0], { text: lost.map(l => l.text).join(', ').slice(0, 60), lost });
     }
 
     if (on('phone-scrollbar') && (W <= 760 || matchMedia('(pointer: coarse)').matches) && document.documentElement.scrollHeight > H * 1.5) {
@@ -841,7 +893,7 @@
     }
 
     const theme = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark (system)' : 'light (system)');
-    const report = { url: location.href, width: W, height: H, dpr: devicePixelRatio, theme, cls, fails, warns,
+    const report = { url: location.href, width: W, height: H, dpr: devicePixelRatio, theme, cls, links, fails, warns,
       summary: `${W}x${H} ${theme}: ${fails.length} FAIL, ${warns.length} WARN` };
     if (opts.log) {
       console.log(report.summary);

@@ -268,3 +268,15 @@ test('text set in a face that never loads is reported as a font fallback', { ski
   assert.match(text, /font-fallback/);
   assert.match(text, /request-failed.*hull\.woff2/);
 });
+
+const folded = (button) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Folded</title><link rel="icon" href="data:,">
+<style>html{scrollbar-width:none}body{margin:0;font:18px system-ui;background:#fff;color:#111}header{display:flex;gap:24px;align-items:center;min-height:64px;padding:0 16px}header a,header button{min-height:44px;display:inline-flex;align-items:center;font:inherit}header button{display:none;margin-left:auto}
+@media (max-width:700px){header nav{display:none}header nav.open{display:block;position:absolute;inset:64px 0 auto;background:#fff}header button{display:inline-flex}}main{padding:24px 16px}</style></head>
+<body><header><a href="#top">Mark</a><nav><a href="#shell">The shell</a> <a href="#notes">Cut notes</a></nav>${button}</header><main><h1>Case</h1></main>
+<script>document.querySelector('header button')?.addEventListener('click', () => document.querySelector('header nav').classList.toggle('open'));</script></body></html>`;
+
+test('header links that fold away on a phone with no menu button fail, and a button that opens them passes', { skip: !chrome && 'set CHROME_PATH to run' }, async () => {
+  assert.match(await sweep(null, folded(''), ['--widths', '1440,390']), /nav-lost/);
+  assert.match(await sweep(null, folded(''), ['--widths', '390']), /nav-lost/, 'a phone run alone sees the folded links too');
+  assert.doesNotMatch(await sweep(null, folded('<button type="button">Menu</button>'), ['--widths', '1440,390']), /nav-lost/);
+});

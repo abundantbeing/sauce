@@ -275,6 +275,7 @@ async function main() {
   }
 
   const runs = [];
+  let deskLinks;
   const sizes = o.widths.map(w => [w, HEIGHTS[w] || Math.round(w * 0.625)]);
   if (o.landscape) sizes.push([844, 390]);
   if (o.short) sizes.push([375, 667], [1440, 720]);
@@ -283,7 +284,8 @@ async function main() {
     for (const [w, h] of sizes) {
       await size(w, h);
       const end = await load(theme);
-      const report = await evaluate(auditSrc + '\n;sauceAudit()');
+      const report = await evaluate(`${auditSrc}\n;sauceAudit(${JSON.stringify({ deskLinks })})`);
+      if (w > 1024 && !deskLinks) deskLinks = report.links;
       endSnap(report, end);
       blockers(report);
       for (const y of [12, 40]) {
