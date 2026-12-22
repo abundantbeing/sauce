@@ -320,6 +320,7 @@ function openMenu(){
   else a.removeAttribute('aria-current')
  }
  dialog.showModal()
+ $('#menu').setAttribute('aria-expanded','true')
 }
 tear()
 vinyl()
@@ -342,6 +343,7 @@ for(const id of ['#next','#cue-next'])$(id).onclick=()=>skip(1)
 for(const id of ['#prev','#cue-prev'])$(id).onclick=()=>skip(-1)
 $('#menu').onclick=openMenu
 $('#close').onclick=()=>dialog.close()
+dialog.onclose=()=>$('#menu').setAttribute('aria-expanded','false')
 dialog.onclick=e=>{if(e.target===dialog||e.target.closest('a'))dialog.close()}
 $('#menu-play').onclick=()=>{dialog.close();toggle()}
 $('#mute').onclick=()=>{
