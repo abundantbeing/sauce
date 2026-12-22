@@ -10,7 +10,7 @@ A website is read once. An app is used for hours, by the same person, to get wor
 ## The run
 
 1. **Name the work.** One line for each screen: who opens it, the first thing they want to know, what they do next.
-2. **Deal the opening.** `node ../sauce/scripts/deal.mjs --brief "<one line>" --kind dashboard` (or `app`) gives a ground, a style, a voice and one of eighteen openings, each a question a working day starts with, weighted by the trade. The question decides the screen. Read [references/openings.md](references/openings.md) before you draw a dashboard.
+2. **Deal the opening.** `node ../sauce/scripts/deal.mjs --brief "<one line>"` (add `--kind dashboard` or `app` when the line does not say so) gives a ground, a style, a voice and one of eighteen openings, each a question a working day starts with, weighted by the trade. The question decides the screen. Read [references/openings.md](references/openings.md) before you draw a dashboard.
 3. **Inventory the data.** The real objects, units, ranges, what changes live, what can be empty, what can fail. Never `123,456`.
 4. **Draw the lead from the trade.** The subject's own picture carries the answer: a shelf that empties, a ship that leans, a house with its lights on. Say the lead and the signature in a line, and keep building.
 5. **Plan it** in `.sauce/spec.md` (`sauce/references/spec.md`, "For an app or a dashboard"), then build the shell, the lead, the rest.
