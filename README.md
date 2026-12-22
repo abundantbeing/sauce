@@ -79,20 +79,25 @@ The `sauce` skill is the front door: it runs the whole job and calls the other s
 
 ## No two alike
 
-A pack with good taste still has a habit, and a habit is a template. So Sauce does not let the agent choose its favourite. Before any design work, a seeded dealer deals the hand for this build, away from the last ones and toward what you like:
+A pack with good taste still has a habit, and a habit is a template. So Sauce does not let the agent choose its favourite. Before any design work, a seeded dealer reads what is being made and for which trade, then deals the hand for this build, away from the last ones and toward what you like:
 
 ```text
 $ node skills/sauce/scripts/deal.mjs --brief "a harbour ferry timetable"
-  style    almanac        Today's page of an old almanac.
-  ground   dark           (the style's own is paper)
-  colours  candy          brand colours first; without them: recolor.py almanac --generate --mood candy --ground dark
-  hero     plan           A drawing of the place or the system, that the visitor enters by tapping a part of it.
-  nav      side-tab       A tab on the edge of the screen that opens a Contents card over the page.
-  tempo    mechanical     Detents, not glides: things move together and stop dead.
-  voice    host           Second person, warm and brief, the way a good owner talks to a regular.
-  marks    sunrise and sunset
-  ideas    write one candidate from each lens, then "deal.mjs roll 3"
-  not this a purple starry sky with gold serif type, tarot cards, crystals and a glow behind everything
+  trade      travel          read from "ferry"; if that is wrong, deal again with --trade <id>
+  visitor    Where does it go, when does it leave and what does it cost?
+  style      civic           Public wayfinding.
+  ground     light           (the style's own)
+  colours    brick           brand colours first; without them: recolor.py civic --generate --mood brick
+  hero       object          The style's object at hero size, carrying the real facts and the one action, live under the hand.
+  plating    four-corners    Four short texts in the four corners and the subject alone in the middle with air all round it.
+  on phones  The top two corners stay, the bottom two become one bar at the foot.
+  then       the object lies down flat and the page goes on across it: its fields become the section's columns
+  nav        menu-panel      A labelled menu button that opens a side panel.
+  first bite scene           One moment told in a sentence, with an hour or a place in it.
+  aftertaste seat            A seat kept: a date, a table, a bed or a place held, printed back with the hour and what to bring.
+  tempo      brisk           voice  plain
+  ideas      write one candidate from each lens, then "deal.mjs roll 3"
+  not this   a stock photo of smiling people, a blue banner and icon cards for services
 ```
 
 - **A hand, not a theme.** Style, ground (paper, light, dark, a saturated colour, or a photograph), a generated palette, one of nine hero forms, a navigation pattern, a motion tempo, a voice for the copy, and the style's own parts.
