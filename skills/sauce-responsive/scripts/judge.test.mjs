@@ -57,3 +57,10 @@ test('a link seen in the desktop header is lost on a phone unless it shows or a 
   assert.deepEqual(judge.navLost(desk, ['/#shell']).map((l) => l.text), ['Cut notes']);
   assert.deepEqual(judge.navLost(desk, ['/#shell', '/#notes']), []);
 });
+
+test('a small label may go down to 12px and a line that is read to 13px, and no further', () => {
+  assert.equal(judge.floor(11, 6), 12);
+  assert.equal(judge.floor(12, 6), 0);
+  assert.equal(judge.floor(12, 48), 13);
+  assert.equal(judge.floor(13, 48), 0);
+});

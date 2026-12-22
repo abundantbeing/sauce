@@ -80,6 +80,10 @@
     values(text) {
       return [...text.matchAll(VALUE)].map(m => ({ index: m.index, text: m[0] }));
     },
+    floor(size, letters) {
+      if (size < 11.95) return 12;
+      return letters >= 30 && size < 12.95 ? 13 : 0;
+    },
     whole(word) {
       const bare = word.replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, '');
       return bare.length > 1 && bare.length <= 24 && /^[\p{L}\d'’.&]+$/u.test(bare);
@@ -264,15 +268,21 @@
 
     if (on('text-size', 'measure')) {
       let smallText = 0, longLines = 0;
-      for (const el of document.querySelectorAll('p, li, dd, td, blockquote, figcaption, label')) {
-        if (!visible(el) || !el.textContent.trim()) continue;
-        const cs = getComputedStyle(el), fs = parseFloat(cs.fontSize);
-        if (el.tagName === 'P' && phone && fs < 15.5 && el.textContent.length > 80) smallText++;
-        if (fs < 11.5) add(warns, 'text-size', `Text at ${fs}px is too small to read comfortably.`, el);
-        if (el.tagName === 'P' && el.textContent.length > 200) {
-          const chars = el.getBoundingClientRect().width / (fs * 0.5);
-          if (chars > 95) longLines++;
-        }
+      const told = new Set();
+      for (const el of document.querySelectorAll('body *')) {
+        const own = [...el.childNodes].filter(n => n.nodeType === 3).reduce((sum, n) => sum + plain(n.data).length, 0);
+        if (!own || told.size >= 8 || el.closest('svg, sup, sub, script, style, noscript, [aria-hidden="true"], [role="img"]') || !visible(el)) continue;
+        const size = parseFloat(getComputedStyle(el).fontSize), floor = judge.floor(size, own), at = path(el);
+        if (!floor || told.has(at)) continue;
+        told.add(at);
+        add(warns, 'text-size', `Text at ${Math.round(size * 10) / 10}px is under the ${floor}px floor for ${floor === 12 ? 'a small label' : 'anything that is read'}.`, el, { text: plain(el.textContent).slice(0, 60) });
+      }
+      for (const el of document.querySelectorAll('p')) {
+        const long = el.textContent.length;
+        if (long <= 80 || !visible(el)) continue;
+        const size = parseFloat(getComputedStyle(el).fontSize);
+        if (phone && size < 15.5) smallText++;
+        if (long > 200 && el.getBoundingClientRect().width / (size * 0.5) > 95) longLines++;
       }
       if (smallText) add(warns, 'text-size', `${smallText} paragraph(s) under 16px on a phone.`);
       if (longLines) add(warns, 'measure', `${longLines} paragraph(s) run well past 75 characters a line; set a max-width in ch.`);
