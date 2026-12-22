@@ -34,3 +34,11 @@ test('a palette built on section grounds is checked block by block, and a weak s
   assert.match(r.stdout, /:root, \.g-dark --ink\s+on --bg\s+[\d.]+\s+ok/);
   assert.match(r.stdout, /\.g-paper --ink\s+on --bg\s+[\d.]+\s+FAIL/);
 });
+
+test('a stylesheet with one theme is held to that one, not failed for the other', () => {
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'sauce-contrast-')), 'tokens.css');
+  fs.writeFileSync(file, ':root{\n  color-scheme:light;\n  --bg:#FFFFFF;\n  --ink:#111111;\n  --accent:#1B3A8A;\n  --on-accent:#FFFFFF;\n}\n');
+  const r = run(file);
+  assert.equal(r.status, 0, r.stdout);
+  assert.doesNotMatch(r.stdout, /dark/);
+});

@@ -91,7 +91,7 @@ def check(path):
     lit = block(css, r':root\[data-theme="light"\]')
     if lit:
         light, dark = lit, light
-    themes = [('light', light), ('dark', dark)]
+    themes = [t for t in (('light', light), ('dark', dark)) if t[1]] or [('light', light)]
     sections = role_blocks(css)
     if sections:
         themes = [t for t in themes if t[1]] + sections
