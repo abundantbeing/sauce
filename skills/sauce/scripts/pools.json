@@ -47,11 +47,11 @@
  ],
  "voices": [
   {"id": "plain", "kinds": ["site", "app", "dashboard"], "says": "Plain and exact: short sentences, the facts in the order the visitor needs them, numbers as numbers, no adjective the product cannot prove."},
-  {"id": "host", "kinds": ["site"], "says": "The host at the door: second person, warm and brief, the way a good owner talks to a regular; one line of welcome at most."},
-  {"id": "maker", "kinds": ["site"], "says": "The maker's notebook: first person, the materials and the steps named, one honest difficulty told."},
-  {"id": "local", "kinds": ["site"], "says": "The local paper: third person, a dateline, who, what, where and when in the first sentence, quotes only from real people."},
-  {"id": "spec", "kinds": ["site", "app", "dashboard"], "says": "The spec sheet: nouns and figures, labelled values, actions in the imperative, nothing that cannot be measured."},
-  {"id": "dry", "kinds": ["site", "app"], "says": "Dry wit: one understatement a screen at most, never a pun in a headline, the facts still first."}
+  {"id": "host", "suits": ["restaurant", "bakery-cafe", "bar", "beauty", "wellness", "hotel", "travel", "children", "animals", "celebrations", "lessons", "shop", "fitness", "spiritual", "home-services", "culture", "funeral", "health", "property", "gardens", "community"], "kinds": ["site"], "says": "The host at the door: second person, warm and brief, the way a good owner talks to a regular; one line of welcome at most."},
+  {"id": "maker", "suits": ["drinks-maker", "craft", "food-producer", "packaged-food", "design-studio", "architecture", "bakery-cafe", "gardens", "fashion", "beauty", "home-goods", "games", "audio-publishing", "words", "tattoo", "hardware", "vehicles", "photo-film", "restaurant"], "kinds": ["site"], "says": "The maker's notebook: first person, the materials and the steps named, one honest difficulty told."},
+  {"id": "local", "suits": ["live-event", "race", "community", "culture", "public-service", "food-producer", "words", "audio-publishing", "charity", "celebrations", "outdoors", "shop", "bar", "education", "gardens", "lessons", "property"], "kinds": ["site"], "says": "The local paper: third person, a dateline, who, what, where and when in the first sentence, quotes only from real people."},
+  {"id": "spec", "suits": ["developer-tools", "ai", "software", "money-software", "hardware", "vehicles", "industry", "repair-trades", "construction", "security", "science", "money-advice", "architecture", "race", "outdoors", "public-service", "craft", "fitness", "photo-film", "packaged-food", "advice"], "kinds": ["site", "app", "dashboard"], "says": "The spec sheet: nouns and figures, labelled values, actions in the imperative, nothing that cannot be measured."},
+  {"id": "dry", "suits": ["bar", "live-event", "audio-publishing", "words", "design-studio", "advice", "shop", "packaged-food", "tattoo", "games", "developer-tools", "ai", "software", "home-goods", "fashion", "restaurant", "race", "repair-trades", "photo-film", "community", "vehicles", "drinks-maker"], "kinds": ["site", "app"], "says": "Dry wit: one understatement a screen at most, never a pun in a headline, the facts still first."}
  ],
  "bites": [
   {"id": "name", "says": "The name and nothing else, as large as it goes; what it is comes in the smaller line."},
