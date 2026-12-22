@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { gate, message, MAX_ROUNDS } from './finish-gate.mjs';
 
 const CLEAN = '<!doctype html><html><head><style>:focus-visible{outline:2px solid}::selection{background:#111}</style></head><body><h1>Harbour ferries</h1><p>The next boat leaves Pier 3 at 14:20.</p></body></html>';
@@ -113,8 +115,34 @@ test('each acceptance check left unticked holds the stop until it is seen or wai
   assert.equal(open.length, 1);
   assert.equal(open[0].line, 7);
   assert.match(open[0].match, /check 3 holds/);
-  waive(box, [{ id: 'spec-open', file: '.sauce/spec.md', reason: 'The phone check needs a real iPhone, which the person will run before launch.' }]);
-  assert.equal(gate(box).pass, true);
+  const reason = 'The phone check needs a real iPhone, which the person will run before launch.';
+  waive(box, [{ id: 'spec-open', file: '.sauce/spec.md', reason }]);
+  assert.match(gate(box).refused[0].why, /which acceptance check/);
+  waive(box, [{ id: 'spec-open', file: '.sauce/spec.md', check: 'check 5 holds', reason }]);
+  assert.equal(gate(box).pass, false);
+  waive(box, [{ id: 'spec-open', file: '.sauce/spec.md', check: 'check 3 holds', reason }]);
+  assert.equal(gate({ ...box, count: false }).pass, true);
+});
+
+test('a check marked unseen passes where there is no browser, is named in the pass, and is held where there is one', () => {
+  const box = project(CLEAN, DEAL, SPEC.replace('- [x] check 3', '- [?] check 3'));
+  const blind = gate({ ...box, browser: () => null });
+  assert.equal(blind.pass, true);
+  assert.match(message(blind), /Never seen[^]*check 3 holds/);
+  const held = gate({ ...box, browser: () => '/usr/bin/chromium' });
+  assert.equal(held.pass, false);
+  assert.match(held.open[0].match, /has a browser, so look/);
+});
+
+test('run by hand it prints in plain words, spends no round and ends with a code', () => {
+  const box = project(CLEAN, DEAL, SPEC.replace('- [x] check 3', '- [ ] check 3'));
+  const hand = () => spawnSync(process.execPath, [fileURLToPath(new URL('./finish-gate.mjs', import.meta.url)), '--check', box.project], { encoding: 'utf8', env: { ...process.env, SAUCE_HOME: box.home } });
+  const open = hand();
+  assert.equal(open.status, 1);
+  assert.match(open.stdout, /check 3 holds/);
+  assert.equal(build(box).rounds ?? 0, 0);
+  fs.writeFileSync(path.join(box.project, '.sauce', 'spec.md'), SPEC);
+  assert.equal(hand().status, 0);
 });
 
 test('a spec with too few acceptance checks, or none, is thin', () => {
