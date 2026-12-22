@@ -11,7 +11,8 @@ import { deal, hand } from './lettering/hand.mjs';
 import { judge, picture, SIZES } from './lettering/legible.mjs';
 import { bounds } from './lettering/svg.mjs';
 import { palette } from './lettering/colour.mjs';
-import { flat } from './lettering/geometry.mjs';
+import { far, flat, trace } from './lettering/geometry.mjs';
+import { solid } from './lettering/setting.mjs';
 
 const SCRIPT = path.join(path.dirname(fileURLToPath(import.meta.url)), 'letters.mjs');
 const IDS = Object.keys(TOOLS);
@@ -62,6 +63,22 @@ test('the hands really differ: wide and narrow, round and square, and more than 
     assert.ok(seen[45] - seen[15] > room * 0.35, `${trait} bunches in the middle`);
   }
   for (const letter of ['a', 'g', 'R', 'Q', 'K', 'and', 'M', 'G']) assert.ok(new Set(hands.map((h) => h.forms[letter])).size > 1, letter);
+});
+
+test('no hand leaves a spike: every edge stays within one pen width of its stroke', () => {
+  for (const tool of ['stencil', 'inlay', 'brush']) {
+    for (let i = 0; i < 20; i++) {
+      const p = hand(deal(`spike ${i}`, TOOLS[tool]), TOOLS[tool]);
+      for (const ch of 'CGSJacefgrst235690') {
+        const g = glyph(ch, p);
+        for (const s of g.strokes.filter((one) => one.segs.length)) {
+          const walk = trace(s.segs, 14);
+          const worst = Math.max(...solid(s, g, p).flatMap((c) => flat(c)).map((q) => Math.min(...walk.map((o) => far(o.p, q)))));
+          assert.ok(worst < p.w * 0.95, `${tool} ${ch} for "spike ${i}" strays ${Math.round(worst)} from its ${s.role}`);
+        }
+      }
+    }
+  }
 });
 
 test('two letters drawn alike are caught at full size and at header size', () => {
