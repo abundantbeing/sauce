@@ -17,7 +17,7 @@
   {"id": "along-the-foot", "says": "The name runs the full width along the bottom edge; the subject has everything above it; the sentence and the action sit on one line just over the name.", "phone": "The name on two lines at the foot, the action above it in reach of the thumb.", "calm": "the bottom quarter, all the way across", "heroes": ["picture", "view", "product", "type", "live", "stage"]},
   {"id": "parted", "says": "The name is parted in two and the subject stands in the gap between the halves, untouched by either.", "phone": "One half of the name above the subject, one half below it.", "calm": "both sides, with the subject kept to the middle third", "heroes": ["product", "object", "stage", "type"]},
   {"id": "up-the-side", "says": "The name climbs one edge as a spine, reading upward; the subject fills the rest; the sentence and the action wait at the spine's foot.", "phone": "The spine becomes a narrow strip on the left at half the height, the subject beside it, the words below.", "calm": "one outer edge, about a sixth of the width", "heroes": ["picture", "plan", "view", "stage", "type"], "notNav": ["side-tab"]},
-  {"id": "four-corners", "says": "Four short texts in the four corners (the name, what it is, the live fact, the action) and the subject alone in the middle with air all round it.", "phone": "The top two corners stay, the bottom two become one bar at the foot.", "calm": "all four corners, the subject small in the centre", "heroes": ["product", "stage", "object", "live", "plan"]},
+  {"id": "four-corners", "notNav": ["centre-mark"], "says": "Four short texts in the four corners (the name, what it is, the live fact, the action) and the subject alone in the middle with air all round it.", "phone": "The top two corners stay, the bottom two become one bar at the foot.", "calm": "all four corners, the subject small in the centre", "heroes": ["product", "stage", "object", "live", "plan"]},
   {"id": "across-the-counter", "says": "The choice is the hero: three to five things to pick from laid out at full size, the name small above them, and picking one starts the page.", "phone": "The things stack as full-width rows, all of them on the first screen, no carousel.", "calm": "none: each thing has its own ground", "heroes": ["object", "product", "live", "demo", "plan"]},
   {"id": "off-the-edge", "says": "The subject is twice too big and runs off one edge of the screen; the words take the calm that is left, aligned to the opposite edge.", "phone": "The subject runs off the top or the bottom instead, never the side.", "calm": "the half away from the edge the subject leaves by", "heroes": ["product", "stage", "picture", "object", "plan"]},
   {"id": "written-on-it", "says": "The words are on the thing itself (the label, the ticket, the wall, the side of the van), at reading size, and there is no other headline.", "phone": "The camera moves in until the written part is the screen.", "calm": "the face of the object, square to the camera and blank", "heroes": ["object", "picture", "product", "stage"]},
@@ -35,6 +35,7 @@
    {"id": "centre-mark", "says": "The name and the mark in the middle of the bar, the links on its left, one live thing and the action on its right."}
   ],
   "app": [
+   {"id": "no-menu", "odds": {"dashboard": 4, "app": 0.15}, "says": "No menu, because it is one screen: the name, when it was last read and the one action share a line along the top."},
    {"id": "side-rail", "says": "A rail of the app's places down the left, labelled, the current one marked, collapsing to icons with labels on hover."},
    {"id": "top-bar", "says": "A top bar with the app's places as tabs and the one action on the right."}
   ]
@@ -59,7 +60,7 @@
   {"id": "order", "says": "Something they can do now, as an instruction: \"Bring the chair.\""},
   {"id": "fact", "says": "One fact with its figure, true today."},
   {"id": "price", "says": "The price, and what it buys, in one line."},
-  {"id": "hour", "says": "The time: what is happening now, or what happens next and when."},
+  {"id": "hour", "says": "The hour: what is happening now, or what happens next and when, said in a sentence and never as a ticking clock."},
   {"id": "promise", "says": "What is guaranteed, and what happens if it fails."},
   {"id": "quote", "says": "A customer's real words with a real name; without one, use the fact instead."},
   {"id": "refusal", "says": "What they do not do, which says what they do."},
