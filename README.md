@@ -286,6 +286,7 @@ Every page below is linked from the [preview library](https://abundantbeing.gith
 | `/skills/sauce-motion/examples/lab.html` | Every motion recipe, with `?reduce=1` for the reduced version |
 | `/skills/sauce-reduce/examples/before.html` and `after.html` | A vibecoded studio dashboard and its reduction, from 134 tells to none |
 | `/skills/sauce-recipe/examples/kiln-log/board.html` | A tasting board: the reduced studio dashboard beside the style written from its recipe, role by role |
+| `/skills/sauce-lettering/examples/names.html` | A street of twenty-one signs, each name drawn with a tool from its trade; press one to see the strokes under it |
 | `/skills/sauce-app/examples/moments.html` | A landing page for a phone-answering product, its features played as product moments on lit stages |
 | `/skills/sauce-app/examples/console.html` | An app screen built with the kit; add `?style=datasheet` (any style id) and `&theme=dark` |
 | `/skills/sauce-sections/examples/stack.html` | A section with one job: layers and rows that open in place, in any style, with `?nojs` for the page without its script |
