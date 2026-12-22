@@ -25,7 +25,7 @@ Nobody opens a dashboard to look at a dashboard. They open it to find something 
 
 | Dashboard | It answers | Try it |
 | --- | --- | --- |
-| [Fable Street](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/pass/) | What needs me now? | A block of flats and everyone in it who waits for a repair. Press 1, 2 or 3. |
+| [Fable Street](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/pass/) | What needs me now? | A house with its front cut away, and six repairs waiting in it. Open a room, press 1, 2 or 3, and watch it mend. |
 | [Fifth Sack](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/larder/) | What will run out first? | A stockroom counted in days. Drag the delivery line. |
 | [M/S Sula](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/deck/) | Where does it all stand? | A ferry from above. Move a lorry and she levels. |
 | [Dog-Ear](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/tasting/) | What changed, and why? | A week as one sentence. Leave a shop out and it is written again. |
