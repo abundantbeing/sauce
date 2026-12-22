@@ -1,0 +1,5 @@
+:root {
+  color-scheme: light;
+  --water: #23c0d4; --shallow: #7fe3ea; --deep: #0d93a8; --ink: #04232c; --soft: #0b4350; --tile: #f3fbfa; --rope: #ff4a36; --cap: #ffe23d; --slow: #ff4a36; --quick: #ffffff; --gutter: clamp(1rem, 3.2vw, 3.2rem);
+  scrollbar-color: var(--ink) var(--water); scrollbar-width: thin;
+}

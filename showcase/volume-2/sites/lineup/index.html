@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kelp Lane, the Tuesday squad</title>
+  <meta name="description" content="A coaching dashboard drawn as a pool. Every swimmer is measured against their own usual, and whoever has moved furthest from it swims in the top lane.">
+  <meta name="theme-color" content="#23c0d4">
+  <link rel="canonical" href="https://abundantbeing.github.io/sauce/showcase/volume-2/sites/lineup/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abundantbeing.github.io/sauce/showcase/volume-2/sites/lineup/">
+  <meta property="og:title" content="Kelp Lane, the Tuesday squad">
+  <meta property="og:description" content="A coaching dashboard drawn as a pool. Every swimmer is measured against their own usual, and whoever has moved furthest from it swims in the top lane.">
+  <meta property="og:image" content="https://abundantbeing.github.io/sauce/showcase/volume-2/sites/lineup/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A turquoise swimming pool from above with eight lanes, a swimmer in each, two of them outside the pale stretch that marks their usual time.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://abundantbeing.github.io/sauce/showcase/volume-2/sites/lineup/share.jpg">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#pool">Skip to the pool</a>
+<header class="top">
+  <svg class="mark" viewBox="0 0 40 40" role="img" aria-label="Kelp Lane"><path d="M4 14q8-7 16 0t16 0M4 24q8-7 16 0t16 0M4 34q8-7 16 0t16 0"/></svg>
+  <p><b>Kelp Lane</b> Tuesday squad, 100 metres free, 06:50</p>
+</header>
+<main>
+  <div class="say">
+    <h1 id="headline" aria-live="polite">Signe and Tindra are off their usual. Odd is ahead</h1>
+    <div class="switch" role="group" aria-label="Measure against"><button type="button" data-mode="self" aria-pressed="true">Against themselves</button><button type="button" data-mode="all" aria-pressed="false">Against each other</button></div>
+  </div>
+  <div class="deck">
+    <p class="scale" id="scale" aria-hidden="true"><span>slower</span><span>their usual</span><span>faster</span></p>
+    <ul id="pool" class="basin" tabindex="-1">
+      <li class="lane" data-id="signe" data-now="62.9" data-lo="60.1" data-hi="61.4" data-swims="61.2,61.1,60.6,60.4,60.8,60.6,61.1,60.5,60.7,60.9,61.3,62.9">
+        <button type="button" class="water" aria-expanded="false" aria-controls="open-signe">
+          <span class="who">Signe</span>
+          <span class="pool"><span class="usual"></span><span class="at"><svg class="swimmer" viewBox="0 0 120 56" aria-hidden="true"><path class="foam" d="M2 22q9 5 0 11M12 17q11 11 0 22"/><path class="leg" d="M22 25l26-1M22 33l26 1"/><path class="arm one" d="M70 20q10-20 28-13"/><path class="arm two" d="M70 37q-14 18-34 12"/><path class="back" d="M42 21q24-9 40 1 5 6 0 12-16 10-40 1-6-7 0-14z"/><circle class="cap" cx="92" cy="28" r="12"/><path class="strap" d="M84 20q-5 8 0 16"/></svg></span></span>
+          <span class="time"><b>1:02.9</b><small></small></span>
+        </button>
+        <div class="open" id="open-signe" hidden></div>
+      </li>
+      <li class="lane" data-id="odd" data-now="57.2" data-lo="58.0" data-hi="59.6" data-swims="58.2,59.4,59.2,58.4,58.8,58.7,59.1,59.3,58.1,58.0,59.4,57.2">
+        <button type="button" class="water" aria-expanded="false" aria-controls="open-odd">
+          <span class="who">Odd</span>
+          <span class="pool"><span class="usual"></span><span class="at"><svg class="swimmer" viewBox="0 0 120 56" aria-hidden="true"><path class="foam" d="M2 22q9 5 0 11M12 17q11 11 0 22"/><path class="leg" d="M22 25l26-1M22 33l26 1"/><path class="arm one" d="M70 20q10-20 28-13"/><path class="arm two" d="M70 37q-14 18-34 12"/><path class="back" d="M42 21q24-9 40 1 5 6 0 12-16 10-40 1-6-7 0-14z"/><circle class="cap" cx="92" cy="28" r="12"/><path class="strap" d="M84 20q-5 8 0 16"/></svg></span></span>
+          <span class="time"><b>57.2</b><small></small></span>
+        </button>
+        <div class="open" id="open-odd" hidden></div>
+      </li>
+      <li class="lane" data-id="nour" data-now="64.8" data-lo="64.2" data-hi="65.9" data-swims="65.9,65.8,64.3,64.3,65.6,65.5,65.4,64.7,65.2,65.2,65.2,64.8">
+        <button type="button" class="water" aria-expanded="false" aria-controls="open-nour">
+          <span class="who">Nour</span>
+          <span class="pool"><span class="usual"></span><span class="at"><svg class="swimmer" viewBox="0 0 120 56" aria-hidden="true"><path class="foam" d="M2 22q9 5 0 11M12 17q11 11 0 22"/><path class="leg" d="M22 25l26-1M22 33l26 1"/><path class="arm one" d="M70 20q10-20 28-13"/><path class="arm two" d="M70 37q-14 18-34 12"/><path class="back" d="M42 21q24-9 40 1 5 6 0 12-16 10-40 1-6-7 0-14z"/><circle class="cap" cx="92" cy="28" r="12"/><path class="strap" d="M84 20q-5 8 0 16"/></svg></span></span>
+          <span class="time"><b>1:04.8</b><small></small></span>
+        </button>
+        <div class="open" id="open-nour" hidden></div>
+      </li>
+      <li class="lane" data-id="tindra" data-now="68.9" data-lo="66.0" data-hi="67.3" data-swims="66.3,66.7,66.5,66.8,66.8,66.1,66.0,67.1,66.3,66.3,67.3,68.9">
+        <button type="button" class="water" aria-expanded="false" aria-controls="open-tindra">
+          <span class="who">Tindra</span>
+          <span class="pool"><span class="usual"></span><span class="at"><svg class="swimmer" viewBox="0 0 120 56" aria-hidden="true"><path class="foam" d="M2 22q9 5 0 11M12 17q11 11 0 22"/><path class="leg" d="M22 25l26-1M22 33l26 1"/><path class="arm one" d="M70 20q10-20 28-13"/><path class="arm two" d="M70 37q-14 18-34 12"/><path class="back" d="M42 21q24-9 40 1 5 6 0 12-16 10-40 1-6-7 0-14z"/><circle class="cap" cx="92" cy="28" r="12"/><path class="strap" d="M84 20q-5 8 0 16"/></svg></span></span>
+          <span class="time"><b>1:08.9</b><small></small></span>
+        </button>
+        <div class="open" id="open-tindra" hidden></div>
+      </li>
+      <li class="lane" data-id="bo" data-now="61.0" data-lo="60.3" data-hi="61.9" data-swims="60.7,60.4,60.9,60.5,60.4,60.9,61.8,61.6,61.5,60.6,61.2,61.0">
+        <button type="button" class="water" aria-expanded="false" aria-controls="open-bo">
+          <span class="who">Bo</span>
+          <span class="pool"><span class="usual"></span><span class="at"><svg class="swimmer" viewBox="0 0 120 56" aria-hidden="true"><path class="foam" d="M2 22q9 5 0 11M12 17q11 11 0 22"/><path class="leg" d="M22 25l26-1M22 33l26 1"/><path class="arm one" d="M70 20q10-20 28-13"/><path class="arm two" d="M70 37q-14 18-34 12"/><path class="back" d="M42 21q24-9 40 1 5 6 0 12-16 10-40 1-6-7 0-14z"/><circle class="cap" cx="92" cy="28" r="12"/><path class="strap" d="M84 20q-5 8 0 16"/></svg></span></span>
+          <span class="time"><b>1:01.0</b><small></small></span>
+        </button>
+        <div class="open" id="open-bo" hidden></div>
+      </li>
+      <li class="lane" data-id="mirja" data-now="59.4" data-lo="58.8" data-hi="60.2" data-swims="59.7,59.9,59.9,60.2,59.9,60.1,58.8,59.4,60.2,59.7,60.1,59.4">
+        <button type="button" class="water" aria-expanded="false" aria-controls="open-mirja">
+          <span class="who">Mirja</span>
+          <span class="pool"><span class="usual"></span><span class="at"><svg class="swimmer" viewBox="0 0 120 56" aria-hidden="true"><path class="foam" d="M2 22q9 5 0 11M12 17q11 11 0 22"/><path class="leg" d="M22 25l26-1M22 33l26 1"/><path class="arm one" d="M70 20q10-20 28-13"/><path class="arm two" d="M70 37q-14 18-34 12"/><path class="back" d="M42 21q24-9 40 1 5 6 0 12-16 10-40 1-6-7 0-14z"/><circle class="cap" cx="92" cy="28" r="12"/><path class="strap" d="M84 20q-5 8 0 16"/></svg></span></span>
+          <span class="time"><b>59.4</b><small></small></span>
+        </button>
+        <div class="open" id="open-mirja" hidden></div>
+      </li>
+      <li class="lane" data-id="elio" data-now="63.1" data-lo="62.2" data-hi="64.0" data-swims="63.7,63.7,63.1,62.6,62.2,63.4,63.0,63.6,62.9,63.6,62.7,63.1">
+        <button type="button" class="water" aria-expanded="false" aria-controls="open-elio">
+          <span class="who">Elio</span>
+          <span class="pool"><span class="usual"></span><span class="at"><svg class="swimmer" viewBox="0 0 120 56" aria-hidden="true"><path class="foam" d="M2 22q9 5 0 11M12 17q11 11 0 22"/><path class="leg" d="M22 25l26-1M22 33l26 1"/><path class="arm one" d="M70 20q10-20 28-13"/><path class="arm two" d="M70 37q-14 18-34 12"/><path class="back" d="M42 21q24-9 40 1 5 6 0 12-16 10-40 1-6-7 0-14z"/><circle class="cap" cx="92" cy="28" r="12"/><path class="strap" d="M84 20q-5 8 0 16"/></svg></span></span>
+          <span class="time"><b>1:03.1</b><small></small></span>
+        </button>
+        <div class="open" id="open-elio" hidden></div>
+      </li>
+      <li class="lane" data-id="sunniva" data-now="66.0" data-lo="65.1" data-hi="66.8" data-swims="65.6,65.3,66.2,65.2,66.0,65.7,65.2,66.0,65.1,65.8,65.2,66.0">
+        <button type="button" class="water" aria-expanded="false" aria-controls="open-sunniva">
+          <span class="who">Sunniva</span>
+          <span class="pool"><span class="usual"></span><span class="at"><svg class="swimmer" viewBox="0 0 120 56" aria-hidden="true"><path class="foam" d="M2 22q9 5 0 11M12 17q11 11 0 22"/><path class="leg" d="M22 25l26-1M22 33l26 1"/><path class="arm one" d="M70 20q10-20 28-13"/><path class="arm two" d="M70 37q-14 18-34 12"/><path class="back" d="M42 21q24-9 40 1 5 6 0 12-16 10-40 1-6-7 0-14z"/><circle class="cap" cx="92" cy="28" r="12"/><path class="strap" d="M84 20q-5 8 0 16"/></svg></span></span>
+          <span class="time"><b>1:06.0</b><small></small></span>
+        </button>
+        <div class="open" id="open-sunniva" hidden></div>
+      </li>
+    </ul>
+  </div>
+</main>
+<footer>
+  <p>Kelp Lane is a fictional club and nobody in it can swim, being made of numbers. Usual means the middle of a swimmer's last eleven.</p>
+  <p><a href="../../">Volume 2</a></p>
+</footer>
+</body>
+</html>
