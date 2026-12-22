@@ -6,7 +6,7 @@ import { plainLayers } from './strokes.mjs';
 import { bounds, paintLayers } from './svg.mjs';
 
 export const SIZES = { hero: 72, header: 26 };
-const PLAIN = { A: 'point', E: 'square', G: 'bar', I: 'plain', J: 'plain', K: 'branch', M: 'deep', P: 'shut', Q: 'cross', R: 'leg', Y: 'fork', a: 'double', e: 'flat', g: 'single', l: 'plain', t: 'hook', y: 'fork', and: 'loop' };
+const PLAIN = { A: 'point', E: 'square', G: 'bar', I: 'plain', J: 'plain', K: 'branch', M: 'deep', P: 'shut', Q: 'cross', R: 'leg', Y: 'fork', a: 'double', e: 'flat', g: 'single', l: 'plain', t: 'hook', y: 'fork', mouth: 'mouth', and: 'loop' };
 const NEUTRAL = { open: 0.75, waist: 0.5, even: 0.6, branch: 0.6, x: 0.72, contrast: 0.08, stress: 0, full: 0.03, arm: 0.88, slant: 0 };
 
 const lightness = ([r, g, b]) => 0.2126 * r + 0.7152 * g + 0.0722 * b;

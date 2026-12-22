@@ -1,4 +1,4 @@
-import { clamp, cutPath, lengthWhere, lerp, mapPath, pathLength, placeAlong } from './geometry.mjs';
+import { clamp, cutPath, dot, lengthWhere, lerp, mapPath, pathLength, placeAlong, reversePath, trace } from './geometry.mjs';
 
 const CLASSIC = { A: 0.9, B: 0.6, C: 0.84, D: 0.84, E: 0.52, F: 0.5, G: 0.88, H: 0.78, J: 0.44, K: 0.7, L: 0.5, M: 0.98, N: 0.82, O: 0.96, P: 0.58, Q: 0.96, R: 0.64, S: 0.56, T: 0.72, U: 0.76, V: 0.86, W: 1.24, X: 0.76, Y: 0.78, Z: 0.74 };
 const EVEN = { A: 0.78, B: 0.68, C: 0.7, D: 0.71, E: 0.61, F: 0.59, G: 0.73, H: 0.72, J: 0.56, K: 0.73, L: 0.57, M: 0.9, N: 0.74, O: 0.74, P: 0.66, Q: 0.74, R: 0.7, S: 0.66, T: 0.66, U: 0.7, V: 0.76, W: 1.1, X: 0.74, Y: 0.74, Z: 0.66 };
@@ -478,10 +478,10 @@ const figures = {
     return [W, [stem(p, x, 0, H), slant(p, x + w / 2, H, 0, y - h / 2), new Pen(p, 0, y).to(W, y).ends('bar', 'plumb', 'plumb', { through: true })]];
   },
   5(p) {
-    const { H, w, h, e, O } = p, W = p.wide('5'), R = W - w / 2, cx = W * 0.46, foot = h / 2 - O, y = H * 0.6 - h * 0.1, x = w / 2 + W * 0.03;
-    const pen = new Pen(p, W * 0.93 - e, H - h / 2).to(x, H - h / 2).to(x, y - h * 0.1);
+    const { H, w, h, e, O } = p, W = p.wide('5'), R = W - w / 2, cx = W * 0.46, foot = h / 2 - O, x = w / 2 + W * 0.03, brow = H * 0.6, y = brow - Math.min(h * 0.2, (cx - x) * 0.16);
+    const pen = new Pen(p, W * 0.93 - e, H - h / 2).to(x, H - h / 2).to(x, y);
     const neck = pen.ends('body', 'plumb', 'join');
-    const low = new Pen(p, x, y - h * 0.1).curve(W * 0.24, y + h * 0.1, W * 0.34, y + h * 0.1, cx, y + h * 0.1).turn(R, (y + foot) / 2, 'h').turn(cx, foot, 'v').turn(w / 2, (y + foot) / 2, 'h');
+    const low = new Pen(p, x, y).curve(lerp(x, cx, 0.3), brow, lerp(x, cx, 0.62), brow, cx, brow).turn(R, (y + foot) / 2, 'h').turn(cx, foot, 'v').turn(w / 2, (y + foot) / 2, 'h');
     const stop = stopAt(low.segs, 0.6, (q, d) => q[0] < cx - 1 && d[1] > 0.02 && q[1] >= H * lerp(0.23, 0.16, p.open));
     const lower = cutPath(low.segs, 0, stop);
     if (p.line) return [W, [{ ...neck, segs: [...neck.segs, ...lower], end: 'mouth' }]];
@@ -592,7 +592,7 @@ const accents = {
 };
 
 const COMBINING = { '\u0300': 'grave', '\u0301': 'acute', '\u0302': 'hat', '\u0303': 'tilde', '\u0304': 'bar', '\u0306': 'breve', '\u0307': 'dot', '\u0308': 'dots', '\u030a': 'ring', '\u030b': 'dots', '\u030c': 'caron', '\u0327': 'cedilla', '\u0328': 'ogonek' };
-const ALIAS = { '’': "'", '‘': "'", 'ʼ': "'", '`': "'", '–': '-', '\u2014': '-', '·': '.', ẞ: 'ß' };
+const ALIAS = { '’': "'", '‘': "'", 'ʼ': "'", '`': "'", '\u2013': '-', '\u2014': '-', '·': '.', ẞ: 'ß' };
 
 const slashed = (p, [W, strokes], T) => {
   const s = p.half(W, T);
@@ -631,4 +631,22 @@ export function glyph(ch, hand) {
   return named(c, [W, strokes], p);
 }
 
-const named = (ch, [W, strokes], p) => ({ ch, W, strokes, w: p.w, h: p.h, density: p.density });
+const tidyEnd = (s, end, p) => {
+  if (s[end] !== 'mouth' || p.line || p.round > 0.85) return s;
+  const total = pathLength(s.segs), dots = trace(s.segs, 8), list = end === 'start' ? dots : [...dots].reverse(), run = (o) => (end === 'start' ? o.s : total - o.s);
+  const deep = list.find((o) => run(o) > p.w * 0.9), first = list[0];
+  if (!deep || total < p.w * 3 || dot(first.d, deep.d) > 0.72) return s;
+  const calm = list.find((o) => run(o) > 4 && Math.abs(o.d[1]) < 0.035);
+  if (!calm || run(calm) > p.w * 1.2) return s;
+  const { p: [x, y], d } = calm, away = (first.p[0] - x) * Math.sign(d[0]) * (end === 'start' ? -1 : 1), arm = away > 6 ? [[[x, y], [first.p[0], y]]] : [];
+  return { ...s, segs: end === 'start' ? [...reversePath(arm), ...cutPath(s.segs, run(calm), total)] : [...cutPath(s.segs, 0, total - run(calm)), ...arm] };
+};
+
+const openEnd = (raw, end, p) => {
+  const s = tidyEnd(raw, end, p), cut = p.forms.mouth;
+  if (s[end] !== 'mouth' || cut === 'mouth') return s;
+  const seg = end === 'start' ? s.segs[0] : [...s.segs.at(-1)].reverse(), next = seg.find((q) => Math.hypot(q[0] - seg[0][0], q[1] - seg[0][1]) > 2) || seg.at(-1), dx = Math.abs(next[0] - seg[0][0]), dy = Math.abs(next[1] - seg[0][1]);
+  return (cut === 'level' ? dy > dx * 0.62 : dx > dy * 1.4) ? { ...s, [end]: cut } : s;
+};
+
+const named = (ch, [W, all], p) => ({ ch, W, strokes: all.map((s) => openEnd(openEnd(s, 'start', p), 'end', p)), w: p.w, h: p.h, density: p.density });

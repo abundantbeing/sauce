@@ -15,19 +15,20 @@ const FORMS = {
   Q: ['cross', 'under', 'kick', 'flat'],
   R: ['leg', 'stem', 'swing'],
   Y: ['fork', 'fork', 'cup'],
-  a: ['double', 'double', 'single'],
+  a: ['double', 'single'],
   e: ['flat', 'flat', 'tilt'],
   g: ['single', 'flat', 'double'],
   l: ['plain', 'plain', 'tail'],
   t: ['hook', 'hook', 'plain'],
   y: ['fork', 'cup'],
+  mouth: ['mouth', 'level', 'plumb'],
   and: ['loop', 'et'],
 };
 
 export function deal(seed, spec, fixed = {}) {
   const d = dice(`${String(seed).toLowerCase().trim()}|hand`);
   const from = (key, range) => { const t = d.spread(0, 1); return fixed[key] ?? lerp(range[0], range[1], t); };
-  const r = { width: [0.8, 1.24], round: [0.18, 1], open: [0, 1], waist: [0.42, 0.6], even: [0, 1], branch: [0, 1], x: [0.66, 0.78], contrast: [0, 0.12], stress: [0, 0], full: [0, 0.11], slant: [0, 0], arm: [0.74, 0.96], ...spec.hand };
+  const r = { width: [0.78, 1.3], round: [0.18, 1], open: [0, 1], waist: [0.41, 0.61], even: [0, 1], branch: [0, 1], x: [0.62, 0.81], contrast: [0, 0.12], stress: [0, 0], full: [0, 0.11], slant: [0, 0], arm: [0.74, 0.96], ...spec.hand };
   const t = {
     weight: from('weight', spec.weight), width: from('width', r.width), round: from('round', r.round), open: from('open', r.open), waist: from('waist', r.waist),
     even: from('even', r.even), branch: from('branch', r.branch), x: from('x', r.x), contrast: from('contrast', r.contrast), stress: from('stress', r.stress), full: from('full', r.full), arm: from('arm', r.arm),
@@ -55,9 +56,9 @@ export function hand(traits, spec, hasSmall = true) {
   };
   const base = {
     ...traits, H, w, line, chamfer: Boolean(spec.chamfer), fold: Boolean(spec.fold), hasSmall,
-    X: traits.x * H, asc: H * lerp(1, 1.07, traits.branch), desc: traits.x * H * 0.4,
+    X: traits.x * H, asc: H * lerp(1.12, 0.98, clamp((traits.arm - 0.74) / 0.22, 0, 1)), desc: traits.x * H * 0.4,
     e: line ? w / 2 : 0, tip: line && !spec.fold ? w / 2 : 0, O: spec.flat ? 0 : (line ? 0.008 : 0.014) * H,
-    mouth: traits.round < 0.34 ? lerp(0.29, 0.36, traits.open) : lerp(0.17, 0.31, traits.open), spring: lerp(0.5, 0.68, traits.branch), pinch: line ? 1 : clamp(1 - (traits.weight - 0.07) * 2.6, 0.5, 1),
+    mouth: traits.round < 0.34 ? lerp(0.29, 0.36, traits.open) : lerp(0.16, 0.33, traits.open), spring: lerp(0.5, 0.68, traits.branch), pinch: line ? 1 : clamp(1 - (traits.weight - 0.07) * 2.6, 0.5, 1),
     dot: Math.max(w * 0.56, 38), tick: 0.17 * H + w * 0.22, lift: 0.05 * H + w * 0.1,
     pen: (dx, dy, straight) => w * rel(dx, dy, straight),
   };
