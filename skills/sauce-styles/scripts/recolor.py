@@ -93,6 +93,8 @@ def push(c, ground, need=4.5, toward=None):
     need += .06
     o = to_oklab(c)
     darker = lum(ground) > .35 if toward is None else toward == 'dark'
+    ends = contrast((0, 0, 0), ground), contrast((1, 1, 1), ground)
+    if toward is None and ends[0 if darker else 1] < need and ends[1 if darker else 0] > ends[0 if darker else 1]: darker = not darker
     L = o[0]
     for _ in range(200):
         cand = from_oklab((L, o[1], o[2]))
@@ -173,12 +175,19 @@ def generate(mood, ground, seed, ban=(), own=None, accent=None):
     return (*out, theme, {'paper': paper, 'ink': ink, 'accent': accent})
 
 
+def shade(ground, ink, share):
+    """A step from the ground toward the ink that still carries the ink at 4.5:1; a mid-tone ground steps away from it."""
+    if contrast(ground, ink) < 6: return mix(ground, (1, 1, 1) if lum(ink) < lum(ground) else (0, 0, 0), share)
+    while share > .02 and contrast(mix(ground, ink, share), ink) < 4.6: share -= .01
+    return mix(ground, ink, share)
+
+
 def derive(paper, ink, accent):
     P, I, A = hex_to_rgb(paper), hex_to_rgb(ink), hex_to_rgb(accent)
     if lum(I) > lum(P): P, I = I, P
     I = push(I, P, 7)
     light = {
-        'bg': P, 'bg-2': mix(P, I, .07), 'bg-3': mix(P, I, .15),
+        'bg': P, 'bg-2': shade(P, I, .07), 'bg-3': shade(P, I, .15),
         'ink': I, 'ink-2': push(mix(I, P, .18), P), 'ink-3': push(mix(I, P, .34), P),
         'rule': I, 'rule-soft': mix(P, I, .28),
         'accent': A, 'accent-ink': push(A, P), 'focus': I,
@@ -389,6 +398,8 @@ def main():
         report = ', '.join(f'{f}/{b} {contrast(t[f], t[b]):.1f}' for f, b in pairs)
         print(f'  {name}: {report}')
         weak = [b for f, b in pairs if f == 'on-accent' and contrast(t[f], t[b]) < 4.5]
+        faint = [f'{f} on {b} {contrast(t[f], t[b]):.1f}' for f, b in pairs if f != 'on-accent' and contrast(t[f], t[b]) < 4.5]
+        if faint: print(f'  warning: under 4.5:1 in {name}: {", ".join(faint)}. Take another seed or a lighter or darker ground.')
         if weak:
             print(f'  warning: no one text colour reads on every accent ({", ".join(weak)} under 4.5:1 in {name}). '
                   'Keep the accent colours at one lightness, or give the dark ones their own text colour.')

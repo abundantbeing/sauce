@@ -62,3 +62,21 @@ test('a style whose accent is part of its idea keeps that accent in any mood', (
     assert.ok(h >= 22 && h <= 34, `darkroom in ${mood} gave an accent at hue ${h}, not its safelight red`);
   }
 });
+
+test('every palette it deals carries its own words, on any ground, in any mood', () => {
+  const code = `
+import importlib.util, json, sys
+spec = importlib.util.spec_from_file_location('recolor', ${JSON.stringify(script)}); r = importlib.util.module_from_spec(spec); spec.loader.exec_module(r)
+low = []
+for mood in r.MOODS:
+    for ground in ('paper', 'light', 'colour', 'dark'):
+        for seed in range(12):
+            paper, ink, accent, theme, _ = r.generate(mood, ground, seed)
+            t = r.derive(paper, ink, accent)[1 if theme == 'dark' else 0]
+            for f, b in (('ink', 'bg'), ('ink-2', 'bg'), ('ink-3', 'bg'), ('ink', 'bg-2'), ('ink', 'bg-3'), ('accent-ink', 'bg'), ('on-accent', 'accent')):
+                if r.contrast(t[f], t[b]) < 4.5: low.append(f'{mood}/{ground}/{seed} {f} on {b} {r.contrast(t[f], t[b]):.2f}')
+print(json.dumps(low))`;
+  const run = spawnSync('python3', ['-c', code], { encoding: 'utf8' });
+  assert.equal(run.status, 0, run.stderr);
+  assert.deepEqual(JSON.parse(run.stdout), []);
+});
