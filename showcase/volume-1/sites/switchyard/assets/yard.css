@@ -299,3 +299,10 @@ html:has([data-page-scrollbar].active){scrollbar-width:none}
 [data-page-scrollbar].active{display:block;position:fixed;inset:0 2px 0 auto;width:3px;z-index:10;pointer-events:none}
 [data-page-scrollbar] i{display:block;height:100%;background:#c1300e;transform-origin:top;transform:scaleY(var(--read,0))}
 }
+@keyframes couple{from{transform:translateX(100%)}}
+@media(max-width:810px) and (prefers-reduced-motion:no-preference){
+nav.open{overflow:hidden}
+nav.open a{animation:couple .42s cubic-bezier(.16,.84,.3,1) backwards}
+nav.open a:nth-child(2){animation-delay:.06s}
+nav.open a:nth-child(3){animation-delay:.12s}
+}
