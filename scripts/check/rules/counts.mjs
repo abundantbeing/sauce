@@ -2,7 +2,7 @@ import { lineOf, problem } from '../repo.mjs';
 
 const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one', 'twenty-two', 'twenty-three', 'twenty-four', 'twenty-five'];
 const TENS = { thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70 };
-const DOCS = ['README.md', 'CHANGELOG.md', 'docs/design.md', 'index.html', '.claude-plugin/marketplace.json', 'showcase/volume-2/index.html', 'skills/sauce-app/SKILL.md', 'skills/sauce-app/references/openings.md'];
+const DOCS = ['README.md', 'CHANGELOG.md', 'docs/design.md', 'docs/how-it-works.md', 'docs/install.md', 'docs/skills.md', 'docs/styles.md', 'docs/apps.md', 'docs/scrollbars.md', 'docs/previews.md', 'docs/questions.md', 'index.html', '.claude-plugin/marketplace.json', 'showcase/volume-2/index.html', 'skills/sauce-app/SKILL.md', 'skills/sauce-app/references/openings.md'];
 
 function counted(repo) {
   const skills = new Set(repo.files.filter((file) => /^skills\/[^/]+\/SKILL\.md$/.test(file))).size;
@@ -42,7 +42,7 @@ function claims(text) {
 
 export default {
   id: 'counts',
-  about: 'Every count of skills, styles, trades, layouts and dashboard openings in the README, changelog, design notes, manifest and gallery is the real count.',
+  about: 'Every count of skills, styles, trades, layouts and dashboard openings in the README, the docs pages, changelog, manifest and gallery is the real count.',
   run(repo) {
     const real = counted(repo);
     return DOCS.filter((file) => repo.exists(file)).flatMap((file) => {
