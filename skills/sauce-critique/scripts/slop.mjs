@@ -3,6 +3,8 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, extname, resolve, basename, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fit } from './brief.mjs';
+import { readMarkup, passages } from './markup.mjs';
+import { numbered, doubtful, counters, counterStyles, attributeNumbers } from './numbering.mjs';
 import { settle, blocks, cssBlocks, blankComments, lineStarts, lineOf } from './source.mjs';
 
 const STYLE_INDEX = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'sauce-styles', 'styles', 'index.json');
@@ -30,8 +32,6 @@ const LINE_RULES = [
   ['en-dash', 'WARN', 'En dash. Check it is not used as a dash (ranges can say "to").', /\u2013|&ndash;|&#8211;|&#x2013;/gi],
   ['eyebrow', 'FAIL', 'Eyebrow or kicker label above a heading (house rule 3).', /class\s*=\s*["'][^"']*\b(eyebrow|kicker|overline|pretitle|suptitle)\b/gi],
   ['eyebrow-css', 'FAIL', 'Eyebrow or kicker class in a stylesheet (house rule 3).', /\.(eyebrow|kicker|overline|pretitle|suptitle)\b\s*[{,.:>+~\s]/gi],
-  ['numbering', 'FAIL', 'Decorative index number in markup: 01, No. 1, Step 2, Phase 3 (house rule 3).', />(?<!<t[dh]\b[^<>]*>)\s*(0[1-9]|(?:No\.|Step|Phase|Chapter)\s*\d+)\s*</gi],
-  ['numbering-slash', 'WARN', 'Counter such as "01 / 04" in copy. Keep it only if the sequence carries real information.', /\b0[1-9]\s*\/\s*0[1-9]\b|\b\d{1,2}\s+of\s+\d{1,2}\b/gi],
   ['emoji', 'FAIL', 'Emoji. House rule: none, and no emoji-like symbols.', emojiTest],
   ['symbol-glyph', 'WARN', 'Arrow, star or tick glyph. If it is an icon, draw it as inline SVG.', symbolGlyphTest],
   ['icon-font', 'FAIL', 'Icon font. House rule: icons are custom inline SVG.', /class\s*=\s*["'][^"']*\b(fa-(solid|regular|brands|light|thin|duotone)|fa-[a-z]+|material-icons|material-symbols|bi-[a-z]+|ri-[a-z]+)\b|font-family\s*:[^;{}]{0,300}(Font Awesome|Material Icons|Material Symbols)/gi],
@@ -81,9 +81,27 @@ const LINE_RULES = [
   ['grain', 'WARN', 'A noise or grain layer over the page. Texture belongs to a material in the picture, not a film over everything.', /<feTurbulence\b|url\([^()]{0,400}\b(?:noise|grain)[\w-]{0,80}\.(?:png|webp|jpe?g|svg|gif)[^)]*\)/gi],
   ['bento', 'WARN', 'A bento grid: tiles spanning two or more cells beside single ones, each a feature. One object from the world holding the items.', bentoTest],
   ['borrowed-skin', 'FAIL', 'A scrollbar skin from another Sauce style. A library skin belongs to its own style; draw this rail from the idea of this site (house rule 8).', borrowedSkinTest],
-  ['bracket-label', 'WARN', 'A label in brackets or parentheses ([ Work ], (Services), (04)): a stock section tag. Cut it, or let the heading say it.', />(?<!<t[dh]\b[^<>]*>)\s*[[(]\s*[A-Za-z0-9][\w ]{0,22}?\s*[\])]\s*</g],
+  ['bracket-label', 'WARN', 'A label in brackets or parentheses ([ Work ], (Services), (04)): a stock section tag. Cut it, or let the heading say it.', />(?<!<t[dh]\b[^<>]*>)\s*[[(]\s*(?!optional\b|required\b|new\b)[A-Za-z0-9][\w ]{0,22}?\s*[\])]\s*</gi],
   ['tasteful-copy', 'WARN', 'Copy from the tasteful default (thoughtfully crafted, no fluff, built for people who, available for work). Say the specific thing.', /\b(?:thoughtfully (?:designed|crafted|made|built)|meticulously (?:crafted|designed)|obsessively (?:crafted|designed)|(?:crafted|made) with (?:care|love|intention)|quietly (?:powerful|confident)|no fluff|without the noise|less,? but better|built for (?:people|teams|those|makers) who|for the curious|feels? like magic|it just works|available for (?:new )?(?:work|projects|commissions)|currently (?:accepting|booking))\b/gi],
 ];
+
+const PAGE_RULES = [
+  ['numbering', 'FAIL', 'Decorative index number: 01, 01 / Work, No. 1, Step 2, Phase 03, F/01, (01), in the words, split across tags or drawn by the stylesheet (house rule 3). Cut it; the heading can stand alone.', (page) => [...numbered(page), ...counterStyles(page)]],
+  ['numbering-doubt', 'WARN', 'A number that may be ornament: a trailing "/ 05", "Step 2: ...", numbered headings, a short list padded with zeros. Keep it only where it is the item\'s real position or a real count.', doubtful],
+  ['numbering-slash', 'WARN', 'Counter such as "01 / 04" with no control beside it. Keep it only if the sequence carries real information.', counters],
+];
+
+const MARKUP = /\.(html?|vue|svelte|astro|jsx|tsx)$/i;
+
+function readPage(file, text) {
+  const page = { text, blocks: blocks(text), markup: null, passages: [], holders: new Set(), lang: '' };
+  if (!MARKUP.test(file)) return page;
+  page.markup = readMarkup(text);
+  page.passages = passages(page.markup);
+  page.holders = new Set(page.passages.map((p) => p.element));
+  page.lang = text.match(/<html\b[^<>]*\blang\s*=\s*["']?([\w-]+)/i)?.[1] || '';
+  return page;
+}
 
 const PROJECT_RULES = [
   ['no-reduced-motion', 'WARN', 'Motion is present but no prefers-reduced-motion rule exists (house rule 9).'],
@@ -555,7 +573,7 @@ const argv = process.argv.slice(2);
 if (argv.includes('-h') || argv.includes('--help')) usage(0);
 if (argv.includes('--list')) {
   for (const [id, level, desc] of LINE_RULES) console.log(`${level}  ${id.padEnd(20)} ${desc}`);
-  for (const [id, level, desc] of PROJECT_RULES) console.log(`${level}  ${id.padEnd(20)} ${desc}`);
+  for (const [id, level, desc] of [...PAGE_RULES, ...PROJECT_RULES]) console.log(`${level}  ${id.padEnd(20)} ${desc}`);
   process.exit(0);
 }
 const asJson = argv.includes('--json');
@@ -595,7 +613,7 @@ function noteGrounds(css) {
 
 const findings = [];
 const seen = { css: [], html: [], script: [], any: [] };
-const hexLiterals = new Set();
+const hexLiterals = new Set(), drawnAttributes = new Set(), attributeHits = [];
 let hasBodyGround = false, hasHtmlGround = false;
 let hasMotion = false, hasReduced = false, hasSelection = false, hasFocusVisible = false, hasH1 = false, hasHtml = false, hasCss = false;
 
@@ -603,6 +621,7 @@ for (const file of files) {
   const text = settle(readFileSync(file, 'utf8'));
   const starts = lineStarts(text);
   const rel = file.replace(process.cwd() + '/', '');
+  const note = (id, level, h) => findings.push({ id, level, file: rel, line: lineOf(starts, h.index), match: h.whole ? h.text : clip(h.text) });
   const ext = extname(file);
   const isTokenFile = /tokens?\.(css|scss|less)$/i.test(file);
   const isCss = /\.(css|scss|less)$/i.test(file) || /<style[\s>]/i.test(text);
@@ -626,11 +645,14 @@ for (const file of files) {
     } else {
       hits = test(text);
     }
-    for (const h of hits) {
-      findings.push({ id, level, file: rel, line: lineOf(starts, h.index), match: clip(h.text) });
-    }
+    for (const h of hits) note(id, level, h);
   }
+  const page = readPage(file, text);
+  for (const [id, level, , test] of PAGE_RULES) if (!only || only.has(id)) for (const h of test(page)) note(id, level, h);
+  for (const [, name] of text.matchAll(/\battr\(\s*(data-[\w-]+)/gi)) drawnAttributes.add(name.toLowerCase());
+  for (const h of attributeNumbers(page)) attributeHits.push({ ...h, file: rel, line: lineOf(starts, h.index) });
 }
+if (!only || only.has('numbering')) for (const h of attributeHits) if (drawnAttributes.has(h.name)) findings.push({ id: 'numbering', level: 'FAIL', file: h.file, line: h.line, match: h.text });
 
 const linkedSheets = new Set();
 for (const file of files) {
@@ -688,7 +710,7 @@ const shown = findings.slice(0, maxShow);
 if (asJson) {
   process.stdout.write(JSON.stringify({ files: files.length, counts, findings }, null, 2) + '\n');
 } else {
-  const desc = { ...Object.fromEntries([...LINE_RULES, ...PROJECT_RULES].map((r) => [r[0], r[2]])), ...ASK_RULES };
+  const desc = { ...Object.fromEntries([...LINE_RULES, ...PAGE_RULES, ...PROJECT_RULES].map((r) => [r[0], r[2]])), ...ASK_RULES };
   for (const f of shown) {
     const where = f.line ? `${f.file}:${f.line}` : f.file;
     process.stdout.write(`${f.level}  ${where}  [${f.id}]  ${f.match}\n`);
