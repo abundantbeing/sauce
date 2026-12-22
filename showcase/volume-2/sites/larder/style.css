@@ -1,7 +1,7 @@
 @font-face { font-family: Anybody; src: url("font/anybody.woff2") format("woff2-variations"); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
 * { box-sizing: border-box; margin: 0; }
 html { background: var(--ground); -webkit-text-size-adjust: 100%; }
-body { min-height: 100svh; display: flex; flex-direction: column; background: var(--ground); color: var(--ink); font: 450 1rem/1.4 Anybody, ui-sans-serif, system-ui, sans-serif; font-stretch: 92%; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; overflow-x: clip; overscroll-behavior-y: none; }
+body { min-height: 100svh; display: flex; flex-direction: column; background: var(--ground); color: var(--ink); font: 450 1rem/1.4 Anybody, ui-sans-serif, system-ui, sans-serif; font-stretch: 92%; -webkit-font-smoothing: antialiased; overflow-x: clip; overscroll-behavior-y: none; }
 ::selection { background: var(--line); color: var(--on-line); }
 :focus-visible { outline: 3px solid var(--line); outline-offset: 3px; border-radius: 4px; }
 ul, ol { list-style: none; padding: 0; }

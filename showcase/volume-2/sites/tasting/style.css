@@ -1,7 +1,7 @@
 @font-face { font-family: Literata; src: url("font/literata.woff2") format("woff2-variations"); font-weight: 200 900; font-display: swap; }
 * { box-sizing: border-box; margin: 0; }
 html { background: var(--ground); -webkit-text-size-adjust: 100%; }
-body { min-height: 100svh; display: flex; flex-direction: column; background: var(--ground); color: var(--ink); font: 450 1.0625rem/1.5 Literata, Georgia, serif; font-optical-sizing: auto; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; overflow-x: clip; overscroll-behavior-y: none; }
+body { min-height: 100svh; display: flex; flex-direction: column; background: var(--ground); color: var(--ink); font: 450 1.0625rem/1.5 Literata, Georgia, serif; font-optical-sizing: auto; -webkit-font-smoothing: antialiased; overflow-x: clip; overscroll-behavior-y: none; }
 ::selection { background: var(--ink); color: var(--ground); }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 3px; }
 button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }

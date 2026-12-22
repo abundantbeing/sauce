@@ -1,7 +1,7 @@
 @font-face { font-family: Overpass; src: url("font/overpass.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; }
 * { box-sizing: border-box; margin: 0; }
 html { background: var(--ground); -webkit-text-size-adjust: 100%; }
-body { min-height: 100svh; display: flex; flex-direction: column; background: var(--ground); color: var(--ink); font: 450 1.0625rem/1.45 Overpass, ui-sans-serif, system-ui, sans-serif; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; overflow-x: clip; overscroll-behavior-y: none; }
+body { min-height: 100svh; display: flex; flex-direction: column; background: var(--ground); color: var(--ink); font: 450 1.0625rem/1.45 Overpass, ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; overscroll-behavior-y: none; }
 ::selection { background: var(--ink); color: var(--ground); }
 :focus-visible { outline: 3px solid var(--tarek); outline-offset: 3px; border-radius: 6px; }
 [hidden] { display: none !important; }

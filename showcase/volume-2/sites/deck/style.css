@@ -3,7 +3,7 @@
 @font-face { font-family: "Barlow Condensed"; src: url("font/barlow-condensed-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 * { box-sizing: border-box; margin: 0; }
 html { background: var(--sea); -webkit-text-size-adjust: 100%; }
-body { min-height: 100svh; display: flex; flex-direction: column; background: var(--sea); color: var(--ink); font: 500 1rem/1.45 Barlow, ui-sans-serif, system-ui, sans-serif; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; overflow-x: clip; overscroll-behavior-y: none; }
+body { min-height: 100svh; display: flex; flex-direction: column; background: var(--sea); color: var(--ink); font: 500 1rem/1.45 Barlow, ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; overscroll-behavior-y: none; }
 ::selection { background: var(--first); color: var(--under); }
 :focus-visible { outline: 3px solid var(--first); outline-offset: 3px; border-radius: 4px; }
 [hidden] { display: none !important; }
