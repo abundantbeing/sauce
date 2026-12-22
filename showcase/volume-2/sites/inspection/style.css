@@ -26,7 +26,7 @@ main { flex: 1; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0
 .fix button:hover { background: var(--cream); color: var(--ink); }
 .fix button:active { transform: scale(.97); }
 .wheel { min-width: 0; align-self: end; display: grid; justify-items: center; position: relative; }
-.wheel svg { width: 100%; max-height: min(66vh, 42rem); display: block; overflow: visible; }
+.wheel svg { width: 100%; max-height: min(62vh, 42rem); display: block; overflow: visible; }
 .legs { fill: none; stroke: var(--ink); stroke-width: 12; stroke-linejoin: round; stroke-linecap: round; }
 .rim { fill: none; stroke: var(--ink); stroke-width: 7; }
 .rim.is-thin { stroke-width: 3; }
