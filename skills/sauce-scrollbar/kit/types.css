@@ -99,7 +99,7 @@
 .sbar[data-type="dial"] .sbar-tag { left: -10px; top: 50%; transform: translate(-100%, -50%); }
 .sbar[data-type="dial"][data-open] .sbar-tag { opacity: 0; }
 .sb-dial-list { position: absolute; right: 0; bottom: calc(100% + 10px); min-width: 220px; max-height: min(60vh, 440px); overflow: auto;
-  padding: 6px 0; background: var(--bg); border: 1px solid var(--rule); display: none; scrollbar-width: thin; }
+  padding: 6px 0; background: var(--bg); border: 1px solid var(--rule); display: none; --sb-size: 9px; --sb-inset: 2px; }
 .sbar[data-type="dial"][data-open] .sb-dial-list { display: block; }
 .sb-dial-item { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 44px; padding: 0 14px;
   cursor: pointer; font: var(--t-0, 15px)/1.2 var(--f-text, inherit); color: var(--ink); }
