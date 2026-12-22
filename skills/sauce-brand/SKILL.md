@@ -1,6 +1,6 @@
 ---
 name: sauce-brand
-description: Use whenever a website is built, redesigned or about to ship - it needs a favicon set, app icons, a web manifest and a social share card (the picture that appears when the link is pasted into a chat or a feed). Also use when the tab icon is a letter on a coloured square, a link preview is blank, cropped or shows the wrong picture, the share card has a sliced or misspelt title, or iOS and Android show a blank home-screen icon.
+description: Use whenever a website is built, redesigned or about to ship - it needs a favicon set, app icons, a manifest and a share card. Also when the tab icon is a letter on a square, a pasted link shows no picture or a cropped one, a client has no mark, or the icons inside a page look stock.
 ---
 
 # Sauce brand surfaces
@@ -45,44 +45,24 @@ It writes into `out`: `favicon.ico` (16, 32, 48), `icon-32.png`, `apple-touch-ic
 3. Look at the card. Open `og.jpg` at full size and again at 300 pixels wide, the size it has in a feed. The name must read at 300.
 4. Look at the icon at 16, 32 and 180 pixels (`references/icons.md`, "Check").
 
-## The icon mark
+## The mark
 
-A site with no logo gets a mark of its own that says what the business does, not its first letter. Draw candidates with `scripts/marks.mjs`. It reads the name and the brief for what the business does (calls, bookings, water, heat, bread, paws, leaves, money and more), and draws every mark fresh from that client's name and brief on a 24 grid: the number of bars, the curve of a drop, the cut in a flame, the lean of a leaf. Two plumbers, or two vet clinics, never get the same mark. After the marks of the business come a few shapes drawn from the name alone, and a business no idea covers gets only those:
+A client's real logo goes in as `symbol`. With none, `scripts/marks.mjs` draws marks from what the business does and from its name, fresh for each client, never a first letter:
 
 ```bash
 node scripts/marks.mjs --name "Holdline" --brief "an AI that answers the phone for vet clinics" --out brand/marks --color "#57c7a4" --ground "#121614"
 ```
 
-Open `brand/marks/sheet.html`, pick the mark that says the name or the job at 16 pixels and beside the name (`--seed 2` draws a new set for the same client), and use that one file everywhere: inline before the name in the header and the footer (sized to the name's cap height, in the accent), and as `symbol` here, which writes `favicon.svg` and draws every icon from it. One mark, every surface.
+Open `brand/marks/sheet.html`, take the one that says the name or the job at 16 pixels (`--seed 2` draws another set), and use that one file everywhere: the header, the footer, and `symbol` here. The name beside it is drawn too: `sauce-lettering`. `references/icons.md`.
 
-The name beside the mark is drawn too when no logo is supplied: `sauce-lettering`.
+## Icons inside the page
 
-When none of the candidates fits, draw another set with `--seed`, or name the ideas with `--only` (`--only water,heat`). The motif library in `sauce_brand.mjs` (a ticket, a seal, a frame, a block, with a letter in the style's display face) is for a client whose own logo is a letter, or who asks for a monogram: pick it with `motif` and `monogram`. The ground is the accent by default (`iconGround`: `accent`, `bg` or `ink`).
-
-A client with a real logo mark gives it as `symbol` (a transparent PNG or SVG) and the tool places it on the ground at the right size instead of drawing a motif. A site with no logo and a budget for one generates a bespoke symbol first (`references/icons.md`, "A designed symbol").
-
-## Interface icons
-
-The small icons inside the page (on a feature card, in a product moment, beside a contact line, on a control) are never stock: not the thin generic outline every page has, and never drawn by hand. `scripts/icons.mjs` goes out to a few pinned open sets, each with its own feel, picks the one that suits this site's idea, and writes the icons into one local sprite. Nothing else ships with the site: no credits file, no line in the footer, no call to a CDN.
+Never stock, never drawn by hand. `scripts/icons.mjs` ranks four open sets for this site's vibe, and writes the ones the page uses into one local sprite. One set, one look a site. `references/interface-icons.md`.
 
 ```bash
-node scripts/icons.mjs pick --vibe "a calm architecture studio in Porto" --style gallery   # sets ranked for this site
-node scripts/icons.mjs search calendar --set iconoir                                       # find names
-node scripts/icons.mjs scan site --set iconoir --look regular                              # every data-icon="name" in the site's HTML
+node scripts/icons.mjs pick --vibe "a calm architecture studio in Porto" --style gallery
+node scripts/icons.mjs scan site --set iconoir --look regular
 ```
-
-```html
-<svg class="icon" data-icon="phone" aria-hidden="true"><use href="icons/sprite.svg#i-phone"/></svg>
-```
-
-| Set | Looks | Feel |
-|---|---|---|
-| `phosphor` | thin, light, regular, bold, fill, duotone | rounded and friendly, from hairline to a tinted duotone |
-| `tabler` | outline, filled | even 2px lines on a strict grid: technical, instrument-like |
-| `iconoir` | regular, solid | fine 1.5px geometric lines with open ends: editorial, calm |
-| `pixel` | pixel | square pixels: arcade, games, zines, anything retro |
-
-The site's own words lead the pick and the style only leans: a datasheet site for families can wear a duotone. Draw three or four of the site's real icons in the top two and keep the one that reads as this site. One set and one look per site: the choice is kept in `.sauce/icons.json` beside the build, and a run in another look stops unless `--replace` redraws every icon. Colour an icon with the ink or the accent, and give a duotone its tint from the accent. The header, the phone menu and the theme control keep their own symbols drawn from the idea's world (a loupe, a colour bar, a keycap), so the chrome never looks like a kit.
 
 ## The share card
 
