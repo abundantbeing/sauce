@@ -24,6 +24,12 @@ function splitAt(points, limit, above) {
   return runs;
 }
 
+export function labelStep(last, room) {
+  const least = Math.max(1, Math.ceil(last / room));
+  for (let step = least; step <= least * 1.6; step += 1) if (last % step === 0) return step;
+  return least;
+}
+
 function strips(spec, W, H) {
   const { x, strips: rows, events = [] } = spec;
   const T = events.length ? 22 : 4, B = 24, gap = 18, right = 76;
@@ -52,7 +58,7 @@ function strips(spec, W, H) {
     const out = !silent && (last > row.band[1] || last < row.band[0]);
     shapes.push(text(0, top - 5, row.name, 'name'), text(W, y(silent ? (lo + hi) / 2 : last) + 6, silent ? 'silent' : `${say(row, last)}${row.unit || ''}`, out ? 'value is-out' : 'value', 'end'));
   });
-  const every = Math.max(1, Math.ceil(x.length / Math.max(2, Math.floor((W - right) / 74))));
+  const every = labelStep(x.length - 1, Math.max(2, Math.floor((W - right) / (W < 520 ? 74 : 112))));
   x.forEach((v, i) => { if (i % every === 0) shapes.push(text(at(i), H - 6, spec.xFormat ? spec.xFormat(v) : String(v), 'axis', i ? 'middle' : 'start')); });
   const read = (i) => [spec.xFormat ? spec.xFormat(x[i]) : x[i], ...rows.map((r) => r.values[i] ?? 'no reading')];
   for (const event of events) shapes.push({ tag: 'line', class: 'sf-event', x1: round(at(event.at)), x2: round(at(event.at)), y1: 16, y2: H - B }, text(clamp(at(event.at), 0, W - right), 11, event.label, 'note', at(event.at) > W - right - 60 ? 'end' : 'start'));

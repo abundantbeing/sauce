@@ -45,6 +45,19 @@ test('a long recording keeps its table short enough to listen to, and still read
   assert.deepEqual(plan.at(100), [100, 10]);
 });
 
+test('the time labels under the strips keep one distance and end on the last reading', () => {
+  const x = Array.from({ length: 73 }, (_, i) => i);
+  for (const width of [340, 500, 762, 1500]) {
+    const { shapes } = FORMS.strips({ x, xFormat: (i) => `0${i % 10}:00`, strips: [{ name: 'Heat', values: x, band: [2, 9] }] }, width, 300);
+    const at = shapes.filter((shape) => shape.class === 'sf-axis').map((shape) => shape.x);
+    const gaps = at.slice(1).map((v, i) => v - at[i]);
+    assert.ok(at.length >= 3, `${width}: ${at.length} labels`);
+    assert.ok(Math.max(...gaps) - Math.min(...gaps) < 1, `${width}: ${gaps}`);
+    assert.ok(gaps[0] >= 66, `${width}: ${gaps[0]}`);
+    assert.equal(shapes.filter((shape) => shape.class === 'sf-axis').at(-1).text, '02:00');
+  }
+});
+
 test('the stream opens the step that loses the largest share, not the largest number', () => {
   const { worst } = FORMS.stream({ steps: [{ name: 'a', count: 1000 }, { name: 'b', count: 700 }, { name: 'c', count: 460 }, { name: 'd', count: 200 }] }, 900, 300);
   assert.equal(worst.i, 3);
