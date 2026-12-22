@@ -28,8 +28,8 @@ export function rail(bar) {
     const ratio = clamp(scrollY / reach), here = stops.findLast((stop) => stop.from <= ratio + .0005) ?? stops[0];
     bar.style.setProperty('--progress', `${ratio * 100}%`);
     bar.style.setProperty('--mark', here.mark);
-    tag.style.background = here.ground;
-    tag.style.color = here.ink;
+    tag.style.background = here.ink;
+    tag.style.color = here.ground;
     tag.textContent = `${here.name} · ${round(ratio * 100)}%`;
   }
 
