@@ -44,3 +44,19 @@ Open `icon-32.png`, `apple-touch-icon.png` and `icon-maskable-512.png`. At 16 pi
 - A transparent icon on a dark tab strip: the dark mark disappears. Put it on a ground.
 - Only `favicon.ico`: iOS and Android show a blank or a screenshot. Ship the whole set.
 - A maskable icon with the mark to the edge: a circular crop cuts it.
+
+## Drawing a mark for a client with no logo
+
+A site with no logo gets a mark of its own that says what the business does, not its first letter. Draw candidates with `scripts/marks.mjs`. It reads the name and the brief for what the business does (calls, bookings, water, heat, bread, paws, leaves, money and more), and draws every mark fresh from that client's name and brief on a 24 grid: the number of bars, the curve of a drop, the cut in a flame, the lean of a leaf. Two plumbers, or two vet clinics, never get the same mark. After the marks of the business come a few shapes drawn from the name alone, and a business no idea covers gets only those:
+
+```bash
+node scripts/marks.mjs --name "Holdline" --brief "an AI that answers the phone for vet clinics" --out brand/marks --color "#57c7a4" --ground "#121614"
+```
+
+Open `brand/marks/sheet.html`, pick the mark that says the name or the job at 16 pixels and beside the name (`--seed 2` draws a new set for the same client), and use that one file everywhere: inline before the name in the header and the footer (sized to the name's cap height, in the accent), and as `symbol` here, which writes `favicon.svg` and draws every icon from it. One mark, every surface.
+
+The name beside the mark is drawn too when no logo is supplied: `sauce-lettering`.
+
+When none of the candidates fits, draw another set with `--seed`, or name the ideas with `--only` (`--only water,heat`). The motif library in `sauce_brand.mjs` (a ticket, a seal, a frame, a block, with a letter in the style's display face) is for a client whose own logo is a letter, or who asks for a monogram: pick it with `motif` and `monogram`. The ground is the accent by default (`iconGround`: `accent`, `bg` or `ink`).
+
+A client with a real logo mark gives it as `symbol` (a transparent PNG or SVG) and the tool places it on the ground at the right size instead of drawing a motif. A site with no logo and a budget for one generates a bespoke symbol first ("A designed symbol", above).
