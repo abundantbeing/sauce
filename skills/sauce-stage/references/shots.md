@@ -21,9 +21,9 @@ A shot is a camera position at a point of the scroll track:
 
 ## A script that works
 
-Five or six shots over a track of about 6 screens (`height: 640vh`):
+Five or six shots, one screen of scroll for each (`height: 640vh`). That is longer than any other pinned scene may run (three screens), and it holds only because every shot shows something new and has its words:
 
-1. **Establishing** (`at: 0`): a three-quarter view from just above the object's own eye line (elevation 8 to 20 degrees), assembled, on a long lens, close enough that it fills about 60 percent of the screen's height, on the right with the headline on the left. This is the cover shot: frame it like a product photograph, not a survey. A camera set high and far back makes a hero object look like a part in a catalogue. `stage.framing()` returns where the object sits on screen, and the stage warns in the console when the establishing shot frames it under 45 percent or pushes it off an edge.
+1. **Establishing** (`at: 0`): a three-quarter view from just above the object's own eye line (elevation 8 to 20 degrees), assembled, on a long lens, close enough that it fills about 60 percent of the screen's height, on the side the plating gives it, with the words where that plating keeps the calm. This is the cover shot: frame it like a product photograph, not a survey. A camera set high and far back makes a hero object look like a part in a catalogue. `stage.framing()` returns where the object sits on screen, and the stage warns in the console when the establishing shot frames it under 45 percent or pushes it off an edge.
 2. **Orbit** (`~0.2`): swing around the side at a lower elevation; the first parts start to lift. No copy here: let the move breathe.
 3. **The mechanism** (`~0.4`): close, the parts that explain the idea apart, two callouts, copy on the other side.
 4. **Everything apart** (`~0.65`): wide, full explode, three callouts; the picture people screenshot.
