@@ -33,14 +33,14 @@ Good: "A tired night-shift robot arm pouring coffee into a mug held by a sleepin
 
 A hero picture is briefed for the layout, not picked from the set. Write the subject as a photograph with a director's notes:
 
-- **Where things go.** "The musician and the light sit in the right third of the frame; the left two thirds fall to near-black with only faint brick texture, clean dark space for large type." The empty space is where the name goes.
+- **Where things go.** The plating you were dealt says where the calm is (`deal.mjs` prints it), and the brief asks for exactly that: "the musician and the light fill the upper two thirds; the bottom quarter falls to near-black all the way across, clean dark space for large type". Never ask for an empty left half out of habit. Every generator already leans that way, and so does everybody else's page.
 - **The light and the lens.** One source, its colour and direction, haze or no haze; "35 mm film, shallow depth of field, rich blacks, warm amber and deep red only, subtle grain, editorial quality". Name the palette so it joins the page's own colours.
-- **The edges are the page.** Where the picture meets the page, brief the page's own ground by its hex ("the left two thirds fall to flat #0E0B14, no vignette, no texture at the edges"), and keep the picture to two or three hues beyond it. The edge then melts into the ground instead of sitting in a box. `sauce_art.py photo --ground '#0E0B14'` says how much of the edge already matches.
+- **The edges are the page.** Where the picture meets the page, brief the page's own ground by its hex ("the bottom quarter falls to flat #0E0B14, no vignette, no texture at the edges"), and keep the picture to two or three hues beyond it. The edge then melts into the ground instead of sitting in a box. `sauce_art.py photo --ground '#0E0B14'` says how much of the edge already matches.
 - **Nothing else.** No text, signs, logos or crowds that need to be right.
 
 Then make the phone's picture in a second run with the landscape file as `--ref` and `--aspect portrait`: "the same photograph recomposed as a tall frame for a phone: the subject whole in the upper half (head, hands, the whole instrument), the lower 45 percent falling into deep dark for large type". Never crop the landscape file for a phone; the subject runs off the edge.
 
-Serve both with `<picture>` and `<source media="(orientation: portrait)">`, each with its real `width` and `height` from `dimensions.json`, the landscape `<img>` as the fallback and the lead image (`fetchpriority="high"`). Check the first screen at 1440, 390 and 320 by eye: the subject whole, the name on the calm part. `sauce/references/hero.md` has the rest of the first-screen craft.
+Serve both with `<picture>` and `<source media="(orientation: portrait)">`, each with its real `width` and `height` from `dimensions.json`, the landscape `<img>` as the fallback and the lead image (`fetchpriority="high"`). Check the first screen at 1440, 390 and 320 by eye: the subject whole, the name on the calm part. `sauce/references/hero-craft.md` has the rest of the first-screen craft.
 
 ## Sizes Codex returns
 
