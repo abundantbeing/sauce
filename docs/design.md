@@ -42,11 +42,9 @@ scripts/check/                 every repo rule, run before each commit
 evals/                         builds with and without Sauce, judged blind
 ```
 
-## First pass
+## Styles
 
-Styles: riso-broadsheet (publications), field-ready (trades and infrastructure), almanac (spirituality and wellness creators), darkroom (studios and portfolios), datasheet (SaaS, developer tools, AI), menu-card (hospitality), and exploded-view (hardware, developer tools, AI; built on sauce-stage). Second pass: ledger (finance, legal), flyer-wall (music, venues), gallery (architecture, real estate), field-guide (outdoor, travel), civic (nonprofits, education). Third pass, off the paper: floodlit (sport, fitness, events), seamless (packaged goods, beauty, fashion), window-seat (hotels, rentals, trips). Fifteen styles.
-
-One sample plate per style, generated with the pack's own generator, lives in each style folder as `sample.webp`.
+The fifteen styles and the trades they suit are in [styles.md](styles.md). One sample plate per style, generated with the pack's own generator, lives in each style folder as `sample.webp`.
 
 ## Working rules
 
