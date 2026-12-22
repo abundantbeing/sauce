@@ -253,11 +253,23 @@ test('a headline may clip its rise on the block axis but never sideways', () => 
   assert.equal(has(css('overflow-block: clip;'), 'clipped-headline'), false);
 });
 
-test('type that keeps growing after its column stops is flagged', () => {
-  const r = (css) => has(scan({ 'a.css': css }, ['--only', 'vw-outgrows-column']), 'vw-outgrows-column');
-  assert.ok(r(':root { --max: 1400px; } .front h1 { font-size: clamp(4rem, .6rem + 10vw, 11rem); }'));
-  assert.equal(r(':root { --max: 1400px; } .front h1 { font-size: clamp(4rem, 2rem + 6vw, 7rem); }'), false);
-  assert.equal(r('.front h1 { font-size: clamp(3rem, 12cqi, 9rem); }'), false);
+test('display type that keeps growing after its own column stops is flagged, with where each one stops', () => {
+  const run = (css, html = '<main class="wrap"><h1>Forma</h1></main>') => scan({ 'site.css': css, 'index.html': html }, ['--only', 'vw-outgrows-column']).findings;
+  const wrap = ':root { --max: 1400px; } .wrap { width: min(100% - 2rem, var(--max)); margin-inline: auto; }';
+  const [hit] = run(`${wrap} .front h1 { font-size: clamp(4rem, .6rem + 10vw, 11rem); }`);
+  assert.match(hit.match, /stops at 1400px and this grows until 1664px/);
+  assert.equal(run('.wrap { max-width: 1280px; margin: 0 auto; } h1 { font-size: clamp(3rem, 9vw, 10rem); }').length, 1);
+  assert.equal(run(`${wrap} .front h1 { font-size: clamp(4rem, 2rem + 6vw, 7rem); }`).length, 0, 'it stops before the column does');
+  assert.equal(run(`${wrap} h1 { font-size: clamp(3rem, 12cqi, 9rem); }`).length, 0, 'it is sized by its container');
+});
+
+test('type that grows with a column that grows too is left alone, and so is running text', () => {
+  const run = (files) => scan(files, ['--only', 'vw-outgrows-column']).findings.length;
+  const big = 'h1 { font-size: clamp(4rem, 10vw, 14rem); }';
+  assert.equal(run({ 'a.css': big, 'index.html': '<h1>Tide</h1>' }), 0, 'nothing caps the page');
+  assert.equal(run({ 'a.css': `:root { --max: 1400px; } ${big}`, 'index.html': '<h1>Tide</h1>' }), 0, 'a token nothing uses caps nothing');
+  assert.equal(run({ 'a.css': `.wrap { max-width: 1400px; margin: auto; } ${big}`, 'index.html': '<h1>Tide</h1>' }), 0, 'a wrapper no page wears caps nothing');
+  assert.equal(run({ 'a.css': '.wrap { max-width: 1400px; margin: auto; } p { font-size: clamp(16px, 1.3vw, 24px); }', 'index.html': '<p class="wrap">Text wraps.</p>' }), 0, 'running text wraps');
 });
 
 test('an outline removed where the same selector has its own focus rule is not flagged; one with none still is', () => {

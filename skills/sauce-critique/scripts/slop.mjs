@@ -60,7 +60,7 @@ const LINE_RULES = [
   ['img-alt', 'WARN', 'Image without an alt attribute. Use alt="" when the picture is decoration.', /<img\b(?=[^<>]*>)(?![^<>]*\balt\s*=)[^<>]*>/gi],
   ['pill-tilt', 'WARN', 'Tilted pill or label (house rule: headings and labels are never tilted).', tiltTest],
   ['clipped-headline', 'WARN', 'A headline or display box that clips itself sideways (overflow hidden or clip). Large fluid type outgrows its column at some width and the last letter is cut. To mask a rise, clip only the block axis (overflow-x: visible; overflow-y: clip), or prove it with sweep.mjs (rule ink-clipped).', clippedHeadlineTest],
-  ['vw-outgrows-column', 'WARN', 'Type sized by the window keeps growing after its column stops at the page\'s max width, so at wide screens the words outgrow their box. Size display type from its container (cqi, with container-type: inline-size on the column) or with fitText, or lower the clamp\'s top so it is reached by the max width.', vwOutgrowsTest],
+  ['vw-outgrows-column', 'WARN', 'Display type sized by the window keeps growing after the page\'s own column has stopped (its --max, or the width a centred wrapper is held to), so on a wide screen the words outgrow their box. Size display type from its container (cqi, with container-type: inline-size on the column) or with fitText, or lower the clamp\'s top so it is reached by the max width.', vwOutgrowsTest],
   ['tiled-edge', 'WARN', 'A zigzag, scallop or torn edge tiled at a fixed size (diagonal gradients, or a mask that repeats without round). It ends on a half tooth and seams against the box. Make the edge the box\'s own mask with mask-repeat: round (sauce-sections, "Decorative edges").', tiledEdgeTest],
   ['heading-decoration', 'WARN', 'Text decoration on a heading (underline, marker, wave). Keep headings plain.', headingDecoTest],
   ['edge-gap', 'WARN', 'A hairline drawn on ::before or ::after that stops short of the box\'s corners. It reads as a border that does not connect. Draw the edge all the way round: a border, an inset ring on a pseudo-element with inset: 0 and border-radius: inherit, or a gradient border masked to its padding.', edgeGapTest],
@@ -281,16 +281,51 @@ function idleSpinTest(text) {
   return out;
 }
 
-function vwOutgrowsTest(text) {
-  const px = (v) => { const m = String(v).trim().match(/^(-?[\d.]+)(rem|px|em)?$/); return m ? parseFloat(m[1]) * (m[2] === 'px' ? 1 : 16) : NaN; };
-  const cap = px((text.match(/--max\s*:\s*([\d.]+(?:px|rem))/) || [])[1] || '1440px');
+const inPx = (value) => { const m = String(value).trim().match(/^(-?[\d.]+)(rem|px|em)?$/); return m ? parseFloat(m[1]) * (m[2] === 'px' ? 1 : 16) : NaN; };
+const NARROWEST_PAGE = 960;
+const SMALLEST_DISPLAY = 40;
+
+function columnStops(text, project) {
+  const stops = [];
+  for (const { selector, body } of blocks(text)) {
+    if (!/margin(?:-inline|-left)?\s*:[^;]*\bauto\b/i.test(body)) continue;
+    const worn = selector.split(',').some((part) => (part.match(/\.[a-z][\w-]*/gi) || []).every((name) => project.wears(name.slice(1))));
+    if (!worn) continue;
+    for (const m of body.matchAll(/(?:^|[;\s])(?:max-width|max-inline-size|width|inline-size)\s*:\s*([^;]+)/gi)) {
+      for (const [, size, token] of m[1].matchAll(/(?<![\w.-])([\d.]+(?:px|rem))|var\(\s*(--[\w-]+)/g)) stops.push(...(size ? [inPx(size)] : project.tokens.get(token) || []));
+    }
+  }
+  return stops.filter((stop) => stop >= NARROWEST_PAGE);
+}
+
+function readColumns(sheets, scripts) {
+  const tokens = new Map();
+  for (const { text } of sheets) for (const [, name, value] of text.matchAll(/(--[\w-]+)\s*:\s*([\d.]+(?:px|rem))\s*[;}]/g)) tokens.set(name, [...(tokens.get(name) || []), inPx(value)]);
+  const pages = [...sheets.filter(({ file }) => !/\.(css|scss|less)$/i.test(file)), ...scripts];
+  const worn = new Set();
+  for (const { text } of pages) for (const [, quoted] of text.matchAll(/(?:\bclass(?:Name)?\s*=\s*|\bclassList\.(?:add|toggle)\(\s*)\{?\s*(["'`][^"'`<>]*)/g)) for (const name of quoted.slice(1).split(/\s+/)) worn.add(name);
+  const wears = (name) => !pages.length || worn.has(name);
+  return sheets.map(({ file, text }) => ({ file, stops: columnStops(text, { tokens, wears }) }));
+}
+
+function columnStopFor(file) {
+  const near = (other) => { const a = dirname(file).split('/'), b = dirname(other).split('/'); let same = 0; while (same < a.length && a[same] === b[same]) same++; return same; };
+  const used = columns.filter(({ stops }) => stops.length);
+  const best = Math.max(...used.map((entry) => (entry.file === file ? Infinity : near(entry.file))));
+  const stops = used.filter((entry) => (entry.file === file ? Infinity : near(entry.file)) === best).flatMap((entry) => entry.stops);
+  return stops.length ? Math.max(...stops) : null;
+}
+
+function vwOutgrowsTest(text, file) {
+  const stop = columnStopFor(file);
+  if (!stop) return [];
   const out = [];
   for (const m of text.matchAll(/(?:font-size|--(?:t|size|fs)[\w-]*)\s*:\s*clamp\(\s*([^,]+),\s*(?:([-\d.]+(?:rem|px|em))\s*([+-])\s*)?([\d.]+)vw\s*(?:([+-])\s*([-\d.]+(?:rem|px|em))\s*)?,\s*([^)]+)\)/gi)) {
-    const base = m[2] ? px(m[2]) * (m[3] === '-' ? -1 : 1) : m[6] ? px(m[6]) * (m[5] === '-' ? -1 : 1) : 0;
-    const slope = parseFloat(m[4]) / 100, top = px(m[7]);
-    if (!(slope > 0) || !(top > 0)) continue;
-    const reachedAt = (top - base) / slope, growth = (reachedAt - cap) * slope;
-    if (growth > top * 0.08) out.push({ index: m.index, text: m[0].slice(0, 70) });
+    const base = m[2] ? inPx(m[2]) * (m[3] === '-' ? -1 : 1) : m[6] ? inPx(m[6]) * (m[5] === '-' ? -1 : 1) : 0;
+    const slope = parseFloat(m[4]) / 100, top = inPx(m[7]);
+    if (!(slope > 0) || !(top >= SMALLEST_DISPLAY)) continue;
+    const reachedAt = (top - base) / slope, growth = (reachedAt - stop) * slope;
+    if (growth > top * 0.08) out.push({ index: m.index, text: `${m[0].slice(0, 60)}  the column stops at ${stop}px and this grows until ${Math.round(reachedAt)}px`, whole: true });
   }
   return out;
 }
@@ -614,7 +649,8 @@ function noteGrounds(css) {
 }
 
 const findings = [];
-const seen = { css: [], html: [], script: [], any: [] };
+const reading = (wanted) => files.filter((file) => wanted.test(file)).map((file) => ({ file, text: settle(readFileSync(file, 'utf8')) }));
+const columns = !only || only.has('vw-outgrows-column') ? readColumns(reading(/\.(css|scss|less|html?|vue|svelte|astro)$/i), reading(/\.(js|mjs|jsx|ts|tsx)$/i)) : [];
 const hexLiterals = new Set(), drawnAttributes = new Set(), attributeHits = [];
 let hasBodyGround = false, hasHtmlGround = false;
 let hasMotion = false, hasReduced = false, hasSelection = false, hasFocusVisible = false, hasH1 = false, hasHtml = false, hasCss = false;
@@ -645,7 +681,7 @@ for (const file of files) {
       hits = [];
       for (const m of text.matchAll(test)) hits.push({ index: m.index, text: m[0] });
     } else {
-      hits = test(text);
+      hits = test(text, file);
     }
     for (const h of hits) note(id, level, h);
   }
