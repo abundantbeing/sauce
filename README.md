@@ -224,8 +224,8 @@ Fifteen complete styles, each a whole world rather than a colour scheme: its ide
 **Any style, any colours.** A palette is a starting point, never a lock. `recolor.py` puts a style in a brand's colours from three picks or one brand colour, or generates a palette from a mood and a ground when there is no brand, pushes every text pair until it passes contrast, and rewrites the art prompts so generated art comes out in the new inks:
 
 ```bash
-python skills/sauce-styles/scripts/recolor.py ledger --brand "#1B2A4A"
-python skills/sauce-styles/scripts/recolor.py darkroom --generate --mood ocean --ground colour
+python3 skills/sauce-styles/scripts/recolor.py ledger --brand "#1B2A4A"
+python3 skills/sauce-styles/scripts/recolor.py darkroom --generate --mood ocean --ground colour
 ```
 
 **One theme by default.** Most sites ship one, pinned so it holds whatever the visitor's system setting; a site ships both, with a theme control drawn from its world, only when it has a reason.
@@ -303,7 +303,7 @@ A site is read once; an app is used for hours. `sauce-app` keeps the chrome quie
 
 | For | Needs |
 |---|---|
-| Image generation | Any one of: the Codex CLI with image generation on, or a key for OpenAI, Gemini, Replicate or fal (`python skills/sauce-imagegen/scripts/sauce_gen.py check` lists what it found). With none, the prompts are written to files for any tool, and Sauce says which pictures are stand-ins. Python 3.9+ with Pillow and NumPy for post-processing. |
+| Image generation | Any one of: the Codex CLI with image generation on, or a key for OpenAI, Gemini, Replicate or fal (`python3 skills/sauce-imagegen/scripts/sauce_gen.py check` lists what it found). With none, the prompts are written to files for any tool, and Sauce says which pictures are stand-ins. Python 3.9+ with Pillow and NumPy for post-processing. On Windows the command is `python`, not `python3`. |
 | The dealer, the finish gate, the source scan | Node 20+. Nothing to install from npm. |
 | The responsive sweep, the speed measure, the tells check, 3D posters | Node 22+ and Chrome, Edge or Chromium. Nothing to install from npm. |
 | The reduction film | ffmpeg (the stills and the strip need nothing more). |
@@ -313,7 +313,7 @@ A site is read once; an app is used for hours. `sauce-app` keeps the chrome quie
 
 ## Previews
 
-Every page below is linked from the [preview library](https://abundantbeing.github.io/sauce/#previews), served from this repository by GitHub Pages. To run them yourself, serve the repository root (`python -m http.server 8770`) and open `http://127.0.0.1:8770/`:
+Every page below is linked from the [preview library](https://abundantbeing.github.io/sauce/#previews), served from this repository by GitHub Pages. To run them yourself, serve the repository root (`python3 -m http.server 8770`) and open `http://127.0.0.1:8770/`:
 
 | Page | Shows |
 |---|---|
