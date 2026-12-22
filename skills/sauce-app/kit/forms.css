@@ -1,0 +1,48 @@
+.sf { position: relative; display: block; height: 280px; min-width: 0; outline: none; --sf-ink: var(--ink, #1f1d1a); --sf-quiet: var(--ink-2, color-mix(in oklab, var(--sf-ink) 72%, transparent)); --sf-lead: var(--trace-1, var(--accent, #c8501e)); --sf-out: var(--bad, #c23b2e); --sf-good: var(--good, #2c7a4b); }
+.sf:focus-visible { outline: 2px solid var(--focus, var(--sf-lead)); outline-offset: 4px; }
+.sf svg { display: block; overflow: visible; }
+.sf text { font: 400 13px var(--f-data, var(--f-text, ui-sans-serif, system-ui, sans-serif)); fill: var(--sf-quiet); font-variant-numeric: tabular-nums; }
+.sf .sf-name { font-weight: 500; fill: var(--sf-ink); }
+.sf .sf-in { fill: var(--sf-ink); }
+.sf .sf-in.is-on { fill: var(--on-accent, #fff); }
+.sf .sf-value { font-weight: 600; font-size: 18px; fill: var(--sf-ink); }
+.sf .sf-figure { fill: var(--sf-ink); }
+.sf .is-strong { font-weight: 600; }
+.sf text.is-out { fill: var(--sf-out); font-weight: 600; }
+.sf text.is-good { fill: var(--sf-good); font-weight: 600; }
+.sf-band, .sf-usual { fill: color-mix(in oklab, var(--sf-ink) 9%, transparent); }
+.sf-usual { fill: color-mix(in oklab, var(--sf-ink) 20%, transparent); }
+.sf-trace { fill: none; stroke: var(--sf-ink); stroke-width: 1.75; stroke-linejoin: round; stroke-linecap: round; }
+.sf-trace.is-lead { stroke: var(--sf-lead); stroke-width: 2.5; }
+.sf-trace.is-out { stroke: var(--sf-out); stroke-width: 2.5; }
+.sf-out-fill { fill: color-mix(in oklab, var(--sf-out) 24%, transparent); }
+.sf-event, .sf-now, .sf-cursor { stroke: var(--sf-ink); stroke-width: 1; }
+.sf-event { stroke-dasharray: 2 3; }
+.sf-now { stroke: var(--sf-lead); stroke-width: 2; }
+.sf-bar { fill: color-mix(in oklab, var(--sf-ink) 30%, transparent); }
+.sf-bar.is-whole { fill: var(--sf-ink); }
+.sf-bar.is-less { fill: var(--sf-out); }
+.sf-bar.is-more { fill: var(--sf-good); }
+.sf-tie { stroke: color-mix(in oklab, var(--sf-ink) 22%, transparent); stroke-width: 1; }
+.sf-cone { fill: color-mix(in oklab, var(--sf-lead) 18%, transparent); }
+.sf-target { stroke: var(--sf-ink); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.sf-likely { fill: none; stroke: var(--sf-lead); stroke-width: 2; stroke-dasharray: 3 5; }
+.sf-dot, .sf-at { fill: var(--sf-lead); }
+.sf-at { fill: var(--sf-ink); }
+.sf-at.is-out { fill: var(--sf-out); }
+.sf-at.is-good { fill: var(--sf-good); }
+.sf-stream { fill: color-mix(in oklab, var(--sf-ink) 16%, transparent); }
+.sf-lost, .sf-late { fill: var(--sf-out); }
+.sf-run { fill: color-mix(in oklab, var(--sf-ink) 14%, transparent); }
+.sf-run.is-done { fill: color-mix(in oklab, var(--sf-ink) 7%, transparent); }
+.sf-run.is-on { fill: var(--sf-lead); }
+.sf-day { fill: color-mix(in oklab, var(--sf-ink) 8%, transparent); }
+.sf-day.is-shut { fill: none; stroke: color-mix(in oklab, var(--sf-ink) 22%, transparent); stroke-dasharray: 2 2; }
+.sf-full { fill: color-mix(in oklab, var(--sf-lead) 62%, transparent); }
+.sf-full.is-full { fill: var(--sf-lead); }
+.sf-full.is-over { fill: var(--sf-out); }
+.sf-gap { fill: none; stroke: var(--sf-ink); stroke-width: 2; }
+.sf-moment { fill: color-mix(in oklab, var(--sf-out) 16%, transparent); }
+.sf-group { fill: color-mix(in oklab, var(--sf-ink) 26%, transparent); }
+.sf-group.is-lead { fill: var(--sf-lead); }
+.sf-data { position: absolute; inset: 0 auto auto 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
