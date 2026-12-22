@@ -9,7 +9,8 @@ const shops = [...document.querySelectorAll('.without button')].map((button) => 
   const now = button.dataset.now.split(',').map(Number), before = button.dataset.before.split(',').map(Number);
   return { id: button.dataset.id, name: button.querySelector('span').textContent, now: total(now), before: total(before), days: { now, before }, button };
 });
-const WHY = { quayside: 'which was shut for two days', hill: 'where the signing was', boat: 'moored at a better lock', arcade: 'quieter on every day but one', station: 'which barely moved' };
+const WHY = { quayside: 'which was shut for two days', hill: 'which had the signing', boat: 'moored at a better lock', arcade: 'quieter on every day but one', station: 'which barely moved' };
+const NOTE = { quayside: 'shut on Wednesday and Thursday', hill: 'a signing on Saturday', boat: 'a better lock to moor at', arcade: 'a little less every day', station: 'much as usual' };
 const kept = aside(shops, { usual: 0.01 });
 let view = 'days', result = kept.result;
 
@@ -65,6 +66,7 @@ function spines(svg, W, H) {
     if (row.total == null) at += row.by;
     draw(svg, 'line', { x1: label, x2: W - end, y1: foot, y2: foot });
     draw(svg, 'text', { x: 0, y: foot - 6 }, row.name);
+    if (row.total == null && W > 700) draw(svg, 'text', { x: label, y: foot - 6, class: 'quiet' }, NOTE[row.id]);
     draw(svg, 'text', { x: row.total != null ? W : x(to) + 6, y: foot - 6, 'text-anchor': row.total != null ? 'end' : 'start', class: 'quiet' }, row.total != null ? row.total.toLocaleString('en-GB') : `${row.by > 0 ? '+' : '\u2212'}${Math.abs(row.by)}`);
   });
   return { head: ['Step', 'Books'], rows: rows.map((r) => [r.name, r.total ?? r.by]) };

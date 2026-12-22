@@ -11,10 +11,10 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .mark { width: 1.9rem; flex: none; fill: var(--ink); }
 .mark .ear { fill: var(--coral); }
 main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 17rem; column-gap: clamp(2rem, 5vw, 5rem); padding: 0 var(--gutter); align-content: start; }
-.say { padding-top: clamp(1.2rem, 4vh, 2.6rem); font-weight: 480; font-size: clamp(1.75rem, 3.75vw, 3.5rem); line-height: 1.14; letter-spacing: -.018em; max-width: 25ch; text-wrap: pretty; transition: opacity .14s; }
+.say { padding-top: clamp(1.2rem, 4vh, 2.6rem); font-weight: 480; font-size: clamp(1.75rem, 3.75vw, 3.5rem); line-height: 1.14; letter-spacing: -.018em; max-width: 25ch; text-wrap: balance; min-height: 4.95em; transition: opacity .14s; }
 .say.is-swapping { opacity: 0; }
 .say button { font-weight: 700; text-align: left; display: inline; background-image: linear-gradient(var(--blue), var(--blue)); background-size: 100% .07em; background-position: 0 96%; background-repeat: no-repeat; transition: background-size .2s, color .2s; border-radius: .08em; }
-.say button:hover { color: var(--blue); }
+.say button:not([aria-pressed="true"]):hover { color: var(--blue); }
 .say button[aria-pressed="true"] { background-image: linear-gradient(var(--coral), var(--coral)); background-size: 100% .38em; background-position: 0 88%; }
 .without { padding-top: clamp(1.2rem, 4vh, 2.6rem); }
 h2 { font-size: 1.0625rem; font-weight: 700; line-height: 1.3; }
