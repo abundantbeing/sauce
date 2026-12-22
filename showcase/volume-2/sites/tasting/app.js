@@ -14,19 +14,22 @@ const NOTE = { quayside: 'shut on Wednesday and Thursday', hill: 'a signing on S
 const kept = aside(shops, { usual: 0.01 });
 let view = 'days', result = kept.result;
 
-const figure = (words, to) => `<button type="button" data-view="${to}" aria-pressed="${view === to}">${words}</button>`;
+const figure = (words, to, stop = '') => {
+  const live = (part) => `<button type="button" data-view="${to}" aria-pressed="${view === to}">${part}</button>`;
+  return stop ? `<span class="held">${live(words)}${stop}</span>` : live(words);
+};
 const names = (list) => (list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`);
 
 function sentence() {
   const { now, change, direction, main, left, enough } = result;
   if (!enough) return 'Every shop is left out, so there is nothing to compare. Put one back.';
   const start = left.length ? `Without ${names(left.map((s) => s.name))} we sold` : 'Last week we sold';
-  const books = figure(`${now.toLocaleString('en-GB')} books`, 'days');
-  if (direction === 'steady') return `${start} ${books}, ${figure('the same', 'causes')} as the week before, give or take a boxful.`;
+  const books = figure(`${now.toLocaleString('en-GB')} books`, 'days', ',');
+  if (direction === 'steady') return `${start} ${books} ${figure('the same', 'causes')} as the week before, give or take a boxful.`;
   const by = Math.max(1, Math.round(Math.abs(change) * 100));
   const how = figure(`${by}% ${direction === 'up' ? 'more' : 'fewer'}`, 'causes');
-  const why = main.part > 0.5 ? `${main.part > 0.95 ? 'All' : 'Most'} of it is ${figure(main.name, main.id)}, ${WHY[main.id]}.` : `${figure(main.name, main.id)} did the most to it, ${WHY[main.id]}.`;
-  return `${start} ${books}, ${how} than the week before. ${why}`;
+  const why = main.part > 0.5 ? `${main.part > 0.95 ? 'All' : 'Most'} of it is ${figure(main.name, main.id, ',')} ${WHY[main.id]}.` : `${figure(main.name, main.id)} did the most to it, ${WHY[main.id]}.`;
+  return `${start} ${books} ${how} than the week before. ${why}`;
 }
 
 const jitter = (n) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
