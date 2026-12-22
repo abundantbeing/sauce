@@ -10,8 +10,7 @@ function localTarget(repo, source, value) {
   if (value.startsWith('/') || value.startsWith('file:')) return [problem(source, `not portable below /sauce/: ${value}`)];
   const path = value.split(/[?#]/)[0];
   if (!path) return [];
-  const directory = source.endsWith('/brand/brand-head.html') ? posix.dirname(posix.dirname(source)) : posix.dirname(source);
-  const target = posix.normalize(posix.join(directory, decodeURIComponent(path)));
+  const target = posix.normalize(posix.join(posix.dirname(source), decodeURIComponent(path)));
   if (target.startsWith('../') || !repo.exists(target)) return [problem(source, `missing Pages target: ${value}`)];
   return [];
 }
