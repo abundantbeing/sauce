@@ -22,7 +22,7 @@ A first build from Sauce is a starting point so good it is close to the finished
 
 ## For an app or a dashboard
 
-- The chrome is quiet, neutral and exact; colour is spent on the data and the one action that matters now.
+- The chrome is quiet and exact, on one calm ground (a full colour counts when everything else on it is ink); colour is spent on the data and the one action that matters now.
 - Each screen has one lead (a figure set like a headline, or the main chart), and every chart is cut to its argument with the one point that matters annotated.
 - Every state is drawn and every action answers where it happened, with a note that says what changed when the result is out of sight.
 - Motion is fast and functional: a staged first load, feedback in 120 to 160ms, panels in 200 to 240ms, values changing from where they are, layouts that never jump, and nothing moving that is not live.
