@@ -49,7 +49,7 @@ h1 em { font-style: normal; color: var(--amber); }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: clamp(70px, 5.4vw, 92px); color: var(--quiet); }
 .edition { display: flex; align-items: center; gap: 14px; font: 600 .85rem/1.2 var(--mono); letter-spacing: .07em; color: var(--white); white-space: nowrap; }
 .edition span { width: 45px; height: 16px; background: url("../volume-1/ink/print.svg") left center no-repeat; }
-.band::before, .rest::before { content: ""; position: absolute; inset: 0 0 auto; height: 30px; background: var(--p); mask: url("ink/seam.svg") repeat-x; z-index: 1; pointer-events: none; }
+.band::before, .rest::before { content: ""; position: absolute; inset: 0 0 auto; height: 30px; background: var(--p); mask: linear-gradient(#000 0 0) 0 0 / 100% 5px no-repeat, url("ink/seam.svg") repeat-x; z-index: 1; pointer-events: none; }
 .band { position: relative; scroll-margin-top: -1px; background: var(--g); color: var(--i); display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 46vw); gap: clamp(1.5rem, 4vw, 4rem); height: clamp(17rem, 25vw, 26rem); overflow: hidden; }
 .band ::selection { background: var(--i); color: var(--g); }
 .band :focus-visible { outline-color: currentColor; }
