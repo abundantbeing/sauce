@@ -53,7 +53,7 @@ export function readSpec(project) {
 
 export function scan(project, src) {
   const root = path.resolve(project, src || '.');
-  const run = spawnSync(process.execPath, [SLOP, root, '--json'], { encoding: 'utf8', cwd: project });
+  const run = spawnSync(process.execPath, [SLOP, root, '--json'], { encoding: 'utf8', cwd: project, maxBuffer: 64 << 20 });
   if (run.status === 2) return [];
   const data = JSON.parse(run.stdout || '{"findings":[]}');
   return data.findings
