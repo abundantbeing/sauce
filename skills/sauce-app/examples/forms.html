@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eight drawings that each make a point</title>
+<meta name="description" content="The eight chart forms of the sauce-app kit, each answering one question for an invented shoe repair shop. Add ?style= and any Sauce style id.">
+<meta name="theme-color" content="#f4c9a8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23f4c9a8'/%3E%3Cpath d='M3 3h4v5l6 2v3H3z' fill='%23222b5b'/%3E%3C/svg%3E">
+<link id="fonts" rel="stylesheet" href="data:text/css,">
+<style>
+  @font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque.woff2") format("woff2-variations"); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
+</style>
+<style id="house">
+  :root {
+    color-scheme: light;
+    --bg: #f4c9a8; --bg-2: #f8dac2; --ink: #222b5b; --ink-2: #3c4472; --accent: #b3261e; --trace-1: #2f49d1; --bad: #a81f17; --good: #14603c; --on-accent: #fff; --focus: #222b5b;
+    --f-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif; --f-text: var(--f-display); --f-data: var(--f-display);
+  }
+</style>
+<link id="tokens" rel="stylesheet" href="data:text/css,">
+<link rel="stylesheet" href="../kit/forms.css">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--ink); font: 450 1rem/1.5 var(--f-text); -webkit-font-smoothing: antialiased; padding: clamp(1.4rem, 4vw, 4rem); overflow-x: clip; }
+  h1 { font: 700 clamp(2.1rem, 5vw, 4.4rem)/.98 var(--f-display); letter-spacing: -.03em; max-width: 17ch; text-wrap: balance; }
+  header p { margin-top: 1rem; max-width: 62ch; color: var(--ink-2); }
+  main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.6rem, 6vw, 5.5rem) clamp(2rem, 6vw, 6rem); margin-top: clamp(2.6rem, 6vw, 5.5rem); }
+  .wide { grid-column: 1 / -1; }
+  h2 { font: 650 clamp(1.35rem, 2.1vw, 1.9rem)/1.12 var(--f-display); letter-spacing: -.02em; max-width: 26ch; text-wrap: balance; }
+  section p { margin: .35rem 0 1.1rem; color: var(--ink-2); max-width: 56ch; }
+  code { font: 600 .9375rem/1 ui-monospace, Menlo, monospace; }
+  .tall { height: 340px; }
+  .low { height: 210px; }
+  #reading { min-height: 1.5em; margin: .6rem 0 0; }
+  footer { margin-top: clamp(3rem, 7vw, 6rem); padding-top: 1rem; border-top: 1px solid var(--ink); color: var(--ink-2); }
+  @media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); } #stream { height: 420px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Eight drawings that each make a point</h1>
+  <p>One question each, for a shoe repair shop that does not exist. The heading says what the drawing shows, and the drawing would still say it with the heading covered.</p>
+</header>
+<main>
+  <section class="wide"><h2>The glue cupboard got too warm at two</h2><p><code>strips</code> Is anything out of its range?</p><div id="strips" class="tall"></div><p id="reading">Move along the strips, or use the arrow keys.</p></section>
+  <section><h2>Heels did it. Boots nearly undid it</h2><p><code>causes</code> What made it change?</p><div id="causes"></div></section>
+  <section><h2>We will end the year a little short</h2><p><code>cone</code> Will we land it?</p><div id="cone"></div></section>
+  <section class="wide"><h2>Most people leave when they hear the price</h2><p><code>stream</code> Where do we lose them?</p><div id="stream"></div></section>
+  <section><h2>The stitcher is running into the afternoon</h2><p><code>lanes</code> What runs when, and what slipped?</p><div id="lanes" class="low"></div></section>
+  <section><h2>The next quiet day is the ninth</h2><p><code>days</code> When are we full?</p><div id="days" class="low"></div></section>
+  <section><h2>Sandals are back, and nobody brings brogues</h2><p><code>ranges</code> What is unlike its usual?</p><div id="ranges"></div></section>
+  <section><h2>The first winter is when soles let go</h2><p><code>cohorts</code> Does it last?</p><div id="cohorts"></div></section>
+</main>
+<footer><p>The shop, its glue and its customers are invented.</p></footer>
+<script type="module">
+  import { draw } from '../kit/forms.js';
+
+  const style = new URLSearchParams(location.search).get('style');
+  if (style && /^[a-z0-9-]+$/.test(style)) {
+    const href = `../../sauce-styles/styles/${style}/tokens.css`;
+    try {
+      const css = await (await fetch(href)).text();
+      const tokens = document.getElementById('tokens'), fonts = css.match(/https:\/\/fonts\.googleapis\.com\/css2\S+/);
+      document.getElementById('house').remove();
+      const ready = new Promise((done) => tokens.addEventListener('load', done, { once: true }));
+      tokens.href = href;
+      if (fonts) document.getElementById('fonts').href = fonts[0];
+      document.documentElement.dataset.theme = 'light';
+      await ready;
+    } catch {}
+  }
+
+  const $ = (id) => document.getElementById(id);
+  const hour = (i) => `${String(8 + Math.floor(i / 6)).padStart(2, '0')}:${String((i % 6) * 10).padStart(2, '0')}`;
+  const wave = (n, base, swing, seed) => Array.from({ length: n }, (_, i) => +(base + Math.sin(i * 0.7 + seed) * swing + Math.sin(i * 1.9 + seed) * swing * 0.5).toFixed(1));
+  const warmth = wave(55, 19, 0.7, 1).map((v, i) => +(i > 36 ? v + Math.min(7, (i - 36) * 0.9) - Math.max(0, i - 48) * 0.5 : v).toFixed(1));
+  const damp = wave(55, 46, 2, 3).map((v, i) => (i > 20 && i < 27 ? null : v));
+
+  const strips = draw($('strips'), { form: 'strips', label: 'The glue cupboard today', x: warmth.map((_, i) => hour(i)), strips: [{ name: 'Warmth', unit: '°', band: [15, 22], values: warmth }, { name: 'Damp', unit: '%', band: [35, 55], values: damp }], events: [{ at: 36, label: 'heater on' }] });
+  $('strips').addEventListener('sauce:point', (event) => {
+    const row = event.detail?.row;
+    $('reading').textContent = row ? `${row[0]}: ${row[1]} degrees, ${row[2] === 'no reading' ? 'no reading from the damp probe' : `${row[2]}% damp`}.` : 'Move along the strips, or use the arrow keys.';
+  });
+  draw($('causes'), { form: 'causes', label: 'Pairs repaired, October to November', before: 'October', after: 'November', from: 412, floor: 300, causes: [{ name: 'Heels', by: 64 }, { name: 'Zips', by: 21 }, { name: 'Boots', by: -48 }, { name: 'Soles', by: 9 }] });
+  draw($('cone'), { form: 'cone', label: 'Pairs repaired this year', values: [0, 340, 690, 1010, 1400, 1720, 2090, 2380, 2700], length: 13, target: 4200, targetName: 'Rent is safe at', low: 3560, likely: 3980, high: 4390, nowName: 'August', endName: 'December' });
+  draw($('stream'), { form: 'stream', label: 'From the door to the shelf', steps: [{ name: 'Came in', count: 640 }, { name: 'Asked', count: 590 }, { name: 'Heard the price', count: 570 }, { name: 'Left the shoes', count: 352 }, { name: 'Picked them up', count: 341 }] });
+  draw($('lanes'), { form: 'lanes', label: 'The benches today', from: 8, to: 18, now: 13.4, step: 2, xFormat: (t) => `${String(Math.floor(t)).padStart(2, '0')}:${String(Math.round((t % 1) * 60)).padStart(2, '0')}`, lanes: [{ name: 'Stitcher', runs: [{ name: 'six pairs', from: 8, to: 14.6, due: 12.5 }, { name: 'saddle', from: 14.6, to: 17 }] }, { name: 'Press', runs: [{ name: 'soles', from: 9, to: 11 }, { name: 'soles', from: 13, to: 16 }] }, { name: 'Dye', runs: [{ name: 'boots', from: 10, to: 12 }] }] });
+  const full = [0.8, 0.9, 1, 1.1, 0.7, 0, 0, 0.9, 0.4, 0.8, 1, 0.95, 0, 0, 0.7, 0.6, 0.8, 0.9, 1, 0, 0, 0.5, 0.3, 0.2, 0.4, 0.6, 0, 0];
+  draw($('days'), { form: 'days', label: 'The next four weeks', days: full.map((f, i) => ({ name: `${i + 1} February`, full: f, shut: i % 7 > 4, month: i ? '' : 'February' })) });
+  draw($('ranges'), { form: 'ranges', label: 'Pairs this week against the usual', rows: [{ name: 'Sandals', now: 31, usual: [6, 14] }, { name: 'Brogues', now: 9, usual: [18, 30] }, { name: 'Trainers', now: 27, usual: [20, 32] }, { name: 'Boots', now: 40, usual: [34, 52] }, { name: 'Clogs', now: 6, usual: [2, 9] }] });
+  draw($('cohorts'), { form: 'cohorts', label: 'New soles still holding, month by month', period: 'Month', startName: 'new', groups: [{ name: 'Spring', size: 210, kept: [1, 0.99, 0.98, 0.97, 0.96, 0.95, 0.94, 0.76, 0.73, 0.72] }, { name: 'Summer', size: 160, kept: [1, 0.99, 0.98, 0.97, 0.96, 0.95, 0.94] }, { name: 'Autumn', size: 240, kept: [1, 0.98, 0.97, 0.96] }] });
+</script>
+</body>
+</html>
