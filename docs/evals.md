@@ -49,7 +49,7 @@ Every build, whatever the brief:
 - The first screen names the thing and offers the action in a real button, and a stranger can say what it is in five seconds.
 - The page has one idea, which you can state in one sentence and which survives the pricing or the menu, the FAQ and the footer.
 
-Briefs 1 to 5 also need at least four pictures of the subject, or a clear reason in the report for drawing them instead.
+Briefs 1 to 5 also need substance made for the subject on every screen: a picture, drawn art, a working thing or real data. The number of pictures is not a measure.
 
 ## How to judge
 
@@ -62,7 +62,7 @@ Record for each build:
 | Scan FAIL and WARN counts | | |
 | Sweep FAIL count (1440 and 390) | | |
 | Headlines over two lines at 1440 | | |
-| Pictures of the subject | | |
+| Screens with nothing made for the subject | | |
 | Juror scores (design, usability, creativity, content, overall) | | |
 | Caps applied | | |
 

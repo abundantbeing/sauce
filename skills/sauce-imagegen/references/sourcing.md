@@ -36,14 +36,14 @@ Captions say what the picture is ("Harbour at Rotterdam, about 1920"). They do n
 
 A credit that a licence requires sits small, in the footer's legal line, with its licence. Sauce adds no credit of its own (house rule 12). If the client or the designer wants a credit line, it goes where the licence needs it and nowhere louder.
 
-## Count and treatment
+## The set and its treatment
 
-- Every picture fits the brief and its neighbours. The people in it are the client's people (a children's swim school shows children and the adults who teach them, never an adult swimming alone), the set shares a place, a light and a grade, and each picture has a job in its section. A picture with nothing to do with the ones around it, or one standing beside a section for no reason, goes, even when that drops the count.
-- A page with a sales job shows at least four pictures of its subject: photographs, generated art, found pictures and footage count. Icons and the 3D stage do not.
+- Every picture fits the brief and its neighbours. The people in it are the client's people (a children's swim school shows children and the adults who teach them, never an adult swimming alone), the set shares a place, a light and a grade, and each picture has a job in its section. A picture with nothing to do with the ones around it, or one standing beside a section for no reason, goes, even when that leaves fewer.
+- There is no number to reach. A page led by its type, a live board, a plan or a 3D object may need one picture or none. A page led by pictures needs one wherever a claim has to be seen to be believed: the thing, the detail that sets it apart, the people or the place. Icons are not pictures.
 - Crop each row to one ratio. Treat the set one way: all in colour, or all in one grade. Do not wash a photograph with the brand colour.
 - Every picture declares its width and height (`dimensions.json` from `sauce_art.py`) and an alt text.
 - A photograph used as a plate gets the same post-processing as generated art, for sizes and WebP. It does not need transparency unless it sits on a coloured stock.
 
 ## When there is nothing
 
-If no generator is set up, say so to the person before you build, and say what you will use instead: their own pictures, public-domain pictures of the subject's world, and drawings for the rest. If no honest picture exists, draw the subject (`drawn.md`). The report lists every found picture with its record and every drawn stand-in. Do not fill the page with generic stock to reach the count.
+If no generator is set up, say so to the person before you build, and say what you will use instead: their own pictures, public-domain pictures of the subject's world, and drawings for the rest. If no honest picture exists, draw the subject (`drawn.md`). The report lists every found picture with its record and every drawn stand-in. Never pad a page with generic stock.
