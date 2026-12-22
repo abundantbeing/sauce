@@ -6,6 +6,7 @@
 - **Vimmel, built again (Volume 2):** the safety check is now a model of the big wheel with a check in each of its 24 cabins. A dark cabin is not proved. Pull the date and the dark climbs the wheel; prove them all and it turns.
 - **The Volume 2 gallery:** it opens on a moving picture made of characters, with charts that answer the pointer, and has the scroll rail, the header and the footer of Volume 1.
 - **A README you can read in one go:** under 140 lines, with every picture still there and the detail one link away in `docs/`. Two new checks keep it that way.
+- **Words under a panel (sauce-responsive):** the sweep fails a line whose end runs under the piece beside it (`half-hidden`), and says which piece and by how much.
 
 ## 1.5.0
 
