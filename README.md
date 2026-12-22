@@ -344,7 +344,9 @@ Every page below is linked from the [preview library](https://abundantbeing.gith
 
 **Can it fix a site I already have?** Yes. `sauce-reduce` keeps your content, sections and brand, and changes only what reads as unmade. Point it at your code, a link or a screenshot. If your screen is already good, it says so.
 
-**Does it do apps and dashboards?** Yes, `sauce-app`: the same styles, carried inside the product, with the chrome quiet and the data leading.
+**Does it do apps and dashboards?** Yes, `sauce-app`: the same styles, carried inside the product, with the chrome quiet and the data leading. Ask for a dashboard and the dealer deals the question it opens with, not a row of number cards.
+
+**How much does my agent have to read?** Little at a time. The eighteen descriptions it always sees come to under 6 KB, every skill's page is under 7 KB, and the details sit in reference files it opens only when the job needs them. A check in this repository keeps it that way.
 
 **Do I need an image generator?** No. Sauce uses whichever provider you have. Without one, it deals heroes that need no art, codes its sketches, finds honest public-domain pictures or draws the subject, and tells you which pictures are stand-ins. Real photography is always welcome.
 
