@@ -151,16 +151,16 @@ Ten briefs, ten interactive websites made with Sauce. Fold a chair, separate an 
 
 | Site | Try it |
 | --- | --- |
-| [Second Set](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/second-set/) | Mark a board. Save its repair slip. |
-| [Signal FM](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/signal-fm/) | Reorder a set. Press your own sleeve. |
+| [Second Set](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/second-set/) | Circle the ding on your board and leave with its repair slip. |
+| [Signal FM](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/signal-fm/) | Put the night in your own order and press its sleeve. |
 | [Forma / Sella](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/forma/) | Fold the chair. Save its spec. |
 | [Pigment](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/pigment/) | Turn an image into two printable ink plates. |
 | [Tide](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/tide/) | Shape the beam. Take its spec with you. |
 | [Sinter](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/sinter/) | Turn one tile into a wall. Save the layout as a sample board. |
 | [Fieldcase](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/fieldcase/) | Pack a gear case and save your measured foam layout. |
 | [Margin Post](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/margin-post/) | Pick a destination and print a foldable card. |
-| [Threadform](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/threadform/) | Weave a check, change the yarns and save a seamless tile. |
-| [Switchyard](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/switchyard/) | Run a tabletop train, repaint the engine and save your track plan. |
+| [Threadform](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/threadform/) | Weave a check of your own and keep it as a repeating tile. |
+| [Switchyard](https://abundantbeing.github.io/sauce/showcase/volume-1/sites/switchyard/) | Run a train round the tabletop, then take the track plan home. |
 
 ## Dashboards that start with a question
 
