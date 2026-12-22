@@ -13,13 +13,13 @@ Pin a trait with `--set`, a letter shape with `--form`. Leave the rest to the se
 
 | Trait | What it changes | Range that holds |
 |---|---|---|
-| `width` | narrow to wide | 0.8 to 1.3 |
+| `width` | narrow to wide | 0.78 to 1.3 |
 | `even` | 0 is the old proportion (a narrow E beside a wide O), 1 sets every letter to a like width | 0 to 1 |
-| `waist` | where the bars of A, E, H and R sit | 0.42 to 0.6 |
+| `waist` | where the bars of A, E, H and R sit | 0.41 to 0.61 |
 | `round` | 0.2 is a rounded box, 1 a full oval | 0.2 to 1 |
 | `open` | how far C, S, a, c and e open | 0 to 1 |
 | `branch` | how low an arch leaves its stem in n, h and r | 0 to 1 |
-| `x` | height of the small letters | 0.66 to 0.8 |
+| `x` | height of the small letters | 0.62 to 0.81 |
 | `weight` | stroke width as a part of the capital height | the tool sets it |
 | `contrast` | thick to thin | the tool sets it |
 | `slant` | degrees | 0 to 14 |
@@ -43,7 +43,8 @@ Pin a trait with `--set`, a letter shape with `--form`. Leave the rest to the se
 | l | plain, tail |
 | t | hook, plain |
 | y | fork, cup |
-| & | loop, et |
+| & (`and`) | loop, et |
+| the open ends of C, S, a, c, e, s (`mouth`) | mouth (square to the stroke), level, plumb |
 
 ## The tools
 
