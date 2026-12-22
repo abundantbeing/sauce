@@ -15,7 +15,15 @@ Then list the page as claims, one per section, each with its proof:
 4. It costs 240 and ships from the maker. Proof: the price, and the button.
 ```
 
+Name what kind of proof each one is, because that decides how the section is built: `picture`, `figure`, `person`, `place`, `list`, `compare`, `steps`, `try`, `price`, `question`, `proof`, `words`. Then `deal.mjs courses --claims picture,figure,steps,price` lays the middle of the page out from them, no two alike in a row (`sauce-sections`).
+
 A section with no claim is filler; delete it. The order of the argument is the order of the page, which is how a page escapes the stock run of hero, logos, features, testimonial, pricing. When the headings are written, read them alone and put "so", "but" or "then" between each pair. Where only "and" fits, merge the two or move one.
+
+## 1b. The first bite
+
+The dealer says what kind of line opens the page, so that not every page opens with a promise and a verb. Write the kind you were dealt, with this client's own nouns in it: `name` (the name alone, the rest under it), `order` ("Bring the chair."), `fact` (true today, with its figure), `price` (and what it buys), `hour` (what happens now or next), `promise` (and what happens if it fails), `quote` (real words, real name), `refusal` (what they do not do), `scene` (one moment, with an hour or a place in it), `question` (theirs, answered in the next line), `list` (three or four plain nouns), `address` (as a local would say it).
+
+Then hold it against the visitor's first question, which the deal prints too. If the first screen does not answer it, the line is about the client and not about the reader.
 
 ## 2. Headlines fit two lines
 
