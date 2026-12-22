@@ -3,6 +3,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, extname, resolve, basename, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fit } from './brief.mjs';
+import { settle, blocks, cssBlocks, blankComments, lineStarts, lineOf } from './source.mjs';
 
 const STYLE_INDEX = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'sauce-styles', 'styles', 'index.json');
 const LIBRARY_STYLES = new Set(existsSync(STYLE_INDEX) ? JSON.parse(readFileSync(STYLE_INDEX, 'utf8')).map((s) => s.id) : []);
@@ -10,7 +11,7 @@ let buildStyle = null;
 let buildRecord = null;
 
 const HELP = `sauce-critique slop scan: a static check of site source for the house rules and the tells
-of a page that was assembled rather than designed. Zero dependencies, Node 18+.
+of a page that was assembled rather than designed. Zero dependencies, Node 20+.
 
   node slop.mjs <file or folder>... [--json] [--list] [--only id,id] [--max 200]
 
@@ -22,24 +23,24 @@ A line holding slop-ignore (a rule definition, a quoted example) is not scanned.
 const EXT = new Set(['.html', '.htm', '.css', '.scss', '.less', '.js', '.mjs', '.cjs', '.jsx', '.ts', '.tsx', '.vue', '.svelte', '.astro', '.md', '.mdx']);
 const ARCHIVE = /^(archives?|backups?|old)$|-(r|round|v)\d+$/;
 const SKIP_DIRS = new Set(['node_modules', '.git', '.next', '.nuxt', '.svelte-kit', 'dist', 'build', 'out', 'serve', '.vercel', '.sauce', 'coverage', 'vendor']);
-const MAX_BYTES = 4_000_000;
+const MAX_BYTES = 64_000_000;
 
 const LINE_RULES = [
   ['em-dash', 'FAIL', 'Em dash in copy or code. House rule: none anywhere.', /\u2014|&mdash;|&#8212;|&#x2014;/gi],
   ['en-dash', 'WARN', 'En dash. Check it is not used as a dash (ranges can say "to").', /\u2013|&ndash;|&#8211;|&#x2013;/gi],
   ['eyebrow', 'FAIL', 'Eyebrow or kicker label above a heading (house rule 3).', /class\s*=\s*["'][^"']*\b(eyebrow|kicker|overline|pretitle|suptitle)\b/gi],
   ['eyebrow-css', 'FAIL', 'Eyebrow or kicker class in a stylesheet (house rule 3).', /\.(eyebrow|kicker|overline|pretitle|suptitle)\b\s*[{,.:>+~\s]/gi],
-  ['numbering', 'FAIL', 'Decorative index number in markup: 01, No. 1, Step 2, Phase 3 (house rule 3).', /(?<!<t[dh]\b[^<>]*)>\s*(0[1-9]|(?:No\.|Step|Phase|Chapter)\s*\d+)\s*</gi],
+  ['numbering', 'FAIL', 'Decorative index number in markup: 01, No. 1, Step 2, Phase 3 (house rule 3).', />(?<!<t[dh]\b[^<>]*>)\s*(0[1-9]|(?:No\.|Step|Phase|Chapter)\s*\d+)\s*</gi],
   ['numbering-slash', 'WARN', 'Counter such as "01 / 04" in copy. Keep it only if the sequence carries real information.', /\b0[1-9]\s*\/\s*0[1-9]\b|\b\d{1,2}\s+of\s+\d{1,2}\b/gi],
   ['emoji', 'FAIL', 'Emoji. House rule: none, and no emoji-like symbols.', emojiTest],
   ['symbol-glyph', 'WARN', 'Arrow, star or tick glyph. If it is an icon, draw it as inline SVG.', symbolGlyphTest],
-  ['icon-font', 'FAIL', 'Icon font. House rule: icons are custom inline SVG.', /class\s*=\s*["'][^"']*\b(fa-(solid|regular|brands|light|thin|duotone)|fa-[a-z]+|material-icons|material-symbols|bi-[a-z]+|ri-[a-z]+)\b|font-family\s*:[^;{}]*(Font Awesome|Material Icons|Material Symbols)/gi],
+  ['icon-font', 'FAIL', 'Icon font. House rule: icons are custom inline SVG.', /class\s*=\s*["'][^"']*\b(fa-(solid|regular|brands|light|thin|duotone)|fa-[a-z]+|material-icons|material-symbols|bi-[a-z]+|ri-[a-z]+)\b|font-family\s*:[^;{}]{0,300}(Font Awesome|Material Icons|Material Symbols)/gi],
   ['glass', 'WARN', 'Backdrop blur (glass). House rule: one plain sticky bar at most.', /backdrop-filter\s*:\s*(?!none)|-webkit-backdrop-filter\s*:\s*(?!none)/gi],
-  ['mono-type', 'WARN', 'Monospace type outside code. Keep it only where a style uses it for data, with a reason.', /font-family\s*:[^;{}]*\b(mono|monospace|Courier|Consolas|Menlo|Plex Mono|JetBrains|Fira Code|Geist Mono|Space Mono|Roboto Mono|DM Mono)\b/gi],
+  ['mono-type', 'WARN', 'Monospace type outside code. Keep it only where a style uses it for data, with a reason.', /font-family\s*:[^;{}]{0,300}\b(mono|monospace|Courier|Consolas|Menlo|Plex Mono|JetBrains|Fira Code|Geist Mono|Space Mono|Roboto Mono|DM Mono)\b/gi],
   ['default-font', 'WARN', 'A default face that the sauce-styles library rules out (Inter, Poppins, Playfair and the rest). Use the style\'s faces.', defaultFontTest],
   ['generic-cta', 'WARN', 'Generic button or link label. Name the action or the thing.', />\s*(Learn more|Get started|Click here|Read more|Discover more|Explore now|Submit)\s*</gi],
   ['genre-copy', 'WARN', 'Genre copy (unlock, seamless, elevate, next-gen and the rest). Say the specific thing.', genreCopyTest],
-  ['invented-proof', 'WARN', 'Invented proof or social-proof line. Show only real logos, numbers and quotes.', /trusted by|loved by \d|\b\d[\d,.]*\+?\s+(teams|customers|users|clients|businesses)\b/gi],
+  ['invented-proof', 'WARN', 'Invented proof or social-proof line. Show only real logos, numbers and quotes.', /trusted by|loved by \d|(?<![\d,.])\d[\d,.]*\+?\s+(teams|customers|users|clients|businesses)\b/gi],
   ['placeholder', 'FAIL', 'Placeholder copy or image. Real content only.', /lorem ipsum|image here|placeholder text|\bTBD\b|\bxxx\b/gi],
   ['viewport-vh', 'WARN', '100vh jumps on phones. Use 100svh, or 100dvh for things that track the visible area.', /(?<![\w-])100vh\b|\bh-screen\b/g],
   ['transition-all', 'WARN', 'transition: all. Name the properties.', /transition\s*:\s*all\b|transition-property\s*:\s*all\b/g],
@@ -54,8 +55,8 @@ const LINE_RULES = [
   ['importmap-bare', 'FAIL', 'An import map address that is neither a full URL nor starts with ./, ../ or /. The browser rejects the whole entry, so the module (often three.js) never loads and everything built on it is missing.', importMapTest],
   ['wheel-listener', 'WARN', 'Wheel listener. Check it never blocks or slows the page\'s own scroll.', /addEventListener\s*\(\s*["']wheel["']/g],
   ['cursor-hidden', 'WARN', 'Hidden or custom cursor. The system cursor stays.', /cursor\s*:\s*none\b/g],
-  ['img-size', 'WARN', 'Image without width and height (house rule 6). Nothing may jump while it loads.', /<img\b(?![^>]*\bwidth\s*=)(?![^>]*\bheight\s*=)[^>]*>/gi],
-  ['img-alt', 'WARN', 'Image without an alt attribute. Use alt="" when the picture is decoration.', /<img\b(?![^>]*\balt\s*=)[^>]*>/gi],
+  ['img-size', 'WARN', 'Image without width and height (house rule 6). Nothing may jump while it loads.', /<img\b(?=[^<>]*>)(?![^<>]*\bwidth\s*=)(?![^<>]*\bheight\s*=)[^<>]*>/gi],
+  ['img-alt', 'WARN', 'Image without an alt attribute. Use alt="" when the picture is decoration.', /<img\b(?=[^<>]*>)(?![^<>]*\balt\s*=)[^<>]*>/gi],
   ['pill-tilt', 'WARN', 'Tilted pill or label (house rule: headings and labels are never tilted).', tiltTest],
   ['clipped-headline', 'WARN', 'A headline or display box that clips itself sideways (overflow hidden or clip). Large fluid type outgrows its column at some width and the last letter is cut. To mask a rise, clip only the block axis (overflow-x: visible; overflow-y: clip), or prove it with sweep.mjs (rule ink-clipped).', clippedHeadlineTest],
   ['vw-outgrows-column', 'WARN', 'Type sized by the window keeps growing after its column stops at the page\'s max width, so at wide screens the words outgrow their box. Size display type from its container (cqi, with container-type: inline-size on the column) or with fitText, or lower the clamp\'s top so it is reached by the max width.', vwOutgrowsTest],
@@ -77,10 +78,10 @@ const LINE_RULES = [
   ['outline-removed', 'WARN', 'Outline removed outside a focus rule. Keep a visible focus state.', outlineTest],
   ['tasteful-font', 'WARN', 'A face from the tasteful default (Bricolage, Manrope, Geist, Satoshi, Newsreader and the rest). Type from the subject\'s world, unless it is the brand\'s real face.', tastefulFontTest],
   ['warm-paper', 'WARN', 'A warm cream ground set by hand: the tasteful default. Take the ground from the world, or deal one (sauce/scripts/deal.mjs).', warmPaperTest],
-  ['grain', 'WARN', 'A noise or grain layer over the page. Texture belongs to a material in the picture, not a film over everything.', /<feTurbulence\b|url\([^)]*\b(?:noise|grain)[\w-]*\.(?:png|webp|jpe?g|svg|gif)[^)]*\)/gi],
+  ['grain', 'WARN', 'A noise or grain layer over the page. Texture belongs to a material in the picture, not a film over everything.', /<feTurbulence\b|url\([^()]{0,400}\b(?:noise|grain)[\w-]{0,80}\.(?:png|webp|jpe?g|svg|gif)[^)]*\)/gi],
   ['bento', 'WARN', 'A bento grid: tiles spanning two or more cells beside single ones, each a feature. One object from the world holding the items.', bentoTest],
   ['borrowed-skin', 'FAIL', 'A scrollbar skin from another Sauce style. A library skin belongs to its own style; draw this rail from the idea of this site (house rule 8).', borrowedSkinTest],
-  ['bracket-label', 'WARN', 'A label in brackets or parentheses ([ Work ], (Services), (04)): a stock section tag. Cut it, or let the heading say it.', /(?<!<t[dh]\b[^<>]*)>\s*[[(]\s*[A-Za-z0-9][\w ]{0,22}?\s*[\])]\s*</g],
+  ['bracket-label', 'WARN', 'A label in brackets or parentheses ([ Work ], (Services), (04)): a stock section tag. Cut it, or let the heading say it.', />(?<!<t[dh]\b[^<>]*>)\s*[[(]\s*[A-Za-z0-9][\w ]{0,22}?\s*[\])]\s*</g],
   ['tasteful-copy', 'WARN', 'Copy from the tasteful default (thoughtfully crafted, no fluff, built for people who, available for work). Say the specific thing.', /\b(?:thoughtfully (?:designed|crafted|made|built)|meticulously (?:crafted|designed)|obsessively (?:crafted|designed)|(?:crafted|made) with (?:care|love|intention)|quietly (?:powerful|confident)|no fluff|without the noise|less,? but better|built for (?:people|teams|those|makers) who|for the curious|feels? like magic|it just works|available for (?:new )?(?:work|projects|commissions)|currently (?:accepting|booking))\b/gi],
 ];
 
@@ -91,6 +92,7 @@ const PROJECT_RULES = [
   ['no-h1', 'WARN', 'A page has no h1. The first screen needs one title that says what this is.'],
   ['many-colours', 'WARN', 'Many colour literals outside the token files. That is a second palette starting.'],
   ['ground-body-only', 'WARN', 'The page ground is painted on body and never on html. Before body paints, and past either end of the page, the browser shows its own white or black. Paint the ground on html as well, first thing in the stylesheet.'],
+  ['unscanned', 'WARN', 'A file is too large to read, so nothing in it was checked. Ship pictures and data as files of their own.'],
 ];
 
 const GLYPH_NAMES = new Set(['larr', 'rarr', 'uarr', 'darr', 'harr', 'lArr', 'rArr', 'star', 'starf', 'check', 'checkmark', 'cross']);
@@ -183,17 +185,6 @@ function bentoTest(text) {
   return spans.length >= 3 ? [{ index: spans[0].index, text: `${spans.length} spanning tiles` }] : [];
 }
 
-function blocks(text) {
-  const out = [];
-  const re = /([^{}]+)\{([^{}]*)\}/g;
-  let m;
-  while ((m = re.exec(text))) {
-    const lead = m[1].match(/^(?:\s|\/\*[\s\S]*?\*\/)*/)[0].length;
-    out.push({ index: m.index + lead, selector: m[1].slice(lead).trim(), body: m[2] });
-  }
-  return out;
-}
-
 function tiltTest(text) {
   const out = [];
   for (const b of blocks(text)) {
@@ -225,7 +216,7 @@ function clippedHeadlineTest(text) {
 const GENRE_COPY = /\b(unlock|unleash|supercharge|seamless(?:ly)?|elevate|empower(?:s|ing)?|revolutioni[sz]e|game-changing|cutting-edge|next-gen(?:eration)?|world-class|all-in-one|effortless(?:ly)?|reimagine[ds]?|delve|tapestry|synergy|leverage|streamline|holistic|robust)\b/gi;
 
 function genreCopyTest(text) {
-  const prose = text.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ' '));
+  const prose = blankComments(text);
   const name = (m) => {
     const before = prose[m.index - 1] || '', after = prose[m.index + m[0].length] || '';
     return /[-_.#[/=]/.test(before) || /[-_]/.test(after) || (/["'`]/.test(before) && after === before);
@@ -247,7 +238,7 @@ function fontGateEarlyTest(text) {
 
 function importMapTest(text) {
   const out = [];
-  for (const map of text.matchAll(/<script\b[^>]*type\s*=\s*["']importmap["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+  for (const map of text.matchAll(/<script\b[^<>]*type\s*=\s*["']importmap["'][^>]*>([\s\S]*?)<\/script>/gi)) {
     const start = map.index + map[0].indexOf(map[1]);
     for (const m of map[1].matchAll(/"[^"]+"\s*:\s*"([^"]*)"/g)) {
       if (!/^(https?:|\/|\.\.?\/|data:|blob:)/i.test(m[1])) out.push({ index: start + m.index, text: m[0] });
@@ -299,15 +290,6 @@ function headingDecoTest(text) {
   const out = [];
   for (const b of blocks(text)) {
     if (/\bh[1-6]\b/i.test(b.selector) && /text-decoration(-[a-z]+)?\s*:\s*(?!none)/i.test(b.body)) out.push({ index: b.index, text: b.selector.slice(0, 60) });
-  }
-  return out;
-}
-
-function cssBlocks(text) {
-  const out = [];
-  for (const m of text.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
-    const sel = m[1].split('\n').filter((l) => l.trim()).pop() || '';
-    out.push({ sel: sel.trim(), body: m[2], index: m.index + m[1].length });
   }
   return out;
 }
@@ -392,14 +374,32 @@ function isPattern(args) {
   return true;
 }
 
+function propertyBefore(text, colon, floor) {
+  let end = colon;
+  while (end > floor && /\s/.test(text[end - 1])) end--;
+  let start = end;
+  while (start > floor && /[a-z-]/i.test(text[start - 1])) start--;
+  return { start, name: text.slice(start, end) };
+}
+
 function gradientFillTest(text) {
   const out = [];
-  const re = /([a-z-]+)\s*:\s*([^;{}]*(?:linear|radial|conic)-gradient\([^;{}]*)/gi;
-  let m;
-  while ((m = re.exec(text))) {
-    if (/mask|scrim|overlay|fade|clip|light/i.test(m[1])) continue;
-    if (gradientCalls(m[2]).every(isPattern)) continue;
-    out.push({ index: m.index, text: m[2].slice(0, 60) });
+  const breaks = /[;{}]/g;
+  let floor = 0;
+  for (const m of text.matchAll(/(?:linear|radial|conic)-gradient\(/gi)) {
+    if (m.index < floor) continue;
+    let from = m.index;
+    while (from > floor && !/[;{}]/.test(text[from - 1])) from--;
+    breaks.lastIndex = m.index;
+    const end = breaks.exec(text)?.index ?? text.length;
+    for (let colon = text.indexOf(':', from); colon >= 0 && colon < m.index; colon = text.indexOf(':', colon + 1)) {
+      const property = propertyBefore(text, colon, from);
+      if (!property.name) continue;
+      const value = text.slice(colon + 1, end).trimStart();
+      if (!/mask|scrim|overlay|fade|clip|light/i.test(property.name) && !gradientCalls(value).every(isPattern)) out.push({ index: property.start, text: value.slice(0, 60) });
+      break;
+    }
+    floor = end;
   }
   return out;
 }
@@ -529,21 +529,6 @@ function outlineTest(text) {
   return out;
 }
 
-function lineStarts(text) {
-  const starts = [0];
-  for (let i = 0; i < text.length; i++) if (text.charCodeAt(i) === 10) starts.push(i + 1);
-  return starts;
-}
-
-function lineOf(starts, index) {
-  let lo = 0, hi = starts.length - 1;
-  while (lo < hi) {
-    const mid = (lo + hi + 1) >> 1;
-    if (starts[mid] <= index) lo = mid; else hi = mid - 1;
-  }
-  return lo + 1;
-}
-
 function clip(s, n = 90) {
   const one = s.replace(/\s+/g, ' ').trim();
   return one.length > n ? one.slice(0, n - 1) + '...' : one;
@@ -556,7 +541,7 @@ function walk(p, files, explicit = true) {
     for (const f of readdirSync(p)) if (!SKIP_DIRS.has(f) && !f.startsWith('.') && !ARCHIVE.test(f)) walk(join(p, f), files, false);
   } else if (EXT.has(extname(p)) && !/\.min\./.test(basename(p))) {
     if (!explicit && (/\.mdx?$/i.test(p) || /\.test\.[cm]?[jt]sx?$/i.test(p))) return;
-    if (st.size <= MAX_BYTES) files.push(p);
+    if (st.size <= MAX_BYTES) files.push(p); else unscanned.push(p);
   }
 }
 
@@ -590,12 +575,12 @@ for (const r of roots) {
   }
 }
 
-const files = [];
+const files = [], unscanned = [];
 for (const r of roots) {
   try { statSync(resolve(r)); } catch { process.stderr.write(`not found: ${r}\n`); process.exit(2); }
   walk(resolve(r), files);
 }
-if (!files.length) { process.stderr.write('no source files found\n'); process.exit(2); }
+if (!files.length && !unscanned.length) { process.stderr.write('no source files found\n'); process.exit(2); }
 
 const GROUND_RULE = /(?:^|[}\s,;])((?:html|:root|body)\b[^{}]*)\{([^{}]*)\}/g;
 
@@ -615,7 +600,7 @@ let hasBodyGround = false, hasHtmlGround = false;
 let hasMotion = false, hasReduced = false, hasSelection = false, hasFocusVisible = false, hasH1 = false, hasHtml = false, hasCss = false;
 
 for (const file of files) {
-  const text = readFileSync(file, 'utf8').split('\n').map((l) => (l.includes('slop-ignore') ? '' : l)).join('\n');
+  const text = settle(readFileSync(file, 'utf8'));
   const starts = lineStarts(text);
   const rel = file.replace(process.cwd() + '/', '');
   const ext = extname(file);
@@ -672,11 +657,12 @@ const projectHits = {
   'no-h1': hasHtml && !hasH1,
   'many-colours': hexLiterals.size > 8,
   'ground-body-only': hasBodyGround && !hasHtmlGround,
+  unscanned: unscanned.length > 0,
 };
 for (const [id, level, desc] of PROJECT_RULES) {
   if (only && !only.has(id)) continue;
   if (projectHits[id]) {
-    const detail = id === 'many-colours' ? `${hexLiterals.size} distinct hex colours outside the token files` : '';
+    const detail = id === 'many-colours' ? `${hexLiterals.size} distinct hex colours outside the token files` : id === 'unscanned' ? unscanned.map((f) => basename(f)).join(', ') : '';
     findings.push({ id, level, file: '(project)', line: 0, match: detail || desc, desc });
   }
 }
@@ -688,7 +674,7 @@ const ASK_RULES = {
   'ask-unknown': 'A data-ask on the page names no ask in .sauce/build.json.',
 };
 if (buildRecord?.asks && hasHtml) {
-  const pages = files.filter((f) => /\.html?$/i.test(f)).map((f) => ({ file: f.replace(process.cwd() + '/', ''), html: readFileSync(f, 'utf8') }));
+  const pages = files.filter((f) => /\.html?$/i.test(f)).map((f) => ({ file: f.replace(process.cwd() + '/', ''), html: settle(readFileSync(f, 'utf8')) }));
   for (const f of fit(buildRecord.asks, pages)) {
     if (only && !only.has(f.id)) continue;
     findings.push({ id: f.id, level: f.level, file: f.file || '(brief)', line: f.line || 0, match: f.msg });

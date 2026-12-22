@@ -1,17 +1,20 @@
-import { test } from 'node:test';
+import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync, mkdirSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
-import { execFileSync, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { settle, blocks } from './source.mjs';
 
 const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), 'slop.mjs');
+const ROOM = mkdtempSync(join(tmpdir(), 'slop-'));
+after(() => rmSync(ROOM, { recursive: true, force: true }));
 const EM = '\u2014';
 const EN = '\u2013';
 
 function scan(files, args = []) {
-  const dir = mkdtempSync(join(tmpdir(), 'slop-'));
+  const dir = mkdtempSync(join(ROOM, 'site-'));
   for (const [name, body] of Object.entries(files)) {
     const p = join(dir, name);
     mkdirSync(dirname(p), { recursive: true });
@@ -137,7 +140,7 @@ test('a line marked slop-ignore is not scanned', () => {
 });
 
 test('markdown is skipped in a folder walk but scanned when named', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'slop-md-'));
+  const dir = mkdtempSync(join(ROOM, 'md-'));
   writeFileSync(join(dir, 'notes.md'), `Plain ${EM} text\n`);
   writeFileSync(join(dir, 'index.html'), '<h1>Clean</h1>');
   const folder = spawnSync(process.execPath, [SCRIPT, dir, '--json'], { encoding: 'utf8' });
@@ -147,7 +150,7 @@ test('markdown is skipped in a folder walk but scanned when named', () => {
 });
 
 test('exit codes: 0 when clean, 1 on a FAIL, 2 on a usage error', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'slop-exit-'));
+  const dir = mkdtempSync(join(ROOM, 'exit-'));
   writeFileSync(join(dir, 'ok.html'), '<h1>Clean</h1><img src="a.webp" width="10" height="10" alt="">');
   assert.equal(spawnSync(process.execPath, [SCRIPT, dir], { encoding: 'utf8' }).status, 0);
   writeFileSync(join(dir, 'bad.html'), `<p>${EM}</p>`);
@@ -322,7 +325,7 @@ test('a served copy of the site beside it is not scanned twice', () => {
 });
 
 test('a page that links a shared stylesheet with ::selection and :focus-visible is not told it has neither', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'slop-'));
+  const dir = mkdtempSync(join(ROOM, 'site-'));
   mkdirSync(join(dir, 'site'));
   mkdirSync(join(dir, 'shared'));
   writeFileSync(join(dir, 'shared', 'base.css'), '::selection { background: #222; color: #fff; }\na:focus-visible { outline: 2px solid; }\n@media (prefers-reduced-motion: reduce) { * { animation: none; } }\n');
@@ -379,4 +382,47 @@ test('input-zoom: a text field under 16px', () => {
   assert.ok(!has(scan({ 'a.css': 'input { font-size: 16px; }' }), 'input-zoom'));
   assert.ok(!has(scan({ 'a.css': 'input::placeholder { font-size: 13px; }' }), 'input-zoom'));
   assert.ok(!has(scan({ 'a.css': '.inputs-list { font-size: 12px; }' }), 'input-zoom'));
+});
+
+const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+function picture(length) {
+  let seed = 7, out = '';
+  while (out.length < length) { seed = (seed * 48271) % 2147483647; out += ALPHABET[seed % 64]; }
+  return out;
+}
+
+test('a page carrying megabytes of embedded pictures is scanned in seconds, and the copy around them is still read', () => {
+  const chunk = picture(65536);
+  const oneLine = chunk.repeat(96);
+  const manyLines = chunk.match(/.{1,380}/g).join('",\n "');
+  const started = performance.now();
+  const r = scan({
+    'index.html': `<h1>Post</h1>\n<img src="data:image/webp;base64,${oneLine}" alt="" width="4" height="3">\n<p>one ${EM} two</p>`,
+    'art/port.js': `plates.port = "data:image/webp;base64," + [\n "${`${manyLines}",\n "`.repeat(48)}"\n].join('');\nconst note = 'three ${EM} four';`,
+  });
+  const took = performance.now() - started;
+  assert.ok(took < 5000, `took ${Math.round(took)}ms`);
+  assert.equal(r.findings.find((f) => f.id === 'em-dash' && f.file.endsWith('index.html')).line, 3);
+  assert.equal(r.findings.filter((f) => f.id === 'em-dash').length, 2);
+});
+
+test('no rule slows down on one long line: minified code, runs of one character, tags that never close', () => {
+  const fill = (piece) => piece.repeat(Math.ceil(300_000 / piece.length));
+  const started = performance.now();
+  scan(Object.fromEntries(['abcdefghij', 'the lamp is on ', ' ', 'a:b,', 'ab-cd-', '<img ', '<script ', '> ', '1,', '/* ', 'url(a b ', 'font-family: a b ', 'background: ', 'body ', 'calc(', 'No. ', 'x=a?b:c;', '.a{color:red}'].map((piece, i) => [`line-${i}.html`, fill(piece)])));
+  const took = performance.now() - started;
+  assert.ok(took < 8000, `took ${Math.round(took)}ms`);
+});
+
+test('a stand-in replaces a payload and nothing else: lines keep their numbers, words and paths stay', () => {
+  const text = `a\n"${picture(120)}",\n"${picture(120)}"\nassets/originals/very/long/path/to/a/picture/of/the/bench/in/the/workshop/at/night\nz`;
+  const settled = settle(text);
+  assert.equal(settled.split('\n').length, 5);
+  assert.ok(settled.length < 200);
+  assert.ok(settled.includes('assets/originals/very/long/path'));
+});
+
+test('the block reader gives the innermost rules with their selectors, and skips a comment above one', () => {
+  assert.deepEqual(blocks('@media (min-width: 40rem) { .a { color: red } /* x */ .b, .c { color: blue } }').map((b) => [b.selector, b.body.trim()]), [['.a', 'color: red'], ['.b, .c', 'color: blue']]);
+  assert.deepEqual(blocks('/* note */\n.y { outline: none }').map((b) => [b.selector, b.index]), [['.y', 11]]);
 });
