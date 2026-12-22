@@ -4,7 +4,7 @@
 html { background: var(--no); -webkit-text-size-adjust: 100%; }
 html:has(.is-yes) { background: var(--yes); }
 .is-yes { --ground: var(--yes); --ink: #032416; --soft: #0a452c; }
-body { min-height: 100svh; display: flex; flex-direction: column; background: var(--ground); color: var(--ink); font: 500 1.0625rem/1.45 "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; overflow-x: clip; overscroll-behavior-y: none; transition: background-color .5s, color .5s; }
+body { min-height: 100svh; display: flex; flex-direction: column; background: var(--ground); color: var(--ink); font: 500 1.0625rem/1.45 "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; overscroll-behavior-y: none; transition: background-color .5s, color .5s; }
 ::selection { background: var(--ink); color: var(--cream); }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -19,7 +19,7 @@ main { flex: 1; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0
 .word { display: block; font: 400 clamp(11rem, 27vw, 27rem)/.78 "Bagel Fat One", "Schibsted Grotesk", sans-serif; letter-spacing: -.045em; margin: .06em 0 .1em -.04em; color: var(--cream); }
 .word.is-new { animation: land .45s cubic-bezier(.22, 1, .36, 1); }
 @keyframes land { from { transform: translateY(.08em) scale(.97); opacity: 0; } }
-.because { font-weight: 700; font-size: 1.1875rem; }
+.because { font-weight: 700; font-size: 1.1875rem; max-width: 34rem; text-wrap: balance; }
 .fix { list-style: none; padding: 0; margin-top: .7rem; display: grid; gap: .55rem; max-width: 40rem; min-height: 8.6rem; align-content: start; }
 .fix li { display: flex; align-items: center; gap: 1rem; justify-content: space-between; }
 .fix button { flex: none; min-height: 2.9rem; padding: 0 1.15rem; border: 0; border-radius: 1.5rem; background: var(--ink); color: var(--cream); font-weight: 700; transition: transform .12s, background-color .15s, color .15s; }
@@ -46,7 +46,7 @@ main { flex: 1; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0
   .is-yes .turn, .is-yes .hang { animation-play-state: running; }
   @keyframes turn { to { transform: rotate(360deg); } }
 }
-figcaption { min-height: 3em; text-align: center; max-width: 44ch; padding-top: .7rem; text-wrap: balance; }
+figcaption { min-height: calc(.7rem + 4.35em); text-align: center; max-width: 44ch; padding-top: .7rem; text-wrap: balance; }
 .when { grid-column: 1 / -1; padding-top: clamp(.8rem, 2.4vh, 1.6rem); }
 .when label { font-weight: 700; }
 .when output { background: var(--cream); color: var(--ink); padding: .1rem .55rem .15rem; border-radius: .5rem; }
