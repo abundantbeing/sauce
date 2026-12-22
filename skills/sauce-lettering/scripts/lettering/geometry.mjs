@@ -146,7 +146,7 @@ export function trimSide(points, line, atEnd, reach) {
     if (a * b <= 0) { out = [{ p: mid(pts[i - 1].p, pts[i].p, a / (a - b)), d: pts[i].d, i: pts[i - 1].i }, ...pts.slice(i)]; break; }
     run += far(pts[i - 1].p, pts[i].p);
   }
-  out ||= ahead < reach ? [{ p: hit, d: pts[0].d, i: pts[0].i }, ...pts] : pts;
+  out ||= ahead < reach * 0.34 ? [{ p: hit, d: pts[0].d, i: pts[0].i }, ...pts] : pts;
   return atEnd ? out.reverse() : out;
 }
 
@@ -208,40 +208,44 @@ const crossing = (a, b, c, d) => {
   return u >= 0 && u <= 1 && v >= 0 && v <= 1 ? add(a, r, u) : null;
 };
 
-function unfold(side) {
-  const back = side.findIndex((o, i) => i && dot(sub(o.p, side[i - 1].p), o.d) < -1e-6);
-  if (back < 0) return side;
-  let ahead = back;
-  while (ahead < side.length - 1 && dot(sub(side[ahead + 1].p, side[ahead].p), side[ahead].d) < 1e-6) ahead++;
-  for (let reach = 1; reach < side.length; reach++) {
-    for (let i = Math.max(1, back - reach); i <= back; i++) {
-      const j = Math.min(side.length - 1, ahead + reach);
+function unfold(side, width) {
+  const first = side.findIndex((o, i) => i && dot(sub(o.p, side[i - 1].p), o.d) < -1e-6);
+  if (first < 0) return side;
+  let last = first;
+  for (let i = first + 1; i < side.length && side[i].s - side[last].s < width * 0.6; i++) if (dot(sub(side[i].p, side[i - 1].p), side[i].d) < -1e-6) last = i;
+  let lo = first, hi = last, best = null;
+  while (lo > 1 && side[first].s - side[lo - 1].s < width) lo--;
+  while (hi < side.length - 1 && side[hi + 1].s - side[last].s < width) hi++;
+  for (let i = lo; i <= last; i++) {
+    for (let j = hi; j > Math.max(i + 1, first); j--) {
+      if (best && j - i <= best.j - best.i) break;
       const hit = crossing(side[i - 1].p, side[i].p, side[j - 1].p, side[j].p);
-      if (hit) return [...side.slice(0, i), { p: hit, d: side[i].d, knot: true, i: side[i].i }, { p: hit, d: side[j].d, turn: true, i: side[j].i }, ...unfold(side.slice(j))];
-    }
-    for (let j = ahead + 1; j <= Math.min(side.length - 1, ahead + reach); j++) {
-      const i = Math.max(1, back - reach);
-      const hit = crossing(side[i - 1].p, side[i].p, side[j - 1].p, side[j].p);
-      if (hit) return [...side.slice(0, i), { p: hit, d: side[i].d, knot: true, i: side[i].i }, { p: hit, d: side[j].d, turn: true, i: side[j].i }, ...unfold(side.slice(j))];
+      if (hit) { best = { i, j, hit }; break; }
     }
   }
-  return side;
+  if (!best && side[first].s - side[0].s < width) return unfold(side.slice(last), width);
+  if (!best && side.at(-1).s - side[last].s < width) return side.slice(0, first);
+  if (!best) return [...side.slice(0, last + 1), ...unfold(side.slice(last + 1), width)];
+  const { i, j, hit } = best;
+  if (far(side[0].p, hit) < width * 0.1) return unfold([{ ...side[j], p: hit }, ...side.slice(j)], width);
+  if (far(side.at(-1).p, hit) < width * 0.1) return [...side.slice(0, i), { ...side[i - 1], p: hit }];
+  return [...side.slice(0, i), { ...side[i], p: hit, knot: true, turn: false }, ...unfold([{ ...side[j], p: hit, turn: true }, ...side.slice(j)], width)];
 }
 
 export function sidesOf(run, width) {
   const dots = trace(run), total = dots.at(-1).s, raw = dots.map((o) => width(o.d, o.s, total));
   if (Array.isArray(raw[0])) {
-    const bend = dots.map((o, i) => { const a = dots[Math.max(0, i - 1)], b = dots[Math.min(dots.length - 1, i + 1)]; return cross(a.d, b.d) / ((b.s - a.s) || 1); });
+    const broad = Math.max(...raw.map((w) => w[0]));
     const side = (sign) => unfold(dots.map((o, i) => {
-      const n = left(o.d), [a, b] = raw[i], fx = 1 - (sign * bend[i] * a) / 2, fy = 1 - (sign * bend[i] * b) / 2;
-      return { p: [o.p[0] + (sign * n[0] * a) / 2, o.p[1] + (sign * n[1] * b) / 2], d: fx > 0.05 && fy > 0.05 ? unit([o.d[0] * fx, o.d[1] * fy]) : o.d, knot: o.knot, i };
-    }));
-    return { l: side(1), r: side(-1), dots, total, width: Math.max(...raw.map((w) => w[0])) };
+      const n = left(o.d), [a, b] = raw[i], reach = 2 * Math.hypot(n[0] * a, n[1] * b);
+      return { p: [o.p[0] + (sign * n[0] * a * a) / reach, o.p[1] + (sign * n[1] * b * b) / reach], d: o.d, knot: o.knot, s: o.s, i };
+    }), broad);
+    return { l: side(1), r: side(-1), dots, total, width: broad };
   }
-  const widths = steady(raw, dots);
+  const widths = steady(raw, dots), broad = Math.max(...widths);
   const grow = widths.map((w, i) => { const a = Math.max(0, i - 1), b = Math.min(widths.length - 1, i + 1); return (widths[b] - widths[a]) / ((dots[b].s - dots[a].s) || 1) / 2; });
-  const side = (sign) => unfold(dots.map((o, i) => ({ p: add(o.p, left(o.d), (sign * widths[i]) / 2), d: Math.abs(grow[i]) < 0.004 ? o.d : unit(add(o.d, left(o.d), sign * grow[i])), knot: o.knot, i })));
-  return { l: side(1), r: side(-1), dots, total, width: Math.max(...widths) };
+  const side = (sign) => unfold(dots.map((o, i) => ({ p: add(o.p, left(o.d), (sign * widths[i]) / 2), d: Math.abs(grow[i]) < 0.004 ? o.d : unit(add(o.d, left(o.d), sign * grow[i])), knot: o.knot, s: o.s, i })), broad);
+  return { l: side(1), r: side(-1), dots, total, width: broad };
 }
 
 function fitSide(side) {
@@ -263,6 +267,17 @@ function fitSide(side) {
     else list.push(seg);
     return list;
   }, []);
+}
+
+const runOf = (side) => side.reduce((n, o, i) => n + (i ? far(o.p, side[i - 1].p) : 0), 0);
+
+function pinch(side, start, end) {
+  const a = side.dots[0], b = side.dots.at(-1), from = start(a.p, a.d), to = end(b.p, b.d), hit = from && to && meet(...from, ...to);
+  if (!hit || far(hit, a.p) > side.width * 1.6) return;
+  for (const [k, other] of ['lr', 'rl']) {
+    if (runOf(side[k]) > side.total * 0.3 || runOf(side[other]) < side.total * 0.8) continue;
+    side[k] = [{ ...side[k][0], p: hit }, { ...side[k].at(-1), p: add(hit, b.d, 0.6) }];
+  }
 }
 
 export function strip(segs, width, { closed = false, start = null, end = null, sharp = 3.2 } = {}) {
@@ -287,6 +302,7 @@ export function strip(segs, width, { closed = false, start = null, end = null, s
     side.l = trimSide(side.l, line, isEnd, side.width * 5); side.r = trimSide(side.r, line, isEnd, side.width * 5);
   };
   if (!closed && sides.length) { cutEnd(sides[0], start, false); cutEnd(sides.at(-1), end, true); }
+  if (!closed && sides.length === 1 && start && end) pinch(sides[0], start, end);
   return sides;
 }
 
