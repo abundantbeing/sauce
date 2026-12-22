@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.0
+
+Every build is now dealt from the trade it is for, dashboards start from a question instead of a row of number cards, a client with no logo gets a name drawn for them, and the pack an agent has to read is little more than half the size it was.
+
 ## 1.0.0
 
 The first public release. Everything below was built in private from October to December 2026 and ships together.

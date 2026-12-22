@@ -16,7 +16,7 @@
   <a href="#install"><img src="https://img.shields.io/badge/Claude_Code_%2F_Codex_%2F_Hermes-install-f2a541?style=flat" alt="Install for Claude Code, Codex or Hermes"></a>
   <a href="#skills"><img src="https://img.shields.io/badge/skills-18-1d1d1f?style=flat" alt="18 skills"></a>
   <a href="#styles"><img src="https://img.shields.io/badge/styles-15-1d1d1f?style=flat" alt="15 styles"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.0-1d1d1f?style=flat" alt="Version 1.0.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.5.0-1d1d1f?style=flat" alt="Version 1.5.0"></a>
   <a href="#credits"><img src="https://img.shields.io/badge/by-Jon_Komet-f2a541?style=flat" alt="By Jon Komet"></a>
 </p>
 
