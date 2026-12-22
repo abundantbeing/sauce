@@ -2,7 +2,6 @@
 
 ## Unreleased
 
-- **A README you can read in one go:** under 140 lines, with every picture still there and the detail one link away in `docs/`. Two new checks keep it that way.
 - **Drawn bars that show (sauce-scrollbar):** the kit's own plain bar was switched off in Chrome and Edge by a line meant for Firefox, so people saw the system bar with its arrows. It shows now, in panels and code blocks too, all eight Volume 2 dashboards have one of their own, and a check (`scrollbar-wins`) keeps it that way.
 - **Words under a panel (sauce-responsive):** the sweep fails a line whose end runs under the piece beside it (`half-hidden`), and says which piece and by how much.
 
@@ -38,6 +37,7 @@ Every build is now dealt from the trade it is for, dashboards start from a quest
 
 - **One card for each skill:** every `SKILL.md` fits in 7 KB and says when to open the guide beside it. All eighteen came down from 173 KB to 93 KB, and the front door from 20 KB to 6 KB. Nothing was thrown away: the detail moved into `references/`.
 - **One story:** the places where two guides disagreed are settled, among them whether an offer may open a page, how long a pinned scene may hold, which pictures come first and how a footer may end.
+- **A README you can read in one go:** under 140 lines, with every picture in it and the detail one link away in `docs/`.
 - **Tried cold:** two agents who had never seen the pack built a plumber's site and a baker's dashboard with it, and about twenty-five places where a guide was unclear, or pointed at something that had moved, are put right.
 - **Commands that run:** the docs say `python3`, and the dealer prints the name your machine uses.
 
