@@ -40,19 +40,19 @@ function best() {
 }
 
 const SHAPES = {
-  car: (m) => [`M4 -17Q0 -17 0 -11V11Q0 17 4 17H${m - 9}Q${m} 17 ${m} 8V-8Q${m} -17 ${m - 9} -17Z`, `M${m * 0.62} -12Q${m * 0.72} 0 ${m * 0.62} 12H${m * 0.5}V-12ZM${m * 0.16} -11H${m * 0.24}V11H${m * 0.16}Z`, ''],
-  van: (m) => [`M3 -19H${m - 12}Q${m} -18 ${m} -8V8Q${m} 18 ${m - 12} 19H3Q0 19 0 15V-15Q0 -19 3 -19Z`, `M${m * 0.76} -14Q${m * 0.86} 0 ${m * 0.76} 14H${m * 0.68}V-14Z`, `M${m * 0.34} -19V19`],
-  camper: (m) => [`M3 -20H${m - 14}L${m} -13V13L${m - 14} 20H3Q0 20 0 16V-16Q0 -20 3 -20Z`, `M${m - 18} -14L${m - 9} -9V9L${m - 18} 14Z`, `M${m * 0.2} -12H${m * 0.44}V-2H${m * 0.2}Z`],
-  coach: (m) => [`M7 -21H${m - 7}Q${m} -21 ${m} -12V12Q${m} 21 ${m - 7} 21H7Q0 21 0 14V-14Q0 -21 7 -21Z`, `M${m - 9} -15Q${m - 4} 0 ${m - 9} 15H${m - 14}V-15Z`, `M${m * 0.16} -9H${m * 0.3}V9H${m * 0.16}ZM${m * 0.68} -9H${m * 0.8}V9H${m * 0.68}Z`],
+  car: (m) => [`M4 -17Q0 -17 0 -11V11Q0 17 4 17H${m - 9}Q${m} 17 ${m} 8V-8Q${m} -17 ${m - 9} -17Z`, `M${m * 0.8} -12Q${m * 0.88} 0 ${m * 0.8} 12H${m * 0.7}V-12ZM${m * 0.07} -10H${m * 0.13}V10H${m * 0.07}Z`, ''],
+  van: (m) => [`M3 -19H${m - 12}Q${m} -18 ${m} -8V8Q${m} 18 ${m - 12} 19H3Q0 19 0 15V-15Q0 -19 3 -19Z`, `M${m * 0.76} -14Q${m * 0.86} 0 ${m * 0.76} 14H${m * 0.68}V-14Z`, `M${m * 0.12} -19V19`],
+  camper: (m) => [`M3 -20H${m - 14}L${m} -13V13L${m - 14} 20H3Q0 20 0 16V-16Q0 -20 3 -20Z`, `M${m - 18} -14L${m - 9} -9V9L${m - 18} 14Z`, `M${m * 0.1} -20V20`],
+  coach: (m) => [`M7 -21H${m - 7}Q${m} -21 ${m} -12V12Q${m} 21 ${m - 7} 21H7Q0 21 0 14V-14Q0 -21 7 -21Z`, `M${m - 9} -15Q${m - 4} 0 ${m - 9} 15H${m - 14}V-15Z`, `M${m * 0.14} -9H${m * 0.27}V9H${m * 0.14}ZM${m * 0.7} -9H${m * 0.82}V9H${m * 0.7}Z`],
   tanker: (m) => [`M15 -20H${m - 40}Q${m - 28} -20 ${m - 28} -8V-18H${m - 6}Q${m} -18 ${m} -10V10Q${m} 18 ${m - 6} 18H${m - 28}V8Q${m - 28} 20 ${m - 40} 20H15Q0 20 0 0Q0 -20 15 -20Z`, `M${m - 9} -13H${m - 3}V13H${m - 9}Z`, `M${m * 0.2} -20V20M${m * 0.6} -20V20`],
   lorry: (m) => [`M0 -21H${m - 34}V21H0ZM${m - 30} -18H${m - 6}Q${m} -18 ${m} -10V10Q${m} 18 ${m - 6} 18H${m - 30}Z`, `M${m - 10} -13H${m - 4}V13H${m - 10}Z`, `M${m * 0.14} -21V21M${m * 0.28} -21V21M${m * 0.6} -21V21`],
 };
 
 let frame = null;
 function layout() {
-  const tall = upright.matches, per = tall ? 7.1 : 12.2;
+  const tall = upright.matches, per = tall ? 7 : 12;
   const size = tall ? { w: 390, h: 812 } : { w: 1240, h: 360 };
-  const bow = tall ? 86 : 150, lane = tall ? 58 : 62, mid = tall ? 195 : 146;
+  const bow = tall ? 104 : 192, lane = tall ? 58 : 62, mid = tall ? 195 : 146;
   const at = (metres, across) => (tall ? [mid + across, bow + metres * per] : [size.w - bow - metres * per, mid + across]);
   return { tall, per, size, bow, lane, mid, at };
 }
@@ -95,8 +95,8 @@ function build() {
     el('path', { class: 'body', d: body }, turn);
     el('path', { class: 'glassy', d: glass }, turn);
     if (seam) el('path', { class: 'seam', d: seam }, turn);
-    const label = el('text', tall ? { x: 0, y: -m * (car.kind === 'car' ? 0.4 : 0.46) } : { x: m * (car.kind === 'car' ? 0.38 : 0.45), y: 1 }, g);
-    if (car.m > 5.5 || !tall) label.textContent = car.m > 5.5 ? `${car.t} t` : car.t;
+    const label = el('text', tall ? { x: 0, y: -m * 0.43 } : { x: m * (car.kind === 'coach' ? 0.49 : 0.43), y: 1 }, g);
+    label.textContent = `${car.t} t`;
     car.node = g;
     g.addEventListener('click', () => choose(car));
     g.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); choose(car); } if (event.key === 'Escape') choose(null); });
@@ -145,7 +145,7 @@ function render() {
   const ready = now.level && !now.boxed.length && !waiting;
   const the = hint && hint.car.name.toLowerCase().replace(/^/, 'the ');
   $('#headline').textContent = closed ? 'Doors closed. Fifteen aboard and level' : picked ? `Where should the ${picked.name.toLowerCase()} stand?` : !now.level ? `She leans to ${side}.${hint ? ` Move ${the}` : ' Shift some weight across'}` : now.boxed.length ? `Level, but the ${now.boxed[0].name.toLowerCase()} is boxed in` : waiting ? `Level. ${waiting === 1 ? 'One is' : `${['', '', 'Two', 'Three', 'Four'][waiting]} are`} still on the quay` : 'Level, and everyone gets off in turn';
-  $('#under').textContent = closed ? 'The bridge has the figures. Taking the doors back up opens the deck again.' : now.boxed.length ? `${now.boxed.length === 1 ? 'One vehicle leaves' : `${now.boxed.length} vehicles leave`} at Rysvik with somebody for Holm in front. What leaves first stands nearest the bow.` : 'Pick a vehicle, then the lane it should stand in. What leaves first stands nearest the bow.';
+  $('#under').textContent = closed ? 'The bridge has the figures. Taking the doors back up opens the deck again.' : now.level && now.boxed.length ? `${now.boxed.length === 1 ? 'One vehicle leaves' : `${['', '', 'Two', 'Three', 'Four', 'Five', 'Six'][now.boxed.length]} vehicles leave`} at Rysvik with somebody for Holm in front. What leaves first stands nearest the bow.` : 'Pick a vehicle, then the lane it should stand in. What leaves first stands nearest the bow.';
   $('#do').hidden = closed || !hint || Boolean(picked);
   if (hint) $('#do').textContent = `${hint.car.lane ? 'Move' : 'Load'} it in lane ${hint.lane}`.replace('Move it in', 'Move it to');
   if (hint && now.level) $('#do').textContent = `${hint.car.lane ? 'Move' : 'Load'} ${the} ${hint.car.lane ? 'to' : 'in'} lane ${hint.lane}`;
