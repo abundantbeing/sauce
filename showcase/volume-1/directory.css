@@ -1,6 +1,16 @@
 .chapter-nav { display: flex; align-items: center; gap: clamp(.85rem, 2vw, 2rem); margin-inline: auto 2rem; }
 .chapter-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-size: .96rem; font-weight: 575; }
 .chapter-nav a:hover, .library a:hover, footer small a:hover { color: var(--amber); }
+.door { border-top: 1px solid var(--line); padding-block-start: clamp(2.5rem, 5vw, 5rem); }
+.door h2 { margin: 1.15rem 0 clamp(1.6rem, 3vw, 2.8rem); font-size: clamp(2.5rem, 6vw, 5.8rem); line-height: .96; letter-spacing: -.025em; text-wrap: balance; }
+.door h2 a { display: inline; }
+.door h2 a:hover { color: var(--amber); }
+.door h2 .arrow { width: .62em; height: .62em; margin-inline-start: .18em; color: var(--amber); }
+.door ul { list-style: none; margin: 0; padding: 0; }
+.door li { background: var(--g); color: var(--i); }
+.door li a { display: flex; align-items: center; min-height: clamp(3.2rem, 5vw, 4.4rem); font-size: clamp(1.2rem, 2.1vw, 1.9rem); font-weight: 700; letter-spacing: -.02em; color: inherit; transition: padding .3s cubic-bezier(.22, 1, .36, 1); }
+.door li a:focus-visible { outline: 3px solid currentColor; outline-offset: -6px; }
+@media (hover: hover) { .door li a:hover { padding-inline-start: 1.4rem; } }
 .library { border-top: 1px solid var(--line); padding-block: clamp(2.5rem, 5vw, 5rem); scroll-margin-block-start: 1rem; }
 .library h2 { margin: 1.15rem 0 .7rem; font-size: clamp(2.5rem, 6vw, 5.8rem); line-height: .96; letter-spacing: -.025em; }
 .library h2 em { font-style: normal; color: var(--amber); }
