@@ -1,6 +1,6 @@
 :root {
   color-scheme: light;
   --ground: #f3b52f; --deep: #e5a21a; --ink: #231405; --soft: #4d3108; --paper: #fff6dd; --bean: #4a2512; --short: #b3200e; --line: #1b36c4; --on-line: #fff;
-  --tall: min(calc((100vw - 9rem) / 2.95), 50vh, 30rem); --day: calc(var(--tall) / 10); --gutter: clamp(1rem, 3.4vw, 3.5rem); --due: 2.7;
+  --tall: min(calc((100vw - 9rem) / 2.95), 42vh, 30rem); --day: calc(var(--tall) / 10); --gutter: clamp(1rem, 3.4vw, 3.5rem); --due: 2.7;
   accent-color: var(--line); scrollbar-color: var(--ink) var(--deep); scrollbar-width: thin;
 }

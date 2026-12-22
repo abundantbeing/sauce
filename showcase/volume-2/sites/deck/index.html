@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>M/S Sula, car deck</title>
+  <meta name="description" content="A loading dashboard for a small ferry. The deck is drawn from above, every vehicle stands where it stands, and moving one moves the bubble.">
+  <meta name="theme-color" content="#0a3a41">
+  <link rel="canonical" href="https://abundantbeing.github.io/sauce/showcase/volume-2/sites/deck/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abundantbeing.github.io/sauce/showcase/volume-2/sites/deck/">
+  <meta property="og:title" content="M/S Sula, car deck">
+  <meta property="og:description" content="A loading dashboard for a small ferry. The deck is drawn from above, every vehicle stands where it stands, and moving one moves the bubble.">
+  <meta property="og:image" content="https://abundantbeing.github.io/sauce/showcase/volume-2/sites/deck/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A ferry seen from above with four lanes of lorries, vans and cars, beside a round spirit level whose bubble has slid to one side.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://abundantbeing.github.io/sauce/showcase/volume-2/sites/deck/share.jpg">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#list">Skip to the list of vehicles</a>
+<header class="top">
+  <svg class="mark" viewBox="0 0 44 28" role="img" aria-label="M/S Sula"><path d="M2 15h40l-5 9H8z"/><path d="M11 13V7h20l4 6zM19 5V1h5v4z"/></svg>
+  <p><b>M/S Sula</b> car deck, the 14:55 to Rysvik and Holm</p>
+  <p class="clock">Doors close in <b id="clock">11:40</b></p>
+</header>
+<main>
+  <div class="say">
+    <h1 id="headline" aria-live="polite">She leans to port. Move the timber lorry</h1>
+    <p id="under">Pick a vehicle, then the lane it should stand in. What leaves first stands nearest the bow.</p>
+    <p class="acts"><button id="do" type="button">Move it to lane 4</button><button id="back" type="button" class="quiet" hidden>Put it back</button></p>
+  </div>
+  <figure class="level">
+    <svg id="level" viewBox="-110 -110 220 220" role="img" aria-label="Spirit level"><circle class="glass" r="104"/><circle class="ring" r="72"/><circle class="ring is-good" r="34"/><path class="ring" d="M-104 0h208M0-104v208"/><g class="bubble"><circle r="24"/><path d="M-13-9q5-9 14-9"/></g></svg>
+    <figcaption><span><b id="heel">1.4°</b> <span id="heelsay">to port</span></span><span><b id="trim">0.2°</b> <span id="trimsay">by the bow</span></span></figcaption>
+  </figure>
+  <section class="sea" aria-label="The deck from above">
+    <svg id="deck" class="deck" viewBox="0 0 1240 360"></svg>
+  </section>
+  <section class="legend" aria-label="What the colours mean">
+    <p><span class="dot is-first"></span>Off first, at Rysvik</p>
+    <p><span class="dot"></span>Off last, at Holm</p>
+    <p><span class="dot is-boxed"></span>Boxed in</p>
+    <button id="close" type="button">Close the doors</button>
+  </section>
+  <details id="list" class="list">
+    <summary>The same deck as a list</summary>
+    <div class="scroll" tabindex="0" role="group" aria-label="Vehicles">
+      <table>
+        <thead><tr><th scope="col">Vehicle</th><th scope="col">Weight</th><th scope="col">Length</th><th scope="col">Off at</th><th scope="col">Stands</th></tr></thead>
+        <tbody>
+          <tr data-id="timber" data-kind="lorry" data-t="38" data-m="16.5" data-lane="1" data-port="Holm"><th scope="row">Timber lorry</th><td>38 t</td><td>16.5 m</td><td>Holm</td><td><select aria-label="Where Timber lorry stands"><option value="0">On the quay</option><option value="1" selected>Lane 1</option><option value="2">Lane 2</option><option value="3">Lane 3</option><option value="4">Lane 4</option></select></td></tr>
+          <tr data-id="milk" data-kind="tanker" data-t="31" data-m="14" data-lane="1" data-port="Rysvik"><th scope="row">Milk tanker</th><td>31 t</td><td>14 m</td><td>Rysvik</td><td><select aria-label="Where Milk tanker stands"><option value="0">On the quay</option><option value="1" selected>Lane 1</option><option value="2">Lane 2</option><option value="3">Lane 3</option><option value="4">Lane 4</option></select></td></tr>
+          <tr data-id="coach" data-kind="coach" data-t="17" data-m="12" data-lane="1" data-port="Rysvik"><th scope="row">School coach</th><td>17 t</td><td>12 m</td><td>Rysvik</td><td><select aria-label="Where School coach stands"><option value="0">On the quay</option><option value="1" selected>Lane 1</option><option value="2">Lane 2</option><option value="3">Lane 3</option><option value="4">Lane 4</option></select></td></tr>
+          <tr data-id="dairyvan" data-kind="van" data-t="3" data-m="6" data-lane="2" data-port="Rysvik"><th scope="row">Baker’s van</th><td>3 t</td><td>6 m</td><td>Rysvik</td><td><select aria-label="Where Baker’s van stands"><option value="0">On the quay</option><option value="1">Lane 1</option><option value="2" selected>Lane 2</option><option value="3">Lane 3</option><option value="4">Lane 4</option></select></td></tr>
+          <tr data-id="camper" data-kind="camper" data-t="4" data-m="7" data-lane="2" data-port="Holm"><th scope="row">Camper</th><td>4 t</td><td>7 m</td><td>Holm</td><td><select aria-label="Where Camper stands"><option value="0">On the quay</option><option value="1">Lane 1</option><option value="2" selected>Lane 2</option><option value="3">Lane 3</option><option value="4">Lane 4</option></select></td></tr>
+          <tr data-id="horse" data-kind="camper" data-t="6" data-m="8" data-lane="2" data-port="Rysvik"><th scope="row">Horsebox</th><td>6 t</td><td>8 m</td><td>Rysvik</td><td><select aria-label="Where Horsebox stands"><option value="0">On the quay</option><option value="1">Lane 1</option><option value="2" selected>Lane 2</option><option value="3">Lane 3</option><option value="4">Lane 4</option></select></td></tr>
+          <tr data-id="blue" data-kind="car" data-t="2" data-m="4.6" data-lane="2" data-port="Holm"><th scope="row">Family car</th><td>2 t</td><td>4.6 m</td><td>Holm</td><td><select aria-label="Where Family car stands"><option value="0">On the quay</option><option value="1">Lane 1</option><option value="2" selected>Lane 2</option><option value="3">Lane 3</option><option value="4">Lane 4</option></select></td></tr>
+          <tr data-id="hay" data-kind="lorry" data-t="19" data-m="14" data-lane="3" data-port="Holm"><th scope="row">Hay trailer</th><td>19 t</td><td>14 m</td><td>Holm</td><td><select aria-label="Where Hay trailer stands"><option value="0">On the quay</option><option value="1">Lane 1</option><option value="2">Lane 2</option><option value="3" selected>Lane 3</option><option value="4">Lane 4</option></select></td></tr>
+          <tr data-id="post" data-kind="van" data-t="4" data-m="6" data-lane="3" data-port="Rysvik"><th scope="row">Post van</th><td>4 t</td><td>6 m</td><td>Rysvik</td><td><select aria-label="Where Post van stands"><option value="0">On the quay</option><option value="1">Lane 1</option><option value="2">Lane 2</option><option value="3" selected>Lane 3</option><option value="4">Lane 4</option></select></td></tr>
+          <tr data-id="red" data-kind="car" data-t="2" data-m="4.6" data-lane="3" data-port="Rysvik"><th scope="row">Vet’s car</th><td>2 t</td><td>4.6 m</td><td>Rysvik</td><td><select aria-label="Where Vet’s car stands"><option value="0">On the quay</option><option value="1">Lane 1</option><option value="2">Lane 2</option><option value="3" selected>Lane 3</option><option value="4">Lane 4</option></select></td></tr>
+          <tr data-id="small" data-kind="car" data-t="1" data-m="4" data-lane="4" data-port="Holm"><th scope="row">Small car</th><td>1 t</td><td>4 m</td><td>Holm</td><td><select aria-label="Where Small car stands"><option value="0">On the quay</option><option value="1">Lane 1</option><option value="2">Lane 2</option><option value="3">Lane 3</option><option value="4" selected>Lane 4</option></select></td></tr>
+          <tr data-id="taxi" data-kind="car" data-t="2" data-m="4.8" data-lane="4" data-port="Rysvik"><th scope="row">Taxi</th><td>2 t</td><td>4.8 m</td><td>Rysvik</td><td><select aria-label="Where Taxi stands"><option value="0">On the quay</option><option value="1">Lane 1</option><option value="2">Lane 2</option><option value="3">Lane 3</option><option value="4" selected>Lane 4</option></select></td></tr>
+          <tr data-id="brick" data-kind="lorry" data-t="34" data-m="15" data-lane="0" data-port="Rysvik"><th scope="row">Brick lorry</th><td>34 t</td><td>15 m</td><td>Rysvik</td><td><select aria-label="Where Brick lorry stands"><option value="0" selected>On the quay</option><option value="1">Lane 1</option><option value="2">Lane 2</option><option value="3">Lane 3</option><option value="4">Lane 4</option></select></td></tr>
+          <tr data-id="plumber" data-kind="van" data-t="3" data-m="6" data-lane="0" data-port="Holm"><th scope="row">Plumber’s van</th><td>3 t</td><td>6 m</td><td>Holm</td><td><select aria-label="Where Plumber’s van stands"><option value="0" selected>On the quay</option><option value="1">Lane 1</option><option value="2">Lane 2</option><option value="3">Lane 3</option><option value="4">Lane 4</option></select></td></tr>
+          <tr data-id="old" data-kind="car" data-t="2" data-m="4.9" data-lane="0" data-port="Holm"><th scope="row">Old saloon</th><td>2 t</td><td>4.9 m</td><td>Holm</td><td><select aria-label="Where Old saloon stands"><option value="0" selected>On the quay</option><option value="1">Lane 1</option><option value="2">Lane 2</option><option value="3">Lane 3</option><option value="4">Lane 4</option></select></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+</main>
+<footer>
+  <p>No such ship sails, and her numbers are simplified: a drawing exercise, never a loading instruction.</p>
+  <p><a href="../../">Volume 2</a></p>
+</footer>
+</body>
+</html>

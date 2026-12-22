@@ -1,0 +1,6 @@
+:root {
+  color-scheme: dark;
+  --sea: #0a3a41; --swell: #11505a; --quay: #1c646c; --ink: #eef8ee; --soft: #a9d2cf; --hull: #eaf1e2; --plank: #c5d4c4; --under: #17333a;
+  --first: #ff8a3c; --last: #a9dcff; --boxed: #ff5b52; --good: #7be0a0; --gutter: clamp(1rem, 3.4vw, 3.5rem);
+  scrollbar-color: var(--soft) var(--sea); scrollbar-width: thin;
+}
