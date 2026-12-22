@@ -28,7 +28,7 @@
 <header class="top">
   <svg class="mark" viewBox="0 0 40 40" role="img" aria-label="Fable Street"><path d="M6 38V14L20 3l14 11v24z"/><rect class="lit" x="16" y="19" width="8" height="11" rx="4"/></svg>
   <p><b>Fable Street</b> the repairs desk</p>
-  <p class="when">Tuesday 22 December, 12:04</p>
+  <p class="when" id="clock">Tuesday 22 December, 12:04</p>
 </header>
 <main>
   <img class="cloud" src="house/cloud.webp" width="700" height="350" alt=""><img class="cloud is-far" src="house/cloud.webp" width="700" height="350" alt="">
@@ -36,7 +36,6 @@
     <h1 id="lead">Six repairs are waiting</h1>
     <p id="how">Worst first. Open a room to see what is wrong, then choose how to fix it.</p>
     <p class="undo" id="undo" role="status" hidden><span></span> <button type="button">Take it back</button></p>
-    <button type="button" id="again" class="again" hidden>Start the day again</button>
   </section>
   <div class="stage">
   <div class="scene">
@@ -89,6 +88,7 @@
   <section class="next" aria-labelledby="nh">
     <h2 id="nh">After that</h2>
     <ol id="next"><li>Flat 2D, no heating</li><li>The street door will not lock</li><li>Flat 3C, dark kitchen</li><li>Flat 4D, a pigeon</li><li>The stair light</li></ol>
+    <button type="button" id="again" class="again" hidden>Start the day again</button>
   </section>
 </main>
 <footer>

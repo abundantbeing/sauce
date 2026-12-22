@@ -81,7 +81,8 @@ function render() {
   document.body.classList.remove('is-settling');
   $('meta[name="theme-color"]').content = done ? '#2a1240' : '#ffb9c6';
   $('#lead').textContent = done ? 'Nobody is waiting' : `${COUNT[n]} ${n === 1 ? 'repair is' : 'repairs are'} waiting`;
-  $('#how').textContent = done ? `${log.length} settled since noon, and every light is on because somebody is home.` : 'Worst first. Open a room to see what is wrong, then choose how to fix it.';
+  $('#how').textContent = done ? `${COUNT[log.length]} settled since noon, and every light is on because somebody is home.` : 'Worst first. Open a room to see what is wrong, then choose how to fix it.';
+  $('#clock').textContent = `Tuesday 22 December, ${done ? '17:20' : '12:04'}`;
   $('#open').hidden = done;
   $('#again').hidden = !done;
   $('#news').hidden = !(open && open !== lift && queue.includes(lift));
