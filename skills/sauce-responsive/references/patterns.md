@@ -28,6 +28,30 @@ A ticket with a barcode, a card with an icon column, a label with a price: the f
 }
 ```
 
+## Labels and values that stay whole
+
+The row gives way, never the words in it. A price inside a sentence is held together where it is written.
+
+```css
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.actions > * { white-space: nowrap; }
+.price, time { white-space: nowrap; }
+```
+```html
+<p>One bag is €&nbsp;13,50, ready from 6:30&nbsp;pm.</p>
+```
+
+## Words over a picture
+
+The veil lies behind the words only, in the darkest tone taken from the picture itself, so it reads as the picture's own shade. The sweep says how strong it has to be.
+
+```css
+.hero { position: relative; isolation: isolate; --shade: #14181f; }
+.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; z-index: -2; }
+.hero::before { content: ""; position: absolute; inset: 0 40% 0 0; z-index: -1; background: linear-gradient(90deg, var(--shade), transparent); opacity: .45; }
+@media (max-width: 759px) { .hero > img { object-position: 60% 20%; } .hero::before { inset: 45% 0 0; background: linear-gradient(0deg, var(--shade), transparent); } }
+```
+
 ## A big headline in a column
 
 A headline sized with a large `vw` part grows faster than a `fr` column. Cap it by the column, not the screen, and never clip it.

@@ -1,85 +1,58 @@
 ---
 name: sauce-responsive
-description: Use when building or checking any web page for phones, tablets and desktops - layout breakpoints, fluid type, touch targets, images that shift or look soft, horizontal scroll, mobile navigation space, landscape phones, zoom, and every theme the site ships at every width. Also use before calling any page done, and when something "looks off on mobile", overflows sideways, jumps while loading, or only works with a mouse.
+description: Use when building or checking any web page for phones, tablets and desktops - breakpoints, fluid type, touch targets, images that shift or look soft, sideways scroll, words that break or get cut, text over photographs, landscape phones, zoom and larger text, in every theme the site ships. Also use before calling any page done, and when something "looks off on mobile", overflows, jumps while loading, or only works with a mouse.
 ---
 
 # Sauce responsive
 
-A page is done when it works at every width from 320 to 2560 pixels, by touch and by mouse, in each theme it ships, upright and on its side, zoomed to 200%, and while loading. The phone is not a squeezed desktop: it gets its own composition, designed on purpose.
+A page is done when it holds at every width from 320 to 2560, by touch and by mouse, in each theme it ships, upright and on its side, with larger text, and while it loads. The phone is not a squeezed desktop: it gets its own composition.
 
-## Check it, do not hope
+## In order
 
-```bash
-node scripts/sweep.mjs http://localhost:3000/ --journey            # 1440 1024 768 390 360 320, light and dark; a one-theme site passes --themes light (or dark)
-node scripts/sweep.mjs http://localhost:3000/ --widths 1440,390 --full
-node scripts/sweep.mjs http://localhost:3000/ --widths 390 --short --landscape   # the awkward phones, and a short laptop
-```
+1. **Compose three pages, not one.** Phone, tablet and desktop each get a layout on purpose, in the same component, with a reason for the phone's order: what a phone visitor needs first. `references/sizes.md` has the table and the method.
+2. **Build it to the limits below.** `references/rules.md` has each rule with its reason; `references/patterns.md` has the CSS that survives.
+3. **Check while you build.** `node scripts/sweep.mjs <url> --quick` steps a page through 24 widths in about a minute, sets the browser's text to 20px and 24px on a phone, and gives each break as a range, an element and a fix ready to paste.
+4. **Check before you say done.** `node scripts/sweep.mjs <url> --all` adds the full audit and screenshots at seven widths, short and sideways phones, and resizing in place (light and dark; a one-theme site passes `--themes light`). Fix every FAIL. A WARN is wrong until you can defend it in one sentence. `references/audit.md` says how each check decides.
+5. **Look.** Open the screenshots at 1440 and 390, every screen down the page, and walk `references/checklist.md`. The audit measures; it does not judge.
 
-`sweep.mjs` drives headless Chrome (Node 22+, nothing to install), runs `scripts/audit.js` at every width and theme, saves screenshots and writes `report.md`. `--journey` loads narrow and widens, and the reverse, which catches layout measured once at load. Inside any browser tool, inject `audit.js` and call `await sauceAudit({ log: true })`.
+Both need Node 22 and a Chrome, nothing else (`--help` for the rest). Inside any browser tool, inject `scripts/audit.js` and call `await sauceAudit({ log: true })`.
 
-Fix every FAIL. Treat every WARN as wrong unless you can defend it in one sentence. Then **look at the screenshots** at 1440 and 390 in each theme the site ships: the audit measures, it does not judge.
+## The limits
 
-## The rules
+| | |
+|---|---|
+| Sideways scroll | none from 320 up, not for one frame, and never hidden with `overflow-x` on `html` or `body` |
+| Text | 16px body on a phone, 13px for anything read, 12px for a small label, 16px in form fields |
+| Headlines | two lines on a desktop, three on a phone, no split word, no lonely last word |
+| Measure | 45 to 75 characters |
+| Labels, names, prices | whole, on one line, at every width and with larger text |
+| Contrast | 3 to 1 for large type, 4.5 for text, read against the real pixels when a picture is behind it |
+| Targets | 44x44, 8px apart; grow the padding, not the drawing |
+| Phone bar | the mark, the menu button, one small action at most; every desktop link still in reach |
+| Fixed bars | 15% of a phone's height together |
+| First screen | `100svh`: full on a desktop, whole on a phone from 375x667 up |
+| Images | width, height and `sizes` on each; layout shift under 0.1 |
+| Breakpoints | where the design breaks; 480, 760, 1080 and 1440 suit most pages |
 
-1. **No sideways scroll, ever.** The page is never wider than the screen at any width from 320 up. Fix the element that overflows (the audit names it); never hide the symptom with `overflow-x: hidden` on `html` or `body`, which also breaks `position: sticky`. Usual causes: a flex or grid child without `min-width: 0`, a long word or URL without `overflow-wrap: anywhere`, a fixed width, a `100vw` element next to a scrollbar, a transform that pushes something out.
-2. **Every image reserves its space.** `width` and `height` attributes on every `<img>` (the files' real pixel sizes; `sauce_art.py` writes them to `dimensions.json`), or `aspect-ratio` on a wrapper that crops. Nothing shifts while loading: layout shift stays under 0.1.
-3. **Images are sharp and light.** `srcset` with real widths and a `sizes` that matches the layout; the first screen's lead image `loading="eager" fetchpriority="high"`, the rest lazy; art processed to WebP. A phone never downloads the desktop hero video.
-4. **Type is fluid and readable.** Sizes from `clamp()` scales (every Sauce style has one); body text at least 16px on phones; 45 to 75 characters a line; headlines two lines on desktop and at most three on a phone (cut words before shrinking type); `text-wrap: balance` on headings, `pretty` on paragraphs.
-5. **Measure type only after its font has loaded.** Anything sized from text (a masthead fitted to the width, a marquee, a split-line reveal) waits for `document.fonts.load()` and re-measures on resize, or it pops in small and jumps.
-6. **Thumb-sized targets.** Every control at least 44x44 CSS px on touch screens (24 is the legal minimum, 44 is ours), at least 8px apart. Inline links in running text are exempt; grow the hit area with padding, not the drawing.
-7. **Touch first, hover as a bonus.** Nothing is reachable only by hover. Hover effects live in `@media (hover: hover) and (pointer: fine)`. Menus open on tap and close on Escape, outside tap and link choice.
-8. **Form fields at 16px or larger** (iOS zooms the page otherwise), with the right `type`, `inputmode` and `autocomplete`, visible labels, and errors next to the field.
-9. **Viewport units that do not jump.** `100svh` for a full first screen (stable while the address bar moves), `100dvh` only for things that must track the visible area (a modal), never bare `100vh` on phones. `viewport-fit=cover` plus `env(safe-area-inset-*)` padding for anything fixed to an edge. The hero fills the first screen on a desktop and fits whole in it on a phone, from 375x667 up; the sweep fails `hero-height` either way (`sauce/references/hero.md`).
-10. **Fixed chrome stays small.** Bars fixed to the top or bottom take at most about 15% of a phone screen together; hide-on-scroll for headers that are taller.
-11. **Zoom and reflow.** Never block zoom (`user-scalable=no` or `maximum-scale=1`). At 200% zoom (320 CSS px) everything still reads in one column.
-12. **Each theme the site ships, at both widths.** If there is a dark theme it is checked at 390 too: art twins, borders, focus rings, and the 3D stage.
-13. **Landscape phones** (844x390): the first screen still shows the title and the action; full-height heroes become `min-height` with content-driven height.
-14. **Reduced motion at every width.** Layout must not depend on an animation having run: content hidden for a reveal is shown when motion is reduced or the script fails.
-15. **Letters are never sliced.** Display type set tighter than its font (line-height under 1) hangs out of its line box, so any box that clips it (a masked headline reveal, an `overflow: hidden` wrapper, a fixed-height hero) must be taller than the letters, not just the line. Give the clipping box padding below, cancelled by a negative margin. The audit measures the real glyph outlines and fails with `ink-clipped`; add `data-bleed` only for a bleed that is deliberate. The same goes for the sides: a fluid headline (`clamp()` with a large `vw` part) in a column that does not grow as fast is wider than its column on a big screen, and an `overflow: clip` on it cuts the last letter. Check 1920 as well as 1440. Then zoom into the screenshot: a layout can look right and still be missing the bottom of every E.
-16. **Wrapped lines never touch.** A line-height chosen for one line (capitals at .8) is too tight the moment the text wraps on a phone, and the lines run into each other. Large type that can wrap needs a line-height of about .9 or more, or a layout where each line is its own block. The audit compares the letter outlines of stacked lines and fails with `ink-overlap`; check it at 320, 360 and 390, because the headline that fits on one line at 1440 is the one that wraps at 390.
-17. **Short phones too.** A 375x667 screen (the iPhone SE, and any phone with its keyboard or browser bars out) is 180px shorter than the usual test phone. Menus, docked bars, bottom sheets and dialogs fit it without hiding their last item or action: size art in them with `svh` and step it down under `@media (max-height: 700px)`, and let a sheet's body scroll inside it with its action pinned. `sweep.mjs --short` adds the size. Laptops are short too: 1440x720 and 1280x720 are common, and a first screen sized only by width loses its foot there. A composed screen scales as one from its height (`sauce/references/hero.md`, section 5b); `--short` adds 1440x720 as well.
-18. **Words stay inside their frame.** Text inside a drawn box (a ticket, a label, a barcode panel, a button) wraps or shrinks before it reaches the border. A grid or flex item that holds an address, a code or a long word gets `min-width: 0` and `overflow-wrap: anywhere`; a box with a fixed part beside the text (a barcode, an icon column) stacks the two through a container query once the text has less room than its longest word. The audit fails with `text-spill`, at the width where it happens, so sweep the widths between your breakpoints too (`--widths 1100,960,880`).
-19. **Nothing sits over the navigation.** A fixed tag, badge, scrollbar label or floating button never covers a nav control, at rest or while the pointer is on the right edge. The audit fails with `over-nav`; the sweep hovers the right edge to catch the ones that only show then. A floating readout names what it counts, or stays hidden until it can: a bare "0%" reads as a debug line, and the audit fails it with `bare-readout`. The scroll rail never sits on content either: words that come within 4px of it fail with `under-rail`, at every width.
-20. **The page ends where its last element ends.** Nothing is drawn or moved below the footer: an entrance waiting at the end of the page fades in place instead of rising, and nothing transformed hangs past the end. The audit fails with `past-end`, and the sweep scrolls to the end, waits, and fails with `end-snap` when the page shrinks back under the visitor's thumb. The page does not bounce at either end on any screen (`html { overscroll-behavior-y: none }`, in base.css), so it cannot run past the footer on a trackpad or a phone, or carry the wheel into the page that embeds it; the audit warns with `bounce`.
-21. **The header reads over everything.** A header that floats over the page keeps its links at least 3 to 1 against whatever passes under it, at every scroll position: either it has its own ground, or it changes ink with the ground under it (`autoContrast` in `sauce-nav-footer`, with `data-ground` on photographs and films). The audit scrolls the page and fails with `nav-contrast`.
+## What no checker sees
 
-22. **Headings break between words.** A heading that fits on a phone only by splitting a word across two lines is too big for the phone: step its size down at that width or cut words. The audit fails with `word-split`.
-23. **Drawings lay out from the screen they are on.** Labels, plates and marks drawn around a hero title or on a canvas are placed from the column and its gutter at every width, never from a fixed inset tuned at 1440. A title with marks around it keeps a ring of clearance inside its box (24px on phones, 40px on tablets) and is fitted to what is left. The sweep records what each canvas draws and fails with `mark-off-screen` when a label runs off the side.
-24. **Sticky things follow the header.** A header that hides on scroll moves everything stuck under it: sticky bars use `top: var(--nav-now)` (or `data-stick`) from `sauce-nav-footer`, never the header's height as a number, so no gap opens above them when the header leaves. The audit fails with `sticky-gap`.
-25. **The phone gets its own scroll line.** On touch screens and below 760px the page never shows the system scrollbar and never a shrunk desktop rail: it shows the style's phone form, a slim line 16px across at most, from `sauce-scrollbar`. A drawn thumb (a bean, a knob, a marker) sits on the centre of the line it rides and turns about its own middle. The audit fails with `phone-scrollbar` and `thumb-centre`.
-26. **A phone bar holds the mark and the menu.** One small action may join them (a bag count, a search icon). Anything larger, a hanging price tag or a buy card, moves to a dock at the bottom in thumb reach, which steps aside over the hero, the footer and any moment drawn near the bottom of the screen. The audit fails with `phone-bar`.
-27. **Moving pieces stay in their section.** Something that moves on scroll (a lid, a card, a drawing that slides) never makes the page wider, not even for one frame. Keep it inside its section's box at every size and give the section `overflow-x: clip` as a guard. The sweep scrolls the page and fails with `scroll-wide`.
-28. **A moment starts when it suits it.** There is no one rule: it depends on what the moment is. A one-off that tells a story (a reveal, a scroll-driven lid, a sequence with a point) starts once the whole object, with the room its motion needs, is on screen below the bar, and it ends before the object reaches the bar; drive it from the object's own box, not the section's top, because the object sits in a different place at each size. A component that loops (a live window in a card, a ticker, a dial that keeps running) plays as soon as it shows and keeps playing while it is on screen, so nobody waits for it. Choose per moment, and say it in the markup (`data-start`: `view`, `enter` or `load`). Containers obey their physics: a lid comes off and clears the stream before anything falls, pieces fall into the open mouth and vanish inside it, the lid goes back after the last piece, and nothing ever passes through or over a lid. Mark such a moment `data-pour`, with `data-pour-lid`, `data-pour-mouth` and `data-pour-item` inside it, and the sweep checks each 12px of scroll and fails with `pour`.
-
-## Each size is its own design
-
-Design the phone, the tablet and the desktop each on purpose, then check each. A shrunk desktop fails even when nothing overflows.
-
-| | Phone (to 759px) | Tablet (760 to 1079px) | Desktop (1080px up) |
-|---|---|---|---|
-| Navigation | mark and menu button, the menu an animated sheet; buy actions in a bottom dock | mark, menu, at most one small action | the full bar or the style's own pattern |
-| Scrollbar | the style's slim phone line, 16px across at most, appears while scrolling | the phone line on touch, the rail with a fine pointer | the style's full rail |
-| Sticky | only a slim bar (a clock, a tab strip), under `--nav-now`; tall sticky panels become plain blocks | sticky side panels only if the column beside them is at least 60% of the width | sticky side panels and pinned art |
-| Hero title | fitted to the width minus its ring of clearance, two lines at most, no split words | fitted with a 40px ring | the style's full scale |
-| Decoration | larger on screen, fewer pieces, all inside the column | inside the page with the gutter | may cross columns, never the page edge |
-| Scroll motion | triggered from the object's own box; shorter runs, since a phone scrolls faster | as the phone | as designed, still from the object's box |
-| Measure | 30 to 40 characters for display text, 16px body | 45 to 65 characters | 45 to 75 characters |
-
-## Layout method
-
-- Intrinsic first: `grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr))`, `clamp()` spacing, `min()` widths. Breakpoints come from the content, where the design breaks, not from device lists.
-- Defaults that fit most Sauce pages: 480 (phones), 760 (large phones, small tablets), 1080 (tablets, small laptops), 1440 (desktop). Components that live in several places use container queries (`container-type: inline-size`).
-- Declare the phone version of every multi-column section in the same component, with a reason for its order: what a phone visitor needs first.
-- Compose the phone on purpose: the hero's art may move above the headline, a table becomes a list of definition pairs, a side rail becomes a top strip, a hover preview becomes a tap. Nothing important is hidden on phones.
+- **The phone's own idea.** Nothing overflows and it is still a shrunk desktop: columns stacked in source order, the art a thumbnail, the action three screens down. Recompose it: art above the name, a table as pairs, a side rail as a strip, a hover preview as a tap.
+- **What went missing.** Nothing important is hidden on a phone, and nothing is reachable only by hover.
+- **The thumb.** The main action sits where a thumb rests, and a dock steps aside for the hero, the footer and any moment near the bottom.
+- **The break in the phrase.** Headlines break where a reader would breathe, at each size. Cut words before you shrink type.
+- **The crop.** A picture keeps its subject at every width: a phone gets its own crop or its own file, never the middle of the wide one.
+- **When a moment starts.** A one-off waits until the whole object is on screen; a loop plays whenever it shows. Objects keep their physics at every size.
+- **Tablet, on its side.** A 1024 layout read at arm's length by touch: no hover, no 13px table, no two-column form squeezed beside a picture.
+- **The family.** `--all` warns when the first screen is laid out like your last builds (`look-alike`). Change the plan, not the paint, or waive it for a series.
 
 ## Files
 
-| File | What it is |
+| File | Read it for |
 |---|---|
-| `scripts/audit.js` | The in-page audit (how each check decides: `references/audit.md`): overflow culprits, tap targets (with the WCAG spacing exception), image space, ratio, sharpness and alt, text size and measure, iOS input zoom, heading lines, clipped text (including letters sliced by a tight box on any side: `ink-clipped`), words past their frame (`text-spill`), chrome over the nav (`over-nav`), words that reach the scroll rail (`under-rail`), header links too faint over what scrolls under them (`nav-contrast`; pass `{ navContrast: false }` to skip the scroll), anything below the page's end (`past-end`), a page that bounces past its ends (`bounce`), a floating number with nothing it names (`bare-readout`), a hero subject that is small or in a corner (`hero-framing`, wide screens; mark the subject `data-hero-subject` when it is not the largest picture), a hero subject in front of the name (`mark-covered`), a loupe or hover zoom over too small a source (`zoom-res`, on anything marked `data-zoom="<factor>"`), text selection that covers tight lines or vanishes into its section (`selection-overlap`, `selection-ground`), headings split inside a word (`word-split`), canvas labels off the screen (`mark-off-screen`), sticky bars left behind by a hidden header (`sticky-gap`), the system scrollbar or a wide rail on a phone (`phone-scrollbar`), a thumb off its line (`thumb-centre`), a crowded phone bar (`phone-bar`), text whose face never loaded (`font-fallback`), fixed chrome, viewport meta, layout shift |
-| `scripts/sweep.mjs` | Headless Chrome over the DevTools protocol: every width and theme, journeys, landscape, reduced motion, screenshots, `report.md`; while it scrolls it fails a page that grows sideways (`scroll-wide`) and a `data-pour` moment that runs early, through its lid or past its mouth (`pour`); every run also fails a script that throws (`page-error`) or a file that does not load (`request-failed`), and warns on an error in the console (`console-error`) |
-| `scripts/marks.js` | Loaded into every page the sweep opens: records the labels each canvas draws, for `mark-off-screen` |
-| `references/patterns.md` | Tested CSS for the cases that break most: overflow fixes, fluid scales, tables on phones, safe areas, sticky and fixed bars, hit areas, images |
-| `references/checklist.md` | The pre-ship checklist, in order |
+| `references/sizes.md` | What the menu, scrollbar, sticky parts, title and motion do at each size, and the layout method |
+| `references/rules.md` | Every rule with its reason |
+| `references/patterns.md` | Tested CSS for what breaks most |
+| `references/audit.md` | A rule name in a report: what it measured and how to mark an exception |
+| `references/checklist.md` | The last walk before shipping |
 
-Navigation and footers on phones: the `sauce-nav-footer` skill.
+Headers, phone menus and footers: `sauce-nav-footer`. The phone's scroll line: `sauce-scrollbar`.
