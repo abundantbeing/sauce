@@ -76,7 +76,7 @@ function draw() {
     el('line', tall ? { class: 'grid', x1: clocks, x2: W, y1: y, y2: y } : { class: 'grid', x1: x, x2: x, y1: head, y2: H - foot });
     el('text', tall ? { class: 'hour', x: 0, y: y + 4 } : { class: 'hour', x, y: H - 4, 'text-anchor': 'middle' }, map, `${h}:00`);
   }
-  const [nx, ny] = xy(now, 0), marks = [];
+  const [nx, ny] = xy(now, 0), marks = [], rings = [], bikes = [];
   el('line', tall ? { class: 'now', x1: clocks, x2: W, y1: ny, y2: ny } : { class: 'now', x1: nx, x2: nx, y1: head, y2: H - foot });
   riders.forEach((rider, r) => {
     const colour = `var(--${rider.id})`, legs = plan(rider), path = [];
@@ -94,6 +94,7 @@ function draw() {
     for (const [m, place] of rider.done) if (m >= from) { const [cx, cy] = xy(m, place, r); el('circle', { cx, cy, r: 3.4, fill: 'var(--ground)' }); }
     legs.forEach((leg) => {
       const [cx, cy] = xy(leg.arrive, leg.stop.at, r), late = leg.late && !told.has(leg.stop.id);
+      rings.push([cx, cy]);
       if (late) {
         const [bx, by] = xy(leg.stop.by, leg.stop.at, r);
         el('path', { class: 'promise', d: tall ? `M${bx - 11} ${by}h22M${bx} ${by}V${cy - 9}` : `M${bx} ${by - 11}v22M${bx} ${by}H${cx - 9}` });
@@ -106,14 +107,25 @@ function draw() {
       g.addEventListener('click', choose);
       g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(); } });
     });
-    const [bx, by] = xy(...here, r), bike = el('g', { class: `bike is-${rider.id}` });
-    el('circle', { cx: bx, cy: by, r: 14, fill: colour }, bike);
-    el('text', { x: bx, y: by + 1.5 }, bike, rider.name[0]);
+    bikes.push({ rider, colour, spot: xy(...here, r) });
   });
+  const along = tall ? 0 : 1, end = (tall ? W : H - foot) - 15;
+  bikes.sort((a, b) => a.spot[along] - b.spot[along]);
+  bikes.forEach(({ spot }, i) => { if (i) spot[along] = Math.max(spot[along], bikes[i - 1].spot[along] + 30); });
+  bikes.reduceRight((limit, { spot }) => (spot[along] = Math.min(spot[along], limit)) - 30, end);
+  for (const { rider, colour, spot: [cx, cy] } of bikes) {
+    const bike = el('g', { class: `bike is-${rider.id}` });
+    el('circle', { cx, cy, r: 14, fill: colour }, bike);
+    el('text', { x: cx, y: cy + 1.5 }, bike, rider.name[0]);
+  }
   for (const { cx, cy, words } of marks) {
-    const x = tall ? Math.min(cx, W - 92) : cx, y = tall ? cy + 27 : cy - 18;
-    el('rect', { class: 'missback', x: x - (tall ? 8 : 40), y: y - 14, width: 84, height: 19, rx: 3 });
-    el('text', { class: 'miss', x: tall ? x : x, y, 'text-anchor': tall ? 'start' : 'middle' }, map, words);
+    const above = [cx - 42, cy - 33], below = [cx - 42, cy + 13], left = [cx - 98, cy - 9.5], right = [cx + 14, cy - 9.5];
+    const places = tall ? [left, right, below, above] : [above, below, right, left];
+    const clear = ([x, y]) => x >= Math.max(names, clocks) && x + 84 <= W && y >= head && y + 19 <= H - foot
+      && rings.every(([rx, ry]) => (rx === cx && ry === cy) || rx + 10 < x || rx - 10 > x + 84 || ry + 10 < y || ry - 10 > y + 19);
+    const [x, y] = places.find(clear) || places[0];
+    el('rect', { class: 'missback', x, y, width: 84, height: 19, rx: 3 });
+    el('text', { class: 'miss', x: x + 42, y: y + 14, 'text-anchor': 'middle' }, map, words);
   }
 }
 
