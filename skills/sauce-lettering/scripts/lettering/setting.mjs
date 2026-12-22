@@ -78,9 +78,9 @@ const RIGHT_STEM = /[HIMNUJdhmnuail]/, LEFT_STEM = /[BDEFHIKLMNPRUbhkmnpril]/;
 
 export function setLine(text, p, { track = 1, moves = [], extra = {} } = {}) {
   const lean = Math.tan((p.slant * Math.PI) / 180), chars = [...text], placed = [];
-  let x = 0, before = null, word = 0;
+  let x = 0, before = null;
   chars.forEach((ch, i) => {
-    if (/\s/.test(ch)) { x += p.H * lerp(0.24, 0.32, clamp(p.width - 0.8, 0, 1)) + (before ? 0 : 0); before = null; word = 1; return; }
+    if (/\s/.test(ch)) { x += p.H * lerp(0.26, 0.5, clamp((p.width - 0.8) / 0.9, 0, 1)); before = null; return; }
     let g = glyph(ch, p);
     for (const move of moves) {
       if (move.index !== i) continue;
@@ -89,7 +89,6 @@ export function setLine(text, p, { track = 1, moves = [], extra = {} } = {}) {
     }
     const edge = profile(g, p), touch = moves.some((m) => m.touch === i);
     if (before) x += gapBetween(before.edge, edge, p, track, touch && (RIGHT_STEM.test(before.ch) && LEFT_STEM.test(ch) ? g.w : g.w * 0.3)) + (extra[i] || 0);
-    else if (word) x += 0;
     placed.push({ ...g, index: i, x, edge });
     before = { edge, ch };
     x += g.W;
