@@ -50,7 +50,6 @@ at 1024px and below it gets a finger (pointer: coarse, hover: none).
 Exit code 1 when any FAIL is found.`;
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const INK_STOPS = 8;
 const HEIGHTS = { 1920: 1080, 1440: 900, 1280: 800, 1024: 768, 834: 1112, 768: 1024, 430: 932, 414: 896, 390: 844, 375: 812, 360: 780, 320: 640 };
 
 function args() {
@@ -299,17 +298,17 @@ async function main() {
 
   const picture = async () => decode(Buffer.from((await cdp.send('Page.captureScreenshot', { format: 'png' }, s)).data, 'base64'));
 
-  async function overPictures(report) {
+  async function overPictures(report, stops) {
     await evaluate(inkSrc);
     const worst = new Map();
-    for (const y of await evaluate(`__sauceInk.stops(${INK_STOPS})`) || []) {
+    for (const y of await evaluate(`__sauceInk.stops(${stops})`) || []) {
       const texts = await evaluate(`__sauceInk.hold(${y})`) || [];
       try {
         if (!texts.length) continue;
         const shown = await picture();
         await evaluate("__sauceInk.paint('transparent')");
         const hidden = await picture();
-        const scale = hidden.width / report.width;
+        const scale = hidden.width / await evaluate('window.visualViewport ? visualViewport.width : innerWidth');
         const marker = pickMarker(hidden, texts.flatMap(t => t.rects), scale);
         await evaluate(`__sauceInk.paint('rgb(${marker.join(', ')})')`);
         const shots = { shown, hidden, marked: await picture(), marker };
@@ -421,7 +420,7 @@ async function main() {
       await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: Math.round(w / 2), y: Math.round(h / 2) }, s);
       const name = `${w}x${h}-${theme}`;
       const shots = await shoot(name);
-      await overPictures(report);
+      await overPictures(report, w === 1440 || w === 390 ? 8 : 4);
       report.summary = report.summary.replace(/\d+ FAIL/, `${report.fails.length} FAIL`).replace(/\d+ WARN/, `${report.warns.length} WARN`);
       runs.push({ name, report, shots });
       console.log(`${report.fails.length ? 'FAIL' : 'ok  '} ${report.summary}${tally(report.fails)}`);

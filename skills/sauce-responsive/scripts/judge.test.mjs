@@ -16,6 +16,8 @@ const rows = (...given) => judge.rows(set(...given));
 
 test('words are read back into the lines they were set on, tight leading included', () => {
   assert.deepEqual(rows(['Start a free', 'month']).map((r) => r.words.map((w) => w.text).join(' ')), ['Start a free', 'month']);
+  const mirrored = set(['one two three', 'four']).map((w) => ({ ...w, left: 200 - w.right, right: 200 - w.left }));
+  assert.deepEqual(judge.rows(mirrored).map((r) => r.words.length), [3, 1], 'a script that runs from right to left reads the same');
   const tight = set(['SIX SEATS', 'SET HOURS']).map((w) => (w.top ? { ...w, top: 15, bottom: 39 } : w));
   assert.equal(judge.rows(tight).length, 2);
 });

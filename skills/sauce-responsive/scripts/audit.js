@@ -58,8 +58,8 @@
       for (const w of words) {
         const row = rows[rows.length - 1];
         const shared = row ? Math.min(row.bottom, w.bottom) - Math.max(row.top, w.top) : 0;
-        const beside = row && !w.forced && w.left >= row.right - 2 && shared > Math.min(row.bottom - row.top, w.bottom - w.top) * 0.5;
-        if (beside) { row.words.push(w); row.right = Math.max(row.right, w.right); row.top = Math.min(row.top, w.top); row.bottom = Math.max(row.bottom, w.bottom); }
+        const beside = row && !w.forced && (w.left >= row.right - 2 || w.right <= row.left + 2) && shared > Math.min(row.bottom - row.top, w.bottom - w.top) * 0.5;
+        if (beside) { row.words.push(w); row.left = Math.min(row.left, w.left); row.right = Math.max(row.right, w.right); row.top = Math.min(row.top, w.top); row.bottom = Math.max(row.bottom, w.bottom); }
         else rows.push({ words: [w], left: w.left, right: w.right, top: w.top, bottom: w.bottom, forced: Boolean(w.forced) });
       }
       return rows;
