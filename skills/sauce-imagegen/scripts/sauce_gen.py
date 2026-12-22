@@ -3,12 +3,12 @@
 OpenAI, Gemini, Replicate or fal key (providers.py). With none, it writes the prompts for the
 agent's own image tool and says what to do instead.
 
-  python sauce_gen.py run MANIFEST.json [--jobs 2] [--only a,b] [--force] [--dry-run]
-  python sauce_gen.py one NAME --subject "..." [--kind spot] [--aspect square]
+  python3 sauce_gen.py run MANIFEST.json [--jobs 2] [--only a,b] [--force] [--dry-run]
+  python3 sauce_gen.py one NAME --subject "..." [--kind spot] [--aspect square]
                           [--style riso-broadsheet] [--ref shot.png] [--out art/_source]
-  python sauce_gen.py check            # which providers are set up, and which one runs
+  python3 sauce_gen.py check            # which providers are set up, and which one runs
   --provider auto|codex|openai|gemini|replicate|fal|prompt   (or SAUCE_IMAGE_PROVIDER)
-  python sauce_gen.py styles           # list the styles the generator can find
+  python3 sauce_gen.py styles           # list the styles the generator can find
 
 Why it works this way (each point fixed a real failure):
   - Codex never saves anything. Its sandbox refuses to copy out of
@@ -140,7 +140,7 @@ def find_style(style, base):
         if c.is_dir() and (c / 'art-style.txt').exists():
             read = lambda n: (c / n).read_text(encoding='utf-8').strip() if (c / n).exists() else ''
             return read('art-style.txt'), read('comp-style.txt'), c
-    sys.exit(f'style "{style}" not found. Run: python sauce_gen.py styles')
+    sys.exit(f'style "{style}" not found. Run: python3 sauce_gen.py styles')
 
 
 def run_codex(prompt, refs, log_path):

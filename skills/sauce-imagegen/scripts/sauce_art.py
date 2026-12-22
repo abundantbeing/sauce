@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Prepare generated images for the web: real transparency, dark twins, sizes, dimensions.
 
-  python sauce_art.py print  SRC... --out DIR [--paper auto|#hex] [--dark FILTER|same|none] [--widths 800,1600]
-  python sauce_art.py cutout SRC... --out DIR [--bg auto|#hex] [--dark FILTER|same|none] [--trim] [--pad 24]
-  python sauce_art.py photo  SRC... --out DIR [--widths 800,1600] [--quality 80] [--ground #hex]
-  python sauce_art.py share  SRC... --out DIR [--size 1200x630] [--focus 0.5,0.5]
-  python sauce_art.py cells  SRC... --out DIR --grid 2x2 [--paper auto|#hex] [--search .12]
-  python sauce_art.py check  DIR
+  python3 sauce_art.py print  SRC... --out DIR [--paper auto|#hex] [--dark FILTER|same|none] [--widths 800,1600]
+  python3 sauce_art.py cutout SRC... --out DIR [--bg auto|#hex] [--dark FILTER|same|none] [--trim] [--pad 24]
+  python3 sauce_art.py photo  SRC... --out DIR [--widths 800,1600] [--quality 80] [--ground #hex]
+  python3 sauce_art.py share  SRC... --out DIR [--size 1200x630] [--focus 0.5,0.5]
+  python3 sauce_art.py cells  SRC... --out DIR --grid 2x2 [--paper auto|#hex] [--search .12]
+  python3 sauce_art.py check  DIR
 
 print   Art printed on a paper colour (riso plates, engravings, any illustration on a ground).
         The paper is taken out of the file with "colour to alpha", so the art sits on the page's

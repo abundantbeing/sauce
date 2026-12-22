@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Contact sheets for reviewing generated images.
 
-  python sheet.py DIR [DIR...] --png sheet.png [--light #ECE7F1] [--dark #140530] [--cell 360]
-  python sheet.py DIR --html review.html [--light ...] [--dark ...] [--group]
+  python3 sheet.py DIR [DIR...] --png sheet.png [--light #ECE7F1] [--dark #140530] [--cell 360]
+  python3 sheet.py DIR --html review.html [--light ...] [--dark ...] [--group]
 
 --png   One image you (or an agent's Read tool) can look at. Each image is laid on the light
         stock, and its -dark twin (or the same image, if there is none) on the dark stock, so a

@@ -15,13 +15,13 @@ The generator runs a manifest through whichever image provider is set up (below)
 ## Quick start
 
 ```bash
-python scripts/sauce_gen.py check                          # which provider is set up and will run
-python scripts/sauce_gen.py styles                         # style ids it can find (sauce-styles)
-python scripts/sauce_gen.py run art.json --dry-run         # read the prompts first
-python scripts/sauce_gen.py run art.json --jobs 3          # generate (about a minute per image)
-python scripts/sauce_art.py print art/_source/hero.png --out art --paper "#ECE7F1"
-python scripts/sheet.py art --png art/_sheet.png --light "#ECE7F1" --dark "#140530"
-python scripts/sauce_art.py check art
+python3 scripts/sauce_gen.py check                          # which provider is set up and will run
+python3 scripts/sauce_gen.py styles                         # style ids it can find (sauce-styles)
+python3 scripts/sauce_gen.py run art.json --dry-run         # read the prompts first
+python3 scripts/sauce_gen.py run art.json --jobs 3          # generate (about a minute per image)
+python3 scripts/sauce_art.py print art/_source/hero.png --out art --paper "#ECE7F1"
+python3 scripts/sheet.py art --png art/_sheet.png --light "#ECE7F1" --dark "#140530"
+python3 scripts/sauce_art.py check art
 ```
 
 Manifest (paths relative to the manifest):

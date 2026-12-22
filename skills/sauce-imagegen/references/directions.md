@@ -21,9 +21,9 @@ Three portrait illustrations labelled "concepts" are not three directions. They 
 3. **Attach what exists.** A screenshot of the current site (`refs`) keeps a redesign honest about content and brand assets. The client's logo or product photo goes in `refs` too, with a `ref_note` that says how to use it ("place this exact logo in the navigation").
 4. **Generate, then review.**
    ```bash
-   python scripts/sauce_gen.py run directions.json --jobs 3
-   python scripts/sauce_art.py photo directions/_source/*.png --out directions --widths 800
-   python scripts/sheet.py directions --html directions/review.html --group
+   python3 scripts/sauce_gen.py run directions.json --jobs 3
+   python3 scripts/sauce_art.py photo directions/_source/*.png --out directions --widths 800
+   python3 scripts/sheet.py directions --html directions/review.html --group
    ```
    Read the comps on `review.html` and regenerate any that fail the checks below.
 5. **Judge them yourself.** Hold each against the brief and its asks, the idea, the inventory showing on the first screen, the house rules and the juror's passes (`sauce-critique`) as if it were a finished page. Keep the one that is strongest for this subject and say why in a line in the plan. Do not stop to ask; carry on building. When the person has asked to see options, show them `review.html` instead and build the one they choose.
@@ -37,7 +37,7 @@ When `sauce_gen.py check` finds no provider and the agent has no image tool of i
 1. Write the concepts exactly as above. A coded sketch is no excuse for three palettes on one layout.
 2. Build each hero as one static HTML file in its style: the style's `tokens.css` and fonts, the real name, the real words, the dealt hero form. Pictures come from the client, from public-domain collections (`sourcing.md`) or are drawn (`drawn.md`); a grey box is not a direction.
 3. Screenshot each at 1440 and at 390: `node ../sauce-responsive/scripts/sweep.mjs <file url> --widths 1440,390 --themes light --out directions/_shots`. Copy the two pictures of each direction into `directions/` as `<direction>-hero.png` and `<direction>-mobile.png`.
-4. `python scripts/sheet.py directions --html directions/review.html --group`, the same review page as generated comps.
+4. `python3 scripts/sheet.py directions --html directions/review.html --group`, the same review page as generated comps.
 
 Judge them the same way; the kept hero becomes the first section of the build. When they are shown, say they are coded sketches, not generated comps, and which pictures in them are found or drawn.
 
