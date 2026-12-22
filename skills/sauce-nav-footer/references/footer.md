@@ -19,7 +19,7 @@ The last screen is a payoff, not a sign-off. The page opened an idea in the hero
 | Business | Must have |
 |---|---|
 | Restaurant, cafe, bar | address with a map link, today's hours and the week, phone (tap to call), booking, private dining or events if offered |
-| Trades, contractor, utility | phone and emergency line, service area, licence and insurance numbers, "Call 811 before you dig" where digging is involved, request-a-bid link |
+| Trades, contractor, utility | phone and emergency line, service area, licence and insurance numbers, the country's own call-before-you-dig line where digging is involved (811 in the US, a different one elsewhere, none where there is none), request-a-bid link |
 | Shop, packaged goods | where to buy, shipping and returns, wholesale, ingredients or allergens page, the pack's customer-care line or email |
 | SaaS, developer tools | docs, pricing, changelog, status (real), security contact, privacy and terms, careers if hiring |
 | Creator, coach, teacher | how to book or join, the newsletter if one exists, socials that are active, contact |

@@ -78,7 +78,7 @@ Ink cutaways of the ground (`art-style.txt`): technical-pen linework on bond pap
 
 ## Footer
 
-An engineering title block, the box in the corner of every drawing sheet, set as a ruled grid: company and logo; service area (a small map or a county list); licence and insurance numbers; contact (phone, emergency line, email, office address, hours); "Call 811 before you dig" in the gas-yellow mark; and the sheet details (last revision date, "Drawn by Komet Studios" in the drawn-by cell). On phones the cells stack two wide, then one, with contact first.
+An engineering title block, the box in the corner of every drawing sheet, set as a ruled grid: company and logo; service area (a small map or a county list); licence and insurance numbers; contact (phone, emergency line, email, office address, hours); the country's own call-before-you-dig line, where the work digs, in the gas-yellow mark; and the sheet details (the last revision date, and the name of whoever keeps the page in the drawn-by cell). On phones the cells stack two wide, then one, with contact first.
 
 ## Scrollbar
 
