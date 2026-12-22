@@ -204,7 +204,7 @@ export const SOLID = {
     trades: ['freight', 'crate', 'shipping', 'warehouse', 'brew', 'roast', 'coffee', 'spray', 'army', 'cargo', 'depot', 'gin', 'distill'],
     weight: [0.17, 0.29],
     hand: { contrast: [0.2, 0.74], stress: [0.5, 1], round: [0.4, 1], full: [0, 0.09], width: [0.78, 1.36] },
-    forms: { and: ['loop'], g: ['single', 'flat'], P: ['shut'] }, cases: ['upper', 'typed'], track: 0.9,
+    forms: { M: ['deep', 'short', 'splay'], and: ['loop'], g: ['single', 'flat'], P: ['shut'] }, cases: ['upper', 'typed'], track: 0.9,
     draw: stencil,
     small: stencil,
   },
