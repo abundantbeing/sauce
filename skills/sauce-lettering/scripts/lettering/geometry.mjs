@@ -347,9 +347,3 @@ export function clipConvex(subject, clip) {
   }
   return out.length > 2 && Math.abs(area(out)) > 30 ? out : null;
 }
-
-export function hull(points) {
-  const pts = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-  const half = (list) => { const h = []; for (const p of list) { while (h.length > 1 && cross(sub(h.at(-1), h.at(-2)), sub(p, h.at(-1))) <= 0) h.pop(); h.push(p); } return h.slice(0, -1); };
-  return [...half(pts), ...half([...pts].reverse())];
-}
