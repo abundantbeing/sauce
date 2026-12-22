@@ -155,12 +155,13 @@ test('a set part is kept and the rest is dealt', () => {
 });
 
 test('a near repeat of a recent build is caught', () => {
-  const past = { at: '2026-01-01', style: 'ledger', ground: 'light', mood: 'steel', hero: 'type', nav: 'top-bar', tempo: 'brisk' };
+  const set = { style: 'ledger', ground: 'light', mood: 'steel', hero: 'type', nav: 'top-bar', tempo: 'brisk' };
+  const past = { at: '2026-01-01', ...set };
   assert.ok(nearRepeat({ ...past }, [past]));
   assert.equal(nearRepeat({ ...past, style: 'gallery', ground: 'dark', hero: 'plan', mood: 'clay' }, [past]), null);
   const box = sandbox();
-  deal({ ...box, project: `${box.project}-other`, seed: 'first', set: past });
-  deal({ ...box, seed: 'second', set: past });
+  deal({ ...box, project: `${box.project}-other`, seed: 'first', set });
+  deal({ ...box, seed: 'second', set });
   assert.equal(check(box).ok, false);
 });
 
@@ -232,4 +233,53 @@ test('a brief for a dashboard deals a station without being told, and --kind sti
   assert.equal(read.trade, 'travel');
   const told = deal({ brief: 'a dashboard for a ferry harbour master', kind: 'site', seed: 'k', dry: true, noHistory: true });
   assert.ok(told.hero && !told.station);
+});
+
+test('changing one part keeps the rest of the hand', () => {
+  const box = { ...sandbox(), brief: 'an emergency plumber in Leeds' };
+  const first = deal({ ...box, seed: 'keep' });
+  const mood = first.mood === 'ocean' ? 'brick' : 'ocean';
+  const next = deal({ ...box, set: { mood } });
+  assert.equal(next.mood, mood);
+  for (const key of ['seed', 'trade', 'style', 'ground', 'hero', 'plating', 'nav', 'tempo', 'voice', 'bite', 'aftertaste']) assert.equal(next[key], first[key], key);
+  assert.deepEqual([next.detail.then, next.detail.start, next.lenses, next.parts], [first.detail.then, first.detail.start, first.lenses, first.parts]);
+  assert.equal(readHistory(box).length, 1);
+  const bare = deal({ ...box, brief: undefined, set: { tempo: first.tempo === 'patient' ? 'brisk' : 'patient' } });
+  assert.deepEqual([bare.mood, bare.style, bare.trade], [mood, first.style, first.trade]);
+});
+
+test('a part that no longer fits gives way, and nothing else moves', () => {
+  const { platings } = JSON.parse(fs.readFileSync(new URL('./pools.json', import.meta.url), 'utf8'));
+  for (let i = 0; i < 12; i++) {
+    const box = { ...sandbox(), brief: 'a ceramics studio' };
+    const first = deal({ ...box, seed: `clash-${i}` });
+    const next = deal({ ...box, set: { hero: first.hero === 'type' ? 'object' : 'type' } });
+    assert.ok(platings.find((p) => p.id === next.plating).heroes.includes(next.hero), `${next.hero} on ${next.plating}`);
+    assert.deepEqual([next.style, next.mood, next.nav, next.bite], [first.style, first.mood, first.nav, first.bite]);
+  }
+});
+
+test('a wrong name for a part says which names there are', () => {
+  assert.throws(() => deal({ ...sandbox(), dry: true, set: { hero: 'banner' } }), /no hero called "banner": it is /);
+  assert.throws(() => deal({ ...sandbox(), dry: true, set: { colour: 'red' } }), /no part called "colour"/);
+  assert.throws(() => deal({ ...sandbox(), dry: true, kind: 'dashboard', set: { station: 'bake' } }), /no station called "bake"/);
+});
+
+test('an opening from the work is welcome', () => {
+  const hand = deal({ ...sandbox(), dry: true, seed: 'own', kind: 'dashboard', set: { station: 'own' } });
+  assert.equal(hand.station, 'own');
+  assert.ok(hand.detail.beside.id);
+});
+
+test('a screen people work in is dealt as one: no shopfront parts, and mostly no menu on one screen', () => {
+  const hands = Array.from({ length: 60 }, (_, i) => deal({ ...sandbox(), dry: true, seed: `desk-${i}`, brief: 'a dashboard for a bakery with four shops' }));
+  assert.ok(hands.every((h) => !Object.keys(h.parts).length));
+  const share = (test) => hands.filter(test).length / hands.length;
+  assert.ok(share((h) => h.nav === 'no-menu') > 0.4);
+  assert.ok(share((h) => h.style === 'seamless') < 0.2);
+  assert.ok(new Set(hands.map((h) => h.style)).size >= 6);
+});
+
+test('four short texts in the corners never meet a name in the middle of the bar', () => {
+  for (let i = 0; i < 40; i++) assert.notEqual(deal({ ...sandbox(), dry: true, seed: `corner-${i}`, set: { plating: 'four-corners' } }).nav, 'centre-mark');
 });
