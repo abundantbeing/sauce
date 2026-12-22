@@ -33,6 +33,49 @@ label      what the chart shows, for screen readers
 
 Returns `{ update(spec), destroy() }`.
 
+## forms.js
+
+Eight drawings that each make one argument. `draw(host, spec)` picks one by `spec.form`; load `forms.css` beside it. Each redraws to its box, follows the page's tokens, and carries its table for screen readers.
+
+```js
+import { draw } from './kit/forms.js';
+const warmth = draw(document.querySelector('#warmth'), {
+  form: 'strips', label: 'Cave 4, the last six hours',
+  x: times, xFormat: (t) => t,
+  strips: [{ name: 'Warmth', unit: '°', band: [8, 11], values: readings }],
+  events: [{ at: 40, label: 'door open' }],
+});
+warmth.update({ strips: next });
+```
+
+| `form` | What it needs |
+|---|---|
+| `strips` | `x`, `strips: [{ name, unit, band: [low, high], values, min, max }]`, `events: [{ at, label }]`. A `null` value is a silence, and the trace breaks |
+| `causes` | `from`, `causes: [{ name, by }]`, `before`, `after`, `floor` |
+| `cone` | `values` so far, `length` of the whole period, `target`, `low`, `likely`, `high`, and their names |
+| `stream` | `steps: [{ name, count }]`. It opens the step that loses most |
+| `lanes` | `from`, `to`, `now`, `step`, `lanes: [{ name, runs: [{ name, from, to, due }] }]`. What runs past `due` is drawn late |
+| `days` | `days: [{ date, full, shut }]` with `full` from 0 to 1, `startsOn`, `gapUnder` |
+| `ranges` | `rows: [{ name, now, usual: [low, high] }]`, `better: 'low'` when less is better |
+| `cohorts` | `groups: [{ name, kept: [1, 0.8, ...] }]`, `period`, `startName` |
+
+All take `label` (required, for screen readers), `format` for figures and `xFormat` for the axis. `strips` has a cursor for the pointer and the arrow keys; the host gets a `sauce:point` event with the reading, and `warmth.plan.at(i)` returns it. Colours come from the page's tokens; to change one drawing, set `--sf-ink`, `--sf-quiet`, `--sf-lead`, `--sf-good` or `--sf-out` on its host.
+
+Demo: `/skills/sauce-app/examples/forms.html`, with `?style=` and any style id.
+
+## aside.js
+
+Set a row aside and have the whole reading follow, on both sides of the comparison.
+
+```js
+import { aside } from './kit/aside.js';
+const shops = aside([{ id: 'quay', name: 'Quayside', now: 140, before: 314 }, ...], { usual: 0.02 });
+shops.listen(({ by, change, direction, main, against, left, enough }) => { heading.textContent = sentence(...); });
+button.addEventListener('click', () => shops.toggle('quay'));
+```
+
+`direction` is `steady` when the change is inside the usual wobble, `main` is the row that did most of it, `against` the largest one that pulled the other way, and `enough` is false when there is nothing left to compare. `compare(rows, { without })` gives the same once, with no state.
+
 ## app.css
 
 The app shell, tables, forms, stat figures and states. Load it after a style's `tokens.css` (or on any page that defines the shared roles). Every value falls back, so it also works on a page with no style loaded.
