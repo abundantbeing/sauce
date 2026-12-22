@@ -25,7 +25,7 @@
 .cut-stage .cut-help{font-weight:560;color:#422c1f}
 @media(max-width:900px){.cut-layout{min-height:0}.cut-copy h1{font-size:clamp(62px,12.25vw,120px)}.cut-copy{padding-top:48px}.cut-action{margin-bottom:45px}}
 @media(max-width:620px){
-.cut-mast{min-height:57px}.cut-mast nav{display:none}
+.cut-mast{min-height:57px}
 .cut-layout{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0 18px}
 .cut-copy{padding-top:31px}.cut-copy h1{font-size:clamp(61px,17vw,100px);line-height:.84;letter-spacing:-.055em}.cut-copy h1 br{display:none}.cut-copy h1 br::after{content:" "}
 .cut-copy p{margin-top:14px}

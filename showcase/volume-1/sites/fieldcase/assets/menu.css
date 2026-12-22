@@ -1,0 +1,62 @@
+.latch{display:none;align-items:center;gap:10px;min-width:44px;min-height:44px;padding:0;border:0;background:none;color:inherit;font-weight:750;font-size:16px}
+.latch svg{width:26px;height:20px;flex:none}
+.latch .catch{color:#c9480f}
+.case{--shell:#4d5c3b;--shell-edge:#394629;--shell-high:#61724c;--foam:#1b221d;--hole:#0b0f0c;--wall:12px;--gap:8px;position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;overscroll-behavior:contain;background:var(--shell);color:var(--ink);perspective:1600px;perspective-origin:50% 0}
+.case[open]{display:flex;flex-direction:column;animation:case-set .26s cubic-bezier(.2,.8,.2,1)}
+.case::backdrop{background:none}
+.case-top{display:flex;align-items:center;justify-content:space-between;flex:none;min-height:62px;padding:env(safe-area-inset-top) 18px 0}
+.case .latch{display:inline-flex;margin-left:auto}
+.case-top .latch svg{color:#ff9a5e}
+.foam{flex:1;min-height:0;display:grid;gap:var(--gap);margin:0 var(--wall) max(var(--wall),env(safe-area-inset-bottom));padding:var(--wall);border-radius:20px;background:var(--foam);grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,calc(50vw - 28px)) minmax(0,1fr) minmax(0,1.3fr);grid-template-areas:"shell notes" "battery notes" "deck deck"}
+.pocket{display:grid;align-items:stretch;min-width:0;min-height:44px;padding:6px;border-radius:22px;background:var(--hole)}
+.foam .pocket:focus-visible{outline:3px solid var(--positive);outline-offset:-3px}
+.kit{position:relative;display:grid;align-content:end;min-width:0;min-height:0;padding:16px;border-radius:16px;overflow:hidden;background:var(--tone);color:var(--read);font-size:clamp(21px,6.6vw,34px);font-weight:760;letter-spacing:-.045em;line-height:1.05;transition:transform .16s ease-out}
+.kit svg{position:absolute;inset:0;width:100%;height:100%;opacity:.62}
+.kit b{position:relative;font-weight:inherit}
+.pocket[href="#shell"]{grid-area:shell;--tone:#edbea2;border-radius:50%}
+.pocket[href="#shell"] .kit{border-radius:50%;align-content:center;justify-content:center;padding:0;text-align:center}
+.pocket[href="#notes"]{grid-area:notes;--tone:#cddba8}
+.pocket[href="#deck"]{grid-area:deck;--tone:#fd691d}
+.pocket[href="#deck"] .kit{font-size:clamp(30px,10.4vw,58px)}
+.pocket-battery{grid-area:battery;--tone:#ddb579}
+.pocket-battery .kit svg{opacity:1}
+.pocket[aria-current] .kit{background:none;color:var(--positive);box-sizing:border-box;border:2px dashed currentColor}
+.pocket:active .kit{transform:scale(.965)}
+.case-lid{position:absolute;inset:0;z-index:2;background:var(--shell-high);transform-origin:50% 0;visibility:hidden;pointer-events:none}
+.case-lid::before{content:"";position:absolute;inset:26px 22px 58px;border:3px solid var(--shell);border-radius:26px}
+.case-lid img{position:absolute;inset:0;margin:auto;width:92px;height:92px}
+.case-lid i{position:absolute;bottom:0;width:74px;height:46px;border-radius:9px 9px 0 0;background:#f26a24}
+.case-lid i:first-of-type{left:15%}
+.case-lid i:last-of-type{right:15%}
+.case[open] .case-lid{animation:lid-up .5s cubic-bezier(.55,0,.25,1) .2s backwards}
+.case[open] .pocket .kit{animation:seat .32s cubic-bezier(.2,.9,.3,1) calc(.42s + var(--turn)*.06s) backwards}
+.case[data-state=closing] .case-lid{animation:lid-down .28s cubic-bezier(.4,0,.7,1) forwards}
+.case[data-state=closing] .pocket .kit{animation:none}
+.case[data-state=closing]{animation:case-away .24s cubic-bezier(.5,0,.9,.5) .26s forwards}
+html:has(.case[open]){overflow:hidden}
+:is(header,section)[tabindex="-1"]:focus{outline:none}
+@keyframes case-set{from{transform:translateY(100%)}}
+@keyframes case-away{to{transform:translateY(100%)}}
+@keyframes lid-up{from{visibility:visible;transform:none}to{visibility:visible;transform:rotateX(104deg)}}
+@keyframes lid-down{from{visibility:visible;transform:rotateX(104deg)}to{visibility:visible;transform:none}}
+@keyframes seat{from{transform:translateY(-22px) scale(1.06);opacity:0}}
+@media(hover:hover) and (pointer:fine){
+ .pocket:hover .kit{transform:translateY(-4px)}
+}
+@media(max-width:740px){
+ .cut-mast .latch{display:inline-flex}
+}
+@media(max-width:560px){
+ .cut-mast .head-link{display:none}
+}
+@media(max-height:480px) and (orientation:landscape){
+ .case-top{min-height:50px}
+ .foam{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.7fr);grid-template-rows:minmax(0,1fr);grid-template-areas:"shell notes deck"}
+ .pocket-battery{display:none}
+ .pocket[href="#shell"],.pocket[href="#shell"] .kit{border-radius:26px}
+ .pocket[href="#deck"] .kit{font-size:clamp(26px,5vw,40px)}
+ .kit{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){
+ .case[open],.case[open] *,.case[data-state=closing],.case[data-state=closing] *{animation:none;transition:none}
+}

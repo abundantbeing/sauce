@@ -23,8 +23,11 @@
 <link rel="manifest" href="assets/manifest.webmanifest">
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/hero.css">
+<link rel="stylesheet" href="assets/menu.css">
+<noscript><style>.cut-mast .latch{display:none}@media(max-width:740px){.cut-mast{flex-wrap:wrap;padding-bottom:6px}.cut-mast nav{display:flex;order:3;width:100%;gap:28px}.cut-mast .head-link{display:inline-flex}}</style></noscript>
 <script defer src="assets/hero.js"></script>
 <script defer src="assets/deck.js"></script>
+<script defer src="assets/menu.js"></script>
 </head>
 <body>
 <span class="rail" data-page-scrollbar aria-hidden="true"><i></i></span>
@@ -33,6 +36,7 @@
 <a class="wordmark" href="#top" aria-label="Fieldcase home"><img src="assets/mark.svg" width="34" height="34" alt=""><span>Fieldcase</span></a>
 <nav aria-label="Main"><a href="#shell">The shell</a><a href="#notes">Cut notes</a></nav>
 <a class="head-link" href="#deck">Open fit deck <span aria-hidden="true"><svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l12 12M6 16h10V6"></path></svg></span></a>
+<button class="latch" id="menu-open" type="button" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false"><svg viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2h22M2 18h22"/><path class="catch" d="M9.5 10h7" stroke-width="5.5"/></svg>Menu</button>
 </header>
 <main>
 <section class="cut-hero" aria-labelledby="headline">
@@ -102,5 +106,15 @@
 </section>
 </main>
 <footer class="wrap"><a class="wordmark" href="#top" aria-label="Fieldcase, back to top"><img src="assets/mark.svg" width="34" height="34" alt="">Fieldcase</a><p>F/01 · Equipment layout study</p><a href="#top">Back to top <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16V4m0 0 5 5m-5-5-5 5"></path></svg></a></footer>
+<dialog class="case" id="menu" aria-label="Menu">
+<div class="case-lid" aria-hidden="true"><img src="assets/mark.svg" width="92" height="92" alt=""><i></i><i></i></div>
+<div class="case-top"><a class="wordmark" href="#top" aria-label="Fieldcase, back to the top"><img src="assets/mark.svg" width="34" height="34" alt=""><span>Fieldcase</span></a><button class="latch" type="button" data-close>Close<svg viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 2l16 16M21 2L5 18"/></svg></button></div>
+<nav class="foam" aria-label="Menu">
+<a class="pocket" href="#shell" style="--turn:0"><span class="kit"><svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="80" cy="80" r="73"/><circle cx="80" cy="80" r="66"/></svg><b>The shell</b></span></a>
+<a class="pocket" href="#notes" style="--turn:1"><span class="kit"><svg viewBox="0 0 160 260" preserveAspectRatio="xMidYMin meet" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M22 0v22M39 0v22M56 0v22M73 0v22M90 0v22M107 0v22M124 0v22M141 0v22M16 52h128M16 74h128M16 96h84"/></svg><b>Cut <br>notes</b></span></a>
+<a class="pocket" href="#deck" style="--turn:3"><span class="kit"><svg viewBox="0 0 340 210" preserveAspectRatio="xMaxYMin meet" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="262" cy="74" r="58"/><circle cx="262" cy="74" r="48"/><path d="M18 22h22v-8h34v8h22"/></svg><b>Open fit deck</b></span></a>
+<span class="pocket pocket-battery" style="--turn:2" aria-hidden="true"><span class="kit"><svg viewBox="0 0 160 100" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M86 26 62 54h16l-6 22 26-30H81Z" stroke-linejoin="round"/></svg></span></span>
+</nav>
+</dialog>
 </body>
 </html>
