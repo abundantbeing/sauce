@@ -74,3 +74,13 @@ test('a small label may go down to 12px and a line that is read to 13px, and no 
   assert.equal(judge.floor(12, 48), 13);
   assert.equal(judge.floor(13, 48), 0);
 });
+
+test('a line whose end runs under the piece beside it is told, with the side and about how much is gone', () => {
+  const line = { left: 700, right: 920 };
+  const behind = (edge) => judge.tucked(line, (x) => x < edge);
+  assert.deepEqual(behind(872), { side: 'right', over: 48 });
+  assert.equal(judge.tucked(line, (x) => x > 760).side, 'left');
+  assert.equal(behind(2000), null, 'nothing covers it');
+  assert.equal(behind(0), null, 'a line wholly out of sight is a reveal waiting, or a closed drawer behind an open one');
+  assert.equal(judge.tucked(line, (x) => x < 780 || x > 840), null, 'a cursor or a badge that floats over the middle');
+});

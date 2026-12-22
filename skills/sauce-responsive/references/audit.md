@@ -33,6 +33,7 @@ The larger text is the browser's own setting, so it reaches everything sized in 
 - `clipped`: a box that hides its overflowing words.
 - `ink-clipped`: letters sliced by a box that still looks as if it fits, from the real glyph outlines, on one-line text. Text wholly outside its box is a reveal waiting. `data-bleed` marks a bleed on purpose.
 - `ink-overlap`: the letters of one line run into the next, compared character by character within a block, from 28px up. `data-bleed` again.
+- `half-hidden`: one end of a line sits under the piece beside it, which happens when a panel is pulled over its column with a negative margin and the column stays as wide as it was. Fixed and sticky pieces are left out, since a page scrolls under them, and `data-bleed` marks one on purpose.
 - `word-split`: a word in an `h1`, `h2` or `h3` on two lines. Hyphens, dashes and slashes are places to break.
 - `lonely-word`: one word on a heading's last line, less than half as wide as the widest line. A line broken by hand is left alone.
 - `loose-stop`: a line that starts with a comma, a full stop or a closing bracket, because the mark came loose from the button or link before it. Common where a sentence has live figures in it.

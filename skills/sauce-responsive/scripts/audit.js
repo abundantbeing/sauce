@@ -70,6 +70,13 @@
       const widest = Math.max(...above.map(r => r.right - r.left));
       return last.right - last.left < widest * 0.5 ? last.words[0].text : null;
     },
+    tucked(line, seen) {
+      const inset = Math.min(3, (line.right - line.left) / 4), span = line.right - line.left - inset * 2;
+      const shown = Array.from({ length: 9 }, (_, i) => seen(line.left + inset + span * i / 8));
+      const hidden = shown.filter(s => !s).length;
+      if (!hidden || hidden === shown.length || (shown[0] && shown[8])) return null;
+      return { side: shown[0] ? 'right' : 'left', over: Math.max(1, Math.round(span * hidden / 9)) };
+    },
     loose(rows) {
       const row = rows.find((r, i) => i && !r.forced && /^[,.;:!?)\]…](?!\d)/.test(r.words[0].text));
       return row ? row.words[0].text : null;
@@ -787,6 +794,41 @@
             add(fails, 'under-rail', `Words reach the page's scroll rail: "${t.data.trim().slice(0, 40)}" ends ${Math.round(box.left - under.right)}px from it, and needs at least 4px clear. A scrollbar never sits on content: keep the column clear of the rail at every width (a wider gutter, or a slimmer rail).`, p);
             break;
           }
+        }
+      }
+    }
+
+    if (on('half-hidden')) {
+      const paints = (el, stop) => {
+        for (let n = el; n && n !== stop && !n.contains(stop); n = n.parentElement) {
+          const cs = getComputedStyle(n);
+          if (cs.position === 'fixed' || cs.position === 'sticky') return false;
+          const alpha = cs.backgroundColor.match(/[\d.]+/g);
+          if (alpha && (alpha.length < 4 || +alpha[3] > 0.5)) return true;
+        }
+        return false;
+      };
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      const range = document.createRange(), told = new Set();
+      for (let t = walker.nextNode(), n = 0; t && n < 3000 && told.size < 4; t = walker.nextNode(), n++) {
+        const p = t.parentElement;
+        if (!p || !t.data.trim() || told.has(p) || p.closest('[aria-hidden="true"], [data-bleed], script, style, noscript') || !visible(p) || getComputedStyle(p).pointerEvents === 'none') continue;
+        const clip = clippedBy(p)?.getBoundingClientRect();
+        range.selectNodeContents(t);
+        for (const r of range.getClientRects()) {
+          const line = { left: Math.max(r.left, clip ? clip.left : 0, 0), right: Math.min(r.right, clip ? clip.right : W, W) }, y = (r.top + r.bottom) / 2;
+          if (line.right - line.left < 24 || y < 1 || y > H - 1 || (clip && (y < clip.top || y > clip.bottom))) continue;
+          let cover = null;
+          const tuck = judge.tucked(line, x => {
+            const top = document.elementFromPoint(x, y);
+            if (!top || top.contains(p) || p.contains(top) || !paints(top, p)) return true;
+            cover = top;
+            return false;
+          });
+          if (!tuck) continue;
+          told.add(p);
+          add(fails, 'half-hidden', `"${t.data.trim().slice(0, 40)}" runs under ${path(cover)}: its ${tuck.side} end is covered by about ${tuck.over}px. A piece pulled over its column (a negative margin, a wider panel) takes that width from its neighbour, so size the column to what the piece really covers.`, p);
+          break;
         }
       }
     }

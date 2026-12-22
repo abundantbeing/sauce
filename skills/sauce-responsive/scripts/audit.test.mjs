@@ -306,3 +306,12 @@ test('words over a picture are read against the pixels behind them, and a veil d
   assert.match(bare, /picture-contrast.*\d+% of the letters of "Cove 38" fall under 3 to 1/);
   assert.doesNotMatch(report(await sweep(null, overPicture(0.6))), /picture-contrast/);
 });
+
+const besidePanel = (column) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Desk</title><link rel="icon" href="data:,">
+<style>html{scrollbar-width:none;overscroll-behavior-y:none}body{margin:0;font:18px system-ui;background:#fff;color:#111}main{display:grid;grid-template-columns:minmax(0,1fr) ${column}px;padding:0 48px}.when{text-align:right;margin:24px 0 0;white-space:nowrap}aside{position:relative;height:90vh;margin-right:-48px;margin-left:calc(${column}px + 48px - 480px);background:#fdf3ea}</style></head>
+<body><main><div><h1>Six repairs</h1><p class="when">Tuesday 22 December, 12:04</p></div><aside><h2>Water</h2></aside></main></body></html>`;
+
+test('a panel pulled over its column hides the end of the words beside it, and a column sized to it does not', { skip: !chrome && 'set CHROME_PATH to run' }, async () => {
+  assert.match(await sweep(null, besidePanel(400)), /half-hidden/);
+  assert.doesNotMatch(await sweep(null, besidePanel(432)), /half-hidden/);
+});
