@@ -1,11 +1,11 @@
 import { lineOf, problem } from '../repo.mjs';
 
-const TOOLS = /^skills\/sauce-responsive\/scripts\/(sweep\.mjs|audit\.js)$/;
+const TOOLS = /^skills\/sauce-responsive\/scripts\/(?!.*\.test\.)[^/]+\.m?js$/;
 const CALL = /\b(scrollTo|scrollBy|scrollIntoView)\(((?:[^()]|\([^()]*\))*)\)/g;
 
 export default {
   id: 'instant-scroll',
-  about: "The sweep and the audit scroll with behavior: 'instant', so a page's scroll-behavior: smooth never leaves a screenshot or a measurement mid-scroll.",
+  about: "The sweep, the audit and every script they load scroll with behavior: 'instant', so a page's scroll-behavior: smooth never leaves a screenshot or a measurement mid-scroll.",
   run(repo) {
     return repo.files.filter((file) => TOOLS.test(file)).flatMap((file) => {
       const text = repo.read(file);
