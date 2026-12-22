@@ -58,13 +58,19 @@ export function drawName({ text, tool, seed, colours = {}, cut, as, fixed, extra
     const objects = list.flatMap((g) => (g.extras || []).flatMap((e) => placeObject(e.name, e.at, e.size)));
     return objects.length ? [...drawn, { paint: has('accent') ? 'accent' : 'ink', paths: objects }] : drawn;
   });
-  return { layers, colours: paints, traits, casing, shown, p: lines[0].p, box: bounds(layers), spec };
+  const bones = lines.flatMap(({ list }) => list.flatMap((g) => g.strokes.filter((s) => s.role !== 'dot' && s.segs.length).map((s) => ({ segs: s.segs, closed: Boolean(s.closed) }))));
+  return { layers, bones, colours: paints, traits, casing, shown, p: lines[0].p, box: bounds(layers), spec };
 }
 
 const escape = (text) => String(text).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
 
+export function viewOf(drawing) {
+  const pad = drawing.p.H * 0.012, [x, y, w, h] = drawing.box;
+  return [Math.floor(x - pad), Math.floor(y - pad), Math.ceil(w + pad * 2), Math.ceil(h + pad * 2)];
+}
+
 export function toSvg(drawing, { title, live = false, hidden = false, id = 'm' } = {}) {
-  const pad = drawing.p.H * 0.012, [x, y, w, h] = drawing.box, view = [Math.floor(x - pad), Math.floor(y - pad), Math.ceil(w + pad * 2), Math.ceil(h + pad * 2)];
+  const view = viewOf(drawing);
   const high = 240, wide = Math.round((high * view[2]) / view[3]);
   const who = hidden ? ' aria-hidden="true" focusable="false"' : ' role="img"';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view.join(' ')}" width="${wide}" height="${high}"${who}>${hidden ? '' : `<title>${escape(title)}</title>`}${markup(drawing.layers, drawing.colours, { live, id })}</svg>\n`;

@@ -9,7 +9,7 @@ import { readBack, sheet } from './lettering/proof.mjs';
 import { rgb } from './lettering/colour.mjs';
 import { TOOLS } from './lettering/tools.mjs';
 
-export { drawName, settle, toSvg } from './lettering/draw.mjs';
+export { drawName, settle, toSvg, viewOf } from './lettering/draw.mjs';
 export { TOOLS } from './lettering/tools.mjs';
 export { MOVES } from './lettering/moves.mjs';
 
