@@ -30,8 +30,8 @@ Only when the client's logo is a letter or they ask for one. The tool takes the 
 
 When a site has a budget for a logo, the icon is that logo's mark, not a drawn motif.
 
-1. Generate the mark with `sauce-imagegen`: `python ../sauce-imagegen/scripts/sauce_gen.py one mark --subject "<what the mark is>" --kind logo --style <style-id> --out art/_source`. A flat symbol on a plain ground, no lettering.
-2. Cut it onto transparency: `python ../sauce-imagegen/scripts/sauce_art.py logo art/_source/mark.png --out art` (add `--mode flood` for a solid object whose light parts must stay opaque). The full-size file is `art/mark.png`.
+1. Generate the mark with `sauce-imagegen`: `python3 ../sauce-imagegen/scripts/sauce_gen.py one mark --subject "<what the mark is>" --kind logo --style <style-id> --out art/_source`. A flat symbol on a plain ground, no lettering.
+2. Cut it onto transparency: `python3 ../sauce-imagegen/scripts/sauce_art.py logo art/_source/mark.png --out art` (add `--mode flood` for a solid object whose light parts must stay opaque). The full-size file is `art/mark.png`.
 3. Give it as `"symbol": "art/mark.png"` in `brand.json` and run the tool again. An SVG symbol is also copied as `favicon.svg`, which browsers draw crisply at any size.
 
 ## Check
