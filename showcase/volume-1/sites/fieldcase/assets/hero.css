@@ -21,8 +21,8 @@
 .cut-slider{position:relative;grid-area:1/1;z-index:2;width:calc(100% + 14px);margin:0 -7px;min-height:44px;height:100%;align-self:stretch;opacity:0;cursor:ew-resize;touch-action:pan-y;direction:ltr}
 .cut-stage:has(.cut-slider:focus-visible) .cut-guide span{outline:2px solid #201b18;outline-offset:3px}
 .cut-stage:not(:has(.cut-slider:not([hidden]))) .cut-guide span,.cut-stage:not(:has(.cut-slider:not([hidden]))) .cut-help{visibility:hidden}
-.cut-stage figcaption{grid-area:2/1;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #8a7960;margin:0 12% 18px;padding-top:10px;font:780 11px/1.3 Public,system-ui,sans-serif;letter-spacing:.08em;color:#493623}
-.cut-stage .cut-help{font-weight:660;letter-spacing:0;text-transform:none;font-size:13px;color:#422c1f}
+.cut-stage figcaption{grid-area:2/1;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #8a7960;margin:0 12% 18px;padding-top:10px;font:680 14px/1.3 Public,system-ui,sans-serif;color:#493623}
+.cut-stage .cut-help{font-weight:560;color:#422c1f}
 @media(max-width:900px){.cut-layout{min-height:0}.cut-copy h1{font-size:clamp(62px,12.25vw,120px)}.cut-copy{padding-top:48px}.cut-action{margin-bottom:45px}}
 @media(max-width:620px){
 .cut-mast{min-height:57px}.cut-mast nav{display:none}
