@@ -71,7 +71,7 @@ And three longer studies: [Nachtronde](https://abundantbeing.github.io/sauce/sho
 Nobody opens a dashboard to look at a dashboard. They open it to find something out, so `sauce-app` starts from that question and lets it decide the screen. **[Enter Volume 2](https://abundantbeing.github.io/sauce/showcase/volume-2/)**
 
 <p align="center">
-  <a href="https://abundantbeing.github.io/sauce/showcase/volume-2/"><img src="showcase/volume-2/share.jpg" width="1200" height="630" alt="Volume 2: the words Eight dashboards, eight first questions, above small pictures of all eight"></a>
+  <a href="https://abundantbeing.github.io/sauce/showcase/volume-2/"><img src="showcase/volume-2/share.jpg" width="1200" height="630" alt="Volume 2: the words Eight dashboards, eight first questions, over charts drawn in amber characters and small pictures of all eight"></a>
 </p>
 
 <sub>[Fable Street](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/pass/), what needs me now? · [Fifth Sack](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/larder/), what will run out first? · [M/S Sula](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/deck/), where does it all stand? · [Dog-Ear](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/tasting/), what changed, and why? · [Grotta Fonda](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/probe/), is anything out of its range? · [Petal Post](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/round/), who will be late? · [Kelp Lane](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/lineup/), who needs a hand? · [Vimmel](https://abundantbeing.github.io/sauce/showcase/volume-2/sites/inspection/), would we pass today?</sub>
