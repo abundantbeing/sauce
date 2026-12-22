@@ -17,26 +17,7 @@ A design skills pack for Claude Code, Codex and Hermes. It makes agents design w
 
 ## Skills
 
-| Skill | Job |
-|---|---|
-| `sauce` | Front door. The run from brief to verified page, the dealer (fifty-four trades, thirteen hero layouts, nineteen dashboard openings), the house rules, finding the idea, the verify pass. |
-| `sauce-imagegen` | Codex CLI image generation. Assets (hero plates, spots, icons, textures, share cards, logos) and sketch boards (whole-section comps Sauce judges and keeps the strongest of). Post-processing for real transparency on light or dark stock. |
-| `sauce-styles` | The style library. Each style: concept, fit, category clichés, palette (light and dark), type, layout, components, motion language, signature interaction, art prompt block, default art set, starter tokens. |
-| `sauce-recipe` | a reference (a client's site, a saved page, a picture) turned into a Sauce style: `recipe.mjs` tastes it at desktop and phone, proposes the roles, checks the style written from it against the library's bar, and draws a tasting board of reference beside style. |
-| `sauce-reel` | A showcase film recorded from the real, finished page (slow-motion capture, 60 fps, a virtual camera in Remotion), never a mock-up or a choppy screen recording. |
-| `sauce-brand` | Favicon set, app icons, manifest and the social share card, drawn in the site's own style with real type (never an image model's lettering) and checked with the letter-level audit. |
-| `sauce-lettering` | The client's name drawn from an alphabet dealt for that client, its strokes made by a tool from the trade, with one reasoned cut, a check of every letter against the rest, a header version and a proof to read back. Only when no logo is supplied. |
-| `sauce-responsive` | Rules for every screen size and an in-page audit any browser tool can run. |
-| `sauce-motion` | Motion language, recipes, loading screens, transitions, physics, reduced motion, and a drop-in CSS/JS library. |
-| `sauce-stage` | a cinematic 3D hero (Three.js) with scroll-directed camera shots, exploded views, drag to look and tap to inspect, rendered as a coloured technical illustration in the style's palette. Replaces a fixed-angle isometric approach. |
-| `sauce-scrollbar` | every site ships branded scrollbars on every scroll surface; a page rail per style drawn from its world, branded inner and strip scrollbars, high-contrast fallback. |
-| `sauce-nav-footer` | every site gets a designed header, phone menu and footer (and a theme control when it ships two themes); each style specifies its own; an accessible behaviour kit. |
-| `sauce-sections` | the sections between hero and footer: one job and one object each, detail a tap away, pictures inside their containers, clean hand-overs from scroll scenes; an expand kit and tested patterns. |
-| `sauce-dither-print` | pictures printed in two-colour Bayer dither that come together as you scroll: dots fly home as a card rises, figures print half inked and settle solid; a dependency-free kit with a React wrapper, recipes and a demo. |
-| `sauce-speed` | fast loads and smooth frames without changing the look; `frames.mjs` measures load and every-frame costs and names what to fix. |
-| `sauce-reduce` | reducing a screen that already exists instead of starting over: the style-aware tells check and inventory test (`tells.js`), `reduce.mjs` to check, save a live page and plate the before and after, four depths and nine passes. |
-| `sauce-app` | the inside of the product: nineteen ways a dashboard can open, app shells, figures, tables, forms, states, charts and eight drawings that make a point, with quiet chrome and data that leads; a kit that takes any style's tokens. |
-| `sauce-critique` | judging the finished page: a zero-dependency source scan for house rules and tells (`slop.mjs`, with tests), a juror's passes with weights and caps, the fix loop, and polish with steering moves (more heat, less heat, boil down). |
+`sauce` is the front door and calls the other seventeen. What each one does is in [skills.md](skills.md), and how a build runs is in [how-it-works.md](how-it-works.md).
 
 ## How image generation plugs in
 
