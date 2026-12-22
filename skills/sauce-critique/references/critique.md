@@ -62,7 +62,7 @@ The caps override the arithmetic. Apply each one that is true, and say which. A 
 **Overall**
 
 - Any FAIL left by `slop.mjs`, a house-rule break visible in a screenshot (an eyebrow, a number label, gradient text, a hard shadow, a tilted label), or a FAIL in passes 11, 15 or 16: overall cannot exceed **6.0**.
-- A headline past two lines on a desktop or three on a phone, a prop that spins or bounces on a loop, a cartoon stand-in for a real product, or monospace used as decoration: overall cannot exceed **6.5**.
+- A headline past two lines on a tablet or a desktop, or three on a phone, a prop that spins or bounces on a loop, a cartoon stand-in for a real product, or monospace used as decoration: overall cannot exceed **6.5**.
 
 **Creativity**
 
