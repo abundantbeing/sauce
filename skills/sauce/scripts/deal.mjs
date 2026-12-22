@@ -209,7 +209,7 @@ export function deal(opts = {}) {
   }
   const hand = { ...flat(d, seed), kind, made, detail: d, repeat, recent: history.slice(0, 3) };
   const rel = path.relative(process.cwd(), RECOLOR);
-  hand.colours = hand.ground === 'photo' ? null : `python ${rel.startsWith('../..') ? RECOLOR : rel} ${hand.style} --generate --mood ${hand.mood} --ground ${hand.ground} --seed ${seed} --out brand.css`;
+  hand.colours = hand.ground === 'photo' ? null : `${process.platform === 'win32' ? 'python' : 'python3'} ${rel.startsWith('../..') ? RECOLOR : rel} ${hand.style} --generate --mood ${hand.mood} --ground ${hand.ground} --seed ${seed} --out brand.css`;
   if (!opts.dry) {
     writeJson(paths(opts).build, { seed, at: new Date().toISOString(), kind, trade: hand.trade, ...Object.fromEntries(KEYS.map((k) => [k, hand[k]])), then: d.then, start: d.start, parts: d.parts, lenses: d.lenses, rounds: 0 });
     if (historyOn(opts)) record(hand, opts);
