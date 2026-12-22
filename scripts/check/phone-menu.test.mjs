@@ -37,6 +37,13 @@ test('a named button that opens a sheet with the same links passes', () => {
   assert.deepEqual(site(page(`<button aria-controls="menu" aria-expanded="false">Menu</button>${sheet}`), HIDES), []);
 });
 
+test('a button-like link beside the nav counts as part of the bar', () => {
+  const cta = '<a class="cta" href="#plan">Get the plan</a><button aria-controls="menu" aria-expanded="false" aria-label="Menu"></button>';
+  const css = `${HIDES}@media(max-width:540px){.cta{display:none}}`;
+  assert.match(site(page(`${cta}${sheet}`), css)[0], /leaves out #plan/);
+  assert.deepEqual(site(page(`${cta}${sheet.replace('</dialog>', '<a href="#plan">Get the plan</a></dialog>')}`), css), []);
+});
+
 test('a menu that leaves out a link, has no name, no state or no close is caught', () => {
   const short = sheet.replace('<a href="#hire">Hire</a>', '');
   assert.match(site(page(`<button aria-controls="menu" aria-expanded="false">Menu</button>${short}`), HIDES)[0], /leaves out #hire/);

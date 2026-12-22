@@ -48,7 +48,7 @@ function lostOnPhones(repo, file) {
   const desktop = rulesFor(css, DESKTOP);
   const phone = rulesFor(css, PHONE);
   const aside = (node) => node.tag === 'footer' || node.tag === 'dialog';
-  const bar = all(page, (node) => isLink(node) && within(node, (up) => up.tag === 'nav') && !within(node, aside) && shown(node, desktop));
+  const bar = all(page, (node) => isLink(node) && within(node, (up) => up.tag === 'nav' || up.tag === 'header') && !within(node, aside) && shown(node, desktop));
   const kept = hrefs(all(page, (node) => isLink(node) && !within(node, aside) && shown(node, phone)));
   const lost = [...hrefs(bar)].filter((href) => !kept.has(href));
   if (!lost.length) return [];
