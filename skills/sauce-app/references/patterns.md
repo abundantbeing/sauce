@@ -58,7 +58,7 @@ In a Sauce style, the chart can belong to the world: a datasheet's chart is a sc
 - Label (13px, secondary ink), value (24 to 32, the text family or the data mono, tabular), comparison (12px, muted, the delta in secondary or a toned status colour).
 - A delta is coloured only when up or down is clearly good or bad for this figure (energy cost going down is good). Otherwise it stays neutral.
 - Three to five figures in a row; joined into one strip with hairlines between them rather than five floating cards.
-- **The lead figure is set like a headline.** The one number a screen is about sits at 56 to 120px in a light or regular weight with tight tracking (-0.02 to -0.04em), and its unit beside it at a third to a fifth of that size, lighter and in a quieter ink (`82` large, `kg` small). The other figures stay at the row size, so the lead is unmistakable.
+- **The lead figure is set like a headline.** When a figure leads, the one number a screen is about sits at 56 to 120px in a light or regular weight with tight tracking (-0.02 to -0.04em), and its unit beside it at a third to a fifth of that size, lighter and in a quieter ink (`82` large, `kg` small). The other figures stay at the row size, so the lead is unmistakable. When a sentence leads, the figure in it stays at the sentence's size: one of the two is the largest thing, never both.
 - Split a ratio so the part you are reading leads: `191 / 192`, the total in a quieter ink. Thousands get a thin space or the locale's separator, never a guess.
 - Round to what matters: `$1,204`, not `$1,204.37`, unless cents are the point. One format for each unit on the screen.
 
