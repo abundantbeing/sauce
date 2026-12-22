@@ -67,5 +67,14 @@ footer a { color: var(--ink); font-weight: 800; text-underline-offset: .2em; whi
   .when { order: 2; position: sticky; bottom: 0; background: var(--ground); transition: background-color .5s; z-index: 2; padding-bottom: .2rem; }
   footer { flex-direction: column; gap: .4rem; }
 }
+@media (min-width: 640px) and (max-width: 860px) {
+  main { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: 1.5rem; }
+  .answer { display: contents; }
+  h1 { grid-area: 1 / 1; align-self: center; }
+  .word { font-size: 28vw; }
+  .wheel { grid-area: 1 / 2; margin-top: 0; }
+  .because, .fix, .when { grid-column: 1 / -1; }
+  .fix { max-width: none; }
+}
 @media (max-width: 480px) { .fix li { flex-direction: column; align-items: flex-start; gap: .5rem; padding-bottom: .5rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
