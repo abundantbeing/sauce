@@ -120,6 +120,8 @@ dialog p button:hover, dialog p a:hover { color: var(--amber); }
   .ready .chapter-nav { position: absolute; inset: 100% calc(var(--edge) * -1) auto; display: grid; gap: 0; margin: 0; padding: .4rem var(--edge) 3.4rem; background: var(--black); visibility: hidden; clip-path: inset(0 0 100%); transition: clip-path .42s var(--out), visibility 0s .42s; }
   .ready .chapter-nav::after { content: ""; position: absolute; inset: auto 0 0; height: 30px; background: var(--amber); mask: url("ink/seam.svg") repeat-x; transform: scaleY(-1); }
   .menu-open .chapter-nav { visibility: visible; clip-path: inset(0); transition: clip-path .42s var(--out), visibility 0s; }
+  .cover :is(h1, p) { transition: opacity .2s; }
+  .menu-open .cover :is(h1, p) { opacity: 0; }
   .ready .chapter-nav > a { min-height: 4.2rem; border-top: 1px solid var(--rule); color: var(--white); font-size: 2.1rem; font-weight: 740; letter-spacing: -.02em; }
   .ready .chips { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); border-top: 1px solid var(--rule); padding-top: 1.2rem; }
   .chips a { display: block; min-height: 0; height: 44px; background: var(--g); }
