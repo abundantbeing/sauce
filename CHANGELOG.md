@@ -58,7 +58,7 @@ Every build is now dealt from the trade it is for, dashboards start from a quest
 
 ### For contributors
 
-- Sixteen new checks hold all of this, sixty-nine in all: one card for each skill, a header in reach on a phone, tabular figures only on numbers, a grid that cannot cut its last line, a pointer to a heading that exists, an icon that stays beside its last word, and ten more.
+- Nineteen new checks hold all of this, seventy-two in all: one card for each skill, a header in reach on a phone, tabular figures only on numbers, a grid that cannot cut its last line, a pointer to a heading that exists, an icon that stays beside its last word, a drawn scrollbar that nothing switches off, and twelve more.
 - The checks and the tests run side by side, and the slow ones were rewritten, so a commit takes about half a minute.
 - `docs/evals.md` has a dashboard brief, and a rule that no two pages of a run may share a layout, an ending and a first line.
 
