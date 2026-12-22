@@ -1,0 +1,5 @@
+# Apps and dashboards
+
+A site is read once; an app is used for hours. `sauce-app` starts from the person who opens it: what do they need to find out first, at what hour, and what do they do about it? That question picks one of [nineteen openings](../skills/sauce-app/references/openings.md), and the opening decides the screen, so a stockroom is counted in days, a ferry is seen from above, and a week can be one sentence. Then the chrome goes quiet and the data leads: one thing clearly the biggest, drawings chosen by the question they answer, figures that line up, every empty, loading and error state designed, and one signature mark from the product's world.
+
+Its kit (`app.css`, `chart.js`, `forms.js` and `aside.js`, no dependencies) takes its colours and type from any Sauce style, so the product inside matches the site outside. See [eight drawings that each make a point](https://abundantbeing.github.io/sauce/skills/sauce-app/examples/forms.html), and [the eight dashboards of Volume 2](https://abundantbeing.github.io/sauce/showcase/volume-2/).
