@@ -1,12 +1,12 @@
 # Real pictures: sourcing, licences and credits
 
-A true picture of the client's world beats a drawing of it, and beats a generated picture wherever one honestly exists. Find those first. Generate what is missing. Draw only what no picture exists of.
+A true picture of the client's world beats a drawing of it, and beats a generated picture wherever one honestly exists. Look for those first. Make what is missing. Draw only what no picture exists of.
 
 ## The order
 
 1. **The client's own pictures**: the product, the place, the people, the work. An ordinary photograph of the real thing beats a beautiful photograph of something else. Ask for them, and look in the project before anything else.
-2. **Generated pictures** in the style (`scripts/sauce_gen.py`), briefed like a photographer's note.
-3. **Real pictures from open collections**, found through the subject's inventory (`sauce/references/idea.md`), never through the category.
+2. **Real pictures from open collections**, when the subject itself is there (this harbour, that machine, the very plant), found through the inventory (`sauce/references/idea.md`), never through the category.
+3. **Generated pictures** in the style (`scripts/sauce_gen.py`), briefed like a photographer's note, for everything the first two do not have.
 4. **Drawn pictures of the subject itself**, in one flat graphic language and the palette's own colours.
 5. **The style's own photographs**, only where a generic picture honestly fits, such as the sea for a house on the sea. They never stand in for a specific product, room, dish, person or screen.
 6. **Type and colour alone**, done on purpose.
