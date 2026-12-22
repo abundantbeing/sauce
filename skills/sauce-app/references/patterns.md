@@ -1,5 +1,7 @@
 # App patterns
 
+The opening comes first (`openings.md`). This file has the numbers for what stands round it.
+
 ## The shell
 
 | Part | Desktop | Phone |
@@ -31,7 +33,15 @@ The shell fills the viewport and the page is as long as its content. Never a nar
 | Are we on target? | One progress bar with the target marked | A gauge |
 | What is it right now? | The number, set large, with its unit and when it was read | A chart with one point |
 | How are two things related? | A scatter with labelled outliers | Two lines on two axes |
-| Where is it? | A map only when place is the question | A map as decoration |
+| Where is it? | The place itself from above, or a map when distance is the point | A map as decoration |
+| Is it inside its range? | `strips`: a wide trace over its own normal band, colour only outside it | A gauge, a red and green dot |
+| What made it change? | `causes`: from, each cause as a step, to | Two totals and a percentage |
+| Will we land it? | `cone`: the path so far, the likely end, how wide the guess is | A straight dashed line to the target |
+| Where do we lose them? | `stream`: a flow that narrows, the worst step opened | A funnel of trapezoids |
+| What runs when, and what slipped? | `lanes`: runs on a time line, the late part drawn past its end | A table of times |
+| When are we full? | `days`: a field of days, each as full as it is | A line of occupancy |
+| Who is unlike their usual? | `ranges`: now against each one's own range, strangest first | A league table |
+| Does it last? | `cohorts`: each group followed from its start | One average |
 
 A chart has a title that says what it shows, axes in the data mono and muted ink, gridlines only across, a reference line for the number that matters (a target, a limit, last year), the lead series in the accent and the rest quiet. It works without hover: the reading you need is on the chart. Hover and the arrow keys add detail.
 
@@ -58,7 +68,7 @@ In a Sauce style, the chart can belong to the world: a datasheet's chart is a sc
 - Headers 12px, muted, sentence case, sticky. The key column in the primary ink, the rest in secondary.
 - One row height for the density; zebra stripes only if rows are very wide.
 - Long values truncate with an ellipsis and show in full on hover, focus or tap.
-- Selection is a checkbox column and a bar of actions that appears above the table; a selected row is a surface step with a 2 to 3px bar in the ink on its leading edge. Hover is quieter still, a step most people only half notice.
+- Selection is a checkbox column and a bar of actions that appears above the table; a selected row is a clear surface step with its key set bold. Never a coloured stripe on the leading edge. Hover is quieter still, a step most people only half notice.
 - Empty: what will be here and the first action. Filtered to nothing: say what filter hides everything, and a way to clear it.
 - On phones: a list of records (the key, two fields, the status), each opening the full record; or the table scrolls sideways with the key column fixed and an edge fade where more is hidden.
 

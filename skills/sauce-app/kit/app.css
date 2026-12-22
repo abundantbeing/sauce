@@ -38,9 +38,8 @@
 .sa-table .sa-state { white-space: nowrap; }
 .sa-table tbody tr { transition: background-color 120ms; }
 @media (hover: hover) { .sa-table tbody tr:hover { background: color-mix(in oklab, var(--sa-ink) 3%, transparent); } }
-.sa-table tbody tr[aria-selected="true"] { background: color-mix(in oklab, var(--sa-ink) 7%, transparent); }
-.sa-table tbody tr[aria-selected="true"] > :first-child { position: relative; }
-.sa-table tbody tr[aria-selected="true"] > :first-child::before { content: ""; position: absolute; inset: 0 auto 0 -12px; width: 3px; background: var(--sa-ink); }
+.sa-table tbody tr[aria-selected="true"] { background: color-mix(in oklab, var(--sa-ink) 11%, transparent); }
+.sa-table tbody tr[aria-selected="true"] > :first-child { font-weight: 700; }
 
 .sa-state { display: inline-flex; align-items: center; gap: 8px; color: var(--sa-ink-2); }
 .sa-state[data-tone="live"] { color: var(--sa-accent-ink); }
