@@ -1,0 +1,56 @@
+.open-menu{display:none;align-items:center;gap:.6rem;min-width:44px;min-height:44px;font-size:1rem}
+.open-menu svg{width:24px;height:20px;flex:none;color:var(--accent)}
+.room{--axis:50%;--table:clamp(30rem,150vw,92svh);--lamp:min(66vw,31svh,380px);--rim:calc(max(env(safe-area-inset-top),0px) + 2.75rem + var(--lamp)*.52);position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;overscroll-behavior:contain;background:#070b10;color:var(--ink)}
+.room[open]{display:block;animation:room-dark .16s ease-out}
+.room::backdrop{background:none}
+.room-top{position:absolute;inset:max(env(safe-area-inset-top),0px) var(--edge) auto;z-index:3;display:flex;align-items:center;justify-content:space-between;height:clamp(4rem,9svh,6rem)}
+.room-top a{display:flex;align-items:center;min-height:44px}
+.room-top .open-menu{display:inline-flex}
+.room-lamp{position:absolute;z-index:2;left:calc(var(--axis) - var(--lamp)/2);top:calc(var(--rim) - var(--lamp)*.52);width:var(--lamp);pointer-events:none}
+.room-lamp::before{content:"";position:absolute;left:49.59%;bottom:calc(100% - 1px);width:.82%;min-width:2px;height:100svh;background:#a99f99}
+.room-beam{position:absolute;z-index:1;top:calc(var(--rim) - var(--lamp)*.015);left:calc(var(--axis) - 50vw);width:100vw;height:calc(100% - var(--rim) - 11vw);transform:scaleX(var(--optic,.86));transform-origin:50% 0;transition:transform .32s var(--curve);pointer-events:none}
+.room-table{position:absolute;z-index:0;left:calc(var(--axis) - var(--table)/2);bottom:0;width:var(--table);max-width:none;height:auto;aspect-ratio:2;pointer-events:none;mask-image:linear-gradient(transparent 6%,#000 46%)}
+.room nav{position:absolute;z-index:2;inset:calc(var(--rim) + 2.5svh) 0 auto;display:flex;flex-direction:column;align-items:center;gap:0;margin:0}
+.room nav a,.room nav button{display:flex;align-items:center;justify-content:center;min-height:clamp(3.4rem,9.4svh,6rem);padding:0 .5rem;font-size:clamp(2.5rem,min(12.4vw,7.2svh),5rem);line-height:1;letter-spacing:-.045em;white-space:nowrap}
+.room nav a[aria-current]{color:var(--accent)}
+.room nav button{width:max-content;min-height:3.5rem;margin-top:1.25svh;padding:0 1.9rem;background:var(--accent);color:var(--bg);font-size:1.25rem;letter-spacing:-.01em}
+.room:has(nav a:nth-of-type(1):is(:hover,:focus-visible)){--optic:.5}
+.room:has(nav a:nth-of-type(2):is(:hover,:focus-visible)){--optic:.72}
+.room:has(nav button:is(:hover,:focus-visible)){--optic:1}
+.room[open] .room-lamp{animation:lamp-down .46s var(--curve) .04s backwards}
+.room[open] .room-lamp img{animation:lamp-lit .3s linear .5s backwards}
+.room[open] :is(.room-beam,.room-table){animation:light-on .34s linear .5s backwards}
+.room[open] nav>*{animation:word-lit .3s ease-out calc(.54s + var(--turn)*.07s) backwards}
+.room[data-state=closing] :is(.room-beam,.room-table,nav>*){animation:light-off .12s linear forwards}
+.room[data-state=closing] .room-lamp{animation:lamp-up .26s cubic-bezier(.5,0,.9,.5) .08s forwards}
+.room[data-state=closing] .room-lamp img{animation:none;filter:brightness(.3)}
+.room[data-state=closing]{animation:room-away .16s ease-in .22s forwards}
+html:has(.room[open]){overflow:hidden}
+section[tabindex="-1"]:focus{outline:none}
+@keyframes room-dark{from{opacity:0}}
+@keyframes room-away{to{opacity:0}}
+@keyframes lamp-down{from{transform:translateY(calc(var(--rim)*-1.1))}}
+@keyframes lamp-up{to{transform:translateY(calc(var(--rim)*-1.1))}}
+@keyframes lamp-lit{0%{filter:brightness(.3)}22%{filter:brightness(.8)}40%{filter:brightness(.45)}}
+@keyframes light-on{0%{opacity:0}22%{opacity:.7}40%{opacity:.25}}
+@keyframes light-off{to{opacity:0}}
+@keyframes word-lit{from{opacity:.22}}
+@media(max-width:799px){
+ header .brand{margin-right:auto}
+ header nav{display:none}
+ header .cut{margin-right:1.1rem}
+ header .open-menu{display:inline-flex}
+}
+@media(max-width:359px){
+ header .cut{margin-right:.7rem}
+}
+@media(max-width:799px) and (orientation:landscape) and (max-height:520px){
+ .room{--axis:27%;--table:62vw;--lamp:min(38vw,50svh)}
+ .room-beam{width:50vw;left:calc(var(--axis) - 25vw);height:calc(100% - var(--rim) - 4vw)}
+ .room nav{inset:0 var(--edge) 0 52%;justify-content:center;align-items:flex-start}
+ .room nav a{padding:0}
+ .room nav button{margin-top:.75rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .room[data-state=closing] .room-lamp img{filter:none}
+}

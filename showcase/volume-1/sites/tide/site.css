@@ -121,8 +121,6 @@ footer p{font-size:1rem;color:var(--ink-2)}
  .hero{min-height:max(40rem,100svh)}
  header{height:clamp(4rem,9svh,6rem)}
  .brand{font-size:clamp(1.7rem,6vw,2.35rem)}
- nav{margin:0}
- nav a[href="#details"]{display:none}
  .cut{padding-inline:.75rem}
  .intro{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;row-gap:0;text-align:center;padding:1rem 0 0}
  h1{font-size:clamp(3.35rem,min(15.7vw,8.4svh),5rem)}

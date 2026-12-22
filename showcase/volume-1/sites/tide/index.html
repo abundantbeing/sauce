@@ -30,8 +30,10 @@
 <meta name="twitter:image:alt" content="The Cove 38 pendant lit from inside, in brushed steel and brass, beside the name Tide.">
 <link rel="stylesheet" href="palette.css">
 <link rel="stylesheet" href="site.css">
-<noscript><style>[data-control]{display:none}</style></noscript>
+<link rel="stylesheet" href="menu.css">
+<noscript><style>[data-control]{display:none}@media(max-width:799px){header{height:auto;flex-wrap:wrap;padding-block:.5rem}header nav{display:flex;order:3;width:100%;gap:2rem}header .cut{margin-right:0}}</style></noscript>
 <script src="tide.js" defer></script>
+<script src="menu.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#study">Skip to beam study</a>
@@ -41,7 +43,7 @@
 <a class="brand" href="#optics" aria-label="Tide lighting studio"><img width="40" height="40" src="art/mark.svg" alt="">Tide</a>
 <nav aria-label="Main"><a href="#study">Beam study</a><a href="#details">Construction</a></nav>
 <button class="cut" type="button" id="quick" data-control>Save card</button>
-<noscript><a class="cut" href="#details">Details</a></noscript>
+<button class="open-menu" type="button" id="open-menu" data-control aria-haspopup="dialog" aria-controls="menu" aria-expanded="false"><svg viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 2h6M5 10h14M1 18h22"/></svg>Menu</button>
 </header>
 <div class="intro wrap">
 <div class="type">
@@ -152,6 +154,17 @@
 <footer class="wrap"><a class="brand" href="#optics"><img width="40" height="40" src="art/mark.svg" alt="">Tide</a>
 <p>Lighting studies. Concept fixture, not a photometric report.</p>
 <a class="top" href="#optics">Back to top</a></footer>
+<dialog class="room" id="menu" aria-label="Menu">
+<div class="room-top"><a class="brand" href="#optics" aria-label="Tide, back to the lamp"><img width="40" height="40" src="art/mark.svg" alt="">Tide</a><button class="open-menu" type="button" data-close><svg viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 2l16 16M20 2 4 18"/></svg>Close</button></div>
+<img class="room-table" src="art/beam-1155.webp" width="1440" height="720" alt="" loading="lazy">
+<svg class="room-beam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="room-light" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffcf8f" stop-opacity=".44"/><stop offset=".34" stop-color="#ffae66" stop-opacity=".2"/><stop offset=".78" stop-color="#ff9f4f" stop-opacity=".08"/><stop offset="1" stop-color="#ff9f4f" stop-opacity="0"/></linearGradient></defs><path d="M23 0H77L100 100H0Z" fill="url(#room-light)"/></svg>
+<div class="room-lamp" aria-hidden="true"><img width="1680" height="880" src="art/cove.webp" alt=""></div>
+<nav aria-label="Menu">
+<a href="#study" style="--turn:0">Beam study</a>
+<a href="#details" style="--turn:1">Construction</a>
+<button type="button" data-save-card style="--turn:2">Save card</button>
+</nav>
+</dialog>
 <div data-page-scrollbar aria-hidden="true"></div>
 </body>
 </html>
