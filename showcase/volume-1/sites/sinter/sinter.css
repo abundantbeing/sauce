@@ -113,7 +113,7 @@ footer p{font-weight:400;color:var(--ink-3)}
 }
 @media(max-width:799px){
  :root{--edge:clamp(20px,5.3vw,36px);--header:62px;--gutter:clamp(16px,5.7vw,28px)}
- .wide,.intro,.home span{display:none}
+ .intro{display:none}
  .save-link{gap:5px}
  header{font-size:14px}
  .wall{display:block;min-height:auto}

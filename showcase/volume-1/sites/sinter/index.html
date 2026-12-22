@@ -25,17 +25,20 @@
   <link rel="manifest" href="brand/site.webmanifest">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="sinter.css">
+  <link rel="stylesheet" href="menu.css">
   <script defer src="art/clay.js"></script>
   <script defer src="light.js"></script>
   <script defer src="sinter.js"></script>
-  <noscript><style>.interactive{display:none!important}.wall{height:auto;min-height:0}.elevation{min-height:48vh}nav a[href="#board"],.skip{display:none}nav a[href="#notes"]{display:flex}</style></noscript>
+  <script defer src="menu.js"></script>
+  <noscript><style>.interactive{display:none!important}.wall{height:auto;min-height:0}.elevation{min-height:48vh}nav a[href="#board"],.skip{display:none}@media(max-width:799px){header nav{display:flex}}</style></noscript>
 </head>
 <body>
   <a class="skip" href="#board">Skip to sample board</a>
   <header id="top">
     <a class="home" href="#top" aria-label="Sinter home"><img src="art/mark.svg" width="36" height="36" alt=""><span>Arc 100</span></a>
-    <nav aria-label="Main"><a href="#top" class="wide">Wall</a><a href="#board">Sample board</a><a href="#notes" class="wide">Glaze notes</a></nav>
+    <nav aria-label="Main"><a href="#top">Wall</a><a href="#board">Sample board</a><a href="#notes">Glaze notes</a></nav>
     <button class="save-link interactive" data-save disabled>Save PNG<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></button>
+    <button type="button" class="open-menu interactive" id="open-menu" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false">Menu<svg viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M1 3h13m3 0h6M1 10h6m3 0h13M1 17h13m3 0h6"/></svg></button>
   </header>
   <main>
     <section class="wall" aria-labelledby="name">
@@ -120,6 +123,16 @@
     <p>Screen sample only. Colours vary with light.</p>
     <a href="#top">Back to wall <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22V2m-7 7 7-7 7 7"/></svg></a>
   </footer>
+  <dialog class="tiles" id="menu" aria-label="Menu">
+    <div class="tiles-top"><a class="home" href="#top" aria-label="Sinter, back to the wall"><img src="art/mark.svg" width="36" height="36" alt=""><span>Arc 100</span></a><button type="button" class="open-menu" data-close>Close<svg viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 2l16 16M20 2 4 18"/></svg></button></div>
+    <nav class="tile-links" aria-label="Menu">
+      <a href="#top" style="--turn:0"><span class="tile-face"><canvas width="360" height="360" aria-hidden="true"></canvas></span><span class="tile-name">Wall</span></a>
+      <a href="#board" style="--turn:1"><span class="tile-face"><canvas width="360" height="360" aria-hidden="true"></canvas></span><span class="tile-name">Sample <br>board</span></a>
+      <a href="#notes" style="--turn:3"><span class="tile-face"><canvas width="360" height="360" aria-hidden="true"></canvas></span><span class="tile-name">Glaze <br>notes</span></a>
+      <button type="button" data-save-card style="--turn:2"><span class="tile-face"><canvas width="360" height="360" aria-hidden="true"></canvas></span><span class="tile-name">Save PNG</span></button>
+    </nav>
+    <canvas class="tiles-board" width="832" height="832" aria-hidden="true"></canvas>
+  </dialog>
   <div data-page-scrollbar aria-hidden="true"></div>
   <div id="status" role="status" aria-live="polite"></div>
 </body>
