@@ -35,7 +35,7 @@ const LINE_RULES = [
   ['eyebrow-css', 'FAIL', 'Eyebrow or kicker class in a stylesheet (house rule 3).', /\.(eyebrow|kicker|overline|pretitle|suptitle)\b\s*[{,.:>+~\s]/gi],
   ['emoji', 'FAIL', 'Emoji. House rule: none, and no emoji-like symbols.', emojiTest],
   ['symbol-glyph', 'WARN', 'Arrow, star or tick glyph. If it is an icon, draw it as inline SVG.', symbolGlyphTest],
-  ['icon-font', 'FAIL', 'Icon font. House rule: icons are custom inline SVG.', /class\s*=\s*["'][^"']*\b(fa-(solid|regular|brands|light|thin|duotone)|fa-[a-z]+|material-icons|material-symbols|bi-[a-z]+|ri-[a-z]+)\b|font-family\s*:[^;{}]{0,300}(Font Awesome|Material Icons|Material Symbols)/gi],
+  ['icon-font', 'FAIL', 'Icon font. House rule: icons are inline SVG, from one set chosen for this site (sauce-brand/scripts/icons.mjs) or drawn for it.', /class\s*=\s*["'][^"']*\b(fa-(solid|regular|brands|light|thin|duotone)|fa-[a-z]+|material-icons|material-symbols|bi-[a-z]+|ri-[a-z]+)\b|font-family\s*:[^;{}]{0,300}(Font Awesome|Material Icons|Material Symbols)/gi],
   ['glass', 'WARN', 'Backdrop blur (glass). House rule: one plain sticky bar at most.', /backdrop-filter\s*:\s*(?!none)|-webkit-backdrop-filter\s*:\s*(?!none)/gi],
   ['mono-type', 'WARN', 'Monospace type outside code. Keep it only where a style uses it for data, with a reason.', /font-family\s*:[^;{}]{0,300}\b(mono|monospace|Courier|Consolas|Menlo|Plex Mono|JetBrains|Fira Code|Geist Mono|Space Mono|Roboto Mono|DM Mono)\b/gi],
   ['default-font', 'WARN', 'A default face that the sauce-styles library rules out (Inter, Poppins, Playfair and the rest). Use the style\'s faces.', defaultFontTest],
