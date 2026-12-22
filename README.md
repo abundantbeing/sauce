@@ -127,10 +127,10 @@ The brief still wins: when it plainly needs a part, `--set ground=dark` fixes it
 ## How it works
 
 1. **Read what is real.** The brief, the brand, and for a redesign the whole existing site, never lorem ipsum.
-2. **Deal the hand.** Style, ground, palette, hero, navigation, tempo, voice and parts, away from the last builds.
+2. **Deal the hand.** The trade is read first. Then style, ground, palette, hero and its layout, the second screen, navigation, first line, ending, tempo, voice and parts, away from the last builds. An app or a dashboard is dealt the question it opens with instead of a hero.
 3. **Find the idea.** Name the rut, write three candidates from three lenses, roll for one, and tie it to a physical world with one signature interaction.
 4. **Compose it, then plan it.** Nobody is asked to pick a direction: the design comes out of what you are building. Sauce sketches two or three compositions (generated, or coded when no image generator is set up), judges them against the brief and keeps the strongest, then writes its own plan: the frame and its unit, every asset, every string of copy, the load and scroll timed to the millisecond, and the checks this build will be held to. Ask to see options and it shows them.
-5. **Make the assets.** The art set with real transparency, from whichever image provider you have, honest public-domain pictures when you have none, and drawn stand-ins as the last resort, always named in the report.
+5. **Make the assets.** The client's name drawn letter by letter when there is no logo, the art set with real transparency, from whichever image provider you have, honest public-domain pictures when you have none, and drawn stand-ins as the last resort, always named in the report.
 6. **Build.** Tokens and base, the header, phone menu and footer, the scrollbars, real content in the dealt voice, the signature interaction, then the motion at the dealt tempo.
 7. **Verify like a skeptic.** The tells check, a sweep at every width from 320 to 1440, screenshots read, reduced motion, keyboard, contrast and a clean console, then a source scan and a juror's critique with its caps.
 8. **The finish gate.** In Claude Code the plugin's Stop hook runs the scan and reads Sauce's build plan before the agent may stop: no spec, no stop, and every acceptance check is ticked or waived. A FAIL is never waived; a WARN needs a waiver with a real reason; after three rounds it stops and says what is still open. `SAUCE_GATE=off` is your switch.
