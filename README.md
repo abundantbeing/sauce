@@ -56,7 +56,7 @@ cd sauce
 ./install.ps1           # Windows PowerShell
 ```
 
-The installers link the skills into `~/.claude/skills`, `~/.codex/skills` and `~/.hermes/skills` (whichever exist, and following `CLAUDE_CONFIG_DIR`, `CODEX_HOME` and `HERMES_HOME` when they are set). `--targets agents` adds the shared `~/.agents/skills`, which Gemini CLI and others read. Options: `--targets` (`claude`, `codex`, `hermes`, `agents`), `--only` (a comma list of skills), `--dest` (any folder), `--list`, `--uninstall`, `--help`; on Windows the same names with one dash (`-Targets`, `-Help`). They never overwrite a folder that is already there.
+The installers link the skills into `~/.claude/skills`, `~/.codex/skills` and `~/.hermes/skills` (whichever exist, and following `CLAUDE_CONFIG_DIR`, `CODEX_HOME` and `HERMES_HOME` when they are set). `--targets agents` adds the shared `~/.agents/skills`, which Gemini CLI and others read. Options: `--targets` (`claude`, `codex`, `hermes`, `agents`), `--only` (a comma list of skills), `--dest` (any folder), `--list`, `--uninstall`, `--help`; on Windows the same names with one dash (`-Targets`, `-Help`). They never overwrite a folder that is already there. They say what they linked and where, make the folder of an agent you name with `--targets`, and end with an error when nothing was linked.
 
 Start a new agent session afterwards so the skills load.
 
