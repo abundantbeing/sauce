@@ -1,6 +1,6 @@
 ---
 name: sauce-responsive
-description: Use when building or checking any web page for phones, tablets and desktops - breakpoints, fluid type, touch targets, images that shift or look soft, sideways scroll, words that break or get cut, text over photographs, landscape phones, zoom and larger text, in every theme the site ships. Also use before calling any page done, and when something "looks off on mobile", overflows, jumps while loading, or only works with a mouse.
+description: Use when building or checking any web page for phones, tablets and every width between - clipped headlines, sideways scroll, text at the screen edge, broken layouts at in-between widths, small tap targets, a phone menu, larger text, a phone on its side - and before any site ships.
 ---
 
 # Sauce responsive

@@ -1,6 +1,6 @@
 ---
 name: sauce-reel
-description: Use when a finished website needs a showcase reel, launch video, portfolio clip or case-study film made from the real page - smooth 60 fps footage of the live site, a camera that pushes into the signature interaction, the phone layout in a phone frame, captions in the site's own type, music, an end card with the URL. Also use when a screen recording of a site looks choppy, soft or flat, or a client asks for "a video of the site" for socials, a pitch or Awwwards.
+description: Use when a finished website needs a showcase film, a demo video or a scroll-through for socials, a pitch or a case study, when a page recording stutters, or when a client asks for "a video of the site". Records frame by frame, so it is smooth on any machine.
 ---
 
 # Sauce reel

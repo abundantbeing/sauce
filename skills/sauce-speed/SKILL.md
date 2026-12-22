@@ -1,6 +1,6 @@
 ---
 name: sauce-speed
-description: Use when a website must load fast and run smoothly on every device without changing how it looks - slow first loads, a long wait before the first screen is usable, janky scrolling, a page that gets hot or drains a phone battery, heavy WebGL, video or canvas, loaders that wait too long, a big main-thread or layer bill, or before shipping any page with motion, 3D or many images. Also use to judge whether a change made a page faster, and to find what a page is doing every frame while nobody touches it.
+description: Use when a website must load fast and run smoothly without changing how it looks - a slow first screen, jank, a hot phone, animations that repaint, heavy pictures, fonts or 3D, a poor speed score, layout that jumps - and before a site with motion or a canvas ships.
 ---
 
 # Sauce speed

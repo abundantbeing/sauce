@@ -1,6 +1,6 @@
 ---
 name: sauce-lettering
-description: Use when a site or brand has a name but no supplied logo, and the name would otherwise be typed in a display font - a hero, a header, a footer or a share card that needs a wordmark of its own. Draws the client's name from an alphabet dealt for that client, with strokes made by a tool from its trade (cut sheet, folded ribbon, neon, brick, stitch and more), checked letter by letter for reading. Also use for "make a logo from the name", "the wordmark looks like a font" or "draw the name".
+description: Use when a client has no logo and their name would be typed in a font, or asks for a wordmark, a logotype or lettering, or a header, footer, tab or share card needs the name drawn. The alphabet is dealt for that client, drawn with a tool from its trade, and read back letter by letter before it ships.
 ---
 
 # Sauce lettering

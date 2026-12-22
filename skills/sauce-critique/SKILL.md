@@ -1,6 +1,6 @@
 ---
 name: sauce-critique
-description: Use when a website or landing page is built, redesigned or about to ship and needs judging rather than checking. Triggers on "is this good", "make it less AI", "critique this page", "does it look templated", "polish it", or a review of screenshots or source. Scans source for house-rule breaks and generated-page tells, scores the render like a juror with caps, and runs the fix loop (top three problems, re-render, look again). Run it after sauce-responsive and sauce-speed have passed, since this skill judges what they cannot measure.
+description: Use when a website or landing page is built, redesigned or about to be called done, and whenever someone asks for a design review, wants something "award level", or says a page looks AI-made, generic or unfinished - a source scan, an ordered juror pass with score caps, and a fix loop with evidence.
 ---
 
 # Sauce critique

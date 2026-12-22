@@ -1,6 +1,6 @@
 ---
 name: sauce-recipe
-description: Use when a build has a reference to carry - a client's current site, a brand's pages, a screenshot, a moodboard picture, "make it feel like this", "match our brand", "use this site as the reference", "pull the style out of this page" - and the look has to become a Sauce style rather than a copy. Tastes the reference in headless Chrome (grounds by area, inks and faces by the text they set, corners, lines, depth, spacing and motion, at desktop and phone), proposes the Sauce roles from what it measured, checks the style written from it, and sets the reference beside the style on a tasting board.
+description: Use when a build has a reference to carry - a client's current site, a screenshot, a moodboard picture, a page somebody loves, "make it feel like this", a pinned palette - or when a new style must match a picture. Measures its colours, type, spacing, corners and motion, and holds the new style to them.
 ---
 
 # Sauce recipe
