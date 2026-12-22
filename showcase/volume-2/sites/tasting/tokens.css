@@ -1,5 +1,11 @@
 :root {
   color-scheme: light;
   --ground: #dcd5ff; --ink: #1d1642; --soft: #4b4378; --coral: #ff5442; --blue: #3a46f2; --gutter: clamp(1rem, 4vw, 4rem);
-  scrollbar-color: var(--blue) var(--ground); scrollbar-width: thin;
+}
+
+@supports not selector(::-webkit-scrollbar) { :root { scrollbar-color: var(--blue) var(--ground); scrollbar-width: thin; } }
+@media (forced-colors: none) {
+  ::-webkit-scrollbar { width: 12px; height: 12px; }
+  ::-webkit-scrollbar-track { background: var(--ground); }
+  ::-webkit-scrollbar-thumb { background: var(--blue); border: 2px solid var(--ground); border-radius: 99px; }
 }
