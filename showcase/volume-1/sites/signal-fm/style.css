@@ -71,7 +71,7 @@ h1 span{display:block}
 .barcode{display:block;position:relative;width:20cqw;height:6.7cqw;background-repeat:repeat-x;background-size:auto 100%}
 .cue{background:var(--ink-black);color:var(--paper);display:flex;gap:16px;align-items:center;padding:0 8px;min-height:56px;z-index:2}
 .cue p{display:flex;align-items:baseline;gap:12px;font-size:clamp(16px,1.34vw,24px);justify-content:center}
-#catalog{font:700 clamp(12px,1vw,18px)/1 var(--data);color:var(--tone)}
+#catalog{font:700 clamp(15px,1.1vw,20px)/1 var(--data);color:var(--tone)}
 .cue button{color:var(--tone)}
 .inner{width:min(calc(100% - var(--gutter) * 2),1680px);margin:0 auto}
 .archive,.desk{--tone:var(--lime)}

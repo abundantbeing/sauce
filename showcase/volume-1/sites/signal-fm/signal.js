@@ -56,6 +56,7 @@ const ordinal=i=>String(i+1).padStart(2,'0')
 const artNames=['coil','rosette','knot','spiral']
 const cuts=$$('[data-cut]'),notes=$$('.archive details'),rows=$$('[data-song]')
 const natural=[0,1,2,3]
+const sides=['A1','A2','B1','B2']
 let order=natural.slice()
 try{
  const saved=JSON.parse(localStorage.getItem('signal:order'))
@@ -134,7 +135,7 @@ function jacket(ctx,i,time){
  ctx.save();ctx.scale(w/1000,w/1000)
  ctx.fillStyle=tone(i);ctx.fillRect(0,0,1000,1000);ctx.fillStyle=ink
  ctx.font='800 44px DM';ctx.fillText('Signal FM',42,72)
- ctx.font='700 36px monospace';ctx.textAlign='right';ctx.fillText('16 BAR CLUB / '+ordinal(i),960,72)
+ ctx.font='700 36px monospace';ctx.textAlign='right';ctx.fillText('16 BAR CLUB / '+sides[i],960,72)
  ctx.fillRect(42,94,918,4)
  motif(ctx,i,time,128,100,744,tone(i))
  ctx.fillStyle=ink;ctx.textAlign='left';ctx.font='400 128px Anton';ctx.fillText(tracks[i].name.toUpperCase(),36,948,610)
@@ -145,7 +146,7 @@ function edition(){
  let code=0
  const pool=natural.slice()
  order.forEach((v,i)=>{const j=pool.indexOf(v);code+=j*[6,2,1,1][i];pool.splice(j,1)})
- return ordinal(code)
+ return code+1
 }
 function printMix(){
  const ctx=$('#cover').getContext('2d',{willReadFrequently:true})
@@ -160,11 +161,11 @@ function printMix(){
   ctx.font='800 40px DM';ctx.textAlign='right';ctx.fillText(tracks[i].artist,x+724,y+610,238);ctx.textAlign='left'
  })
  ctx.fillStyle='#f2efe3';ctx.font='700 36px monospace'
- ctx.fillText('PRESSING '+edition()+' / 24',42,1548)
+ ctx.fillText('RUNNING ORDER '+edition()+' OF 24',42,1548)
  ctx.textAlign='right';ctx.fillText('120 BPM    02:08',1558,1548);ctx.textAlign='left'
  texture(ctx)
- $('#cover').ariaLabel='Pressing '+edition()+': '+order.map(i=>tracks[i].name).join(', ')
- $('#edition').textContent='Edition '+edition()+' / 24'
+ $('#cover').ariaLabel='Running order '+edition()+' of 24: '+order.map(i=>tracks[i].name).join(', ')
+ $('#edition').textContent='Running order '+edition()+' of 24'
 }
 function renderOrder(moving=false){
  const positions=rows.map(r=>r.getBoundingClientRect().top)
@@ -277,8 +278,8 @@ function select(i,play=true){
  const track=tracks[i]
  for(const id of ['#track-name','#title'])$(id).textContent=track.name
  for(const id of ['#artist','#who'])$(id).textContent=track.artist
- $$('.label b').forEach(b=>b.textContent=["A1","A2","B1","B2"][i])
- $('#catalog').textContent=ordinal(i)+' / 04'
+ $$('.label b').forEach(b=>b.textContent=sides[i])
+ $('#catalog').textContent=sides[i]
  $('#signal').ariaLabel='A '+artNames[i]+' printed in black ink bending to the music'
  for(const el of [$('.package'),$('.cue'),$('#dock')])el.style.setProperty('--tone',tone(i))
  notes.forEach((n,j)=>n.open=i===j)
