@@ -37,6 +37,14 @@ test('a reading that has stopped says so and never repeats its last value', () =
   assert.ok(words.includes('silent') && !words.includes('93%'));
 });
 
+test('a long recording keeps its table short enough to listen to, and still reads at every point', () => {
+  const x = Array.from({ length: 288 }, (_, i) => i);
+  const plan = FORMS.strips({ x, strips: [{ name: 'Heat', unit: ' °', values: x.map((i) => i / 10), band: [2, 9] }] }, 900, 200);
+  assert.ok(plan.table.rows.length <= 24);
+  assert.deepEqual(plan.table.rows.at(-1), [287, 28.7]);
+  assert.deepEqual(plan.at(100), [100, 10]);
+});
+
 test('the stream opens the step that loses the largest share, not the largest number', () => {
   const { worst } = FORMS.stream({ steps: [{ name: 'a', count: 1000 }, { name: 'b', count: 700 }, { name: 'c', count: 460 }, { name: 'd', count: 200 }] }, 900, 300);
   assert.equal(worst.i, 3);

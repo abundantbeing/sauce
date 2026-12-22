@@ -54,8 +54,9 @@ function strips(spec, W, H) {
   });
   const every = Math.max(1, Math.ceil(x.length / Math.max(2, Math.floor((W - right) / 74))));
   x.forEach((v, i) => { if (i % every === 0) shapes.push(text(at(i), H - 6, spec.xFormat ? spec.xFormat(v) : String(v), 'axis', i ? 'middle' : 'start')); });
+  const read = (i) => [spec.xFormat ? spec.xFormat(x[i]) : x[i], ...rows.map((r) => r.values[i] ?? 'no reading')];
   for (const event of events) shapes.push({ tag: 'line', class: 'sf-event', x1: round(at(event.at)), x2: round(at(event.at)), y1: 16, y2: H - B }, text(clamp(at(event.at), 0, W - right), 11, event.label, 'note', at(event.at) > W - right - 60 ? 'end' : 'start'));
-  return { shapes, cursor: { count: x.length, at, top: T, foot: H - B }, table: { head: [spec.xName || 'Time', ...rows.map((r) => `${r.name}${r.unit ? ` (${r.unit})` : ''}`)], rows: x.map((v, i) => [spec.xFormat ? spec.xFormat(v) : v, ...rows.map((r) => r.values[i] ?? 'no reading')]) } };
+  return { shapes, cursor: { count: x.length, at, top: T, foot: H - B }, at: read, table: { head: [spec.xName || 'Time', ...rows.map((r) => `${r.name}${r.unit ? ` (${r.unit.trim()})` : ''}`)], rows: x.map((v, i) => i).filter((i) => (x.length - 1 - i) % Math.ceil(x.length / 24) === 0).map(read) } };
 }
 
 function causes(spec, W, H) {
@@ -237,7 +238,7 @@ export function draw(host, spec) {
     if (!plan?.cursor) return;
     if (i == null) mark.setAttribute('visibility', 'hidden');
     else { const x = plan.cursor.at(i); mark.setAttribute('x1', x); mark.setAttribute('x2', x); mark.setAttribute('visibility', 'visible'); }
-    host.dispatchEvent(new CustomEvent('sauce:point', { detail: i == null ? null : { index: i, row: plan.table.rows[i] }, bubbles: true }));
+    host.dispatchEvent(new CustomEvent('sauce:point', { detail: i == null ? null : { index: i, row: plan.at(i) }, bubbles: true }));
   }
 
   function render() {
