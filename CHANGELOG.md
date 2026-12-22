@@ -23,6 +23,10 @@ Every build is now dealt from the trade it is for, dashboards start from a quest
 - **Volume 2:** eight working dashboards in one gallery, each in its own world and on its own question: a block of flats, a stockroom counted in days, a ferry from above, a week as one sentence, five cheese caves, flowers by bicycle, a swimming squad and a big wheel.
 - **No stripe down the side of a card:** a chosen row is marked by its ground and its weight, and the source scan fails a coloured stripe however it is drawn.
 
+### Drawn names
+
+- **A new skill (sauce-lettering):** a client's name is drawn, not typed. `letters.mjs` deals an alphabet for that client, makes its strokes with one of twenty-one tools from the trade (neon, brick, stitch, folded ribbon, enamel, cut sheet), adds one cut with a reason, and checks every letter against the rest at full size and in a header. A proof with a scrambled line has to be read back before the name ships.
+
 ## 1.0.0
 
 The first public release. Everything below was built in private from October to December 2026 and ships together.
