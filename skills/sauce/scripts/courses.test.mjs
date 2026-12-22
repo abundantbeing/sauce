@@ -40,3 +40,11 @@ test('a claim nothing proves is sent back with what can', () => {
   assert.throws(() => serve(['list', 'vibes'], 'x'), /vibes.*picture/s);
   assert.throws(() => serve(['list'], 'x'), /in order/);
 });
+
+test('with no pictures to be had, no course needs a photograph while another proves the claim', () => {
+  const photo = new Set(CLAIMS.flatMap((c) => c.plates.filter((p) => p.photo).map((p) => `${c.id}/${p.id}`)));
+  for (let i = 0; i < 30; i++) {
+    const { courses: served } = courses({ claims: ['place', 'person', 'list'], next: rng(`bare-${i}`), noArt: true });
+    for (const c of served) assert.ok(!photo.has(`${c.claim}/${c.plate}`), `${c.claim}/${c.plate}`);
+  }
+});

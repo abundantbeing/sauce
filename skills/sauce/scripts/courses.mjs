@@ -11,7 +11,7 @@ const draw = (next, items, weight) => {
 
 const ids = () => CLAIMS.map((c) => `${c.id} (${c.when.toLowerCase()})`).join(', ');
 
-export function courses({ claims = [], next, past = [] }) {
+export function courses({ claims = [], next, past = [], noArt = false }) {
   if (claims.length < 2) throw new Error(`courses needs the claims in order, each by what proves it: ${ids()}`);
   const seen = new Set();
   const served = [];
@@ -19,8 +19,9 @@ export function courses({ claims = [], next, past = [] }) {
     const claim = CLAIMS.find((c) => c.id === id);
     if (!claim) throw new Error(`nothing proves a claim by "${id}": use ${ids()}`);
     const before = served.at(-1);
-    const free = claim.plates.filter((p) => !seen.has(`${id}/${p.id}`));
-    const plate = draw(next, free.length ? free : claim.plates, (p) => (p.width === before?.width ? 0.02 : 1) * (past.includes(`${id}/${p.id}`) ? 0.15 : 1));
+    const possible = noArt && claim.plates.some((p) => !p.photo) ? claim.plates.filter((p) => !p.photo) : claim.plates;
+    const free = possible.filter((p) => !seen.has(`${id}/${p.id}`));
+    const plate = draw(next, free.length ? free : possible, (p) => (p.width === before?.width ? 0.02 : 1) * (past.includes(`${id}/${p.id}`) ? 0.15 : 1));
     seen.add(`${id}/${plate.id}`);
     served.push({ claim: id, plate: plate.id, width: plate.width, says: plate.says });
   }
