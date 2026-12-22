@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Fable Street, built again (Volume 2):** the repairs desk is now a model house with its front cut away. Water pours into one kitchen, another is dark, the street door stands open. Open a room to see it close, choose an answer, and it mends in front of you. When the last one is settled, evening falls.
+- **Vimmel, built again (Volume 2):** the safety check is now a model of the big wheel with a check in each of its 24 cabins. A dark cabin is not proved. Pull the date and the dark climbs the wheel; prove them all and it turns.
+- **The Volume 2 gallery:** it opens on a moving picture made of characters, with charts that answer the pointer, and has the scroll rail, the header and the footer of Volume 1.
+- **A README you can read in one go:** under 140 lines, with every picture still there and the detail one link away in `docs/`. Two new checks keep it that way.
+
 ## 1.5.0
 
 Every build is now dealt from the trade it is for, dashboards start from a question instead of a row of number cards, a client with no logo gets a name drawn for them, and the pack an agent has to read is little more than half the size it was.
