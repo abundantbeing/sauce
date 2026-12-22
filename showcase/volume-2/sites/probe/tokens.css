@@ -1,5 +1,11 @@
 :root {
   color-scheme: dark;
   --ground: #17110d; --rock: #251c16; --edge: #40332a; --ink: #f2e8d8; --ink-2: #b9aa97; --bad: #6f93ff; --good: #f2e8d8; --accent: #6f93ff; --focus: #6f93ff; --f-data: "Martian Mono", ui-monospace, monospace; --gutter: clamp(1rem, 3.2vw, 3rem);
-  scrollbar-color: var(--edge) var(--ground); scrollbar-width: thin;
+}
+
+@supports not selector(::-webkit-scrollbar) { :root { scrollbar-color: var(--edge) var(--ground); scrollbar-width: thin; } }
+@media (forced-colors: none) {
+  ::-webkit-scrollbar { width: 9px; height: 9px; }
+  ::-webkit-scrollbar-track { background: var(--ground); }
+  ::-webkit-scrollbar-thumb { background: var(--ink-2); border: 3px solid var(--ground); border-radius: 0; }
 }
