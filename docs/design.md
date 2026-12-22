@@ -21,7 +21,7 @@ A design skills pack for Claude Code, Codex and Hermes. It makes agents design w
 
 ## How image generation plugs in
 
-- `sauce-imagegen/scripts/sauce_gen.py` reads a manifest of jobs and runs `codex exec` once per image with the built-in image tool. It never asks Codex to save files (its sandbox blocks copying out of `~/.codex/generated_images`); it reads the thread id from `--json` events and copies the image itself, so runs can go in parallel.
+- `sauce-imagegen/scripts/sauce_gen.py` reads a manifest of jobs and runs them through whichever provider is set up: the Codex CLI, or a key for OpenAI, Gemini, Replicate or fal. With none it writes the prompts to files. It never asks Codex to save files (its sandbox blocks copying out of `~/.codex/generated_images`); it reads the thread id from `--json` events and copies the image itself, so runs can go in parallel.
 - Each style folder carries `art-style.txt` (the prompt block every subject is wrapped in) and `assets.json` (the default set to commission). A manifest names a style and the generator appends that block.
 - `sauce_art.py` post-processes by kind: prints get "color to alpha" against their paper plus a dark-stock twin, logos keep native alpha or get color to alpha, everything gets WebP sizes and a dimensions manifest so markup can declare width and height.
 - Sketch boards: two or three compositions, each a desktop hero and a mobile hero, one image per section; once one is kept, the remaining sections are generated with the kept comps attached as references (`-i`).
