@@ -1,6 +1,6 @@
 # The motion kit
 
-Small, dependency-free motion helpers: `sauce-motion.js` with `sauce-motion.css`, and `develop.js`, the developing print (SKILL.md has its options).
+Small, dependency-free motion helpers: `sauce-motion.js` with `sauce-motion.css`, and `develop.js`, the developing print (`../references/physics.md` has its options).
 
 The principles the helpers keep: content is visible by default (a start state applies only to an element `reveal()` is watching, and anything already on screen animates in at once rather than waiting on an observer); reduced motion shows the end state at once; nothing measures text before its font has loaded; loops pause off screen and run on a fixed 60 Hz step, so they behave the same at 60, 120 and 144 Hz.
 
@@ -37,7 +37,7 @@ Pours decorative pieces into `box` and lets them settle on its floor and on each
 
 ### `damp(current, target, tau, dt)`
 
-Moves current toward target by the time since the last frame, not a fixed share per frame, so a follower feels the same at 60 and 144 Hz. tau is the time constant in seconds (0.12 for pointer and scrub, 0.35 for a camera); dt is clamped to 0.1 so a returning tab does not leap. Stop the loop once the gap is under a hair (SKILL.md, "Smoothing").
+Moves current toward target by the time since the last frame, not a fixed share per frame, so a follower feels the same at 60 and 144 Hz. tau is the time constant in seconds (0.12 for pointer and scrub, 0.35 for a camera); dt is clamped to 0.1 so a returning tab does not leap. Stop the loop once the gap is under a hair (`../references/choreography.md`, "Smoothing").
 
 ### `win(p, start, end)`
 
