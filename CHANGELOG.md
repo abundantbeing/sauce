@@ -2,8 +2,6 @@
 
 ## Unreleased
 
-- **Fable Street, built again (Volume 2):** the repairs desk is now a model house with its front cut away. Water pours into one kitchen, another is dark, the street door stands open. Open a room to see it close, choose an answer, and it mends in front of you. When the last one is settled, evening falls.
-- **Vimmel, built again (Volume 2):** the safety check is now a model of the big wheel with a check in each of its 24 cabins. A dark cabin is not proved. Pull the date and the dark climbs the wheel; prove them all and it turns.
 - **The Volume 2 gallery:** it opens on a moving picture made of characters, with charts that answer the pointer, and has the scroll rail, the header and the footer of Volume 1.
 - **A README you can read in one go:** under 140 lines, with every picture still there and the detail one link away in `docs/`. Two new checks keep it that way.
 - **Drawn bars that show (sauce-scrollbar):** the kit's own plain bar was switched off in Chrome and Edge by a line meant for Firefox, so people saw the system bar with its arrows. It shows now, in panels and code blocks too, all eight Volume 2 dashboards have one of their own, and a check (`scrollbar-wins`) keeps it that way.
@@ -29,7 +27,8 @@ Every build is now dealt from the trade it is for, dashboards start from a quest
 - **Eight drawings that make a point:** `forms.js` adds strips, causes, a cone, a stream, lanes, days, ranges and cohorts, each with its table for screen readers.
 - **Dealt as a screen:** a dashboard gets styles that carry work, no shopfront parts, and mostly no menu when it is one screen. `--set station=own` is for a question of your own.
 - **Leave one out:** `aside.js` sets a shop, a day or a customer aside and works every figure on the screen out again without it.
-- **Volume 2:** eight working dashboards in one gallery, each in its own world and on its own question: a block of flats, a stockroom counted in days, a ferry from above, a week as one sentence, five cheese caves, flowers by bicycle, a swimming squad and a big wheel.
+- **Volume 2:** eight working dashboards in one gallery, each in its own world and on its own question: a house with its front cut away, a stockroom counted in days, a ferry from above, a week as one sentence, five cheese caves, flowers by bicycle, a swimming squad and a big wheel.
+- **Two of them are models:** on Fable Street water pours into one kitchen and another is dark. Open a room, choose an answer, and it mends in front of you; when the last one is settled, evening falls. Vimmel puts a safety check in each of its big wheel's 24 cabins. A dark cabin is not proved, and once all of them are, the wheel turns.
 - **No stripe down the side of a card:** a chosen row is marked by its ground and its weight, and the source scan fails a coloured stripe however it is drawn.
 
 ### Drawn names
