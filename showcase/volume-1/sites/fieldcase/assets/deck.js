@@ -263,7 +263,7 @@
     }
     ctx.fillStyle='#f3eedb';ctx.fillRect(0,0,2000,1480)
     ctx.fillStyle='#f88351';ctx.fillRect(84,84,38,12)
-    words('FIELDCASE · F/01',141,103,34,740)
+    words('FIELDCASE',141,103,34,740)
     words('FOAM FIT RECORD',1916,103,26,650,'#425240','right')
     words('420 × 280 mm interior · 12 mm wall inset · 8 mm minimum gap',84,161,28)
     const sx=95,sy=256,scale=3
@@ -304,7 +304,7 @@
     canvas.toBlob(blob=>{
       if(!blob){state('Could not export this drawing. Try again.',true);return}
       const url=URL.createObjectURL(blob)
-      const save=Object.assign(document.createElement('a'),{href:url,download:'fieldcase-f01-foam-layout.png'})
+      const save=Object.assign(document.createElement('a'),{href:url,download:'fieldcase-foam-layout.png'})
       document.body.append(save);save.click();save.remove()
       setTimeout(()=>URL.revokeObjectURL(url),5000)
       state('Saved PNG with '+pieces.length+(pieces.length===1?' piece.':' fitted pieces.'))
