@@ -110,7 +110,7 @@ const PROJECT_RULES = [
   ['no-selection-style', 'WARN', 'Text selection is not themed (::selection). Browser surfaces carry the design (house rule 21).'],
   ['no-focus-visible', 'WARN', 'No :focus-visible style. Every control needs a visible focus state (house rule 21).'],
   ['no-h1', 'WARN', 'A page has no h1. The first screen needs one title that says what this is.'],
-  ['many-colours', 'WARN', 'Many colour literals outside the token files. That is a second palette starting.'],
+  ['many-colours', 'WARN', 'Many colour literals written straight into rules. That is a second palette starting: name them as tokens.'],
   ['ground-body-only', 'WARN', 'The page ground is painted on body and never on html. Before body paints, and past either end of the page, the browser shows its own white or black. Paint the ground on html as well, first thing in the stylesheet.'],
   ['unscanned', 'WARN', 'A file is too large to read, so nothing in it was checked. Ship pictures and data as files of their own.'],
 ];
@@ -688,7 +688,7 @@ for (const file of files) {
   if (/::selection/i.test(text)) hasSelection = true;
   if (/:focus-visible/i.test(text)) hasFocusVisible = true;
   if (isCss) noteGrounds(text);
-  if (isCss && !isTokenFile) for (const m of text.matchAll(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g)) hexLiterals.add(m[0].toLowerCase());
+  if (isCss && !isTokenFile) for (const m of text.replace(/--[\w-]+\s*:\s*#[0-9a-f]{3,8}\b/gi, '').matchAll(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g)) hexLiterals.add(m[0].toLowerCase());
 
   for (const [id, level, , test] of LINE_RULES) {
     if (only && !only.has(id)) continue;
@@ -738,7 +738,7 @@ const projectHits = {
 for (const [id, level, desc] of PROJECT_RULES) {
   if (only && !only.has(id)) continue;
   if (projectHits[id]) {
-    const detail = id === 'many-colours' ? `${hexLiterals.size} distinct hex colours outside the token files` : id === 'unscanned' ? unscanned.map((f) => basename(f)).join(', ') : '';
+    const detail = id === 'many-colours' ? `${hexLiterals.size} distinct hex colours written straight into rules` : id === 'unscanned' ? unscanned.map((f) => basename(f)).join(', ') : '';
     findings.push({ id, level, file: '(project)', line: 0, match: detail || desc, desc });
   }
 }
