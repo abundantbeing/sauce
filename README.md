@@ -17,10 +17,10 @@
   <a href="#skills"><img src="https://img.shields.io/badge/skills-18-1d1d1f?style=flat" alt="18 skills"></a>
   <a href="#styles"><img src="https://img.shields.io/badge/styles-15-1d1d1f?style=flat" alt="15 styles"></a>
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.5.0-1d1d1f?style=flat" alt="Version 1.5.0"></a>
-  <a href="#credits"><img src="https://img.shields.io/badge/by-Jon_Komet-f2a541?style=flat" alt="By Jon Komet"></a>
+  <a href="#read-more"><img src="https://img.shields.io/badge/by-Jon_Komet-f2a541?style=flat" alt="By Jon Komet"></a>
 </p>
 
-<p align="center"><sub><a href="#install">Install</a> · <a href="#use-it">Use it</a> · <a href="#sites-made-with-one-shot">Sites</a> · <a href="#apps-and-dashboards">Dashboards</a> · <a href="#styles">Styles</a> · <a href="#scrollbars">Scrollbars</a> · <a href="#reduce">Reduce</a> · <a href="#skills">Skills</a> · <a href="#contributing">Contributing</a> · <a href="#credits">Credits</a></sub></p>
+<p align="center"><sub><a href="#install">Install</a> · <a href="#use-it">Use it</a> · <a href="#sites-made-with-one-shot">Sites</a> · <a href="#apps-and-dashboards">Dashboards</a> · <a href="#styles">Styles</a> · <a href="#scrollbars">Scrollbars</a> · <a href="#reduce">Reduce</a> · <a href="#skills">Skills</a> · <a href="#read-more">Read more</a></sub></p>
 
 ---
 
@@ -129,20 +129,10 @@ Point `sauce-reduce` at a screen that already exists. It marks every tell of a p
 | [`sauce-critique`](skills/sauce-critique/SKILL.md) | The source scan and the juror's critique. |
 | [`sauce-reel`](skills/sauce-reel/SKILL.md) | A showcase film of the finished site. |
 
-## Contributing
+## Read more
 
-Sauce gets better every time it builds a real site. Issues and pull requests are welcome, especially:
+- [How Sauce works](docs/how-it-works.md): from brief to page, the dealer and the house rules
+- [Skills in detail](docs/skills.md), [everything you can open](docs/previews.md) and [questions](docs/questions.md)
+- [What changed](CHANGELOG.md), and [how to help](CONTRIBUTING.md): reports from real builds are the most useful
 
-- **Reports from real builds:** where the agent got stuck, guessed, or broke a rule, with the skill and the step.
-- **New styles:** start from the template, pass `contrast.py` with zero failures and the sweep with zero FAIL at 1440 and 390, and include a sample made with the pack.
-- **New scrollbar skins and types, motion recipes, fixes.**
-
-All work must be original: no code, copy or art taken from other packs, templates or sites. See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Credits
-
-Sauce is designed and maintained by **Jon Komet** ([@abundantbeing](https://github.com/abundantbeing)) of [Komet Studios](https://kometstudios.com). If it helps you ship something you are proud of, a star, a link back or a "Made with Sauce" is always appreciated.
-
-## License
-
-[MIT](LICENSE) © Jon Komet
+Sauce is designed and maintained by **Jon Komet** ([@abundantbeing](https://github.com/abundantbeing)) of [Komet Studios](https://kometstudios.com). If it helps you ship something you are proud of, a star, a link back or a "Made with Sauce" is always appreciated. [MIT](LICENSE) © Jon Komet
