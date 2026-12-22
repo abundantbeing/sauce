@@ -42,6 +42,17 @@ Every build is now dealt from the trade it is for, dashboards start from a quest
 - **The finish gate by hand:** `finish-gate.mjs --check <folder>` says what is open without the plugin. On a machine with no browser, a check nobody could see is marked `[?]`, named in the hand-over, and never passed off as done.
 - **The smallest text:** 12px for a label, 13px for anything read and 16px in a field, everywhere in the kits and the examples.
 
+### Repaired
+
+- A page with pictures embedded in it used to hang the scan. It now takes a blink.
+- Every dealt palette carries its own words at 4.5 to 1, mid-tone grounds included. Some reds and oranges used to turn the ink white and fall short.
+- The installers say what they linked, name the closest match for a mistyped skill, and end with an error when nothing was linked. They run on the bash a Mac ships with.
+- Fieldcase, Tide, Sinter and Saltbox open a phone menu, and Switchyard's plan is in its own. Every demo keeps every link of its header in reach on a phone.
+- Fieldcase drops its numbered labels and small capitals.
+- Links to every gallery site show a picture when they are shared.
+- Every demo says in its own words that its business is invented.
+- The gallery publishes as plain files, and the repository has no hosted workflow left to fail. Every check and test runs before a commit instead.
+
 ## 1.0.0
 
 The first public release. Everything below was built in private from October to December 2026 and ships together.
