@@ -43,8 +43,8 @@
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  font: 500 0.62rem/1 ui-monospace, 'SF Mono', Menlo, monospace;
-  letter-spacing: 0.16em;
+  font: 500 0.75rem/1 ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
