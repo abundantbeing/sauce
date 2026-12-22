@@ -123,3 +123,16 @@ test('a spec with too few acceptance checks, or none, is thin', () => {
   const none = gate(project(CLEAN, DEAL, '# A\n\nThe idea.\n'));
   assert.ok(none.open.some((f) => f.id === 'spec-thin'));
 });
+
+test('a first screen laid out like the last builds warns until it is waived with a reason', () => {
+  const box = project(CLEAN);
+  const wide = ['m....mm...mm', 'wwww.ssssss.', 'wwwwwssssss.', 'wwwwwssssss.', 'wwww.ssssss.', '.....ssssss.', 'aa...ssssss.', '............'];
+  fs.mkdirSync(box.home, { recursive: true });
+  fs.writeFileSync(path.join(box.home, 'history.json'), JSON.stringify([2, 1].map((n) => ({ at: `2026-12-0${n}`, seed: `s${n}`, dir: `/builds/${n}`, silhouette: { wide } }))));
+  fs.writeFileSync(path.join(box.project, '.sauce', 'silhouette.json'), JSON.stringify({ wide }));
+  const r = gate(box);
+  assert.equal(r.pass, false);
+  assert.match(message(r), /WARN look-alike .*words left, subject right, same as your last two builds/);
+  waive(box, [{ id: 'look-alike', reason: 'The three ferry sites are one series and share a first screen on purpose.' }]);
+  assert.equal(gate(box).pass, true);
+});

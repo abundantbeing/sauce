@@ -4,6 +4,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { check } from './deal.mjs';
+import { advice, lookAlike } from '../../sauce-responsive/scripts/silhouette.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SLOP = path.join(HERE, '..', '..', 'sauce-critique', 'scripts', 'slop.mjs');
@@ -69,6 +70,8 @@ export function gate({ project = process.cwd(), home } = {}) {
   const findings = [...scan(project, build.src), ...readSpec(project)];
   const repeat = check({ project, home });
   if (!repeat.ok) findings.push({ id: 'near-repeat', level: 'WARN', file: '.sauce/build.json', line: 0, match: `same ${repeat.same.join(', ')} as the build of ${repeat.past.at}` });
+  const twin = lookAlike({ project, home });
+  if (twin) findings.push({ id: 'look-alike', level: 'WARN', file: '.sauce/silhouette.json', line: 0, match: advice(twin) });
   const fails = findings.filter((f) => f.level === 'FAIL');
   const open = findings.filter((f) => f.level === 'WARN' && !waived(f, waivers));
   for (const w of waivers) if (fails.some((f) => f.id === w.id)) refused.push({ ...w, why: 'a FAIL is never waived' });
