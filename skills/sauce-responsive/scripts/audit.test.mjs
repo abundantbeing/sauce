@@ -280,3 +280,29 @@ test('header links that fold away on a phone with no menu button fail, and a but
   assert.match(await sweep(null, folded(''), ['--widths', '390']), /nav-lost/, 'a phone run alone sees the folded links too');
   assert.doesNotMatch(await sweep(null, folded('<button type="button">Menu</button>'), ['--widths', '1440,390']), /nav-lost/);
 });
+
+const ticket = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ticket</title><link rel="icon" href="data:,"><style>html{scrollbar-width:none;overscroll-behavior-y:none}body{margin:0;font:1rem/1.5 system-ui;background:#fff;color:#111}main{padding:24px 16px}.ticket{border:2px solid;width:200px;padding:8px}.ticket p{margin:0;white-space:nowrap}@media (min-width:744px) and (max-width:818px){.ticket{width:90px}}.price{width:230px;font:1rem/1.5 Courier New,monospace}</style></head><body><main><h1>Ferry</h1><div class="ticket"><p>Rua da Prata 118</p></div><p class="price">One ticket is € 13,50</p></main></body></html>';
+
+test('the quick pass closes in on a break between two breakpoints and tells it as one range with a fix', { skip: !chrome && 'set CHROME_PATH to run' }, async () => {
+  const text = await sweep(null, ticket, ['--quick', '--wait', '100']);
+  const broken = text.match(/text-spill {2}from (\d+) to (\d+): "Rua da Prata 118"/);
+  assert.ok(broken, text);
+  assert.ok(Math.abs(broken[1] - 744) <= 4 && Math.abs(broken[2] - 818) <= 4, broken[0]);
+  assert.match(text, /Fix: `div\.ticket > p \{/);
+});
+
+test('a price that holds at the usual text size and breaks when the visitor asks for larger text fails', { skip: !chrome && 'set CHROME_PATH to run' }, async () => {
+  const text = await sweep(null, ticket, ['--quick', '--wait', '100']);
+  assert.match(text, /larger browser text: [1-9]/);
+  assert.match(text, /breaks-apart {2}with the browser's text at 2[04]px/);
+});
+
+const overPicture = (veil) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lamp</title><link rel="icon" href="data:,">
+<style>html{scrollbar-width:none}body{margin:0;font:18px system-ui;background:#fff;color:#111}.hero{height:100svh;background:linear-gradient(90deg,#14181f 0 30%,#ece2cd 30%);position:relative}.hero::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,${veil})}h1{position:absolute;z-index:1;left:20%;top:30%;margin:0;color:#fff;font-size:120px;white-space:nowrap}</style></head><body><section class="hero"><h1>Cove 38</h1></section></body></html>`;
+
+test('words over a picture are read against the pixels behind them, and a veil dark enough passes', { skip: !chrome && 'set CHROME_PATH to run' }, async () => {
+  const report = (text) => fs.readFileSync(text.match(/Report: (\S+)/)[1], 'utf8');
+  const bare = report(await sweep(null, overPicture(0)));
+  assert.match(bare, /picture-contrast.*\d+% of the letters of "Cove 38" fall under 3 to 1/);
+  assert.doesNotMatch(report(await sweep(null, overPicture(0.6))), /picture-contrast/);
+});
