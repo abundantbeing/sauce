@@ -73,7 +73,7 @@ const LINE_RULES = [
   ['shadow-soft', 'WARN', 'Soft shadow. House rule 15: resting boxes carry none; only a menu, dialog or sticky bar floats.', shadowTest.bind(null, 'soft')],
   ['text-shadow', 'WARN', 'Text shadow. Display type takes no shadow, glow or outline.', textShadowTest],
   ['bounce-curve', 'WARN', 'Overshoot easing (a cubic-bezier with a control point outside 0 to 1). Fine for a spring the visitor pushes; on interface chrome it reads as generated.', bounceTest],
-  ['tiny-text', 'WARN', 'Text under 13px. Body text is 16px or more on phones.', tinyTextTest],
+  ['tiny-text', 'WARN', 'Text under 13px, or a label under 12px. Body text is 16px or more on phones.', tinyTextTest],
   ['input-zoom', 'WARN', 'A text field is set under 16px. Phones zoom the whole page in when it takes focus and leave it zoomed. Keep inputs, selects and text areas at 16px or more on touch screens.', inputZoomTest],
   ['tracked-caps', 'WARN', 'Capitals with wide tracking. Keep them to short labels, at a readable size.', trackedCapsTest],
   ['outline-removed', 'WARN', 'Outline removed outside a focus rule. Keep a visible focus state.', outlineTest],
@@ -549,12 +549,19 @@ function bounceTest(text) {
   return out;
 }
 
+const LABEL = /(?:^|[\s,>+~.-])(?:th|label|legend|axis|tick|unit|key|kbd|badge|tag)\b/i;
+
+function selectorAt(text, index) {
+  const open = text.lastIndexOf('{', index);
+  return open < 0 ? '' : text.slice(Math.max(text.lastIndexOf('}', open), text.lastIndexOf('{', open - 1), text.lastIndexOf(';', open)) + 1, open);
+}
+
 function tinyTextTest(text) {
   const out = [];
   const longhand = /font-size\s*:\s*(\d+(?:\.\d+)?)px/gi;
   const shorthand = /(?<![\w-])font\s*:\s*(?:[a-z-]+\s+|\d{3}\s+)*(\d+(?:\.\d+)?)px\s*(?:\/|\s)/gi;
   for (const re of [longhand, shorthand]) {
-    for (const m of text.matchAll(re)) if (parseFloat(m[1]) < 13) out.push({ index: m.index, text: m[0].trim() });
+    for (const m of text.matchAll(re)) if (parseFloat(m[1]) < (LABEL.test(selectorAt(text, m.index)) ? 12 : 13)) out.push({ index: m.index, text: m[0].trim() });
   }
   return out;
 }
