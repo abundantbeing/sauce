@@ -23,19 +23,52 @@
   <link rel="stylesheet" href="volume.css">
   <script type="module" src="volume.js"></script>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#bands">Skip to the dashboards</a>
-<header class="top">
-  <a class="brand" href="../../"><img src="../volume-1/ink/sauce.svg" alt="Sauce" width="488" height="128"></a>
-  <nav aria-label="Volumes"><a href="../../">Volume 1, sites</a><a href="https://github.com/abundantbeing/sauce">GitHub</a></nav>
+<svg class="symbols" aria-hidden="true" width="0" height="0">
+  <symbol id="arrow" viewBox="0 0 24 24">
+    <path d="M4.5 19.5l15-15M5 4.5h14.5V19" fill="none" stroke="currentColor" stroke-width="2.1"/>
+  </symbol>
+</svg>
+<header class="imprint gutter">
+  <a class="brand" href="../../"><img src="../volume-1/ink/sauce.svg" alt="Sauce" width="488" height="128"><span>Komet Studios</span></a>
+  <nav class="chapter-nav" id="chapters" aria-label="Explore Sauce">
+    <a href="../../">Sites</a><a href="#rest">Ways in</a><a href="https://github.com/abundantbeing/sauce">GitHub</a>
+    <ul class="chips" aria-label="The eight dashboards">
+      <li style="--g: #ffb9c6"><a href="#pass" aria-label="Fable Street"></a></li>
+      <li style="--g: #f3b52f"><a href="#larder" aria-label="Fifth Sack"></a></li>
+      <li style="--g: #0a3a41"><a href="#deck" aria-label="M/S Sula"></a></li>
+      <li style="--g: #dcd5ff"><a href="#tasting" aria-label="Dog-Ear"></a></li>
+      <li style="--g: #6b3f1f"><a href="#probe" aria-label="Grotta Fonda"></a></li>
+      <li style="--g: #ffffff"><a href="#round" aria-label="Petal Post"></a></li>
+      <li style="--g: #23c0d4"><a href="#lineup" aria-label="Kelp Lane"></a></li>
+      <li style="--g: #ff5733"><a href="#inspection" aria-label="Vimmel"></a></li>
+    </ul>
+  </nav>
+  <button type="button" class="motion" hidden>
+    <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
+      <path class="pause" d="M3 2h3.5v12H3zm6.5 0H13v12H9.5z"/>
+      <path class="play" d="M3 1l12 7-12 7z"/>
+    </svg>
+    <span>Pause motion</span>
+  </button>
+  <button type="button" class="menu" aria-controls="chapters" aria-expanded="false" hidden>
+    <svg aria-hidden="true" viewBox="0 0 28 20" width="28" height="20" fill="currentColor"><path class="one" d="M0 1h28v3H0z"/><path class="two" d="M0 8.5h28v3H0z"/><path class="three" d="M0 16h28v3H0z"/></svg>
+    <span>Open menu</span>
+  </button>
 </header>
 <main>
-  <div class="say">
-    <h1>Eight dashboards, eight first questions</h1>
-    <p>Nobody opens a dashboard to look at a dashboard. They open it to find something out, so a Sauce dashboard starts there, and the question decides what it looks like. All eight work: drag, swap, leave out, answer.</p>
+  <div class="cover" data-rail="Cover">
+    <canvas aria-hidden="true" width="0" height="0"></canvas>
+    <h1><span>Eight dashboards,</span> <span>eight <em>first questions.</em></span></h1>
+    <p>Each one opens on the first thing its person asks.</p>
+  </div>
+  <div class="bar gutter">
+    <div class="edition"><span aria-hidden="true"></span>VOLUME 2</div>
+    <p>All eight work. Drag, swap, leave out, answer.</p>
   </div>
   <ol class="bands" id="bands" tabindex="-1">
-    <li class="band" style="--g: #ffb9c6; --i: #35102f">
+    <li class="band" id="pass" data-rail="Fable Street" style="--p: #000000; --g: #ffb9c6; --i: #35102f">
       <div class="words">
         <h2><a href="sites/pass/" style="font-family: 'Ask pass', Bricolage, sans-serif; font-weight: 640; letter-spacing: -.04em">What needs me now?</a></h2>
         <p><b>Fable Street</b> A repairs desk for one block of flats. The most urgent window is open, with two or three real answers.</p>
@@ -43,7 +76,7 @@
       </div>
       <a class="peek" href="sites/pass/" tabindex="-1" aria-hidden="true"><img src="previews/pass.webp" alt="" width="1200" height="750" decoding="async"></a>
     </li>
-    <li class="band" style="--g: #f3b52f; --i: #231405">
+    <li class="band" id="larder" data-rail="Fifth Sack" style="--p: #ffb9c6; --g: #f3b52f; --i: #231405">
       <div class="words">
         <h2><a href="sites/larder/" style="font-family: 'Ask larder', Bricolage, sans-serif; font-weight: 850; font-stretch: 78%; letter-spacing: -.02em">What will run out first?</a></h2>
         <p><b>Fifth Sack</b> A roastery stockroom counted in days. Drag the delivery line and see what falls short of it.</p>
@@ -51,7 +84,7 @@
       </div>
       <a class="peek" href="sites/larder/" tabindex="-1" aria-hidden="true"><img src="previews/larder.webp" alt="" width="1200" height="750" decoding="async"></a>
     </li>
-    <li class="band" style="--g: #0a3a41; --i: #eef8ee">
+    <li class="band" id="deck" data-rail="M/S Sula" style="--p: #f3b52f; --g: #0a3a41; --i: #eef8ee; --r: #1f8794">
       <div class="words">
         <h2><a href="sites/deck/" style="font-family: 'Ask deck', Bricolage, sans-serif; font-weight: 600; letter-spacing: -.012em; font-size: 1.14em">Where does it all stand?</a></h2>
         <p><b>M/S Sula</b> A ferry seen from above. Move one lorry and the bubble in the level moves with it.</p>
@@ -59,7 +92,7 @@
       </div>
       <a class="peek" href="sites/deck/" tabindex="-1" aria-hidden="true"><img src="previews/deck.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></a>
     </li>
-    <li class="band" style="--g: #dcd5ff; --i: #1d1642">
+    <li class="band" id="tasting" data-rail="Dog-Ear" style="--p: #0a3a41; --g: #dcd5ff; --i: #1d1642">
       <div class="words">
         <h2><a href="sites/tasting/" style="font-family: 'Ask tasting', Bricolage, sans-serif; font-weight: 620; letter-spacing: -.025em">What changed, and why?</a></h2>
         <p><b>Dog-Ear</b> A week of book sales as one sentence. Leave a shop out and it is written again.</p>
@@ -67,7 +100,7 @@
       </div>
       <a class="peek" href="sites/tasting/" tabindex="-1" aria-hidden="true"><img src="previews/tasting.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></a>
     </li>
-    <li class="band" style="--g: #17110d; --i: #f2e8d8">
+    <li class="band" id="probe" data-rail="Grotta Fonda" style="--p: #dcd5ff; --g: #17110d; --i: #f2e8d8; --r: #a8622c">
       <div class="words">
         <h2><a href="sites/probe/" style="font-family: 'Ask probe', Bricolage, sans-serif; font-weight: 700; font-stretch: 75%; letter-spacing: -.05em; font-size: .86em">Is anything out of its range?</a></h2>
         <p><b>Grotta Fonda</b> Five cheese caves on wide strips. Only what leaves its normal band has colour.</p>
@@ -75,7 +108,7 @@
       </div>
       <a class="peek" href="sites/probe/" tabindex="-1" aria-hidden="true"><img src="previews/probe.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></a>
     </li>
-    <li class="band" style="--g: #ffffff; --i: #14161c">
+    <li class="band" id="round" data-rail="Petal Post" style="--p: #17110d; --g: #ffffff; --i: #14161c">
       <div class="words">
         <h2><a href="sites/round/" style="font-family: 'Ask round', Bricolage, sans-serif; font-weight: 880; letter-spacing: -.04em">Who will be late?</a></h2>
         <p><b>Petal Post</b> Flowers by bicycle, drawn as time against town. The best new order is one press away.</p>
@@ -83,7 +116,7 @@
       </div>
       <a class="peek" href="sites/round/" tabindex="-1" aria-hidden="true"><img src="previews/round.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></a>
     </li>
-    <li class="band" style="--g: #23c0d4; --i: #04232c">
+    <li class="band" id="lineup" data-rail="Kelp Lane" style="--p: #ffffff; --g: #23c0d4; --i: #04232c">
       <div class="words">
         <h2><a href="sites/lineup/" style="font-family: 'Ask lineup', Bricolage, sans-serif; font-weight: 880; font-stretch: 112%; letter-spacing: -.035em; font-size: .94em">Who needs a hand?</a></h2>
         <p><b>Kelp Lane</b> A swimming squad in its own pool, each measured against their own usual before each other.</p>
@@ -91,17 +124,18 @@
       </div>
       <a class="peek" href="sites/lineup/" tabindex="-1" aria-hidden="true"><img src="previews/lineup.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></a>
     </li>
-    <li class="band" style="--g: #ff5733; --i: #2a0b04">
+    <li class="band" id="inspection" data-rail="Vimmel" style="--p: #23c0d4; --g: #ff5733; --i: #2a0b04">
       <div class="words">
-        <h2><a href="sites/inspection/" style="font-family: 'Ask inspection', Bricolage, sans-serif; font-weight: 400; letter-spacing: -.02em">Would we pass today?</a></h2>
+        <h2><a href="sites/inspection/" style="font-family: 'Ask inspection', Bricolage, sans-serif; font-weight: 850; font-stretch: 125%; letter-spacing: -.03em; font-size: .84em">Would we pass today?</a></h2>
         <p><b>Vimmel</b> One word, and a big wheel with a check in every cabin. Pull the date and ask again.</p>
         <p class="ways"><a href="sites/inspection/">Open it</a><button type="button" data-phone="inspection" hidden>See it on a phone</button></p>
       </div>
       <a class="peek" href="sites/inspection/" tabindex="-1" aria-hidden="true"><img src="previews/inspection.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></a>
     </li>
   </ol>
-  <section class="rest" aria-labelledby="rest">
-    <h2 id="rest">Nineteen ways in</h2>
+  <section class="rest" id="rest" data-rail="Nineteen ways in" style="--p: #ff5733" aria-labelledby="rest-title">
+    <div class="edition"><span aria-hidden="true"></span>THE DEALER</div>
+    <h2 id="rest-title">Nineteen ways in</h2>
     <p>The dealer knows nineteen questions a working day starts with, and how a screen opens on each: what leads, what the phone shows first, the first thing to do and the states nobody draws.</p>
     <ul>
       <li><a href="sites/pass/">What needs me now?</a><small>The pass</small></li>
@@ -126,9 +160,13 @@
     </ul>
   </section>
 </main>
-<footer>
-  <p>The people and businesses in these eight are made up. By <a href="https://kometstudios.com">Jon Komet, Komet Studios</a>.</p>
+<div class="closing" data-rail="Back page"><canvas aria-hidden="true" width="0" height="0"></canvas></div>
+<footer class="gutter">
+  <div class="brand"><img src="../volume-1/ink/sauce.svg" alt="Sauce" width="488" height="128"><span>Design skills that pop, not slop.<small>By <a href="https://kometstudios.com">Jon Komet · Komet Studios</a></small></span></div>
+  <p>The people and businesses in these eight are made up.</p>
+  <nav aria-label="Volumes"><a href="../../">Volume 1</a><a href="https://github.com/abundantbeing/sauce">GitHub</a><a href="#top">Back to top<svg class="arrow" width="20" height="20" aria-hidden="true"><use href="#arrow"/></svg></a></nav>
 </footer>
+<div class="sbar" aria-hidden="true" hidden><div class="sbar-way"></div><div class="sbar-fill"></div><div class="sbar-head"></div><span class="sbar-tag"></span></div>
 <dialog id="phone" aria-label="On a phone">
   <div class="set"><iframe title="The dashboard at phone size" width="390" height="844"></iframe></div>
   <p><a id="full" href="./">Open it in full</a><button type="button" id="shut">Close</button></p>
