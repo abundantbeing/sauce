@@ -53,5 +53,20 @@
   {"id": "spec", "kinds": ["site", "app", "dashboard"], "says": "The spec sheet: nouns and figures, labelled values, actions in the imperative, nothing that cannot be measured."},
   {"id": "dry", "kinds": ["site", "app"], "says": "Dry wit: one understatement a screen at most, never a pun in a headline, the facts still first."}
  ],
+ "bites": [
+  {"id": "name", "says": "The name and nothing else, as large as it goes; what it is comes in the smaller line."},
+  {"id": "order", "says": "Something they can do now, as an instruction: \"Bring the chair.\""},
+  {"id": "fact", "says": "One fact with its figure, true today."},
+  {"id": "price", "says": "The price, and what it buys, in one line."},
+  {"id": "hour", "says": "The time: what is happening now, or what happens next and when."},
+  {"id": "promise", "says": "What is guaranteed, and what happens if it fails."},
+  {"id": "quote", "says": "A customer's real words with a real name; without one, use the fact instead."},
+  {"id": "refusal", "says": "What they do not do, which says what they do."},
+  {"id": "scene", "says": "One moment told in a sentence, with an hour or a place in it."},
+  {"id": "question", "says": "The question the visitor arrived with, in their words, answered in the next line.", "odds": 0.5},
+  {"id": "list", "says": "Everything that is here in one breath: three or four plain nouns."},
+  {"id": "address", "says": "Where it is, said the way a local would say it."}
+ ],
+ "starts": ["the cheapest real case, not the middle one", "the busiest hour of the week", "the odd one out, the one people ask about", "the visitor's own hour or season", "the newest, dated", "the one regulars pick", "the smallest one there is", "the hardest case they take"],
  "lenses": ["the place", "an object of its world", "a printed thing", "a ritual or an hour", "a tool of the trade", "its constraint", "a neighbouring craft", "its output", "its shape", "its name", "its opposite"]
 }
