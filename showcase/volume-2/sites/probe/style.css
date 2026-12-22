@@ -1,0 +1,59 @@
+@font-face { font-family: "Martian Mono"; src: url("font/martian-mono.woff2") format("woff2-variations"); font-weight: 100 800; font-stretch: 75% 112.5%; font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--ground); -webkit-text-size-adjust: 100%; }
+body { min-height: 100svh; display: flex; flex-direction: column; background: var(--ground); color: var(--ink); font: 400 .875rem/1.55 "Martian Mono", ui-monospace, monospace; font-stretch: 87%; -webkit-font-smoothing: antialiased; overflow-x: clip; overscroll-behavior-y: none; }
+::selection { background: var(--bad); color: var(--ground); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 6px; }
+button { font: inherit; font-stretch: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+.skip { position: absolute; left: var(--gutter); top: -4rem; background: var(--ink); color: var(--ground); padding: .6rem 1rem; z-index: 9; }
+.skip:focus { top: .5rem; }
+.top { display: flex; justify-content: space-between; gap: 1rem; padding: 1.4rem var(--gutter) 0; color: var(--ink-2); }
+.top b { color: var(--ink); font-weight: 700; }
+.clock span { color: var(--ink); font-weight: 700; }
+main { flex: 1; display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); padding: clamp(1.4rem, 4.5vh, 3rem) var(--gutter) 1.5rem; }
+.caves ul { list-style: none; padding: 0; display: grid; gap: .9rem; }
+.caves button { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 1rem; align-items: center; text-align: left; width: 100%; color: var(--ink-2); font-size: .8125rem; line-height: 1.4; }
+.caves svg { width: 5rem; display: block; transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+.caves button:hover svg { transform: rotate(14deg); }
+.caves b { display: block; color: var(--ink); font-size: .9375rem; }
+.caves small, .caves em { font-size: .8125rem; font-style: normal; display: block; }
+.caves em:not(:empty) { color: var(--bad); font-weight: 700; }
+.rind { fill: #8f7b62; }
+.paste { fill: #eadfc8; }
+.vein { fill: none; stroke: #41609f; stroke-width: 3; stroke-linecap: round; opacity: .85; }
+.caves button[aria-pressed="false"] svg { opacity: .5; }
+.caves button[aria-pressed="false"]:hover svg { opacity: 1; }
+.caves .is-out .rind { fill: var(--bad); }
+.caves button.is-out[aria-pressed="false"] svg { opacity: 1; }
+.cave { min-width: 0; display: flex; flex-direction: column; }
+h1 { font-size: clamp(1.5rem, 3.1vw, 2.9rem); font-weight: 700; font-stretch: 75%; line-height: 1.1; letter-spacing: -.045em; text-wrap: balance; max-width: 24ch; }
+.act { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.4rem; margin-top: 1rem; min-height: 2.9rem; color: var(--ink-2); }
+.why { display: flex; flex-wrap: wrap; gap: .5rem; }
+.why button { min-height: 2.75rem; padding: 0 1rem; border-radius: 1.4rem; background: var(--rock); color: var(--ink); transition: background-color .15s, color .15s; }
+.why button:hover { background: var(--ink); color: var(--ground); }
+.why button.is-main { background: var(--bad); color: var(--ground); font-weight: 700; }
+.strips { height: clamp(20rem, 52vh, 31rem); margin-top: clamp(1.4rem, 4vh, 2.6rem); touch-action: pan-y; }
+.strips .sf-band { fill: var(--rock); }
+.strips .sf-trace { stroke-width: 2; }
+.strips .sf-trace.is-out { stroke-width: 3.5; }
+.strips text { font-size: .8125rem; font-stretch: 87%; }
+.strips .sf-value { font-size: 1.125rem; font-weight: 700; }
+.strips .sf-event { stroke: var(--ink-2); }
+.read { margin-top: 1rem; color: var(--ink-2); min-height: 1.55em; }
+footer { padding: .9rem var(--gutter) 1.1rem; display: flex; gap: 2rem; justify-content: space-between; font-size: .8125rem; color: var(--ink-2); border-top: 1px solid var(--rock); }
+footer a { color: var(--ink); font-weight: 700; text-underline-offset: .25em; white-space: nowrap; display: inline-block; padding: .35rem 0; }
+
+@media (max-width: 860px) {
+  .top { flex-direction: column; gap: .1rem; }
+  main { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+  .caves ul { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; }
+  .caves button { grid-template-columns: minmax(0, 1fr); gap: .3rem; justify-items: center; text-align: center; }
+  .caves svg { width: min(100%, 4.4rem); }
+  .caves small, .caves em { display: none; }
+  .caves b { font-size: .8125rem; letter-spacing: -.04em; }
+  .why { width: 100%; }
+  .why button { flex: 1 1 100%; }
+  .strips { height: 24rem; }
+  footer { flex-direction: column; gap: .4rem; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
