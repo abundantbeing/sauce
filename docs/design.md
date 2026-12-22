@@ -30,11 +30,16 @@ A design skills pack for Claude Code, Codex and Hermes. It makes agents design w
 ## Repository layout
 
 ```
-README.md
+README.md                      the short tour, with the pictures; the detail is in docs/
+index.html                     the front page and Volume 1
 install.ps1, install.sh        link skills into ~/.claude/skills, ~/.codex/skills, ~/.hermes/skills, ~/.agents/skills
 .claude-plugin/marketplace.json
-docs/design.md
-skills/<skill>/SKILL.md (+ references/, scripts/, assets/, styles/)
+hooks/                         the finish gate, for the Claude Code plugin
+docs/                          how it works, installing, skills, styles, scrollbars, questions, this file
+skills/<skill>/SKILL.md        (+ references/, scripts/, assets/, kit/, examples/)
+showcase/                      Volume 1, Volume 2 and the studio studies
+scripts/check/                 every repo rule, run before each commit
+evals/                         builds with and without Sauce, judged blind
 ```
 
 ## First pass
