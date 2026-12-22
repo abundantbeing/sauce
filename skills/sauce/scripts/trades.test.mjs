@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readTrade, stationWeights, styleWeights, STATIONS, TRADES } from './trades.mjs';
+import { readKind, readTrade, stationWeights, styleWeights, STATIONS, TRADES } from './trades.mjs';
 import { styles } from './deal.mjs';
 
 const read = (brief, kind = 'site') => readTrade(brief, { kind }).trade?.id ?? null;
@@ -55,6 +55,15 @@ test('words every brief shares never name a trade', () => {
 test('the place something stands in is not its trade', () => {
   assert.equal(read('a gallery in a former bank'), 'culture');
   assert.equal(read('a yoga studio above the old library'), 'wellness');
+});
+
+test('the brief says whether it is a site, an app or a dashboard', () => {
+  const briefs = {
+    site: ['a harbour ferry timetable', 'a landing page for our analytics dashboard', 'Our dashboard needs a landing page', 'Tally is an invoicing app. Build a landing page for it', 'a site for a mobile app studio', 'an online shop for ceramics', 'a game console repair shop', 'a website for a control panel manufacturer', 'make the site for our app', ''],
+    dashboard: ['a dashboard for a ferry harbour master', 'a dashboard for job sites', 'Redesign our dashboard', 'the admin for a bakery chain', 'a back office for a clinic', 'I want a wall screen for the kitchen', 'a control room for a dairy'],
+    app: ['an app for dog walkers', 'a booking app for our ferry line', 'a client portal for accountants', 'a support inbox for a small team'],
+  };
+  for (const [kind, said] of Object.entries(briefs)) for (const brief of said) assert.equal(readKind(brief).kind, kind, brief);
 });
 
 test('a trade can be named outright, and a wrong name says where to look', () => {

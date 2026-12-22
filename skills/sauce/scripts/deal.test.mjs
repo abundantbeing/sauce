@@ -224,3 +224,12 @@ test('the colourways cover the wheel, so no hue family is left out', () => {
   for (let h = 0; h < 720; h++) { gap = covered[h % 360] ? 0 : gap + 1; worst = Math.max(worst, gap); }
   assert.ok(worst <= 12, `a ${worst} degree stretch of the wheel has no mood`);
 });
+
+test('a brief for a dashboard deals a station without being told, and --kind still wins', () => {
+  const read = deal({ brief: 'a dashboard for a ferry harbour master', seed: 'k', dry: true, noHistory: true });
+  assert.equal(read.kind, 'dashboard');
+  assert.ok(read.station && !read.hero);
+  assert.equal(read.trade, 'travel');
+  const told = deal({ brief: 'a dashboard for a ferry harbour master', kind: 'site', seed: 'k', dry: true, noHistory: true });
+  assert.ok(told.hero && !told.station);
+});

@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { readTrade, stationWeights, styleWeights, STATIONS, TRADES } from './trades.mjs';
+import { readKind, readTrade, stationWeights, styleWeights, STATIONS, TRADES } from './trades.mjs';
 import { courses } from './courses.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -192,7 +192,8 @@ function dealOnce(next, ctx) {
 export function deal(opts = {}) {
   const seed = String(opts.seed || crypto.randomBytes(4).toString('hex'));
   const history = readHistory(opts);
-  const kind = opts.kind || 'site';
+  const made = opts.kind ? { kind: opts.kind, word: null, mixed: false } : readKind(opts.brief);
+  const { kind } = made;
   if (!KINDS.includes(kind)) throw new Error(`no kind called "${kind}": it is ${KINDS.join(', ')}`);
   const ctx = {
     all: styles(), history, t: readTaste(opts), reading: readTrade(opts.brief, { trade: opts.trade, kind }), said: opts.brief, kind,
@@ -206,7 +207,7 @@ export function deal(opts = {}) {
     repeat = nearRepeat(flat(d, seed), history);
     if (!repeat) break;
   }
-  const hand = { ...flat(d, seed), detail: d, repeat, recent: history.slice(0, 3) };
+  const hand = { ...flat(d, seed), kind, made, detail: d, repeat, recent: history.slice(0, 3) };
   const rel = path.relative(process.cwd(), RECOLOR);
   hand.colours = hand.ground === 'photo' ? null : `python ${rel.startsWith('../..') ? RECOLOR : rel} ${hand.style} --generate --mood ${hand.mood} --ground ${hand.ground} --seed ${seed} --out brand.css`;
   if (!opts.dry) {
@@ -316,7 +317,10 @@ function showScreen({ station, beside, nav }) {
 
 function show(hand) {
   const d = hand.detail;
-  const out = [`Sauce deal ${hand.seed}`, ...showTrade(d.reading, !d.station)];
+  const { kind, made } = hand;
+  const how = made.word ? `read from "${made.word}"; if that is wrong, deal again with --kind ${kind === 'site' ? 'dashboard' : 'site'}` : '';
+  const read = kind === 'site' && !made.mixed ? [] : [row('making', kind, how)];
+  const out = [`Sauce deal ${hand.seed}`, ...read, ...showTrade(d.reading, !d.station)];
   out.push(row('style', hand.style, d.style.concept));
   out.push(row('ground', hand.ground, hand.ground === (d.style.ground || 'light') ? "(the style's own)" : `(the style's own is ${d.style.ground})`));
   if (hand.colours) out.push(row('colours', hand.mood, `brand colours first; without them: ${hand.colours}`));

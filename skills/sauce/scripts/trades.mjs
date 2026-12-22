@@ -52,8 +52,23 @@ function ranked(entries, text, site = true) {
 const SITE_FOR = /^\s*(?:an?|the|our|my)?\s*(?:(?!personal )[a-z-]+ )?(?:landing page|web ?site|web page|home ?page|one-pager|page|site) (?:for|about|of) (?=\w)/;
 const APP_FOR = /^.*?\b(?:app|dashboard|admin|panel|back office|portal|tool|system|screen)s? (?:for|about|of) (?=\w)/;
 
+const MADE = {
+  site: 'landing[- ]pages?|home ?pages?|web ?pages?|web ?sites?|one[- ]pagers?|portfolios?|(?:online|web) (?:shops?|stores?)|(?<!(?:job|building|construction|work|camp|dig|camping)[- ])sites?',
+  dashboard: 'dashboards?|control (?:rooms?|panels?|towers?)|back[- ]offices?|admin(?: (?:panels?|areas?|screens?|tools?|pages?))?|(?:status|ops|operations|wall|wait) (?:boards?|screens?)|(?:support|admin|ops|operations|management|control) consoles?|cockpits?|command centres?|command centers?',
+  app: '(?:web|mobile|phone|ios|android|internal) apps?|apps?|(?:client|customer|staff|patient|member) portals?|internal tools?|booking systems?|(?:support|team|shared|ticket) inbox(?:es)?|crms?',
+};
+const GOES_ON = '(?=\\s*(?:$|[^a-z\\s]|(?:for|of|to|with|that|which|where|when|showing|so|on|in|and|at|by|from|who|we|they|is|needs?|has|like|as|using|built|about|but|please)\\b))';
+const KIND_WORDS = new RegExp(`\\b(?:(?<site>${MADE.site})\\b|(?:(?<dashboard>${MADE.dashboard})|(?<app>${MADE.app}))\\b${GOES_ON})`, 'g');
+const TO_MAKE = /\b(?:build|design|make|create|redesign|draw|need|needs|want|wants)(?: (?:me|us|up))? (?:an?|the|our|my|this)?(?: [a-z'-]+){0,4} ?$/;
+
 const lower = (brief) => String(brief || '').toLowerCase().replace(/[‘’]/g, "'");
 const plain = (brief, kind) => lower(brief).replace(kind === 'site' ? SITE_FOR : APP_FOR, '').replace(PLACE, ' ');
+
+export function readKind(brief) {
+  const said = [...lower(brief).matchAll(KIND_WORDS)].map((m) => ({ word: m[0], from: m.index, kind: Object.keys(m.groups).find((k) => m.groups[k]) }));
+  const asked = said.find((m) => TO_MAKE.test(lower(brief).slice(0, m.from))) || said[0];
+  return asked ? { kind: asked.kind, word: asked.word, mixed: said.some((m) => m.kind !== asked.kind) } : { kind: 'site', word: null, mixed: false };
+}
 
 export function readTrade(brief, { trade: named, kind = 'site' } = {}) {
   if (named) {
