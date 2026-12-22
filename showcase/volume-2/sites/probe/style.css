@@ -56,4 +56,10 @@ footer a { color: var(--ink); font-weight: 700; text-underline-offset: .25em; wh
   .strips { height: 24rem; }
   footer { flex-direction: column; gap: .4rem; }
 }
+@media (min-width: 600px) and (max-width: 860px) {
+  .top { flex-direction: row; }
+  h1 { font-size: 2.4rem; }
+  .why button { flex: 1 1 auto; }
+  .strips { height: 30rem; }
+}
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
