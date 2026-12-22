@@ -6,7 +6,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { tally } from './tally.mjs';
-import { CHEAP, DEVICES, flatten, lines, ranges, walk } from './between.mjs';
+import { BROWSER_TEXT_SIZE, CHEAP, DEVICES, LARGER, PAGE_TEXT_SIZE, flatten, ignoresSetting, lines, ranges, scaleRoot, walk, whenLarger } from './between.mjs';
 
 const HELP = `sauce-responsive sweep: load a page at every width and theme in headless Chrome, run the
 audit, and save screenshots and a report. Node 22+ (it uses the built-in WebSocket); no
@@ -18,7 +18,8 @@ packages to install. Talks to Chrome over the DevTools protocol directly.
 
   --quick      the fast pass alone, for while you build: loads once each as a desktop, a tablet and a
                phone, steps through 24 widths from 320 to 1920 with only the layout checks, closes in on
-               where each break starts and ends, and tells it as a range ("from 744 to 818") with a fix
+               where each break starts and ends, and tells it as a range ("from 744 to 818") with a fix;
+               then the same at 390 and 320 with the browser's own text size set to 20px and 24px
   --all        the last check before a page is called done: the seven widths, then --quick, --journey,
                --landscape and --short
   --full       full-page screenshots (default: the first screen and one per screen down the page)
@@ -314,6 +315,30 @@ async function main() {
     return seen;
   }
 
+  async function withLargerText(theme, seen) {
+    const [first] = LARGER.widths, height = 800;
+    await size(first, height);
+    const usual = await evaluate(PAGE_TEXT_SIZE);
+    const looks = [], notes = [];
+    for (const px of LARGER.sizes) {
+      await size(first, height);
+      await cdp.send('Page.setFontSizes', { fontSizes: { standard: px, fixed: Math.round(px * 13 / 16) } }, s).catch(() => {});
+      await load(theme);
+      await evaluate(auditSrc);
+      const asked = Math.abs(await evaluate(BROWSER_TEXT_SIZE) - px) < 1;
+      if (!asked) await evaluate(scaleRoot(px));
+      const now = await evaluate(PAGE_TEXT_SIZE);
+      if (asked && px === Math.max(...LARGER.sizes) && ignoresSetting(usual, now, px)) {
+        notes.push({ level: 'WARN', rule: 'text-setting', msg: `A visitor who sets the browser's text to ${px}px gets the same ${Math.round(usual)}px here: sizes written in px ignore the setting. Leave the root at 100% and write type in rem (clamp() with a rem part).` });
+      }
+      for (const width of LARGER.widths) {
+        await size(width, height);
+        looks.push({ size: px, width, findings: await cheapAudit() });
+      }
+    }
+    await cdp.send('Page.setFontSizes', { fontSizes: { standard: 16, fixed: 13 } }, s).catch(() => {});
+    tell('larger browser text', [...lines(whenLarger(looks, seen)), ...notes]);
+  }
   const sizes = o.widths.map(w => [w, HEIGHTS[w] || Math.round(w * 0.625)]);
   if (o.landscape) sizes.push([844, 390]);
   if (o.short) sizes.push([375, 667], [1440, 720]);
@@ -359,7 +384,7 @@ async function main() {
 
   if (o.quick || o.all) {
     await media(o.themes[0]);
-    await stepThrough(o.themes[0]);
+    await withLargerText(o.themes[0], await stepThrough(o.themes[0]));
   }
 
   const written = [`# Responsive sweep`, '', `URL: ${o.url}`, `Date: ${new Date().toISOString()}`, '', '| Run | FAIL | WARN |', '|---|---|---|',

@@ -164,3 +164,28 @@ export function whenLarger(runs, usual) {
 export function ignoresSetting(usual, larger, size) {
   return usual > 0 && larger / usual < 1 + (size / 16 - 1) * 0.25;
 }
+
+export const PAGE_TEXT_SIZE = `(() => {
+  let letters = 0, sum = 0;
+  for (const el of document.querySelectorAll('p, li, dd, dt, td, th, a, button, label, h1, h2, h3')) {
+    const own = [...el.childNodes].filter((n) => n.nodeType === 3).reduce((t, n) => t + n.data.trim().length, 0);
+    if (!own || !el.getClientRects().length) continue;
+    letters += own; sum += own * parseFloat(getComputedStyle(el).fontSize);
+  }
+  return letters ? sum / letters : 0;
+})()`;
+
+export const BROWSER_TEXT_SIZE = `(() => {
+  const probe = document.createElement('i');
+  probe.style.cssText = 'font: medium serif; position: absolute; visibility: hidden';
+  document.body.append(probe);
+  const size = parseFloat(getComputedStyle(probe).fontSize);
+  probe.remove();
+  return size;
+})()`;
+
+export const scaleRoot = (size) => `(() => {
+  const html = document.documentElement;
+  html.style.fontSize = parseFloat(getComputedStyle(html).fontSize) * ${size / 16} + 'px';
+  dispatchEvent(new Event('resize'));
+})()`;
