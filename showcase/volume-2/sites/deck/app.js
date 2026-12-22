@@ -123,7 +123,7 @@ function render() {
     car.node.classList.toggle('is-boxed', now.boxed.some((c) => c.id === car.id));
     car.node.classList.toggle('is-picked', picked === car);
     car.node.classList.toggle('is-hint', !picked && hint?.car === car);
-    car.node.setAttribute('aria-label', `${car.name}, ${car.t} tonnes, ${car.lane ? `lane ${car.lane}` : 'on the quay'}, off at ${car.port}`);
+    car.node.setAttribute('aria-label', `${car.name}, ${car.t} ${car.t === 1 ? 'tonne' : 'tonnes'}, ${car.lane ? `lane ${car.lane}` : 'on the quay'}, off at ${car.port}`);
     car.node.setAttribute('aria-pressed', String(picked === car));
     car.row.querySelector('select').value = car.lane;
   }
