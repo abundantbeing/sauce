@@ -47,16 +47,8 @@ Brief your agent the way you would brief a studio:
 
 - "Use sauce to design a site for a neighbourhood bike repair shop."
 - "Redesign example.com with sauce. Crawl it and find the idea."
-- "Put our firm in the ledger style, in our colours: navy #1B2A4A and orange #E4572E."
-- "Build the booking app for our ferry line with sauce, on a dark ground."
-- "Add an exploded-view 3D hero of our espresso grinder."
-- "Give this site a proper header, phone menu, footer and scrollbars."
-- "Reduce this dashboard with sauce. It looks vibecoded."
-- "Run the tells check on localhost:3000 and tell me how templated it is."
-- "Review this dashboard without changing it. Give me a proof sheet for the next agent."
-- "Plate the before and after so I can post it."
-
-The `sauce` skill is the front door: it runs the whole job and calls the other skills when it needs them. Each skill also works on its own.
+- "Build a dashboard for our harbour master with sauce."
+- "Reduce this screen with sauce. It looks vibecoded."
 
 ## Sites made with one shot
 
